@@ -248,5 +248,14 @@
         "slug": "alexlenk/vtherm_inhibition",
         "ha_domain": "vtherm_inhibition",
         "author": "alexlenk"
+    },
+    {
+        "name": "vtherm_follow_device_changes",
+        "description": "<p>A Versatile Thermostat plugin that follows the setpoint or mode changes made on the physical device and applies them to the thermostat, with a bounded debounce, an echo filter, a post-off window and a budget against command loops.</p>\n<p>This plugin replace the legacy <code>Follow Underlying temperature change</code> which is remove since release 12.</p>",
+        "certification": "official",
+        "type": "integration",
+        "family": "feature",
+        "slug": "jmcollin78/vtherm_follow_device_changes",
+        "author": "jmcollin78"
     }
 ]

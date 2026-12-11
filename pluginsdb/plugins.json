@@ -146,17 +146,6 @@
         "author": "KipK"
     },
     {
-        "name": "Sonoff TRVZB linearity",
-        "author": "Caius",
-        "description": "Blueprint for fine-tuning TRVZB valves and adjusting the opening to the valve linearity, which is often non-linear. This blueprint allows you to create a linear relationship between the valve opening and the actual flow, improving the performance of the heating system.",
-        "description_fr": "Blueprint pour affiner le réglage des vannes TRVZB et ajuster l'ouverture en fonction de la linéarité de la vanne, souvent non linéaire. Ce blueprint permet d'établir une relation linéaire entre l'ouverture de la vanne et le débit réel, améliorant ainsi les performances du système de chauffage.",
-        "description_de": "Blueprint zur Feinabstimmung von TRVZB-Ventilen und zur Anpassung der Öffnung an die Ventil-Linearität, die häufig nicht linear ist. Dieser Blueprint schafft eine lineare Beziehung zwischen Ventilöffnung und tatsächlichem Durchfluss und verbessert so die Leistung des Heizsystems.",
-        "type": "blueprint",
-        "certification": "recommended",
-        "url": "https://gist.githubusercontent.com/caiusseverus/abe064b3f8d96896ab377766916e456a/raw/LinearTRV.yaml",
-        "family": "device-helper"
-    },
-    {
         "name": "Aqara W100 Thermostat Synchronization",
         "author": "KipK",
         "description": "<p>Turns the Aqara W100 into a wall-mounted remote for a Versatile Thermostat. The blueprint synchronizes the HVAC mode, setpoint and fan mode both ways between the W100 virtual thermostat and the VTherm, and can optionally show an external temperature and humidity on the W100 display.</p><p>Requires Zigbee2MQTT 2.7.0 or later and the W100 thermostat mode switch turned on. The W100 only handles whole-degree setpoints.</p>",

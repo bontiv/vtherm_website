@@ -4,7 +4,7 @@
     "submit_plugin": "Soumettre votre plugin",
     "from": "par <0>{{author}}</0>",
     "description_short": "Étendez les fonctionnalités avec des intégrations, interfaces et blueprints créés par la communauté. Si vous avez développé un plugin, n'hésitez pas à <0>soumettre votre plugin</0> pour qu'il puisse être partagé avec la communauté.",
-    "keywords": "compléments, intégrations, plugins, tableau de bord, Home Assistant, Auto TPI, Versatile Store, TRVZB linéarité",
+    "keywords": "compléments, intégrations, plugins, tableau de bord, Home Assistant, Auto TPI, Versatile Store",
     "certification": {
         "all": "Toutes certifications",
         "community": "Communauté",

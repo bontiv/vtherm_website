@@ -4,7 +4,7 @@
     "submit_plugin": "Ihr Plugin einreichen",
     "from": "von <0>{{author}}</0>",
     "description_short": "Erweitern Sie die Funktionen mit Integrationen, Oberflächen und Blueprints aus der Community. Wenn Sie ein Plugin entwickelt haben, können Sie gerne <0>Ihr Plugin einreichen</0>, damit es mit der Community geteilt wird.",
-    "keywords": "Erweiterungen, Integrationen, Plugins, Dashboard, Home Assistant, Auto TPI, Versatile Store, TRVZB Linearität",
+    "keywords": "Erweiterungen, Integrationen, Plugins, Dashboard, Home Assistant, Auto TPI, Versatile Store",
     "certification": {
         "all": "Alle Zertifizierungen",
         "community": "Community",

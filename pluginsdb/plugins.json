@@ -76,6 +76,15 @@
         "author": "bontiv"
     },
     {
+        "name": "VTherm Follow Device Changes",
+        "description": "<p>A Versatile Thermostat plugin that follows the setpoint or mode changes made on the physical device and applies them to the thermostat, with a bounded debounce, an echo filter, a post-off window and a budget against command loops.</p>\n<p>This plugin replace the legacy <code>Follow Underlying temperature change</code> which is remove since release 12.</p>",
+        "certification": "official",
+        "type": "integration",
+        "family": "feature",
+        "slug": "jmcollin78/vtherm_follow_device_changes",
+        "author": "jmcollin78"
+    },
+    {
         "name": "VTherm Heating Failure Detection",
         "description": "<p>Home Assistant plugin for heating and cooling failure detection with Versatile Thermostat.</p><p>It monitors how temperature responds to commands from the thermostat's proportional algorithm. When an abnormal condition persists, it publishes a Versatile Thermostat-compatible event and exposes a binary sensor for automations.</p>",
         "description_fr": "<p>Plugin Home Assistant de détection des défaillances de chauffage et de refroidissement avec Versatile Thermostat.</p><p>Il surveille la réponse de la température aux commandes de l'algorithme proportionnel du thermostat. Lorsqu'une condition anormale persiste, il publie un événement compatible Versatile Thermostat et expose un capteur binaire pour vos automatisations.</p>",
@@ -193,6 +202,17 @@
         "author": "bontiv"
     },
     {
+        "name": "Smart Boiler",
+        "description": "<p>Adds water temperature control on top of VTherm's boiler on/off: weather-compensated water curve, monitoring and diagnosis. Works with OpenTherm Gateway, ESPHome OpenTherm, EMS-ESP, a relay or any other entity, and is safe by design with short-cycling protection.</p>",
+        "description_fr": "<p>Ajoute le contrôle de la température d'eau au-dessus du simple marche/arrêt de la chaudière de VTherm : courbe d'eau compensée par la météo, suivi et diagnostic. Compatible avec OpenTherm Gateway, ESPHome OpenTherm, EMS-ESP, un relais ou toute autre entité, et sûr par conception avec protection contre les cycles courts.</p>",
+        "description_de": "<p>Ergänzt die Wassertemperaturregelung zum einfachen Ein/Aus des Heizkessels in VTherm: witterungsgeführte Heizkurve, Überwachung und Diagnose. Funktioniert mit OpenTherm Gateway, ESPHome OpenTherm, EMS-ESP, einem Relais oder jeder anderen Entität und ist durch Kurzzyklus-Schutz sicher konzipiert.</p>",
+        "certification": "community",
+        "type": "integration",
+        "family": "feature",
+        "slug": "Shadow-230/vtherm-smart-boiler",
+        "author": "Shadow-230"
+    },
+    {
         "name": "Smartpi Dashboard",
         "description": "<p>Read-only scientific panel for understanding SmartPI in Home Assistant.</p>",
         "description_fr": "<p>Panneau scientifique en lecture seule pour comprendre SmartPI dans Home Assistant.</p>",
@@ -237,14 +257,5 @@
         "slug": "alexlenk/vtherm_inhibition",
         "ha_domain": "vtherm_inhibition",
         "author": "alexlenk"
-    },
-    {
-        "name": "VTherm Follow Device Changes",
-        "description": "<p>A Versatile Thermostat plugin that follows the setpoint or mode changes made on the physical device and applies them to the thermostat, with a bounded debounce, an echo filter, a post-off window and a budget against command loops.</p>\n<p>This plugin replace the legacy <code>Follow Underlying temperature change</code> which is remove since release 12.</p>",
-        "certification": "official",
-        "type": "integration",
-        "family": "feature",
-        "slug": "jmcollin78/vtherm_follow_device_changes",
-        "author": "jmcollin78"
     }
 ]

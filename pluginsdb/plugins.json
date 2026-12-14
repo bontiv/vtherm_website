@@ -76,6 +76,15 @@
         "author": "bontiv"
     },
     {
+        "name": "VTherm Follow Device Changes",
+        "description": "<p>A Versatile Thermostat plugin that follows the setpoint or mode changes made on the physical device and applies them to the thermostat, with a bounded debounce, an echo filter, a post-off window and a budget against command loops.</p>\n<p>This plugin replace the legacy <code>Follow Underlying temperature change</code> which is remove since release 12.</p>",
+        "certification": "official",
+        "type": "integration",
+        "family": "feature",
+        "slug": "jmcollin78/vtherm_follow_device_changes",
+        "author": "jmcollin78"
+    },
+    {
         "name": "VTherm Heating Failure Detection",
         "description": "<p>Home Assistant plugin for heating and cooling failure detection with Versatile Thermostat.</p><p>It monitors how temperature responds to commands from the thermostat's proportional algorithm. When an abnormal condition persists, it publishes a Versatile Thermostat-compatible event and exposes a binary sensor for automations.</p>",
         "description_fr": "<p>Plugin Home Assistant de détection des défaillances de chauffage et de refroidissement avec Versatile Thermostat.</p><p>Il surveille la réponse de la température aux commandes de l'algorithme proportionnel du thermostat. Lorsqu'une condition anormale persiste, il publie un événement compatible Versatile Thermostat et expose un capteur binaire pour vos automatisations.</p>",
@@ -193,6 +202,15 @@
         "author": "bontiv"
     },
     {
+        "name": "Smart Boiler",
+        "description": "<p>Versatile Thermostat knows what each room needs, but its central boiler feature can only switch the heat source on and off. Smart Boiler adds the water temperature, and works on top of VTherm without touching the rooms' regulation.</p>\n<ul>\n<li><strong>Weather-compensated water</strong>: a curve you enter, kept within each circuit's limits, including a mixing valve the plugin runs.</li>\n<li><strong>Monitoring and diagnosis</strong>: starts and run times, short cycling, hot water and energy per degree-day, with a diagnosis of what it sees.</li>\n<li><strong>Works with what you have</strong>: OpenTherm Gateway, ESPHome OpenTherm, EMS-ESP, a relay or another entity you pick.</li>\n<li><strong>Safe by design</strong>: protection against short cycling, read-back of every write, and a hand-back to the heat source's own control on every exit.</li>\n</ul>",
+        "certification": "community",
+        "type": "integration",
+        "family": "feature",
+        "slug": "Shadow-230/vtherm-smart-boiler",
+        "author": "Shadow-230"
+    },
+    {
         "name": "Smartpi Dashboard",
         "description": "<p>Read-only scientific panel for understanding SmartPI in Home Assistant.</p>",
         "description_fr": "<p>Panneau scientifique en lecture seule pour comprendre SmartPI dans Home Assistant.</p>",
@@ -237,14 +255,5 @@
         "slug": "alexlenk/vtherm_inhibition",
         "ha_domain": "vtherm_inhibition",
         "author": "alexlenk"
-    },
-    {
-        "name": "VTherm Follow Device Changes",
-        "description": "<p>A Versatile Thermostat plugin that follows the setpoint or mode changes made on the physical device and applies them to the thermostat, with a bounded debounce, an echo filter, a post-off window and a budget against command loops.</p>\n<p>This plugin replace the legacy <code>Follow Underlying temperature change</code> which is remove since release 12.</p>",
-        "certification": "official",
-        "type": "integration",
-        "family": "feature",
-        "slug": "jmcollin78/vtherm_follow_device_changes",
-        "author": "jmcollin78"
     }
 ]

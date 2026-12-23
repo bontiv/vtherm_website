@@ -33,7 +33,7 @@ const DevicesPage: React.FC<{ params: Promise<{ lng: string }> }> = async ({ par
     const crumbs = [{ name: commont('menu.devices'), path: '/devices/' }];
     return <>
         <Breadcrumbs lng={lng} items={crumbs} />
-        <h1 className="hidden">{t('title')}</h1>
+        <h1 className="sr-only">{t('title')}</h1>
         <Semantic id={`devices-${lng}`} data={{
             "@context": "https://schema.org",
             "@type": "WebPage",

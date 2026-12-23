@@ -67,5 +67,6 @@
     "stars_one": "{{count}} star on GitHub",
     "stars_other": "{{count}} stars on GitHub",
     "reset_filters": "Reset filters",
-    "no_results": "No plugin matches these criteria."
+    "no_results": "No plugin matches these criteria.",
+    "list_title": "Available plugins"
 }

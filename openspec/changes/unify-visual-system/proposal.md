@@ -51,12 +51,12 @@ This change is a **specification only**. It adds no code. It defines the target 
 
 ### Modified Capabilities
 
-None. The repository has no `openspec/specs/` yet.
+None. `openspec/specs/` exists on `latest` (#243) and is empty.
 
 ## Impact
 
 - Files: `app/globals.css`, `components/ui/{Button,PageHeader,CtaSection}.tsx`, a new `components/ui/Callout.tsx`, `components/quickstart/*`, `components/{HacsDownloadAlert,NotFoundContent}.tsx`, quick-start, versus, home, plugins, debugger and devices pages, `app/(nolang)/page.tsx` (h1), `app/[lng]/devices/Construction.tsx` (dead file, deleted), `app/(nolang)/stats/*`, a new `app/[lng]/stats/`, `public/llms.txt` (link kept). The full list with line numbers is in design.md.
 - Visible change on almost every page (heading color and weight, button look). Text, links, routes and translations do not change, except `/stats/` (see design.md, option A).
 - No new dependency.
-- Overlaps and ordering with issues #213, #214, #215, #216, #233, #235 and open pull requests #229 (code), #237, #240, #241 and #243 (specs and `openspec init`) are in design.md. Pull requests #227, #228, #230, #234 and #236 are already merged into `latest`.
+- Overlaps and ordering with issues #213, #214, #215, #216, #233, #235 and open pull requests #229 (code), #237, #240 and #241 (specs) are in design.md. Pull requests #227, #228, #230, #234 and #236 are already merged into `latest`.
 - Every code pull request that follows touches `*.tsx` files, so the repository rule `.kiro/steering/design-review.md` (Impeccable `critique`, `audit`, `detect`) applies to each one.

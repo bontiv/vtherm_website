@@ -25,7 +25,7 @@ The site SHALL define the size, weight, color and line height of `h1`, `h2`, `h3
 
 #### Scenario: Allowed classes on a heading
 - **WHEN** a heading element carries classes
-- **THEN** they are limited to `heading-sm`, spacing (`m-*`, `p-*`, `mb-*`), `sr-only`, layout (`flex`, `items-*`, `gap-*`, `text-center`, `truncate`, `line-clamp-*`), `scroll-mt-*`, `id` and `data-*`
+- **THEN** they are limited to `heading-sm`, spacing (`m-*`, `mx-*`, `my-*`, `mt-*`, `mb-*`, `ml-*`, `mr-*`, `p-*`, `px-*`, `py-*`; 23 headings use `py-0` today), `sr-only`, layout (`flex`, `items-*`, `gap-*`, `text-center`, `truncate`, `line-clamp-*`), `scroll-mt-*`, `id` and `data-*`
 
 ### Requirement: Small headings have one role
 Card, panel and note titles that are deliberately smaller than `h3` SHALL use the class `heading-sm` on the heading element that matches their place in the outline (`h2` or `h3`). The role SHALL have one size, one weight and one color, defined in `app/globals.css`. Today 20 headings are 14 to 18 px: 11 `h2` (7 at `text-lg`, 4 at `text-base` in the debugger: `FeatureTimeline:115`, `LogGraph:169`, `LogViewer:255`, `PercentGraph:99`) and 9 `h3` (6 at `text-sm`/`text-base`, 3 at `text-lg`).

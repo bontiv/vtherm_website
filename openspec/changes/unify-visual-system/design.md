@@ -48,7 +48,7 @@ Decision: A as the proposed default. The scale has the fewest roles that still s
 
 Heading color is `foreground` (not orange, red or navy) because accent colors on headings are the visible part of the inconsistency, and the plugins orange (`orange-500`, 2.8:1) fails contrast. #214 may later move the heading color by changing one token. Open questions O1 (weights, sizes) and O2 (color, home hero).
 
-Implementation shape: element selectors `h1`..`h3` and one class `.heading-sm` in `@layer base` (or kept in `@layer components`) reading semantic tokens in `@theme` (`--text-h1`, ... or plain Tailwind size classes via `@apply`). Spacing (`py-4`) stays in the global rule; a component that needs a tighter heading wraps it or sets spacing on the parent, never size, weight or color. The only allowed per-element classes on a heading are `heading-sm` (the one size-carrying class), spacing (`m-*`, `p-*`, `mb-*`), `sr-only`, `flex`/`items-*`/`gap-*` (icon layout), `truncate`/`line-clamp-*`, `text-center`, `scroll-mt-*`, `id` and `data-*`. `leading-*`, `tracking-*` and every `text-*` size or color are not allowed: line height belongs to the role. The 20 small headings take `heading-sm`; the 4 quick-start `aside` titles also lose `leading-7`.
+Implementation shape: element selectors `h1`..`h3` and one class `.heading-sm` in `@layer base` (or kept in `@layer components`) reading semantic tokens in `@theme` (`--text-h1`, ... or plain Tailwind size classes via `@apply`). Spacing (`py-4`) stays in the global rule; a component that needs a tighter heading wraps it or sets spacing on the parent, never size, weight or color. The only allowed per-element classes on a heading are `heading-sm` (the one size-carrying class), spacing (`m-*`, `mx-*`, `my-*`, `mt-*`, `mb-*`, `ml-*`, `mr-*`, `p-*`, `px-*`, `py-*`; 23 headings use `py-0` today), `sr-only`, `flex`/`items-*`/`gap-*` (icon layout), `truncate`/`line-clamp-*`, `text-center`, `scroll-mt-*`, `id` and `data-*`. `leading-*`, `tracking-*` and every `text-*` size or color are not allowed: line height belongs to the role. The 20 small headings take `heading-sm`; the 4 quick-start `aside` titles also lose `leading-7`.
 
 ### D2. Button
 
@@ -140,7 +140,7 @@ Line numbers refer to `latest` at `c2e2962` (after #227, #228, #230, #234 and #2
 
 ## Dependencies and conflicts
 
-State checked with `gh` on 2026-12-23 against `latest` at `c2e2962`.
+State checked with `gh` on 2026-12-23 against `latest` at `c2e2962`. `latest` has since moved (now at `396bdfd`, with `openspec/` from #243); the counts were not redone for files untouched by later merges.
 
 Related issues:
 
@@ -148,7 +148,7 @@ Related issues:
 |---|---|---|
 | #213 home first viewport (spec PR #237, open draft) | open | Same files as the home h1 and the home buttons (`app/[lng]/page.tsx`). Its own spec asks to coordinate with this one: the home h1 size is O2 here, and the hero uses the shared `Button`. Its proof line may link to `/stats/`; that link needs task 5 (the page inside the shell), and until then `/stats/` is French only and outside the shell. Whoever lands second rebases. |
 | #214 palette, dark-mode header (spec PR #241, open draft) | open | Owns color values. This change adds token names and uses them; it must not choose new hues. Land task 1 (tokens, current values) first, then #214 changes values in one place. #214 also touches the `primary`/`secondary` swap in `globals.css` that heading and button colors read: do not merge both without a rebase. The CTA background and the secondary button contrast (D2) depend on it. |
-| #215 home and quick-start panels (spec PR #240, open draft) | open | Decides how many tinted panels a page has and removes the home CTA. The callout migration (task 4) edits the same blocks in `app/[lng]/page.tsx` and quick-start pages. Run #215 first, or migrate only what remains. Tasks 1, 2, 3 and 5 do not touch what #215 removes. |
+| #215 home and quick-start panels (spec PR #240, open draft) | open | Decides how many tinted panels a page has and removes the home CTA. The callout migration (task 4) edits the same blocks in `app/[lng]/page.tsx` and quick-start pages. Run #215 first, or migrate only what remains. Tasks 1, 2, 3 and 5 do not touch what #215 removes, except the 2 home buttons of task 3.2 (page.tsx:263,269), which sit in the home CTA: skip them if #215 has removed it. |
 | #216 devices page | open | Rewrites `ListDevices.tsx`. The Button migration there is one line (`:144`) and the sky banner (`:139`) is a callout candidate: do both after #216, or in the same PR. |
 | #217 tokens, focus, `--color-foreground` | closed | Merged through PR #234 (15:58 UTC). `--color-foreground` and `--focus-ring` exist on `latest`: the heading rules can use them now. |
 | #233 brand font | open | Only changes the family; the scale works with any family. Its `Construction.tsx` finding is handled here (dead file, task 2.2). If a font is chosen after the scale, re-check line wrapping in German. |
@@ -163,13 +163,13 @@ Open pull requests and the files they touch:
 | #237 home first viewport (#213) | draft, spec only | `openspec/changes/home-first-viewport/*` | No file overlap now; code overlap later (see #213). |
 | #240 home panels (#215) | draft, spec only | `openspec/changes/home-reduce-panels/*` | No file overlap now; decides the blocks of task 4. |
 | #241 palette (#214) | draft, spec only | `openspec/changes/palette-logic/*` | No file overlap now; decides the colors behind tasks 1 and 4. |
-| #243 `openspec init` (branch `feat/242-openspec-init`) | draft, in progress | `openspec/config.yaml`, `openspec/specs/`, `.agents/skills/*`, `.kiro/skills/*` | Creates the `openspec/` folder this change lives in (task 8.2). Merge order between the spec PRs does not matter for the files. |
+| #243 `openspec init` (branch `feat/242-openspec-init`) | merged | `openspec/config.yaml`, `openspec/specs/`, `.agents/skills/*`, `.kiro/skills/*` | Created the `openspec/` folder this change lives in (task 8.2); it is on `latest`. |
 
 Merged into `latest` since the first version of this spec (so they are the base, not conflicts): #227 (form labels), #228 (coffee widget), #230 (reduced motion, thin accent borders), #234 (focus and selection colors, `--color-foreground` rename: `CtaSection.tsx`, `ListDevices.tsx`, `Construction.tsx`, `Header`, `Footer`, `Sidebar`, `globals.css`) and #236 (placeholder contrast, small text: `plugins/card.tsx`, `plugins/table.tsx`, `Footer`, `pagefind.css`, `SearchBar.tsx`).
 
 Order of the work (each step is independent of the open questions listed after it, so none waits for #214, #215 or #216 unless named):
 
-1. Tokens (task 1), then the Button (task 3). No block that #215 removes and no file that #216 rewrites, except one line in `ListDevices.tsx`.
+1. Tokens (task 1), then the Button (task 3). No block that #215 removes, except the 2 home CTA buttons of task 3.2 (skipped if #215 already removed them), and no file that #216 rewrites, except one line in `ListDevices.tsx`.
 2. `/stats/` in the shell (task 5). New files; no overlap with an open code PR.
 3. Headings (task 2), in the order shared components, pages, then plugins after #229.
 4. Callouts (task 4), after #215 (and #216 for the sky banner).

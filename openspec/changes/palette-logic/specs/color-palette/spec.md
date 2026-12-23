@@ -80,7 +80,7 @@ Success, warning, danger and info colors SHALL be used only for states. A state 
 - **THEN** each state badge and each callout still shows its state as text or icon
 
 ### Requirement: Off-token colors are not used
-After the last migration step, application code under `app`, `components` and `lib` SHALL NOT use Tailwind palette classes of any family other than `slate` (the neutral scale), and SHALL NOT use hex, `rgb()`, `hsl()` or `oklch()` literals outside `app/globals.css` and one named file for chart and category colors (`lib/chart-colors.ts`). Raw `slate-*` classes SHALL be limited to neutral text, border and surface roles.
+After the last migration step, application code under `app`, `components` and `lib` SHALL NOT use Tailwind palette classes of any family other than `slate` (the neutral scale), and SHALL NOT use hex literals outside `app/globals.css` and one named file for chart and category colors (`lib/chart-colors.ts`). Functional notations (`rgb()`, `rgba()`, `hsl()`, `oklch()`) are not covered by this rule unless the owner extends it (Q14; 12 lines outside `app/globals.css` at the time of writing). Raw `slate-*` classes SHALL be limited to neutral text, border and surface roles.
 
 #### Scenario: Palette classes
 - **WHEN** `git grep -ohE "\b(gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-(50|100|200|300|400|500|600|700|800|900|950)\b" -- app components lib | wc -l` is run
@@ -88,7 +88,7 @@ After the last migration step, application code under `app`, `components` and `l
 
 #### Scenario: Hex literals
 - **WHEN** `git grep -I -ohE "#([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b" -- app components lib ':!app/globals.css' ':!lib/chart-colors.ts'` is run
-- **THEN** it returns no line, except the exceptions of the previous paragraph if the owner keeps them (121 outside `app/globals.css` at the time of writing; `-I` skips binary files such as `app/icon1.png`)
+- **THEN** it returns no line, except the named exceptions of the scenario "Exceptions pending owner answers" if the owner keeps them (121 outside `app/globals.css` at the time of writing; `-I` skips binary files such as `app/icon1.png`)
 
 #### Scenario: Exceptions pending owner answers
 - **WHEN** the owner has not answered Q7, Q8 or Q9b

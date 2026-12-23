@@ -6,7 +6,7 @@ Issue: #214 "Give the color palette a logic and fix the dark-mode header" (P2). 
 
 ### How color is set up today
 
-Source: `origin/latest` at c2e2962 (2026-12-23). Next.js static export, Tailwind v4. Dark mode is switched only by the `prefers-color-scheme` media query (Tailwind v4 default `dark` variant; there is no `@custom-variant`, no `.dark` class and no theme switch).
+Source: `origin/latest` at 396bdfd (2026-12-23). Next.js static export, Tailwind v4. Dark mode is switched only by the `prefers-color-scheme` media query (Tailwind v4 default `dark` variant; there is no `@custom-variant`, no `.dark` class and no theme switch).
 
 `app/globals.css`, `@theme` and the dark block:
 
@@ -43,7 +43,7 @@ Measured on staging on 2026-12-23 (1280x800, dark appearance set in the browser,
 
 ### Counts (re-counted, with the method)
 
-Scope `app`, `components`, `lib` (`.ts`, `.tsx`, `.css`), at c2e2962. The numbers in the issue (832, 123, 135) were counted with another pattern; these are the ones this spec uses and later steps must re-run with the same commands.
+Scope `app`, `components`, `lib` (`.ts`, `.tsx`, `.css`), at 396bdfd. The numbers in the issue (832, 123, 135) were counted with another pattern; these are the ones this spec uses and later steps must re-run with the same commands.
 
 | Measure | Command (run from the repository root) | Count |
 |---|---|---|
@@ -273,7 +273,7 @@ Headings are `foreground` (neutral), as #212 proposes as its default (its open q
 | Text | `#121214`, 7.75 | `#F0F6FC`, 11.96 | `#F0F6FC`, 16.03 |
 | Link or icon hover | ink + underline | `#3EB0F2`, 5.39 | `#3EB0F2`, 7.23 |
 | Focus ring | `#121214` (as light) | `#3EB0F2`, 5.39 | `#3EB0F2`, 7.23 |
-| Against the page `#0D1117` | 7.84, strong edge | 1.45, needs a 1 px chrome-400 border (7.84) | 1.06, needs a border |
+| Against the page `#0D1117` | 7.84, strong edge | 1.45, needs a 1 px chrome-400 border (7.84) | 1.08, needs a border |
 | Reads as the light header | identical | same hue (218 vs 202 degrees), lower lightness | no, neutral |
 | Glare in a dark room | high: a bright bar on a dark page | low | lowest |
 | Brand | strongest | strong | weakest |
@@ -355,20 +355,18 @@ Recommendation: **2**. Option 1 could be extracted as the first deliverable if t
 
 ## Dependencies and conflicts
 
-State on 2026-12-23, read from GitHub (`origin/latest` is c2e2962; this branch contains it).
+State on 2026-12-23, read from GitHub (`origin/latest` is 396bdfd; this branch is rebased on it).
 
-Open pull requests:
+Open pull requests (#243 and #245 are merged and listed below):
 
 | PR | State | Files that matter here | Effect on this change |
 |---|---|---|---|
-| #229 Enlarge mobile touch targets | open, draft | `components/layout/{Footer,Header,LanguageLinks,Sidebar}.tsx`, `components/ui/Breadcrumbs.tsx`, `app/[lng]/devices/ListDevices.tsx`, `app/[lng]/plugins/table.tsx`, search | Same files as the shell step (step 2) and the plugins step. Step 2 starts after #229 merges or is rebased on it. |
+| #229 Enlarge mobile touch targets | open, draft (read from GitHub on 2026-12-23, not merged) | `components/layout/{Footer,Header,LanguageLinks,Sidebar}.tsx`, `components/ui/Breadcrumbs.tsx`, `app/[lng]/devices/ListDevices.tsx`, `app/[lng]/plugins/table.tsx`, search | Same files as the shell step (step 2) and the plugins step. Step 2 starts after #229 merges or is rebased on it. |
 | #237 Spec: home first viewport (#213) | open, draft | `openspec/changes/home-first-viewport/**` | No file conflict (this PR adds only `openspec/changes/palette-logic/`). Its design says it uses existing tokens only and adds none. |
 | #238 Spec: unify the visual system (#212) | open, draft | `openspec/changes/unify-visual-system/**` | No file conflict. Its design says #214 owns color values and that it adds token names first. Token names are not reconciled: see below. |
 | #240 Spec: reduce stacked panels on home (#215) | open, draft | `openspec/changes/home-reduce-panels/**` | No file conflict. It removes the home call-to-action block and decides how many tinted panels a page has, so it gates step 6 (home page) and the home blocks of step 5. The quick-start and versus CTA blocks stay (see #238 D4), so the CTA decision of question 13 still applies. |
-| #243 chore: initialize OpenSpec | open, draft | `openspec/config.yaml`, `openspec/specs/.gitkeep`, `openspec/changes/archive/.gitkeep`, `.kiro/skills/*`, `.agents/skills/*`, `.kiro/steering/openspec.md` | Creates the `openspec/` folder; this PR adds only `openspec/changes/palette-logic/`, so no file overlaps. Whichever merges second is rebased; `openspec validate` here ran without the config of #243. |
-| #245 Sort devices | open, not draft | `devicesdb/devices.json`, `.kiro/steering/data-sort.md` | No overlap: data and steering only. |
 
-Merged and relevant: #234 (`--focus-ring`, selection, `foreground`) and #236 (placeholder contrast). Both are in this branch.
+Merged and relevant: #234 (`--focus-ring`, selection, `foreground`), #236 (placeholder contrast), #243 (OpenSpec initialized: `openspec/config.yaml`, `.kiro/steering/openspec.md`; this PR adds only `openspec/changes/palette-logic/`, no file overlap; `openspec validate palette-logic --strict` passes with that config) and #245 (devices sort, data and steering only, no overlap). All four are in this branch.
 
 ### Token names against #238
 
@@ -387,7 +385,7 @@ Open issues:
 
 | Issue | Overlap | Resolution proposed |
 |---|---|---|
-| #212 Unify the visual system | Same tokens (`globals.css`), `Button.tsx`, callouts, headings. Its design takes "task 1: token names with current values", then #214 changes values. | Agree on one token naming before either starts. The names are **not reconciled yet** (see "Token names against #238" below): both PRs mark them open. Proposed: #212 task 1 adds tokens under the names of the mapping, still with today's values; #214 step 1 then fills in the logo-derived values. If #212 lands first, step 1 here is smaller. If this lands first, #212 uses the names defined here. Whoever lands second rebases. |
+| #212 Unify the visual system | Same tokens (`globals.css`), `Button.tsx`, callouts, headings. Its design takes "task 1: token names with current values", then #214 changes values. | Agree on one token naming before either starts. The names are **not reconciled yet** (mapping in "Token names against #238" above, still a proposal): both PRs mark the names open. Proposed: #212 task 1 adds tokens under the names of the mapping, still with today's values; #214 step 1 then fills in the logo-derived values. If #212 lands first, step 1 here is smaller. If this lands first, #212 uses the names defined here. Whoever lands second rebases. |
 | #213 Home first viewport, #215 Reduce stacked tinted panels | `app/[lng]/page.tsx` (14 non-slate classes, 12 hex) and the panel colors | The home page color step (step 6) waits for #213 and #215 to land, so the same lines are not edited three times. |
 | #216 Devices: lead with the support state | state badge colors (`supported`, `community`, `partially`, `unsupported`) | Those four states map to status tokens (success, info, warning, danger or neutral). #216 decides the states and wording; this change provides the colors. Open question 3. |
 | #217 (closed), #234 (merged) design-system hygiene | `--focus-ring`, selection, `foreground` | Built on, not changed. The focus ring values in this spec equal #234's. |
@@ -396,7 +394,7 @@ Open issues:
 | #239 Plugin modal README black in dark | dark surface color | Fix with the `surface` token (open question 10). If #239 is fixed first with a one-off color, step 5 replaces it. |
 | #204 to #211 accessibility | contrast | #210 (closed, placeholders and small text) and #234 are the base. This change keeps those ratios. |
 
-Merge order: (1) #229 (the only open code PR; #234 and #236 are merged); (2) agree token names with #212 (mapping above); (3) steps 1 to 5 here; (4) step 6 after #213 and #215 are implemented (their specs are #237 and #240); (5) steps 7 and 8 last. #243 and #245 do not constrain the order.
+Merge order: (1) #229 (the only open code PR; #234 and #236 are merged); (2) agree token names with #212 (mapping above); (3) steps 1 to 5 here; (4) step 6 after #213 and #215 are implemented (their specs are #237 and #240); (5) steps 7 and 8 last. #243 and #245 are merged and do not constrain the order.
 
 ## Risks / Trade-offs
 
@@ -410,7 +408,7 @@ Merge order: (1) #229 (the only open code PR; #234 and #236 are merged); (2) agr
 - [No visual test in CI] The repo has Vitest only. → Contrast is tested from token values; the layout and the look are checked by screenshots in the PR body (scripted browser, same method as the #213 measurements). A Playwright suite is out of scope.
 - [Debugger migration is large and low visibility] 476 palette classes, charts. → Last step, separate PR, can be cut from this change (open question 7).
 - [Tailwind arbitrary classes hide colors from grep] Values written as `text-[#ffffff]` are counted as hex, values built from template strings may not be. → The guard test scans source text; template strings with color names are listed in the allowlist review.
-- [The numbers will drift] Counts here are at c2e2962. → Each step re-runs the commands above and quotes the numbers.
+- [The numbers will drift] Counts here are at 396bdfd. → Each step re-runs the commands above and quotes the numbers.
 - [Not a legal or brand decision] Brand colors are a design decision. → The values are proposals from the logo, listed in open question 1.
 
 ## Migration Plan
@@ -433,7 +431,7 @@ Rollback: each step is its own pull request and can be reverted alone. Reverting
 
 Each is a decision the author cannot make. Each has a default: if the owner does not answer, the step that needs the question uses the default and says so in its pull request. The specs state these defaults as defaults ("unless the owner answers Qn otherwise"), not as settled decisions.
 
-Questions each step needs: step 1 Q1, Q10, Q11; step 2 Q2, Q4, Q12; step 3 Q6; step 4 Q5, Q13; step 5 Q3; step 6 none beyond steps 1 to 5; step 7 Q8, Q9; step 8 Q7.
+Questions each step needs: step 1 Q1, Q10, Q11; step 2 Q2, Q4, Q12; step 3 Q6; step 4 Q5, Q13; step 5 Q3; step 6 none beyond steps 1 to 5; step 7 Q8, Q9, Q14; step 8 Q7.
 
 1. **Final brand colors.** Do you accept the logo-derived values (blue `#3EB0F2` and `#306BE5`, orange `#FF7C14` with `#AD4C0B` for text), or do you have official brand hex values? Everything else is computed from these. Default: the logo-derived values.
 2. **Dark header.** A (same sky blue as light), B (deep blue `#17305C`) or C (neutral dark `#131A26`)? Default: B. The 1 px `chrome-400` border exists for B and C only.
@@ -449,8 +447,9 @@ Questions each step needs: step 1 Q1, Q10, Q11; step 2 Q2, Q4, Q12; step 3 Q6; s
    - **9c.** Should the markdown rendered from the integration repository (documentation pages) be restyled to the new tokens? Default: not in this change; a later issue.
 10. **Dark surface.** Introduce `#131A26` for dark panels, cards and modals (also addresses #239), or keep the current mix of `slate-800`, `slate-900` and `sky-950`? Default: introduce `#131A26` as the `surface` token. Step 1 needs this answer because `surface` is one of its tokens.
 11. **`PRODUCT.md`.** It records no visual identity. Should the roles and values you confirm be written into it as the brand colors? Default: yes, in step 9 (task 9.5).
-12. **Footer color in dark mode.** Today the footer is `blue-400` in both modes. Default: the dark `header` token (`#17305C` under B) with a 1 px `chrome-400` top border, text 11.96:1, focus ring `#3EB0F2` 5.39:1. Alternatives: `surface` `#131A26` (text 16.03:1, needs a border: 1.06:1 against the page), or the sidebar `chrome-900` (1.15:1 against the page).
+12. **Footer color in dark mode.** Today the footer is `blue-400` in both modes. Default: the dark `header` token (`#17305C` under B) with a 1 px `chrome-400` top border, text 11.96:1, focus ring `#3EB0F2` 5.39:1. Alternatives: `surface` `#131A26` (text 16.03:1, needs a border: 1.08:1 against the page), or the sidebar `chrome-900` (1.15:1 against the page).
 13. **Call-to-action block: background, and the button on it.** `CtaSection` is a blue gradient (`blue-300` to `sky-200`; `#306BE5` to `#3EB0F2` at 80% in dark) today, and its buttons fail AA there (#238 D2). Default: a flat `chrome-100` background in light and `surface` (`#131A26`) in dark; primary button orange with ink text (7.26:1); secondary button a chrome outline and label (`chrome-700` 5.53:1 in light, `chrome-400` 7.23:1 in dark); default focus ring (4.15:1 and 7.23:1). Alternatives: keep a gradient made of chrome tokens (each end must be measured), or a flat `chrome-800` block with light text in both modes.
+14. **Functional color notations** (`rgb()`, `rgba()`, `hsl()`, `oklch()`). The issue asks to remove hex literals; 12 lines outside `app/globals.css` use a functional notation (8 `bgColor: 'rgba(...)'` tints in `lib/plugindb.ts`, 1 in `app/[lng]/plugins/modal.tsx`, 2 in `app/[lng]/devices/Construction.tsx` (one is a comment), 1 shadow in `components/search/pagefind.css`). Default: the ban covers hex literals only; the 8 plugin tints move with the category colors (task 7.2) and the other 4 lines stay as shadows and borders. Alternative: ban them too, add a counter R and an allowlist entry per file, and give each a token.
 
 ## Not checked
 

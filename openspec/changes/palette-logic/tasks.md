@@ -1,17 +1,17 @@
 # Tasks
 
-No step is started until the owner has answered the open questions it needs in `design.md` (or accepted their defaults). Questions each step needs: step 1 Q1, Q10, Q11; step 2 Q2, Q4, Q12; step 3 Q6; step 4 Q5, Q13; step 5 Q3; step 6 none beyond steps 1 to 5; step 7 Q8, Q9; step 8 Q7. Each task is one pull request, based on the latest `latest`, with a closing keyword for #214 only in the last one and `Refs #214` in the others. Every pull request body quotes the counts below before and after, and attaches screenshots (390x844 and 1280x800, light and dark, each touched page).
+No step is started until the owner has answered the open questions it needs in `design.md` (or accepted their defaults). Questions each step needs: step 1 Q1, Q10, Q11; step 2 Q2, Q4, Q12; step 3 Q6; step 4 Q5, Q13; step 5 Q3; step 6 none beyond steps 1 to 5; step 7 Q8, Q9, Q14; step 8 Q7. Each task is one pull request, based on the latest `latest`, with a closing keyword for #214 only in the last one and `Refs #214` in the others. Every pull request body quotes the counts below before and after, and attaches screenshots (390x844 and 1280x800, light and dark, each touched page).
 
 Counting commands (from the repository root; they are the ones used in `design.md`):
 
 ```
-# P: palette classes, all families        (787 at c2e2962)
+# P: palette classes, all families        (787 at 396bdfd)
 git grep -ohE "\b(slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-(50|100|200|300|400|500|600|700|800|900|950)\b" -- app components lib | wc -l
-# N: palette classes, not slate           (346 at c2e2962)
+# N: palette classes, not slate           (346 at 396bdfd)
 git grep -ohE "\b(gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-(50|100|200|300|400|500|600|700|800|900|950)\b" -- app components lib | wc -l
-# H: hex literals outside globals.css     (121 at c2e2962; 134 with globals.css; -I skips binary files such as app/icon1.png)
+# H: hex literals outside globals.css     (121 at 396bdfd; 134 with globals.css; -I skips binary files such as app/icon1.png)
 git grep -I -ohE "#([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b" -- app components lib ':!app/globals.css' | wc -l
-# M: maroon and old primary token          (22 lines at c2e2962)
+# M: maroon and old primary token          (22 lines at 396bdfd)
 git grep -nEi "800000|vtherm-primary" -- app components lib | wc -l
 ```
 
@@ -37,7 +37,7 @@ git grep -nEi "800000|vtherm-primary" -- app components lib | wc -l
 ## 3. Text roles, headings, links, removal of maroon
 
 - [ ] 3.1 `app/globals.css`: heading and link rules read tokens (h1 to h3 `foreground`, links `link`, hover underline). Coordinate with #212's typography task, which owns sizes and weights; this task only moves colors.
-- [ ] 3.2 Replace the 22 `vtherm-primary` uses (23 matches with the definition in `globals.css`) and remove the token. Replace `vtherm-secondary` by `heat-700` (light) and `heat-500` (dark) where it is accent text, by a neutral where it is a heading.
+- [ ] 3.2 Replace the 18 `vtherm-primary` uses outside `app/globals.css` (23 with `globals.css`; counter M counts 22 lines for `800000|vtherm-primary`) and remove the token. Replace `vtherm-secondary` by `heat-700` (light) and `heat-500` (dark) where it is accent text, by a neutral where it is a heading.
 - [ ] 3.3 Remove `--color-primary` and `--color-secondary`; in `app/[lng]/plugins/table.tsx` (l.218, 316, 331, 341, 402, 434) use `link` or `chrome-600`. The "reset filters" buttons must reach 4.5:1 in dark.
 - [ ] 3.4 Verify: counter M is 0; `git grep -n "color-primary\|color-secondary" -- app components lib` returns nothing; links on `chrome-100` use chrome-700 (5.53:1); screenshots of `/fr/plugins/` filters in dark.
 - Depends on: task 1, and #212 task 1 (heading rules).
@@ -52,7 +52,7 @@ git grep -nEi "800000|vtherm-primary" -- app components lib | wc -l
 
 ## 5. Status roles
 
-- [ ] 5.1 Replace `amber-*` (39 uses outside the debugger; 45 with it), `red-*` (10; 19 with the debugger), `green-*` (5; 12 with the debugger) and the info blue panels (`bg-blue-50 dark:bg-sky-950/60`, 9 uses; the amber panel, 9 uses, counts from the #212 design) in callouts, badges and alerts by status tokens: `HacsDownloadAlert`, `NotFoundContent`, versus `StrengthList` and tables, quick-start callouts, device state badges. Use #212's `Callout` when it exists; otherwise add the token classes in place.
+- [ ] 5.1 Replace `amber-*` (39 uses outside the debugger; 45 with it), `red-*` (10; 19 with the debugger), `green-*` (5; 12 with the debugger) and the info blue panels (`bg-blue-50 dark:bg-sky-950/60`, 7 uses; the amber panel `bg-amber-50 dark:bg-amber-950/40`, 8 uses; the 9 of #212's design counts differently) in callouts, badges and alerts by status tokens: `HacsDownloadAlert`, `NotFoundContent`, versus `StrengthList` and tables, quick-start callouts, device state badges. Use #212's `Callout` when it exists; otherwise add the token classes in place.
 - [ ] 5.2 Device support states (`supported`, `community`, `partially`, `unsupported`) map to status tokens as decided with #216 (question 3). Each state keeps its text label.
 - [ ] 5.3 Plugin modal README background uses the `surface` token (addresses #239 if not already fixed).
 - [ ] 5.4 Verify: every status badge shows text or an icon (grayscale screenshot check); status pairs in the test; counter N decreases by the number of uses moved.
@@ -70,7 +70,7 @@ git grep -nEi "800000|vtherm-primary" -- app components lib | wc -l
 ## 7. Hex literals and chart colors
 
 - [ ] 7.1 `components/search/pagefind.css` and `PagefindSearch.tsx`: Pagefind CSS variables take values from role tokens (10 hex literals).
-- [ ] 7.2 `lib/plugindb.ts` type and certification colors (11 hex literals): default of question 8: keep the four type hues and three certification colors as exported `CATEGORY_COLORS` in `lib/chart-colors.ts`, each at least 3:1 against the surface in both modes; otherwise role tokens.
+- [ ] 7.2 `lib/plugindb.ts` type and certification colors (11 hex literals, plus 8 `rgba()` tint lines, under the default of question 14): default of question 8: keep the four type hues and three certification colors as exported `CATEGORY_COLORS` in `lib/chart-colors.ts`, each at least 3:1 against the surface in both modes; otherwise role tokens. The 8 `bgColor` tints (`rgba(...)`, 0.12 alpha) are derived from those colors in the same file. The other 4 functional-notation lines are kept under the default of question 14.
 - [ ] 7.3 `lib/chart-colors.ts` (new), and the chart code that uses it: `app/(nolang)/stats/*` (5 hex literals), `PercentGraph.tsx` and `LogGraph.tsx` (36 hex literals in the debugger, in step 8 if the debugger is split out). ApexCharts needs hex strings, so the colors are chosen in JS and cannot be CSS tokens. Export two index-aligned sets, `CHART_COLORS_LIGHT` and `CHART_COLORS_DARK`, of 11 colors each (the length of today's `LIGHT_COLORS` and `DARK_COLORS` in `LogGraph.tsx`; that chart draws 6 series, `PercentGraph` 3 and stats 2, so 11 leaves room), plus the axis, bound and marker colors now written as hex in `LogGraph.tsx` and `PercentGraph.tsx`. Each series color reaches 3:1 against the chart background (white and `chrome-50` in light, `#0D1117` and `#131A26` in dark): the dark set already does (5.06 to 11.77); five of the 11 light colors fail today (`#FEB019` 1.84, `#00E396` 1.69, `#33b2df` 2.45, `#A5978B` 2.84, `#4ecdc4` 1.93) and are replaced; proposed values, to be re-checked by the test: `#B77B00` (3.59), `#00875A` (4.55), `#0E86B8` (4.10), `#857668` (4.39), `#1F8F88` (3.93). The two sets are in the pair file of task 1.3 as `nontext` entries. Series stay distinguishable by name, legend and line style, not by hue alone.
 - [ ] 7.4 Remove the remaining hex literals in `components/ui/*` (`#1f1f23`, `#00D9FF`, `#71717a`, `#a1a1aa`, `#3a3a3a`) if step 4 did not.
 - [ ] 7.5 Verify: counter H outside `lib/chart-colors.ts` is 0, except the debugger files still in the allowlist (step 8) and `components/CoffeeWidget.tsx` (1 literal) while question 9b keeps it yellow; the allowlist in `tests/design/palette-allowlist.json` shrinks to match.

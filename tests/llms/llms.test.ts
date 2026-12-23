@@ -55,7 +55,7 @@ describe('textResponse', () => {
 describe('deviceConfigSections', () => {
     it('describes an over_climate valve with direct valve control', () => {
         const sections = deviceConfigSections((sonoffTrvzb as DeviceDefinition).config, t);
-        expect(sections.map(s => s.title)).toEqual(['conf.step1.title', 'conf.step2.title', 'conf.step3.title']);
+        expect(sections.map(s => s.title)).toEqual(['conf.step1.title', 'conf.step2.title', 'conf.step3.title', 'conf.mandatory.title']);
         expect(sections[0].paragraphs).toEqual(['conf.step1.section', 'conf.step1.over_climate']);
         expect(sections[2].items).toEqual(['conf.step3.over_climate', 'conf.step3.use_regulation']);
     });
@@ -71,6 +71,13 @@ describe('deviceConfigSections', () => {
         expect(sections[3].title).toBe('conf.step4.title');
         expect(sections[3].items).toEqual(['conf.step4.activation_delay {"delay":30}']);
     });
+
+    it('lists the mandatory sections to validate, with TPI only when the device needs it', () => {
+        const withoutTpi = deviceConfigSections((sonoffTrvzb as DeviceDefinition).config, t)[3];
+        expect(withoutTpi.items).toEqual(['conf.mandatory.main', 'conf.mandatory.type', 'conf.mandatory.advanced']);
+        const withTpi = deviceConfigSections({ thermostat_type: 'thermostat_over_switch', underlying_entity_ids: [], minimal_activation_delay: 30 }, t)[4];
+        expect(withTpi.items).toEqual(['conf.mandatory.main', 'conf.mandatory.type', 'conf.mandatory.advanced', 'conf.mandatory.tpi']);
+    });
 });
 
 describe('quirk steps', () => {
@@ -79,13 +86,13 @@ describe('quirk steps', () => {
     it('adds the plugin installation and quirk selection steps when a quirk is defined', () => {
         const sections = deviceConfigSections(config, t, 'sonoff_trvzb');
         expect(sections.map(s => s.title)).toEqual([
-            'conf.step1.title', 'conf.step2.title', 'conf.step3.title', 'conf.quirk_install.title', 'conf.quirk_select.title',
+            'conf.step1.title', 'conf.step2.title', 'conf.step3.title', 'conf.mandatory.title', 'conf.quirk_install.title', 'conf.quirk_select.title',
         ]);
-        expect(sections[4].items).toContain('conf.quirk_select.task2 {"quirk":"sonoff_trvzb"}');
+        expect(sections[5].items).toContain('conf.quirk_select.task2 {"quirk":"sonoff_trvzb"}');
     });
 
     it('links the plugin installation to the Marketplace with a My Home Assistant button', () => {
-        const install = deviceConfigSections(config, t, 'sonoff_trvzb')[3];
+        const install = deviceConfigSections(config, t, 'sonoff_trvzb')[4];
         expect(install.badge?.href).toBe('https://my.home-assistant.io/redirect/marketplace_repository/?owner=bontiv&repository=vtherm_quirks&category=integration');
         expect(install.badge?.src).toBe('https://my.home-assistant.io/badges/marketplace_repository.svg');
         expect(install.items.join(' ')).not.toMatch(/hacs/i);

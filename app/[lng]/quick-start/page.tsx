@@ -6,6 +6,7 @@ import { HeatingTypeCard } from "@/components/HeatingTypeCard";
 import { HeatingIcon } from "@/components/icons/HeatingIcon";
 import { LinkLocale } from "@/components/LinkLocale";
 import { DashboardSection } from "@/components/quickstart/DashboardSection";
+import { MandatorySections } from "@/components/quickstart/MandatorySections";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { pageMetadata } from "@/lib/metadata";
@@ -68,6 +69,8 @@ export default async function QuickStartIndexPage({ params }: { params: Promise<
             </section>
 
             <DashboardSection lng={lng} />
+
+            <MandatorySections lng={lng} />
 
             <p className="text-center">
                 {t('index.other')}{' '}

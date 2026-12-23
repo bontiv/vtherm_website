@@ -29,6 +29,32 @@
                 "Ouvrez le nouveau tableau de bord dans la barre latérale pour voir vos thermostats et les configurer."
             ],
             "more": "Voir le plugin VTherm Dashboard"
+        },
+        "mandatory": {
+            "title": "Sections obligatoires de la configuration",
+            "desc": "Dans le menu de configuration de Versatile Thermostat, certaines sections sont obligatoires. Ouvrez chacune d'elles et validez-la, même si vous voulez garder les valeurs par défaut : les valeurs affichées dans un formulaire ne sont que des suggestions, et elles ne sont enregistrées que lorsque vous validez la section.",
+            "symptom": "Tant qu'une section obligatoire manque, le menu affiche « Configuration incomplète » au lieu de « Finaliser la création » et le thermostat ne peut pas être enregistré. L'erreur n'indique pas quelles sections manquent.",
+            "always_title": "Toujours obligatoires",
+            "always": [
+                "Principaux attributs : nom, capteur de température de la pièce, durée du cycle et capteur de température extérieure (le capteur extérieur n'est pas nécessaire si « utiliser la configuration centrale » est coché).",
+                "Sous-jacents : au moins une entité sous-jacente.",
+                "Paramètres avancés : délai maximal entre 2 mesures de température, pourcentage minimal de puissance et pourcentage de puissance à utiliser en mode sécurité (inutile si « utiliser la configuration centrale avancée » est coché)."
+            ],
+            "sometimes_title": "Obligatoires dans certains cas",
+            "sometimes": [
+                "Paramètres TPI : lorsque la fonction proportionnelle est TPI et que la configuration TPI centrale n'est pas utilisée (coefficients interne et externe).",
+                "Détection de mouvement : lorsque la fonction mouvement est activée (capteur de mouvement).",
+                "Gestion de la puissance : lorsque la fonction puissance est activée et que la configuration centrale n'est pas utilisée (preset de puissance).",
+                "Détection de présence : lorsque la fonction présence est activée et que la configuration centrale n'est pas utilisée (capteur de présence).",
+                "Pre-réglages : lorsque « utiliser la configuration centrale » est coché pour les pré-réglages mais qu'aucune configuration centrale n'existe.",
+                "Configuration de la régulation par vanne et Synchronisation de la température de l'appareil : lorsqu'elles sont activées, le nombre d'entités doit correspondre au nombre de sous-jacents."
+            ],
+            "not_required_title": "Non obligatoires",
+            "not_required": "Fonctions, Gestion du verrouillage, Détection d'ouverture, Humidité et Auto TPI.",
+            "central_title": "Configuration centrale",
+            "central": "Pour la configuration centrale, les sections obligatoires sont : Principaux attributs (nom et capteur de température extérieure), plus Gestion de la puissance (capteurs de puissance et de puissance maximale), Détection de présence (capteur de présence) et Chauffage central (services d'activation et de désactivation) lorsque ces fonctions sont activées.",
+            "note": "N'oubliez pas d'ouvrir et de valider chaque section obligatoire du menu de configuration, même si vous gardez les valeurs par défaut. Sinon le menu affiche « Configuration incomplète » et le thermostat ne peut pas être enregistré.",
+            "note_link": "Voir les sections obligatoires"
         }
     },
     "trv": {

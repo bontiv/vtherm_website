@@ -137,6 +137,18 @@ export function deviceConfigSections(config: DeviceDefinition['config'], t: TFun
         });
     }
 
+    sections.push({
+        title: t('conf.mandatory.title'),
+        paragraphs: [t('conf.mandatory.section')],
+        items: [
+            t('conf.mandatory.main'),
+            t('conf.mandatory.type'),
+            t('conf.mandatory.advanced'),
+            ...(stepNeed(['minimal_activation_delay', 'minimal_deactivation_delay']) ? [t('conf.mandatory.tpi')] : []),
+        ],
+        outro: t('conf.mandatory.outro'),
+    });
+
     if (quirk) {
         sections.push({
             title: t('conf.quirk_install.title'),

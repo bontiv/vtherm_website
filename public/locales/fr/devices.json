@@ -87,6 +87,15 @@
             "task0": "Allez dans vos paramètres, puis Appareils et services, puis cliquez sur ajouter une intégration. Recherchez Versatile Thermostat Quirks.",
             "task1": "Choisissez le VTherm que vous venez de créer.",
             "task2": "Sélectionnez le quirk {{quirk}}."
+        },
+        "mandatory": {
+            "title": "Sections obligatoires",
+            "section": "Avant de terminer, vérifiez que chacune de ces sections obligatoires a été ouverte et validée, même si vous gardez les valeurs par défaut. Les valeurs par défaut ne sont que des suggestions : elles ne sont enregistrées que lorsque vous validez la section.",
+            "main": "« Principaux attributs »",
+            "type": "« Sous-jacents »",
+            "advanced": "« Paramètres avancés »",
+            "tpi": "« Paramètres TPI »",
+            "outro": "Tant qu'une de ces sections manque, le menu affiche « Configuration incomplète » au lieu de « Finaliser la création » et le thermostat ne peut pas être enregistré. L'erreur n'indique pas quelle section manque."
         }
     }
 }

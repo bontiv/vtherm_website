@@ -1,0 +1,7 @@
+{
+    "title": "Tuya TV02-Zigbee / Moes TV01-ZB",
+    "quirk": "tuya_tv02",
+    "config": {
+        "thermostat_type": "thermostat_over_climate"
+    }
+}

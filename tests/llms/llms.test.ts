@@ -3,6 +3,9 @@ import type { TFunction } from 'i18next';
 import { absolutizeLinks, htmlToText, linkItem, textResponse } from '@/lib/llms';
 import { deviceConfigSections } from '@/lib/devicecontent';
 import type { DeviceDefinition } from '@/lib/devicedb';
+import fs from 'fs';
+import path from 'path';
+import devices from '@/devicesdb/devices.json';
 import sonoffTrvzb from '@/devicesdb/sonoff-trvzb/config.json';
 
 /** Translation stub returning the key, followed by the interpolated values */
@@ -67,5 +70,49 @@ describe('deviceConfigSections', () => {
         expect(sections[1].items).toContain('conf.step2.step_temperature {"step":0.5}');
         expect(sections[3].title).toBe('conf.step4.title');
         expect(sections[3].items).toEqual(['conf.step4.activation_delay {"delay":30}']);
+    });
+});
+
+describe('quirk steps', () => {
+    const config = (sonoffTrvzb as DeviceDefinition).config;
+
+    it('adds the plugin installation and quirk selection steps when a quirk is defined', () => {
+        const sections = deviceConfigSections(config, t, 'sonoff_trvzb');
+        expect(sections.map(s => s.title)).toEqual([
+            'conf.step1.title', 'conf.step2.title', 'conf.step3.title', 'conf.quirk_install.title', 'conf.quirk_select.title',
+        ]);
+        expect(sections[4].items).toContain('conf.quirk_select.task2 {"quirk":"sonoff_trvzb"}');
+    });
+
+    it('adds no quirk step without quirk', () => {
+        const titles = deviceConfigSections(config, t).map(s => s.title);
+        expect(titles.some(title => title.startsWith('conf.quirk'))).toBe(false);
+    });
+});
+
+describe('devicesdb config.json files', () => {
+    const root = path.join(process.cwd(), 'devicesdb');
+    const read = (slug: string) => JSON.parse(fs.readFileSync(path.join(root, slug, 'config.json'), 'utf-8')) as DeviceDefinition;
+
+    it('has a config.json for every slug of devices.json', () => {
+        for (const slug of new Set(devices.map(device => device.slug))) {
+            expect(fs.existsSync(path.join(root, slug, 'config.json')), slug).toBe(true);
+        }
+    });
+
+    it('has a non-empty string quirk or no quirk at all', () => {
+        for (const slug of new Set(devices.map(device => device.slug))) {
+            const { quirk } = read(slug);
+            if (quirk !== undefined) {
+                expect(typeof quirk, slug).toBe('string');
+                expect(quirk.trim().length, slug).toBeGreaterThan(0);
+            }
+        }
+    });
+
+    it('declares the quirk in the JSON schema', () => {
+        const schema = JSON.parse(fs.readFileSync(path.join(root, 'config.schema.json'), 'utf-8'));
+        expect(schema.properties.quirk).toMatchObject({ type: 'string', minLength: 1 });
+        expect(schema.required).not.toContain('quirk');
     });
 });

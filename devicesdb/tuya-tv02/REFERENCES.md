@@ -1,0 +1,2 @@
+- MOES TV01-ZB
+  - [#386 "nb device active for boiler" remains zero. My boiler won't turn on when vtherm ask for heat.](https://github.com/jmcollin78/versatile_thermostat/issues/386)

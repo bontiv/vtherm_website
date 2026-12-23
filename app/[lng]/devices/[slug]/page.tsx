@@ -44,12 +44,12 @@ export async function generateMetadata({ params }: { params: Promise<{ lng: stri
     }
 }
 
-const DeviceConfig: React.FC<{ config: DeviceDefinition['config'], lng: string }> = async ({ config, lng }) => {
+const DeviceConfig: React.FC<{ config: DeviceDefinition['config'], quirk?: DeviceDefinition['quirk'], lng: string }> = async ({ config, quirk, lng }) => {
     const { t } = await getT('devices', { lng });
 
     return <section>
         <h2>{t('conf.title')}</h2>
-        {deviceConfigSections(config, t).map(section => <React.Fragment key={section.title}>
+        {deviceConfigSections(config, t, quirk).map(section => <React.Fragment key={section.title}>
             <h3>{section.title}</h3>
             {section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
             {section.items.length > 0 && <ol>
@@ -92,6 +92,12 @@ const DevicePage: React.FC<{ params: Promise<{ slug: string, lng: string }> }> =
             breadcrumb: breadcrumb(lng, commont('menu.home'), crumbs),
         }} />
         <div className='main-content device-doc' lang={lng} data-pagefind-body>
+            {config.quirk && <p className='mb-3'>
+                <a href='https://github.com/bontiv/vtherm_quirks' target='_blank' rel='noopener noreferrer' title={t('quirk.badge_title', { quirk: config.quirk })}
+                    className='quirk-badge inline-block rounded bg-amber-100 px-3 py-1 font-semibold text-amber-900 no-underline hover:underline'>
+                    {t('quirk.badge')}
+                </a>
+            </p>}
             <section className='mb-6 flex flex-col gap-3' aria-label={t('status.title')}>
                 {deviceStates.map(state => {
                     const stateDevices = deviceEntries.filter(device => device.state === state);
@@ -119,7 +125,7 @@ const DevicePage: React.FC<{ params: Promise<{ slug: string, lng: string }> }> =
             </section>
             {!(readme && markdownTitle(readme)) && <h1>{t('details.title', { device: config.title })}</h1>}
             {readme && <Markdown rehypePlugins={[rehypeSlug, rehypeExternalLinks]} remarkPlugins={[remarkGfm, remarkNotes]}>{readme}</Markdown>}
-            {config.config.thermostat_type && <DeviceConfig config={config.config} lng={lng} />}
+            {(config.config.thermostat_type || config.quirk) && <DeviceConfig config={config.config} quirk={config.quirk} lng={lng} />}
             {references && <section>
                 <h2>{t('references')}</h2>
                 <div className=''>

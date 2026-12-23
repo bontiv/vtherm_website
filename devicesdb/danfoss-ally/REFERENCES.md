@@ -1,0 +1,6 @@
+- Danfoss Ally
+  - [#2140 Danfoss Ally external Temperature](https://github.com/jmcollin78/versatile_thermostat/issues/2140)
+  - [#700 Cannot change temperature - TRV and valve regulation](https://github.com/jmcollin78/versatile_thermostat/issues/700)
+  - [#91 Boiler Thermostat](https://github.com/jmcollin78/versatile_thermostat/issues/91)
+  - [Discussion #1643 Rooms not reaching temperature](https://github.com/jmcollin78/versatile_thermostat/discussions/1643)
+  - [Discussion #1639 Temperatures not being reached](https://github.com/jmcollin78/versatile_thermostat/discussions/1639)

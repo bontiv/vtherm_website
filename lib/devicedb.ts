@@ -17,5 +17,7 @@ export type DeviceConfig = {
 
 export type DeviceDefinition = {
     title?: string,
+    /** Name of the vtherm_quirks quirk of this device. Absent when the device has no quirk */
+    quirk?: string,
     config: DeviceConfig,
 }

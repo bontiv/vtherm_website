@@ -16,10 +16,7 @@ These thermostatic radiator valves (TRV) do not let Home Assistant set the valve
 ## Known devices
 
 - **Aqara E1 (SRTS-A01)**: no `hvac_action` and no valve opening. Turning it off makes the valve run a full cycle, which drains the battery: a low setpoint is better.
-- **Danfoss Ally**: the valve often opens only between 10 and 30 %, so the target can be missed. The external temperature must be sent multiplied by 100, which _VTherm_ does not do: use an automation.
 - **tado X**: no access to the valve opening. Without temperature synchronization, the TRV keeps regulating on its internal sensor.
 - **Eve Thermo**: no `hvac_action`, and its internal sensor is biased by the radiator.
-- **MOES BRT-100-TRV**: the valve position is read-only.
-- **MOES TV01-ZB**: no `hvac_action`, so the heating state shown by _VTherm_ is inaccurate.
 - **Avatto TRV06**: setpoint only. With the central boiler, the boiler can run very short cycles.
 - **Schneider Wiser CCTFR6100Z3**: the valve can swing between 40 and 100 %, which drains the battery.

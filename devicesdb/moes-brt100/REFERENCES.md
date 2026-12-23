@@ -1,0 +1,3 @@
+- MOES BRT-100-TRV
+  - [Discussion #191 versatile is draining my TRV battery](https://github.com/jmcollin78/versatile_thermostat/discussions/191)
+  - [Discussion #926 Clarification about "opening control entities"](https://github.com/jmcollin78/versatile_thermostat/discussions/926)

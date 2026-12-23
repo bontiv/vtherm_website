@@ -1,0 +1,7 @@
+{
+    "title": "Danfoss Ally",
+    "quirk": "danfoss_ally",
+    "config": {
+        "thermostat_type": "thermostat_over_climate"
+    }
+}

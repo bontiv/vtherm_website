@@ -153,6 +153,8 @@ Example, [config.json of Heatzy](devicesdb/heatzy/config.json):
 
 The title key is recommanded. The title will be use as the device detail page title.
 
+The optional `quirk` key is the name of the [vtherm_quirks](https://github.com/bontiv/vtherm_quirks) quirk that makes the device work better (for example `sonoff_trvzb`). It is a non-empty string, validated by [config.schema.json](devicesdb/config.schema.json). Leave it out when the device has no quirk. When it is defined, the device page shows a "Works better with a quirk" tag and adds the steps to install the vtherm_quirks plugin and to select the quirk. The quirk is defined per slug: a device with a quirk must not share its slug with devices without the same quirk.
+
 The config key is an object that represent the recommanded config for this device. This key is a mapping of property - values as they are recorded by versatile thermostat.
 
 All key of the config must exist on [const.py of Versatile Thermostat](https://github.com/jmcollin78/versatile_thermostat/blob/main/custom_components/versatile_thermostat/const.py).

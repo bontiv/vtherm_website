@@ -114,3 +114,54 @@ describe('visual system guard: buttons', () => {
         expect(hits).toEqual([]);
     });
 });
+
+// Small text (openspec/changes/hardcoded-colors-and-small-text, task 2.1, spec small-text-rule).
+// Text under 14 px is for badges, counters, code or log cells and chart labels. Each file lists how many
+// lines it may carry per category; a file that gains a `text-xs` (or 11 px) line fails. A line counts once.
+// `pending` = body text still at 12 px or lines under 12 px; step 4 of the change empties it.
+type SmallCategory = 'badge' | 'counter' | 'code' | 'chart' | 'inert' | 'pending';
+type SmallEntry = { counts: Partial<Record<SmallCategory, number>>; reason: string };
+
+const SMALL_TEXT = /\btext-xs\b|text-\[(?:11px|0\.6875rem)\]/;
+const D = 'app/[lng]/debugger/components/';
+const SMALL_TEXT_ALLOW_LIST: Record<string, SmallEntry> = {
+    [`${D}ConfigPanel.tsx`]: { counts: { badge: 6, code: 2, pending: 3 }, reason: 'badges 20 21 101 168 169 170; code 23 159; pending: body 120 181, 11 px 180' },
+    [`${D}DropZone.tsx`]: { counts: { badge: 3, code: 1 }, reason: 'badges 67 72 89; code 76' },
+    [`${D}FeatureTimeline.tsx`]: { counts: { chart: 4, pending: 2 }, reason: 'chart labels 128 132 139 153; pending: body 123, 11 px 122' },
+    [`${D}KpiStrip.tsx`]: { counts: { pending: 2 }, reason: 'pending: body 72 74' },
+    [`${D}LogViewer.tsx`]: { counts: { code: 2, pending: 2 }, reason: 'log cell 238, regex toggle 268; pending: body 276 295' },
+    [`${D}PercentGraph.tsx`]: { counts: { pending: 1 }, reason: 'pending: body 102' },
+    [`${D}ThermostatSummary.tsx`]: { counts: { badge: 2, code: 1, pending: 2 }, reason: 'pills 57 74; code 88; pending: body 59 87' },
+    [`${D}Toolbar.tsx`]: { counts: { badge: 2, code: 1, pending: 2 }, reason: 'badges 39 62; code 47; pending: body 35 67' },
+    'app/[lng]/debugger/debugger.tsx': { counts: { counter: 1 }, reason: 'tab count badge 163' },
+    'app/[lng]/plugins/card.tsx': { counts: { badge: 2 }, reason: 'badges 58 80; 58 contrast: palette-logic Q8' },
+    'app/[lng]/plugins/modal.tsx': { counts: { badge: 2, pending: 1 }, reason: 'badges 313 316; pending: 11 px badge 211; contrast: palette-logic Q8' },
+    'app/[lng]/plugins/table.tsx': { counts: { counter: 1 }, reason: 'filter chip count 376' },
+    'components/layout/Sidebar.tsx': { counts: { inert: 2 }, reason: 'line 46 is a comment, line 96 an empty paragraph; removed by palette-logic 2.4' },
+};
+
+const smallTextLines = (file: string) => read(file).split('\n').filter((l) => SMALL_TEXT.test(l)).length;
+const allowed = (e: SmallEntry) => Object.values(e.counts).reduce((a, b) => a + b, 0);
+
+describe('visual system guard: small text', () => {
+    it('finds no file with more small-text lines than its allow-list entry', () => {
+        const over = files
+            .map((f) => [f, smallTextLines(f), allowed(SMALL_TEXT_ALLOW_LIST[f] ?? { counts: {}, reason: '' })] as const)
+            .filter(([, n, max]) => n > max)
+            .map(([f, n, max]) => `${f}: ${n} lines, ${max} allowed`);
+        expect(over).toEqual([]);
+    });
+
+    it('gives every entry a reason and a positive count, for an existing file', () => {
+        for (const [f, e] of Object.entries(SMALL_TEXT_ALLOW_LIST)) {
+            expect(files, f).toContain(f);
+            expect(e.reason, f).not.toBe('');
+            expect(allowed(e), f).toBeGreaterThan(0);
+        }
+    });
+
+    it('lists no file that has no small text left', () => {
+        const stale = Object.keys(SMALL_TEXT_ALLOW_LIST).filter((f) => smallTextLines(f) === 0);
+        expect(stale).toEqual([]);
+    });
+});

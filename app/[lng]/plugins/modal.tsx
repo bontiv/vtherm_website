@@ -274,7 +274,7 @@ const PluginModal: React.FC<PluginModalProps> = ({ plugin, onClose }) => {
                             <motion.div className="px-5 py-4 overflow-y-scroll" style={{ maxHeight: '70vh' }} initial={{ height: 0 }} animate={{ height: '70vh' }} exit={{ height: 0 }} transition={reduceMotion ? { duration: 0 } : undefined}>
                                 <Description as="div" className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                                     {readme.length > 0 ?
-                                        <div className="markdown-body">
+                                        <div className="markdown-body dark:bg-transparent! dark:[&_table_tr]:bg-transparent! dark:[&_table_tr:nth-child(2n)]:bg-white/5!">
                                             <Markdown
                                                 rehypePlugins={[rehypeSlug, rehypeRaw, rehypeSanitize]}
                                                 remarkPlugins={[remarkGfm, remarkNotes]}

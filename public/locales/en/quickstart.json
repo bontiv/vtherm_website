@@ -109,7 +109,7 @@
             "steps": [
                 "Open the Versatile Thermostat Quirks repository in HACS with the button below and download it.",
                 "Restart Home Assistant, then add the \"Versatile Thermostat Quirks\" integration from Settings > Devices & services.",
-                "Your TRV thermostats then get the quirks matching their device automatically."
+                "Quirks are not applied automatically: for each valve, configure the matching quirk in the thermostat config flow or in the VTherm dashboard."
             ],
             "more": "See the Versatile Thermostat Quirks plugin"
         }

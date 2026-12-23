@@ -12,7 +12,7 @@ Every device on the devices page SHALL show its support state (`supported`, `com
 - **THEN** each of the four states can be told apart by its icon shape and its word
 
 #### Scenario: One component
-- **WHEN** `app/[lng]/devices/ListDevices.tsx` and `app/[lng]/devices/[slug]/page.tsx` are searched for the classes `badge` and `alert-box` used with a state
+- **WHEN** `app/[lng]/devices/ListDevices.tsx` and `app/[lng]/devices/[slug]/page.tsx` are searched for the class `badge` used with a state (`alert-box` stays on the detail page: `SupportState` replaces only the badge)
 - **THEN** the state label is rendered by `SupportState` in both files, and no state label is built from `t('states.' + state)` outside the component
 
 ### Requirement: Devices are grouped by state in the data order
@@ -35,7 +35,7 @@ The page SHALL render one section per state that has at least one device shown, 
 - **THEN** `npm run sort-devices` has been run and the PR body says so, as `.kiro/steering/data-sort.md` requires
 
 ### Requirement: The state is visible in the first screen
-At 390x844 and at 1280x800, with no filter, the first state heading and at least 5 device rows (mobile) or 8 device rows (desktop) SHALL be fully visible without scrolling, in `fr`, `en` and `de`. The notice about missing devices SHALL NOT be above the list.
+At 390x844 and at 1280x800, with no filter, the first state heading and at least 5 device rows SHALL be fully visible without scrolling, in `fr`, `en` and `de`. The notice about missing devices SHALL NOT be above the list.
 
 #### Scenario: Mobile first screen
 - **WHEN** `/fr/devices/` is opened at 390x844 and the rows with `getBoundingClientRect()` inside the viewport are counted
@@ -43,11 +43,11 @@ At 390x844 and at 1280x800, with no filter, the first state heading and at least
 
 #### Scenario: Desktop first screen
 - **WHEN** the same count is made at 1280x800
-- **THEN** at least 8 rows are fully inside the first 800 px (today: 0 at the 657 px tall viewport measured, 3 cards at 800 px, computed)
+- **THEN** at least 5 rows are fully inside the first 800 px (today: 0 at the 657 px tall viewport measured, 3 cards at 800 px, computed; the arithmetic is in `design.md`, Risks: about 6 rows fit, 8 do not)
 
 #### Scenario: Page length
 - **WHEN** the page height is measured at 390 px wide with no filter
-- **THEN** it is at most 8,000 px (today 23,731 px; the computed target is about 4,600 px for the list plus the shell and the notice)
+- **THEN** it is at most 8,000 px (today 23,731 px; the list alone is about 4,600 px, and with the shell, controls, headings and notice the computed page is about 5,550 px plus the footer, under the cap)
 
 ### Requirement: Filters keep their URLs and add state toggles and brand chips
 The four URL parameters `manufacturer`, `model`, `state` and `type` SHALL keep their names, their values and their parsing (unknown values ignored). The state filter SHALL be four toggle buttons with `aria-pressed`, each showing the state word and the number of devices of that state. Brand chips SHALL exist for each brand (case-insensitive) that has at least 3 devices, with the count, computed from the data. The free-text brand and model fields and the type select SHALL remain.
@@ -115,7 +115,7 @@ Every new string SHALL exist in `public/locales/en/devices.json`, `fr/devices.js
 
 #### Scenario: Key parity
 - **WHEN** `tests/devices/i18n.test.ts` compares the key sets of the three files
-- **THEN** they are equal, and plural keys have the forms each language needs
+- **THEN** they are equal (`de` first gets `contributing`, task 1.2, so the test passes on day one), and plural keys have the forms each language needs
 
 #### Scenario: Longest labels
 - **WHEN** the state toggles are shown at 390 px wide in fr, en and de

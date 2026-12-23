@@ -79,7 +79,18 @@ const StatsPage: React.FC = async () => {
             revalidateOnReconnect: false,
         }}
     >
+        <>
+        <header className='container mx-auto py-4'>
+            <nav aria-label="Navigation principale" className='flex gap-4'>
+                <a href="/fr/">Accueil Versatile Thermostat</a>
+                <a href="/fr/docs/">Documentation</a>
+            </nav>
+        </header>
         <main className='min-h-dvh'><StatsPageDetails pluginStats={pluginStats} vthermTotal={vthermTotal} /></main>
+        <footer className='container mx-auto py-4'>
+            <a href="/fr/">Retour à l&apos;accueil</a>
+        </footer>
+    </>
     </SWRConfig>
 }
 

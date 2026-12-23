@@ -16,10 +16,7 @@ Ces vannes thermostatiques (TRV) ne permettent pas à Home Assistant de régler 
 ## Appareils connus
 
 - **Aqara E1 (SRTS-A01)** : pas de `hvac_action` ni d'ouverture de vanne. L'arrêt fait faire un cycle complet à la vanne, ce qui use la batterie : préférez une consigne basse.
-- **Danfoss Ally** : la vanne n'ouvre souvent qu'entre 10 et 30 %, la consigne peut ne pas être atteinte. La température externe doit être envoyée multipliée par 100, ce que _VTherm_ ne fait pas : utilisez une automatisation.
 - **tado X** : pas d'accès à l'ouverture de la vanne. Sans synchronisation de la température, le TRV continue de réguler sur son capteur interne.
 - **Eve Thermo** : pas de `hvac_action`, et son capteur interne est faussé par le radiateur.
-- **MOES BRT-100-TRV** : la position de la vanne est en lecture seule.
-- **MOES TV01-ZB** : pas de `hvac_action`, l'état de chauffe affiché par _VTherm_ est donc inexact.
 - **Avatto TRV06** : consigne seule. Avec la chaudière centrale, la chaudière peut faire des cycles très courts.
 - **Schneider Wiser CCTFR6100Z3** : la vanne peut osciller entre 40 et 100 %, ce qui use la batterie.

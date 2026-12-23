@@ -7,6 +7,11 @@
             "type": "string",
             "description": "Title of this device"
         },
+        "quirk": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Name of the vtherm_quirks quirk that makes this device work better. Absent when the device has no quirk"
+        },
         "config": {
             "type": "object",
             "properties": {

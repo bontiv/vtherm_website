@@ -69,6 +69,23 @@
             "section": "Rentrez dans la section \"Paramètres TPI\". Décochez la configuration centrale et accédez à l'écran suivant. Configurez les valeurs suivantes:",
             "activation_delay": "Mettez {{delay}} en délai minimal d'activation.",
             "deactivation_delay": "Mettez {{delay}} en délai de désactivation minimal."
+        },
+        "quirk_install": {
+            "title": "Installation du plugin Quirks",
+            "section": "Installez le plugin vtherm_quirks, qui nécessite Versatile Thermostat 10.6.5.beta2 ou supérieur.",
+            "task1": "Dans HACS, ajoutez le dépôt personnalisé https://github.com/bontiv/vtherm_quirks avec la catégorie Intégration, puis téléchargez-le.",
+            "task2": "Redémarrez Home Assistant.",
+            "task3": "Allez dans vos paramètres, puis Appareils et services, puis cliquez sur ajouter une intégration. Recherchez Versatile Thermostat Quirks."
+        },
+        "quirk_select": {
+            "title": "Choix du quirk",
+            "section": "Dans l'intégration Versatile Thermostat Quirks :",
+            "task1": "Choisissez le VTherm que vous venez de créer.",
+            "task2": "Sélectionnez le quirk {{quirk}}."
         }
+    },
+    "quirk": {
+        "badge": "Fonctionne mieux avec un quirk",
+        "badge_title": "Cet appareil fonctionne mieux avec le quirk {{quirk}} du plugin vtherm_quirks."
     }
 }

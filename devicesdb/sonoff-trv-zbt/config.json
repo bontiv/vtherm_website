@@ -1,5 +1,6 @@
 {
     "title": "Sonoff TRV-ZBT",
+    "quirk": "sonoff_trv_zbt",
     "config": {
         "thermostat_type": "thermostat_over_climate",
         "underlying_entity_ids": [

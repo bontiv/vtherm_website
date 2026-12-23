@@ -1,0 +1,7 @@
+{
+    "title": "Moes TRV801 / Tuya TRV601",
+    "quirk": "moes_trv601",
+    "config": {
+        "thermostat_type": "thermostat_over_climate"
+    }
+}

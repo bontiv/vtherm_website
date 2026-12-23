@@ -58,8 +58,9 @@ export function getDeviceSlugs(): string[] {
 /**
  * Steps of the configuration guide of a device
  * @param t translation function of the `devices` namespace
+ * @param quirk vtherm_quirks quirk of the device. The quirk steps are added only when defined
  */
-export function deviceConfigSections(config: DeviceDefinition['config'], t: TFunction): ConfigSection[] {
+export function deviceConfigSections(config: DeviceDefinition['config'], t: TFunction, quirk?: DeviceDefinition['quirk']): ConfigSection[] {
     /**
      * Return true if on of defined configs is present
      * @param configs
@@ -115,6 +116,28 @@ export function deviceConfigSections(config: DeviceDefinition['config'], t: TFun
             items: [
                 ...(config.minimal_activation_delay ? [t('conf.step4.activation_delay', { delay: config.minimal_activation_delay })] : []),
                 ...(config.minimal_deactivation_delay ? [t('conf.step4.deactivation_delay', { delay: config.minimal_deactivation_delay })] : []),
+            ],
+            outro: t('conf.finnaly'),
+        });
+    }
+
+    if (quirk) {
+        sections.push({
+            title: t('conf.quirk_install.title'),
+            paragraphs: [t('conf.quirk_install.section')],
+            items: [
+                t('conf.quirk_install.task1'),
+                t('conf.quirk_install.task2'),
+                t('conf.quirk_install.task3'),
+            ],
+        });
+
+        sections.push({
+            title: t('conf.quirk_select.title'),
+            paragraphs: [t('conf.quirk_select.section')],
+            items: [
+                t('conf.quirk_select.task1'),
+                t('conf.quirk_select.task2', { quirk }),
             ],
             outro: t('conf.finnaly'),
         });

@@ -1,0 +1,7 @@
+{
+    "title": "Moes BRT-100-TRV",
+    "quirk": "moes_brt100",
+    "config": {
+        "thermostat_type": "thermostat_over_climate"
+    }
+}

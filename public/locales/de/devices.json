@@ -10,7 +10,7 @@
     "notice": "Dies ist keine vollständige Liste der mit Versatile Thermostat kompatiblen Geräte. Wenn ein Gerät nicht aufgeführt ist, wurde es möglicherweise noch nicht hinzugefügt. Wie man ein Gerät hinzufügen kann, wird in der Dokumentation leicht erklärt.",
     "buy": "Kaufen",
     "references": "Community-Referenzen",
-    "references_disclaimer":"Zusätzliche Referenzen können alt sein. Ein in einer alten Version von VTherm gemeldeter Fehler wurde möglicherweise in einer neueren Version behoben.",
+    "references_disclaimer": "Zusätzliche Referenzen können alt sein. Ein in einer alten Version von VTherm gemeldeter Fehler wurde möglicherweise in einer neueren Version behoben.",
     "types": {
         "electric": "Elektrische Heizung",
         "trv": "TRVs (Heizköperventile)",
@@ -68,6 +68,23 @@
             "section": "Gehe zum Abschnitt \"TPI-Parameter\". Deaktiviere die zentrale Konfiguration und gehen zum nächsten Dialogfenster. Konfiguriere die folgenden Werte:",
             "activation_delay": "Setze {{delay}} als minimale Aktivierungsverzögerung.",
             "deactivation_delay": "Setze {{delay}} als minimale Deaktivierungsverzögerung."
+        },
+        "quirk_install": {
+            "title": "Installation des Quirks-Plugins",
+            "section": "Installiere das Plugin vtherm_quirks. Es benötigt Versatile Thermostat 10.6.5.beta2 oder höher.",
+            "task1": "Füge in HACS das benutzerdefinierte Repository https://github.com/bontiv/vtherm_quirks mit der Kategorie Integration hinzu und lade es herunter.",
+            "task2": "Starte Home Assistant neu.",
+            "task3": "Gehe zu Einstellungen, dann Geräte & Dienste und klicke auf \"Integration hinzufügen\". Suche nach Versatile Thermostat Quirks."
+        },
+        "quirk_select": {
+            "title": "Auswahl des Quirks",
+            "section": "In der Integration Versatile Thermostat Quirks:",
+            "task1": "Wähle das soeben erstellte VTherm.",
+            "task2": "Wähle den Quirk {{quirk}}."
         }
+    },
+    "quirk": {
+        "badge": "Funktioniert besser mit einem Quirk",
+        "badge_title": "Dieses Gerät funktioniert besser mit dem Quirk {{quirk}} des Plugins vtherm_quirks."
     }
 }

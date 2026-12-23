@@ -1,5 +1,6 @@
 {
     "title": "Eurotronic Comet",
+    "quirk": "eurotronic_spzb0001",
     "config": {
         "thermostat_type": "thermostat_over_climate",
         "underlying_entity_ids": [

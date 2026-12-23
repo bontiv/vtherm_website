@@ -429,7 +429,7 @@
         "img": "https://www.zigbee2mqtt.io/images/devices/014G2461.png",
         "manufacturer": "Danfoss",
         "model": "014G2420 / 014G2461",
-        "slug": "trv-no-valve",
+        "slug": "danfoss-ally",
         "state": "partially",
         "title": "Danfoss Ally",
         "type": "trv",
@@ -447,6 +447,15 @@
         "state": "partially",
         "title": "ecobee",
         "type": "climate"
+    },
+    {
+        "img": "https://www.zigbee2mqtt.io/images/devices/SPZB0001.png",
+        "manufacturer": "Eurotronic",
+        "model": "SPZB0001",
+        "slug": "eurotronic-comet",
+        "state": "partially",
+        "title": "Eurotronic Spirit Zigbee",
+        "type": "trv"
     },
     {
         "img": "/img/eve-thermo.jpg",
@@ -489,6 +498,15 @@
         "type": "climate"
     },
     {
+        "img": "/img/honeywell-evohome.svg",
+        "manufacturer": "Honeywell",
+        "model": "Evohome",
+        "slug": "honeywell-evohome",
+        "state": "partially",
+        "title": "Honeywell Evohome zones",
+        "type": "trv"
+    },
+    {
         "img": "/img/lg-thinq.jpg",
         "manufacturer": "LG",
         "model": "ThinQ",
@@ -518,7 +536,7 @@
         "img": "https://www.zigbee2mqtt.io/images/devices/BRT-100-TRV.png",
         "manufacturer": "Moes",
         "model": "BRT-100-TRV",
-        "slug": "trv-no-valve",
+        "slug": "moes-brt100",
         "state": "partially",
         "type": "trv",
         "affiliate": {
@@ -528,10 +546,18 @@
         }
     },
     {
+        "img": "https://www.zigbee2mqtt.io/images/devices/TRV801_1.png",
+        "manufacturer": "Moes",
+        "model": "TRV801",
+        "slug": "moes-trv601",
+        "state": "partially",
+        "type": "trv"
+    },
+    {
         "img": "https://www.zigbee2mqtt.io/images/devices/TV01-ZB.png",
         "manufacturer": "MOES",
         "model": "TV01-ZB",
-        "slug": "trv-no-valve",
+        "slug": "tuya-tv02",
         "state": "partially",
         "type": "trv"
     },
@@ -640,12 +666,28 @@
         }
     },
     {
+        "img": "https://www.zigbee2mqtt.io/images/devices/TRV601.png",
+        "manufacturer": "Tuya",
+        "model": "TRV601",
+        "slug": "moes-trv601",
+        "state": "partially",
+        "type": "trv"
+    },
+    {
         "manufacturer": "Tuya",
         "model": "TRV602",
         "state": "partially",
         "type": "trv",
         "slug": "tuya-trv602",
         "img": "https://www.zigbee2mqtt.io/images/devices/TRV602.png"
+    },
+    {
+        "img": "https://www.zigbee2mqtt.io/images/devices/TV02-Zigbee.png",
+        "manufacturer": "Tuya",
+        "model": "TV02-Zigbee",
+        "slug": "tuya-tv02",
+        "state": "partially",
+        "type": "trv"
     },
     {
         "img": "https://www.zigbee2mqtt.io/images/devices/701721.png",
@@ -663,14 +705,6 @@
         "slug": "incompatible",
         "state": "unsupported",
         "type": "climate"
-    },
-    {
-        "img": "https://www.zigbee2mqtt.io/images/devices/TRV801_1.png",
-        "manufacturer": "Moes",
-        "model": "TRV801",
-        "slug": "incompatible",
-        "state": "unsupported",
-        "type": "trv"
     },
     {
         "img": "/img/overkiz.png",

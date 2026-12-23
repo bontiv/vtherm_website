@@ -16,10 +16,7 @@ Bei diesen Heizkörperthermostaten (TRV) kann Home Assistant die Ventilöffnung 
 ## Bekannte Geräte
 
 - **Aqara E1 (SRTS-A01)**: kein `hvac_action` und keine Ventilöffnung. Beim Ausschalten fährt das Ventil einen vollständigen Zyklus, was die Batterie belastet: Ein niedriger Sollwert ist besser.
-- **Danfoss Ally**: Das Ventil öffnet oft nur zwischen 10 und 30 %, der Sollwert wird eventuell nicht erreicht. Die externe Temperatur muss mit 100 multipliziert gesendet werden, was _VTherm_ nicht macht: Verwenden Sie eine Automatisierung.
 - **tado X**: kein Zugriff auf die Ventilöffnung. Ohne Temperatursynchronisierung regelt der TRV weiter nach seinem internen Sensor.
 - **Eve Thermo**: kein `hvac_action`, und der interne Sensor wird vom Heizkörper verfälscht.
-- **MOES BRT-100-TRV**: Die Ventilposition ist nur lesbar.
-- **MOES TV01-ZB**: kein `hvac_action`, daher ist der von _VTherm_ angezeigte Heizzustand ungenau.
 - **Avatto TRV06**: nur Sollwert. Mit dem zentralen Heizkessel kann der Kessel sehr kurze Zyklen fahren.
 - **Schneider Wiser CCTFR6100Z3**: Das Ventil kann zwischen 40 und 100 % schwanken, was die Batterie belastet.

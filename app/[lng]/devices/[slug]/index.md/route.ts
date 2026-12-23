@@ -26,6 +26,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ lng
 
     const parts: string[] = [
         readme?.trim() ?? `# ${t('details.title', t_opts)}`,
+        ...(config.quirk ? [`**[${t('quirk.badge')}](https://github.com/bontiv/vtherm_quirks)**: ${t('quirk.badge_title', { quirk: config.quirk })}`] : []),
         `## ${t('status.title')}`,
         deviceStates.map(state => {
             const names = deviceEntries.filter(device => device.state === state).map(deviceName).join(', ');
@@ -33,9 +34,9 @@ export async function GET(_request: Request, { params }: { params: Promise<{ lng
         }).join('\n'),
     ];
 
-    if (config.config.thermostat_type) {
+    if (config.config.thermostat_type || config.quirk) {
         parts.push(`## ${t('conf.title')}`);
-        for (const section of deviceConfigSections(config.config, t)) {
+        for (const section of deviceConfigSections(config.config, t, config.quirk)) {
             parts.push(`### ${section.title}`, ...section.paragraphs);
             if (section.items.length > 0) {
                 parts.push(section.items.map((item, i) => `${i + 1}. ${item}`).join('\n'));

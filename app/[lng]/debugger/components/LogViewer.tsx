@@ -13,9 +13,9 @@ const FILTER_SLICE = 50_000;
 const LINE_RE = /^\S+ \S+\s+\w+\s+(?:\(\w+\)\s+)?\[\s*([^\]]*?)\s*\]\s?(.*)$/;
 
 const LEVEL_STYLES = [
-    'text-slate-500 dark:text-slate-400',
-    'text-green-700 dark:text-green-400',
-    'text-amber-700 dark:text-amber-400',
+    'text-slate-600 dark:text-slate-400',
+    'text-green-800 dark:text-green-400',
+    'text-amber-800 dark:text-amber-400',
     'text-red-700 dark:text-red-400 font-bold',
 ];
 const LEVEL_DOTS = ['bg-slate-400', 'bg-green-600', 'bg-amber-500', 'bg-red-600'];
@@ -240,11 +240,11 @@ const LogViewer: React.FC<LogViewerProps> = ({ parser, thermostat, zoom, selecte
                     ${isMarked ? 'shadow-[inset_3px_0_0_var(--color-blue-600)]' : ''}`}
                 style={{ height: ROW_HEIGHT }}
             >
-                <span className="text-right text-slate-400 dark:text-slate-500">{index.lineNo[i]}</span>
+                <span className="text-right text-slate-600 dark:text-slate-400">{index.lineNo[i]}</span>
                 <span className="text-slate-600 dark:text-slate-300">{isNaN(ts) ? '' : formatTime(ts, { tz: displayTz, lng: i18n.language, withMs: true })}</span>
                 <span className={LEVEL_STYLES[level]}>{isNaN(ts) ? '' : LOG_LEVELS[level]}</span>
-                <span className="truncate text-slate-500 dark:text-slate-400" title={source}>{source}</span>
-                <span className={`pr-4 ${isNaN(ts) ? 'italic text-slate-500 dark:text-slate-400' : 'text-slate-900 dark:text-slate-100'}`}>{message}</span>
+                <span className="truncate text-slate-600 dark:text-slate-400" title={source}>{source}</span>
+                <span className={`pr-4 ${isNaN(ts) ? 'italic text-slate-600 dark:text-slate-400' : 'text-slate-900 dark:text-slate-100'}`}>{message}</span>
             </div>
         );
     };
@@ -265,7 +265,7 @@ const LogViewer: React.FC<LogViewerProps> = ({ parser, thermostat, zoom, selecte
                         className="flex-1 min-w-0 min-h-10 px-2 bg-transparent text-sm text-slate-900 dark:text-white outline-none"
                     />
                     <button type="button" onClick={() => setRegexMode(r => !r)} aria-pressed={regexMode} title={t('logs.regex')}
-                        className={`mr-1 px-2 py-1 rounded font-mono text-xs font-semibold cursor-pointer ${regexMode ? 'bg-blue-600 text-white dark:bg-blue-500 dark:text-slate-950' : 'text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-700'}`}>
+                        className={`mr-1 px-2 py-1 rounded font-mono text-xs font-semibold cursor-pointer ${regexMode ? 'bg-blue-600 text-white dark:bg-blue-500 dark:text-slate-950' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'}`}>
                         .*
                     </button>
                 </div>

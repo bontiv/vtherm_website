@@ -29,16 +29,16 @@ type Row = {
 }
 
 const HVAC_COLORS: Record<string, string> = {
-    heat: 'bg-orange-500 text-white',
+    heat: 'bg-orange-500 text-slate-950',
     cool: 'bg-blue-600 text-white',
     off: 'bg-slate-500 text-white',
-    auto: 'bg-teal-600 text-white',
-    heat_cool: 'bg-teal-600 text-white',
+    auto: 'bg-teal-700 text-white',
+    heat_cool: 'bg-teal-700 text-white',
     dry: 'bg-amber-300 text-slate-900',
     fan_only: 'bg-cyan-300 text-slate-900',
 };
 const HVAC_ACTION_COLORS: Record<string, string> = {
-    heating: 'bg-orange-500 text-white',
+    heating: 'bg-orange-500 text-slate-950',
     preheating: 'bg-orange-300 text-slate-950',
     cooling: 'bg-blue-600 text-white',
     drying: 'bg-amber-300 text-slate-900',
@@ -129,7 +129,7 @@ const FeatureTimeline: React.FC<TimelineProps> = ({ parser, thermostat, range, d
                                     {t('timeline.disabled')}
                                 </div>
                             ) : visible.length === 0 ? (
-                                <span className="absolute inset-y-0 flex items-center pl-2 text-xs whitespace-nowrap text-slate-500 dark:text-slate-400" style={{ left: showNoData ? `${pct(noDataEnd!)}%` : 0 }}>{t('timeline.no_event')}</span>
+                                <span className="absolute inset-y-0 flex items-center pl-2 text-xs whitespace-nowrap text-slate-600 dark:text-slate-400" style={{ left: showNoData ? `${pct(noDataEnd!)}%` : 0 }}>{t('timeline.no_event')}</span>
                             ) : visible.map(s => {
                                 const left = Math.max(0, pct(s.start));
                                 const right = Math.min(100, pct(s.end));

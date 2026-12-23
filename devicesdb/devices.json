@@ -407,7 +407,7 @@
         "manufacturer": "Bosch",
         "model": "BTH-RA",
         "slug": "bosch-bth-ra",
-        "state": "partially",
+        "state": "supported",
         "title": "Bosch Radiator Thermostat II [+M]",
         "type": "trv",
         "affiliate": {
@@ -453,7 +453,7 @@
         "manufacturer": "Eurotronic",
         "model": "SPZB0001",
         "slug": "eurotronic-comet",
-        "state": "partially",
+        "state": "supported",
         "title": "Eurotronic Spirit Zigbee",
         "type": "trv"
     },
@@ -643,7 +643,7 @@
         "manufacturer": "Sonoff",
         "model": "TRV-ZBT",
         "slug": "sonoff-trv-zbt",
-        "state": "partially",
+        "state": "supported",
         "type": "trv",
         "affiliate": {
             "fr": "https://www.domadoo.fr/fr/produits-de-domotique/9944-sonoff-trv-vanne-thermostatique-zigbee-ble-gen2-avec-ecran-couleur-ips.html?domid=97",

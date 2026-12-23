@@ -105,6 +105,8 @@ The slug is use for all device details. Many devices can have the same slug if a
 - **partially**: The device work with some limitations. Many features will not work or you will not have a best regulation on these devices.
 - **unsuported**: These devices is known as not working at all.
 
+For a TRV, the state follows the valve control: **supported** when VTherm controls the valve directly (natively or with a quirk), **partially** when only the `over_climate` regulation on the setpoint works, **unsupported** when it does not work at all.
+
 #### Type property explanation
 - **trv**: Electric valve, in use with water radiators.
 - **climate**: The device expose a climate like a heat pump.
@@ -153,7 +155,7 @@ Example, [config.json of Heatzy](devicesdb/heatzy/config.json):
 
 The title key is recommanded. The title will be use as the device detail page title.
 
-The optional `quirk` key is the name of the [vtherm_quirks](https://github.com/bontiv/vtherm_quirks) quirk that makes the device work better (for example `sonoff_trvzb`). It is a non-empty string, validated by [config.schema.json](devicesdb/config.schema.json). Leave it out when the device has no quirk. When it is defined, the device page shows a "Works better with a quirk" tag and adds the steps to install the vtherm_quirks plugin and to select the quirk. The quirk is defined per slug: a device with a quirk must not share its slug with devices without the same quirk.
+The optional `quirk` key is the name of the [vtherm_quirks](https://github.com/bontiv/vtherm_quirks) quirk that makes the device work better (for example `sonoff_trvzb`). It is a non-empty string, validated by [config.schema.json](devicesdb/config.schema.json). Leave it out when the device has no quirk. When it is defined, the status box of the device page reads "Supported via a quirk" or "Partial via a quirk" instead of "Supported" or "Partial", and the page adds the steps to install the vtherm_quirks plugin and to select the quirk. The quirk is defined per slug: a device with a quirk must not share its slug with devices without the same quirk.
 
 The config key is an object that represent the recommanded config for this device. This key is a mapping of property - values as they are recorded by versatile thermostat.
 

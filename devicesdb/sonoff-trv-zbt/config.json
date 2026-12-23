@@ -6,7 +6,10 @@
         "underlying_entity_ids": [
             "climate.*"
         ],
-        "auto_regulation_mode": "none",
+        "auto_regulation_mode": "auto_regulation_valve",
+        "opening_degree_entity_ids": [
+            "number.*_heating_valve_position"
+        ],
         "use_main_central_config": false,
         "step_temperature": 0.5
     }

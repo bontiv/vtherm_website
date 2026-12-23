@@ -24,6 +24,10 @@
         "community": "Communautaire",
         "partially": "Partiel"
     },
+    "states_quirk": {
+        "supported": "Supporté via un Quirk",
+        "partially": "Partiel via un Quirk"
+    },
     "status": {
         "title": "État de compatibilité",
         "devices": "Appareils :",
@@ -72,20 +76,17 @@
         },
         "quirk_install": {
             "title": "Installation du plugin Quirks",
-            "section": "Installez le plugin vtherm_quirks, qui nécessite Versatile Thermostat 10.6.5.beta2 ou supérieur.",
-            "task1": "Dans HACS, ajoutez le dépôt personnalisé https://github.com/bontiv/vtherm_quirks avec la catégorie Intégration, puis téléchargez-le.",
-            "task2": "Redémarrez Home Assistant.",
-            "task3": "Allez dans vos paramètres, puis Appareils et services, puis cliquez sur ajouter une intégration. Recherchez Versatile Thermostat Quirks."
+            "section": "Installez le plugin vtherm_quirks, qui nécessite Versatile Thermostat 10.6.5.beta2 ou supérieur. Le bouton ci-dessous ouvre le plugin dans le Marketplace de votre Home Assistant.",
+            "button": "Ouvrir vtherm_quirks dans le Marketplace de votre Home Assistant",
+            "task1": "Cliquez sur le bouton, puis installez le plugin depuis le Marketplace.",
+            "task2": "Le Marketplace lance automatiquement le config flow de l'intégration juste après l'installation. Validez-le : la première fois, il crée seulement le service Dashboard integration."
         },
         "quirk_select": {
             "title": "Choix du quirk",
-            "section": "Dans l'intégration Versatile Thermostat Quirks :",
+            "section": "Configurez le quirk du VTherm :",
+            "task0": "Allez dans vos paramètres, puis Appareils et services, puis cliquez sur ajouter une intégration. Recherchez Versatile Thermostat Quirks.",
             "task1": "Choisissez le VTherm que vous venez de créer.",
             "task2": "Sélectionnez le quirk {{quirk}}."
         }
-    },
-    "quirk": {
-        "badge": "Fonctionne mieux avec un quirk",
-        "badge_title": "Cet appareil fonctionne mieux avec le quirk {{quirk}} du plugin vtherm_quirks."
     }
 }

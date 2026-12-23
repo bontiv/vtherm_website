@@ -40,9 +40,10 @@
 /*
  * Mobile: Pagefind reserves 48.6 px on the left and 63 px on the right of the
  * input, which leaves about 83 px for the placeholder at 390 px. The clear
- * button is hidden while the field is empty (:placeholder-shown), so the right
- * padding is only reduced then. The extra `.pagefind-ui__form` class makes the
- * selector more specific than Pagefind's own rule, which loads later.
+ * button is invisible while the field is empty (opacity 0, pointer-events none),
+ * so the right padding is only reduced then. The extra `.pagefind-ui__form`
+ * class makes the selector more specific than Pagefind's own rule, which loads
+ * later.
  */
 @media (max-width: 767px) {
     .pagefind-container .pagefind-ui__form .pagefind-ui__search-input {
@@ -50,7 +51,14 @@
     }
 
     .pagefind-container .pagefind-ui__form .pagefind-ui__search-input:placeholder-shown {
-        padding-right: 8px;
+        /*
+         * `!important` on this one property, mobile only: after the user types
+         * and clears the field, Pagefind's JS leaves an inline
+         * `padding-right: 62px` on the input, and only `!important` beats an
+         * inline style. While text is present the rule does not match, so the
+         * 62 px stays and the text does not run under the clear button.
+         */
+        padding-right: 8px !important;
     }
 }
 

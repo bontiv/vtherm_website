@@ -6,11 +6,11 @@ Issue: #213 "Home page: show the product in the first viewport" (P1). This is a 
 
 ### What the home page is today
 
-Source: `app/[lng]/page.tsx` at `origin/latest` (f34942c). Page is a statically exported Next.js route (`output: "export"`, `images.unoptimized: true`), so there is no on-the-fly image resizing: every image is served as the file in `public/`.
+Source: `app/[lng]/page.tsx` at `origin/latest` (c2e2962, 2026-12-23 after PR #236; the page, `home.json`, `public/img/` and `HacsInstallBadge.tsx` are unchanged since f34942c). Page is a statically exported Next.js route (`output: "export"`, `images.unoptimized: true`), so there is no on-the-fly image resizing: every image is served as the file in `public/`.
 
 Order of sections inside `<div className="space-y-16">` (64 px between sections):
 
-1. Hero (`pt-8 pb-12`, centered, `max-w-4xl`): `h1` "Versatile Thermostat"; a row of five `next/image` badges from `img.shields.io` (GitHub stars, "Current instances" from Home Assistant analytics, total downloads, latest release, stable release `9.3.*` hard-coded in the file); subtitle `t('subtitle')` in `text-xl md:text-2xl` with `py-5`; `HacsInstallBadge` (the `my.home-assistant.io` SVG, 297x40, English text, opens the repository in the visitor's HACS). A `<link rel="preconnect" href="https://img.shields.io">` serves the badges.
+1. Hero (`pt-8 pb-12`, centered, `max-w-4xl`): `h1` "Versatile Thermostat"; a row of five `next/image` badges from `img.shields.io` (GitHub stars, "Current instances" from Home Assistant analytics, total downloads, latest release, stable release `9.3.*` hard-coded in the file, already stale: the latest release is 13.0.1); subtitle `t('subtitle')` in `text-xl md:text-2xl` with `py-5`; `HacsInstallBadge` (the `my.home-assistant.io` SVG, 297x40 in the markup, measured 297x47 as a link box, English text, opens the repository in the visitor's HACS). A `<link rel="preconnect" href="https://img.shields.io">` serves the badges.
 2. Heating types ("What is your heating system?", `home.heating.*`): a tinted panel (`p-6 md:p-10`) with four `HeatingTypeCard` links built from `QUICKSTART_PAGES`. This is the "quiz" of the issue. It is a set of four links, not a form.
 3. VTherm Dashboard: two columns, text and `/img/vtherm-dashboard-${lng}.png` (1440x900).
 4. Six feature cards, 5. "Why" and "Easy install" columns, 6. community tools, 7. press references (behind `FEATURE_PRESS_REFERENCES`), 8. closing call to action.
@@ -19,7 +19,7 @@ The shell around the page (`app/[lng]/layout.tsx`): sticky header `h-16` (64 px)
 
 ### Measured first screen
 
-Measured on https://staging.versatile-thermostat.org/fr/ on 2026-12-23 with a scripted browser (`getBoundingClientRect`, y in page pixels from the top). The staging build matches the code above. These are single runs, not Lighthouse runs.
+Measured on https://staging.versatile-thermostat.org/fr/ on 2026-12-23 with a scripted browser (`getBoundingClientRect`, y in page pixels from the top). The staging build matches the code above. These are single runs, not Lighthouse runs. French is the reference column. The independent review measured German at 390x844 (heating title y 738-774, above the French position, so the title fits better in German); English was not measured and the desktop sizes were not measured in English or German. Among the available figures French is the worst case. Task 1.1 measures the three languages.
 
 | Item | 1280x800 | 390x844 |
 |---|---|---|
@@ -38,9 +38,9 @@ Measured on https://staging.versatile-thermostat.org/fr/ on 2026-12-23 with a sc
 Findings that differ from the wording of the issue:
 
 - On desktop the heating title is already inside the first screen. What is cut is the cards (86 px visible). On mobile the title only just fits. The real problem is the 119 px band plus a hero that carries no product, not a quiz that is completely hidden.
-- The "OPEN INTEGRATION ON MY" button is an external image (`my.home-assistant.io/badges/hacs_repository.svg`). Its text is in English in all three languages, and it is 40 px high (below the 44 px mobile target used by PR #229).
+- The "OPEN INTEGRATION ON MY" button is an external image (`my.home-assistant.io/badges/hacs_repository.svg`). Its text is in English in all three languages. It measures 297x47 px at both sizes (markup height 40, link box 47), so it already meets the 44 px mobile target used by PR #229.
 - The screenshot is drawn at 19% to 30% of its size, so its text is not readable where it is shown today.
-- All hero images, including the five badges and the HACS badge, are `loading="lazy"` (the `next/image` default). A hero image added without `priority` would be lazy too.
+- All hero images, including the five badges and the HACS badge, are `loading="lazy"` (the `next/image` default). A hero image added without `loading="eager"` would be lazy too.
 
 ### Assets in `public/`
 
@@ -108,25 +108,31 @@ All options remove the five-badge row and the empty band. They differ in what th
 | First viewport at 1280x800 | h1, subtitle, proof line, action, whole heating section (cards visible) | h1, subtitle, proof line, action on the left, screenshot on the right, heating title and the top of the cards below | as B, with two images or a tabbed image | live widget |
 | Shows the product | no | yes, a real screen | yes, plus the regulation result | yes |
 | New asset | none | 3 cropped files (en, fr, de) from the existing screenshots | 3 cropped files plus 1 to 3 curve captures | large |
-| LCP risk | none (text) | image becomes the LCP element: needs priority, reserved size, at most 100 KB | two images | high (JavaScript) |
+| LCP risk | none (text) | image becomes the LCP element: needs eager loading with high fetch priority, reserved size, at most 100 KB | two images | high (JavaScript) |
 | Work and review size | smallest | medium | medium-large, depends on the owner's choice of curve | large |
 | Fit with issue #213 | removes badges and band, ignores "show the product" | all three ideas of the issue | all three ideas, more than asked | beyond the issue |
 | Main risk | still "a header, not a thesis" (Impeccable) | cropped screenshot may not read at 470 px wide; Dashboard is a plugin, not the core integration | a curve without context may mislead; new asset to maintain in three languages | maintenance, accessibility, bundle size |
 
 Recommendation: **B**. It covers the three ideas of the issue with the one product image the repository already owns. A is the fallback if the owner does not want a screenshot in the hero. C and D are not proposed now: they add assets or code the issue does not ask for, and the owner has not chosen a curve.
 
-Mobile (all options): single column, order h1, subtitle, proof line, action, then (for B) the image, then the heating section. Because 780 px of the screen remain after the sticky header and the hero text already takes about 530 px (title top to HACS badge bottom, measured), the image is allowed to fall below the first screen on mobile so that the heating title stays visible (spec: "Product image on mobile"). The image is not hidden on mobile.
+### Desktop height of option B
+
+Estimate from the independent review of this spec, not a measurement (option B is not built). In a two-column hero the text column is about 460 px wide at 1280x800. In that column the `h1` (`text-5xl md:text-6xl`) wraps to about 152 px and the subtitle (`text-xl md:text-2xl`) to about 196 px, so the hero grows from about 412 px to about 576 px. The heating title then ends near y 731 and the cards start near y 791: about 9 px of the cards are above y=800. Today 86 px show, and the first version of this spec asked for 120 px. The 120 px criterion and option B cannot both hold with the current hero text size.
+
+The spec therefore asks for the heating title fully inside the viewport and the top edge of each first-row card above y=800, which holds with B. Ways to get more card depth, listed in Open Question 10: smaller hero text in the two-column layout (a standard `h1` and a `text-lg` subtitle, which depends on #238 O2), a wider text column with a narrower image (less legible), or option A (text-only hero, where 120 px holds). Task 3.2 passes with the single-column hero; task 4.2 repeats the check with the image column.
+
+Mobile (all options): single column, order h1, subtitle, proof line, action, then (for B) the image, then the heating section. Because 780 px of the screen remain after the sticky header and the hero text already takes about 530 px (title top to HACS badge bottom, measured), the proposed default is to let the image fall below the first screen on mobile so that the heating title stays visible (spec: "Heating-type title stays in the first viewport on mobile"; Open Question 6). The image is not hidden on mobile.
 
 ## Decisions
 
 1. **Proof line instead of badges**, two figures, text, built at build time from the two sources above. Why: text is readable by a screen reader (the badges are images with generic alt text), needs no third-party request, and a missing figure can be left out. Alternative: keep the badges but reduce them to two: rejected, they stay third-party images with a visible loading step and a fixed width of 90 and 162 px.
-2. **Build-time data, no client fetch.** The site is a static export; a client fetch would shift the layout and add a request on the critical path. The stats page already does the same fetch at build time. Cost: the figures are as old as the last deployment (the deployment schedule was not checked). The proof line shows the build date or links to `/stats/` for the live figure (Open Question 3).
+2. **Build-time data, no client fetch.** The site is a static export; a client fetch would shift the layout and add a request on the critical path. The stats page already does the same fetch at build time. Cost: the figures are as old as the last deployment. `production.yml` runs on push to `stable` and on a daily cron at 13:15 UTC; `staging.yml` runs on each push to `latest`. The figures are therefore at most about 24 h old. The proof line may show the build date or link to the live figure (Open Question 3).
 3. **Screenshot: crop, do not reuse the full 1440x900 file.** Drawn in a half-width column (about 470 px at 1280), the full file is shown at about 33%. Ship a purpose-made crop per language, at 1.5x to 2x of its drawn width (about 700 to 940 px), WebP or PNG, at most 100 KB. Because `images.unoptimized` is true, the file in `public/` is the file served. Alternative: reuse `vtherm-dashboard-${lng}.png` and let CSS shrink it: rejected, unreadable and 71 to 75 KB for no readable gain.
-4. **Hero image uses `next/image` with `priority`, explicit `width`/`height`, `sizes`.** It becomes the LCP element, so it must not be lazy. Reserved size avoids layout shift.
+4. **Hero image uses `next/image` with `loading="eager"` and `fetchPriority="high"`, explicit `width`/`height`, `sizes`. No `priority`, no `preload`.** The site runs Next.js 16.4.6, where `priority` is deprecated, and the Next.js docs advise against `preload` when the LCP image depends on the viewport. Here it does: on desktop the image is in the first screen and may be the LCP element, on mobile it sits below the first screen and the text is the LCP element. `eager` removes lazy loading, `fetchPriority="high"` asks for the request early, and the reserved size avoids layout shift. React may still emit its own preload hint for an eager image: tasks 1.2 and 5.1 check the mobile LCP against the baseline, and if it regresses, the fallback is to drop `fetchPriority` (or serve the image only from a desktop-only element), not to add a preload.
 5. **Take the empty band out in the hero and the page wrapper, not in the global layout.** Reduce the hero bottom padding and the gap above the heating section on this page only (the `space-y-16` wrapper also separates every later section, which stay as they are). The spec states the measurable result (gap at most 32 px), not the class names.
 6. **The heating section stays a boxed panel in this change.** #215 decides whether it is the one boxed element of the page. This change only moves it up.
 7. **The lower Dashboard section keeps its text and link, and loses its image only if the hero image is the Dashboard.** Showing the same screenshot twice within 1,200 px wastes weight. The final shape of that section is #215's decision; until then this change leaves it as is if the hero uses a different image or a visibly different crop, and removes the image from it if not (Open Question 5).
-8. **The HACS badge is kept as the install action, as one secondary action, not restyled here.** Replacing the external SVG by a translated local button is better for languages and touch size but changes the Home Assistant convention (the official badge), and the primary-button style belongs to #212. Open Question 4.
+8. **The HACS badge is kept as the install action, as one secondary action, not restyled here.** Replacing the external SVG by a translated local button is better for languages and touch size but changes the Home Assistant convention (the official badge), and the primary-button style belongs to #212 (spec PR #238). The badge already measures 297x47, so touch size is not an argument for replacing it. A third reason to replace it later: it is the only English-only text of the hero. Open Question 4.
 9. **Spec stays at behavior level.** Class names, component names and file names are in this design and in `tasks.md`, not in the spec.
 
 ## Impacted files
@@ -144,42 +150,51 @@ Mobile (all options): single column, order h1, subtitle, proof line, action, the
 
 ## Dependencies and conflicts
 
-State on 2026-12-23, read from GitHub.
+State on 2026-12-23 (after 16:00 UTC), read from GitHub. `latest` is at c2e2962.
 
-Open pull requests (none touches `app/[lng]/page.tsx`, `home.json` or `public/img/`):
+Merged today into `latest`, none touches the home page files: #227 (device filters, DropZone, PagefindSearch, locale `devices.json`), #228 (`CoffeeWidget.tsx`, locale `common.json`), #230 (`Construction.tsx`, `devices/[slug]/page.tsx`, `plugins/modal.tsx`, `globals.css`, `Header.tsx`, `Sidebar.tsx`, `BackToTop.tsx`), #234 (focus and selection colors, rename `--color-foreground`), #236 (placeholder contrast and small text size).
 
-| PR | State | Files |
+Open pull requests:
+
+| PR | State | Files and overlap |
 |---|---|---|
-| #229 Enlarge mobile touch targets and shorten search placeholder | open, draft | `app/[lng]/devices/ListDevices.tsx`, `app/[lng]/plugins/table.tsx`, `components/layout/{Footer,Header,LanguageLinks,Sidebar}.tsx`, `components/search/PagefindSearch.tsx`, `components/search/pagefind.css`, `components/ui/Breadcrumbs.tsx` |
-| #234 Fix focus and selection colors, rename foreground token | open | `app/[lng]/devices/{Construction,ListDevices}.tsx`, `app/globals.css`, `components/layout/{Footer,Header,Sidebar}.tsx`, `components/ui/CtaSection.tsx` |
-| #236 Raise placeholder contrast and small text size | open | `app/[lng]/plugins/{card,table}.tsx`, `components/layout/Footer.tsx`, `components/search/pagefind.css`, `components/ui/SearchBar.tsx` |
-| #227, #228, #230 | already merged into `latest` (not open) | #227: devices filters, DropZone, PagefindSearch, locale `devices.json`; #228: `CoffeeWidget.tsx`, locale `common.json`; #230: `Construction.tsx`, `devices/[slug]/page.tsx`, `plugins/modal.tsx`, `globals.css`, `Header.tsx`, `Sidebar.tsx`, `BackToTop.tsx` |
+| #229 Enlarge mobile touch targets and shorten search placeholder (issue #207) | open, draft, conflicts resolved | `app/[lng]/devices/ListDevices.tsx`, `app/[lng]/plugins/table.tsx`, `components/layout/{Footer,Header,LanguageLinks,Sidebar}.tsx`, `components/search/PagefindSearch.tsx`, `components/search/pagefind.css`, `components/ui/Breadcrumbs.tsx`. No file conflict. Behavioral overlap: it sets a 44 px minimum height on mobile (`min-h-11 md:min-h-0`); the hero action must follow the same rule if its markup changes |
+| #238 Spec: unify the visual system (issue #212) | open, draft, spec only | Moves `/stats/` to `app/[lng]/stats/` (its task 5), defines the h1 scale, the `Button` and the callouts (its tasks 2 to 4). Its open question O2 asks whether the home `h1` keeps `text-5xl md:text-6xl`. High overlap: see the table of issues below |
+| #237 this change | open, draft | spec only |
 
-Result: no file conflict with the open PRs. Behavioral overlap: #229 sets a 44 px minimum height on mobile (`min-h-11 md:min-h-0`); the hero action must follow the same rule (spec: "One primary action in the hero"). #234 renames the `--color-forground` token and fixes the focus colour in `globals.css`; the hero must not add its own focus style.
+Result: no file conflict with any open PR (none of them touches `app/[lng]/page.tsx`, `home.json` or `public/img/`). #234 renamed the token to `--color-foreground` and fixed the focus colour in `globals.css`; the hero must not add its own focus style.
+
+Spec work in progress for other issues of the same audit: a spec for #214 (palette) and one for #215 (home stacked panels, same page). They are not open as pull requests on 2026-12-23; re-read them before task 3.1.
 
 Open issues:
 
 | Issue | Files it will likely touch | Conflict with this change |
 |---|---|---|
-| #212 Unify the visual system (h1/h2 scale, one button, callouts, `/stats/` in the shell) | `app/globals.css`, `components/ui/Button.tsx`, `app/[lng]/page.tsx` (the h1 and the call-to-action buttons), `app/(nolang)/stats/*` | High on `page.tsx` (the h1 class list and `Button`). Order: do #213 first, or have both authors rebase; the hero must use the shared `Button` and the h1 style once #212 defines them. #212 also decides whether `/stats/` sits in the shell, which affects the proof line link |
-| #214 Palette and dark-mode header | `app/globals.css`, `components/layout/Header.tsx`, hero colour classes | Medium: the hero colours (`text-vtherm-dark`, grey text, panel colours) change with the palette. Use existing tokens only, add none |
+| #212 Unify the visual system (h1/h2 scale, one button, callouts, `/stats/` in the shell); spec PR #238 | `app/globals.css`, `components/ui/Button.tsx`, `app/[lng]/page.tsx` (the h1 and the call-to-action buttons), `app/(nolang)/stats/*` moved to `app/[lng]/stats/` | High on `page.tsx` (the h1 class list and `Button`). The h1 size answers O2 of #238 and changes the hero height (see "Desktop height of option B"). The proof line links to `/stats/` only after task 5 of #238 has landed: until then `/stats/` is outside the shell and French only. Even after, its text stays French (`lang="fr"` block) unless its task 7.1 (translation) is done. Order: #213 first, or both authors rebase; the hero uses the shared `Button` and h1 style once #212 defines them |
+| #214 Palette and dark-mode header | `app/globals.css`, `components/layout/Header.tsx`, hero colour classes | Medium: the hero colours (`text-vtherm-dark`, grey text, panel colours) change with the palette, and the dark-mode look of the hero image (requirement "Hero image holds up in dark mode") depends on the page background. Use existing tokens only, add none |
 | #215 Reduce stacked tinted panels on the home page | `app/[lng]/page.tsx` (heating panel, Dashboard section, feature cards, "Why" and "Install" columns), `home.json` | High, same file and same sections. This change must land before #215 or be merged with it in one plan; #215 owns the Dashboard section and the fate of the heating panel's box |
 | #216 Devices page support state | `app/[lng]/devices/*` | None |
-| #217 Design-system hygiene | `app/globals.css`, `Construction.tsx`, `NotFoundContent.tsx`, `devices/[slug]/page.tsx` | None (PR #234 is its PR) |
-| #204 to #211 accessibility issues | various | #204, #205, #207, #210 and #211 are handled by #227 to #236. None touches the hero |
+| #217 Design-system hygiene | `app/globals.css`, `Construction.tsx`, `NotFoundContent.tsx`, `devices/[slug]/page.tsx` | None. Its PR #234 is merged; the issue stays open for the font (#233) |
+| #207 Mobile touch targets | see PR #229 | None on the files; same 44 px rule |
+| #210 contrast | PR #236 merged | None. Partly done: the remaining hard-coded colors and 12 px text are tracked in #235 (open); the hero must use tokens, not new hard-coded colors |
+| #204, #205, #208, #209, #211 | merged (#228, #227, #225, #226, #230) | None |
+| #233 Choose and load a brand font | not checked (font loading and `globals.css`) | Low: a new font changes text widths and may change the hero height; re-measure after it lands |
 
 Branches on the remote that touch the home page: only `feat/promote-vtherm-dashboard`, which was squash-merged as PR #200 (stale branch).
 
 ## Risks / Trade-offs
 
 - [The screenshot is the Dashboard plugin, not the core integration] A visitor may read it as the product itself. → Caption or alt text names it "VTherm Dashboard"; open question 1 asks whether a curve or another view is preferred.
-- [Image becomes the LCP and slows the page] → `priority`, reserved size, at most 100 KB, check with Lighthouse on staging before the PR leaves draft; text-only fallback (option A) if the budget fails.
+- [Image becomes the LCP and slows the page] → `loading="eager"`, `fetchPriority="high"`, reserved size, at most 100 KB, check with Lighthouse on staging before the PR leaves draft; text-only fallback (option A) if the budget fails.
 - [Build-time figures go stale or the source is down] → leave out a missing figure, never show 0; show the date or link to the live stats; build must not fail.
 - [Home Assistant analytics counts opted-in instances only] → the label says so (spec scenario "Wording does not overstate").
 - [Removing the badges loses the release and download figures] → the release number moves to the installation section or the footer only if the owner wants it (Open Question 2). Not silently dropped without a decision.
 - [German text is longer] → test `de` at 390x844 (spec scenario "German fits").
 - [Conflict with #212 and #215 on `page.tsx`] → fixed order of merge (below), small PR-sized steps, rebase before each push.
 - [No automated layout test exists in the repo] The acceptance numbers are checked by a scripted browser run and Lighthouse on staging, not by CI. → Task 1 records the baseline with the same script; the PR body quotes before and after numbers. A Playwright check in CI is out of scope (new dependency).
+- [Two-column hero is taller than the single-column one] The estimate is that only about 9 px of the heating cards show at 1280x800 with option B. → The spec asks for the top edge of the cards, not 120 px; task 4.2 re-measures; Open Question 10 lists the ways to get more depth.
+- [Dark mode] The screenshot is a light UI and the site has a dark mode (`PRODUCT.md`). A white image on a dark page glares and loses its edge. → Spec requirement "Hero image holds up in dark mode"; default is a frame, not new files; Open Question 12.
+- [Real data in the screenshot] The screenshot may show real room or entity names. → Task 4.1 checks it; Open Question 11.
 - [Mobile: image below the fold] The issue wants the product in the first screen for everyone. → On mobile the quiz entry has priority (principle 1 of `PRODUCT.md`, assumed); Open Question 6 asks the owner to confirm.
 
 ## Migration Plan
@@ -189,30 +204,34 @@ Small steps, one PR each, each leaves the site working. Details and checks are i
 1. Baseline measurement script and numbers (no code change in the app).
 2. Proof line: build-time data helper, component, three-language keys, tests. Not yet used in the hero.
 3. Hero: replace the badges by the proof line, remove the `preconnect`, tighten spacing, quiz entry in the first viewport on both sizes.
-4. Hero image: new cropped assets, two-column layout on desktop, priority and reserved size.
+4. Hero image: new cropped assets, two-column layout on desktop, eager loading with high fetch priority and reserved size.
 5. Lower Dashboard section adjustment (only what step 4 requires).
 6. Final measurement against the acceptance numbers, Impeccable review, PR body evidence.
 
 Rollback: each step is a separate commit range in its own PR. Reverting step 4 returns to a text-only hero (option A); reverting step 3 restores the badges.
 
-Merge order with the other work: #213 step 3 and 4 before #215; coordinate with #212 on the h1 and button style (whoever lands second rebases). Steps 1 and 2 are independent of both.
+Merge order with the other work: #213 step 3 and 4 before #215; coordinate with #212 (spec PR #238) on the h1 and button style (whoever lands second rebases). The proof line link to `/stats/` waits for task 5 of #238. Steps 1 and 2 are independent of both.
 
 ## Open Questions for the owner
 
-These are decisions the author cannot make. Each one changes what is built or measured.
+These are decisions the author cannot make. Each one changes what is built or measured. Until the owner answers, the spec and the tasks apply the default named in each question; the spec says so in the requirement that depends on it.
 
-1. **Which image in the hero?** Recommended: a crop of the existing VTherm Dashboard screenshot (`vtherm-dashboard-<lng>.png`), per language. Alternatives: a TPI curve captured from the log analyzer with a fixture log, or a curve from the integration's documentation. Does the owner supply or approve the capture, and in which language set?
-2. **Which proof numbers, and the wording?** Recommended: instances reported to Home Assistant analytics and GitHub stars, both read at build time. Do you accept "instances" with the "reported to Home Assistant analytics" qualifier, or prefer another wording? Do you want downloads, release or stable release kept anywhere (footer, install section), or dropped? The issue's "4 829 and 1.3k" is not sourced in the repository; the sources gave 4,844 and 1,349 on 2026-12-23.
-3. **Stale figures.** Show the build date next to the figures, link to `/stats/` for the live figure, or neither? The `/stats/` page is French only and outside the site shell until #212 and #206 land. Should the link wait for them?
-4. **Which badges stay?** Recommended: none of the five shields.io badges in the hero. Keep the Home Assistant "open repository" badge as the single install action, or replace it by a translated local button (better for German and French, 44 px target, but off the official Home Assistant badge)?
+1. **Which image in the hero?** Default: a crop of the existing VTherm Dashboard screenshot (`vtherm-dashboard-<lng>.png`), per language. Alternatives: a TPI curve captured from the log analyzer with a fixture log, or a curve from the integration's documentation. Does the owner supply or approve the capture, and in which language set? The spec only requires a real capture of the product, legible at the drawn size; it does not require a thermostat name or a temperature, so a curve stays possible.
+2. **Which proof numbers, and the wording?** Default: instances reported to Home Assistant analytics and GitHub stars, both read at build time. Do you accept "instances" with the "reported to Home Assistant analytics" qualifier, or prefer another wording? Do you want downloads, release or stable release kept anywhere (footer, install section), or dropped? The issue's "4 829 and 1.3k" is not sourced in the repository; the sources gave 4,844 and 1,349 on 2026-12-23. The spec only requires that the label does not present the figure as all installations.
+3. **Stale figures and link of the instances figure.** Default: no build date, the stars figure links to GitHub, and the instances figure is plain text until `/stats/` is inside the site shell (task 5 of #238), then links to it. `/stats/` stays French only after that unless the translation task (7.1 of #238) is done: an English or German visitor lands on a French page. Alternatives: show the build date next to the figures, link to the analytics source, or no link at all.
+4. **Which badges stay?** Default: none of the five shields.io badges in the hero; the Home Assistant "open repository" badge stays as the install action. The badge already measures 297x47, so the touch size does not decide it. Replacing it by a translated local button would fix its English-only text (German and French) but moves away from the official Home Assistant badge. Also: removing the hard-coded `stable_release = "9.3.*"` along with the badge row drops a figure that is already stale (latest release 13.0.1), which is a point in favour of dropping the badge row.
 5. **Dashboard section lower on the page.** If the hero uses the Dashboard screenshot, remove the image from the lower section, keep it, or merge the section into the hero? #215 may also decide this.
-6. **Mobile image.** Confirm that on 390x844 the heating-type title has priority over the image (image below the first screen), or ask for a small image above the heating title and accept that the title moves down.
-7. **Primary action.** Primary = install (HACS badge) or primary = "pick your heating" (anchor to the quiz)? Recommended: the quiz is already visible, so the install badge is the only action and the heating title is the visual next step.
+6. **Mobile image.** Default: on 390x844 the heating-type title has priority over the image (image after the proof line, below the first screen). Alternative: a small image above the heating title, accepting that the title moves down and may leave the first screen.
+7. **Primary action.** Default: install (HACS badge) is the one action and the heating title is the visual next step, because the quiz is already visible. Alternative: primary = "pick your heating" (anchor to the quiz) with install as the secondary action.
 8. **Budgets.** Are LCP at most 2.5 s (Lighthouse mobile), CLS at most 0.05 and a hero image of at most 100 KB the right limits? They are proposed from the Core Web Vitals "good" thresholds and the current image sizes, not from a measured Lighthouse baseline.
 9. **Audience and principles in `PRODUCT.md` are tagged "assumed: to confirm".** The recommendation to lead with the visitor's heating system relies on principle 1. Please confirm or correct it.
+10. **How much of the heating cards must show at 1280x800 with option B?** With the two-column hero the estimate is about 9 px (see "Desktop height of option B"); today 86 px show. Default (spec): the title fully inside and the top edge of each card above y=800. The cost is that the cards are barely visible on desktop. Alternatives: (a) smaller hero text in the two-column layout (a standard `h1` and a smaller subtitle) to reach about 120 px, which overlaps #238 O2 and changes the look of the home hero; (b) option A, a text-only hero, where 120 px holds but the product is not shown; (c) a wider text column and a narrower image, which makes the screenshot less legible. Recommendation: keep the default and re-measure after task 4.2, then pick (a) if the owner wants more of the cards.
+11. **Does the screenshot show real entity and room names?** Impeccable asks that demonstration data be labelled as synthetic. If the Dashboard screenshot shows names from a real home, confirm that they may be public, or replace them with labelled demonstration data in the crop. Task 4.1 checks the three files.
+12. **Dark mode for the hero image.** The screenshot is a light UI and the site has a dark mode. Default: the same image in both modes, framed (border or ring) so that its edge reads on a dark page. Alternative: dark screenshots, three more files (six in all) and a size budget per file.
 
 ## Not checked
 
-- No Lighthouse run and no dev server or build were run for this change (spec only). The measured values come from a scripted browser on the staging site.
+- No Lighthouse run and no dev server or build were run for this change (spec only). The measured values come from a scripted browser on the staging site. English and the desktop sizes of German were not measured.
+- The desktop height of option B (about 9 px of cards) is an estimate from the independent review, not a measurement.
 - The content of the two documentation images in `jmcollin78/versatile_thermostat` (`config-tpi.png`, `plotly-curves.png`) was not inspected.
 - The mobile layout figures for the proposed hero are estimates until step 3 and 4 are built.

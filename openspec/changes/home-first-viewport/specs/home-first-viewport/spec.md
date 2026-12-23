@@ -4,24 +4,34 @@
 
 Defines what the home page shows without scrolling, on a 1280x800 desktop and a 390x844 phone, and the loading and stability budget of that first screen, so that a visitor sees the product and the way to choose a heating type before any scroll.
 
+Choices that belong to the owner are not fixed here. Each requirement that depends on one names the Open Question of `design.md` and states the default that applies until the owner answers.
+
 ## ADDED Requirements
 
 ### Requirement: Product image in the first viewport on desktop
-At 1280x800 the home page SHALL show one real image of the VTherm product in the hero, with at least 50% of its height inside the first viewport.
+At 1280x800 the home page SHALL show one real image of the VTherm product in the hero, with at least 50% of its height inside the first viewport. Which image it is (default: a crop of the VTherm Dashboard screenshot) is Open Question 1.
 
 #### Scenario: Image visible on desktop
 - **WHEN** the page `/<lng>/` is loaded at a 1280x800 viewport and not scrolled
 - **THEN** the hero image has its top edge above y=800
 - **AND** at least 50% of the image height is above y=800
-- **AND** the image is a screenshot of the real product, not an illustration or a mock
+- **AND** the image is a capture of the real product, not an illustration or a mock
 
 #### Scenario: Image is legible
 - **WHEN** the hero image is displayed at 1280x800
 - **THEN** its file width is between 1.5 and 2 times its rendered CSS width
-- **AND** it shows at least one thermostat name and one temperature value, readable without zooming
+- **AND** the smallest text of the image that carries information is at least 10 CSS px high at the drawn size
 
-### Requirement: Product image on mobile
-At 390x844 the home page SHALL place the hero image after the proof line and before the heating-type section, and MAY keep it below the first viewport when that is needed to keep the quiz entry visible.
+### Requirement: Hero image holds up in dark mode
+The hero image SHALL stay legible and visibly bounded when the visitor uses dark mode. Whether dark mode needs its own image files is Open Question 12 (default: the same image, framed).
+
+#### Scenario: Image in dark mode
+- **WHEN** the page is loaded at 1280x800 with the dark color scheme
+- **THEN** the outer edge of the image (or of its frame) has a contrast ratio of at least 3:1 with the page background around it
+- **AND** the text of the hero keeps a contrast ratio at or above its current dark-mode level
+
+### Requirement: Heating-type title stays in the first viewport on mobile
+At 390x844 the home page SHALL keep the heating-type title inside the first viewport. Where the hero image sits on mobile is Open Question 6 (default: after the proof line and before the heating-type section, which may put it below the first screen).
 
 #### Scenario: Quiz entry wins over the image on mobile
 - **WHEN** the page is loaded at 390x844 and not scrolled
@@ -29,12 +39,12 @@ At 390x844 the home page SHALL place the hero image after the proof line and bef
 - **AND** the hero image does not push the heating-type title below y=844
 
 ### Requirement: Entry to the heating-type quiz in the first viewport
-The home page SHALL start the heating-type section ("What is your heating system?") in the first viewport on both reference sizes, with no empty band between the hero and that section.
+The home page SHALL start the heating-type section ("What is your heating system?") in the first viewport on both reference sizes, with no empty band between the hero and that section. How much of the first card row shows on desktop is Open Question 10.
 
 #### Scenario: Desktop quiz entry
 - **WHEN** the page is loaded at 1280x800 and not scrolled
 - **THEN** the heating-type title is fully inside the viewport
-- **AND** the first 120 px of each card of the first row are inside the viewport
+- **AND** the top edge of each card of the first row is above y=800
 
 #### Scenario: Mobile quiz entry
 - **WHEN** the page is loaded at 390x844 and not scrolled
@@ -42,7 +52,7 @@ The home page SHALL start the heating-type section ("What is your heating system
 
 #### Scenario: No empty band
 - **WHEN** the layout is measured at 1280x800 and at 390x844
-- **THEN** the vertical distance between the bottom of the last visible hero element and the top edge of the heating-type section is at most 32 px
+- **THEN** the vertical distance between the bottom of the last in-flow element of the hero and the top edge of the heating-type section is at most 32 px
 
 ### Requirement: One proof line replaces the badge row
 The hero SHALL show at most one proof line, as text, in place of the five third-party badges, and the hero SHALL NOT load any image from shields.io.
@@ -57,12 +67,17 @@ The hero SHALL show at most one proof line, as text, in place of the five third-
 - **THEN** the figures of the proof line are read as text, not as image alternatives
 
 ### Requirement: Proof figures come from a source and are never invented
-Every figure in the proof line SHALL be read at build time from its source (active instances from the Home Assistant analytics file, stars from the GitHub repository API). A figure that cannot be read SHALL be left out, never shown as 0 or as a hard-coded value.
+Every figure in the proof line SHALL be read at build time from its source (active instances from the Home Assistant analytics file, stars from the GitHub repository API). A figure that cannot be read SHALL be left out, never shown as 0 or as a hard-coded value. Which figures are shown is Open Question 2.
 
 #### Scenario: Both sources answer
 - **WHEN** the site is built and both sources answer
 - **THEN** the proof line shows the two figures as returned by the sources, formatted for the page language
-- **AND** each figure links to its source (the `/stats/` page for instances, the GitHub repository for stars)
+- **AND** the stars figure links to the GitHub repository
+
+#### Scenario: Link of the instances figure
+- **WHEN** the instances figure is shown
+- **THEN** it links to the page chosen in Open Question 3, or is plain text if the owner chooses no link
+- **AND** until that page sits inside the site shell (task 5 of the change `unify-visual-system`, PR #238), the figure is not linked to `/stats/`
 
 #### Scenario: One source fails
 - **WHEN** the site is built and the GitHub API does not answer
@@ -77,28 +92,33 @@ Every figure in the proof line SHALL be read at build time from its source (acti
 
 #### Scenario: Wording does not overstate
 - **WHEN** the proof line shows the instances figure
-- **THEN** its label says the figure counts instances reported to Home Assistant analytics, not all installations
+- **THEN** its label does not present the figure as the number of all installations, and says it counts instances that report to Home Assistant analytics (exact wording: Open Question 2)
 
 ### Requirement: One primary action in the hero
-The hero SHALL offer one primary action and no more than one secondary action, each with a target of at least 44 px in height on mobile.
+The hero SHALL offer one primary action and no more than one secondary action, each with a target of at least 44 px in height on mobile. Which action is primary is Open Question 7; the form of the install action is Open Question 4.
 
 #### Scenario: Install action stays reachable
 - **WHEN** the page is loaded at 1280x800 and at 390x844
-- **THEN** the "open the repository in Home Assistant" action is present on the page
+- **THEN** the "open the repository in Home Assistant" action is present on the page, unless the owner removes it in Open Question 4 or 7
 - **AND** its clickable area is at least 44 px high on 390x844
 
 ### Requirement: Loading budget of the first screen
-The first screen SHALL load its main content without delaying the largest paint, and the hero image SHALL be loaded with priority.
+The first screen SHALL load its main content without delaying the largest paint, and the hero image SHALL NOT be lazy-loaded and SHALL be requested with high fetch priority.
 
 #### Scenario: Largest Contentful Paint
 - **WHEN** the page is measured with Lighthouse in the mobile preset on the staging site
 - **THEN** the Largest Contentful Paint is at most 2.5 s
-- **AND** if the largest element is the hero image, it is not lazy-loaded and is preloaded
+- **AND** when the hero image is below the first screen on mobile, the Largest Contentful Paint is not more than 10% above the baseline recorded before the change (task 1.2), because the image is then not the largest element of that screen
+
+#### Scenario: Image loading attributes
+- **WHEN** the hero image is rendered
+- **THEN** it is not lazy-loaded
+- **AND** it has high fetch priority
+- **AND** it has explicit width and height in the markup
 
 #### Scenario: Hero image weight
 - **WHEN** the hero image is requested
 - **THEN** the transferred size is at most 100 KB per language
-- **AND** the image has explicit width and height in the markup
 
 ### Requirement: No layout shift in the first screen
 The first screen SHALL NOT move after the first paint.

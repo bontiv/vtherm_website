@@ -4,7 +4,7 @@ Each task is one reviewable PR-sized step, in order. Do not start task group 2 o
 
 ## 1. Baseline (needs no decision)
 
-- [ ] 1.1 Write a small measurement script (kept outside the shipped code, for example under `scripts/`) that loads `/<lng>/` at 1280x800 and 390x844 and prints the y-positions of the `h1`, the hero image, the proof line, the action, the heating title and the first card row, the number of lines of the proof line (once it exists), the gap between the hero and the heating section, and the layout shift. Verify: run it against staging and compare with the "Measured first screen" table in `design.md`.
+- [x] 1.1 Write a small measurement script (kept outside the shipped code, for example under `scripts/`) that loads `/<lng>/` at 1280x800 and 390x844 and prints the y-positions of the `h1`, the hero image, the proof line, the action, the heating title and the first card row, the number of lines of the proof line (once it exists), the gap between the hero and the heating section, and the layout shift. Verify: run it against staging and compare with the "Measured first screen" table in `design.md`.
 - [ ] 1.2 Run Lighthouse (mobile and desktop presets) on staging `/fr/` and record LCP, CLS, total transfer size and the LCP element (per preset) in the PR body. Verify: the numbers are in the PR; they are the baseline for the budgets of the spec (Open Question 8).
 
 ## 2. Proof line (after Open Questions 2 and 3)

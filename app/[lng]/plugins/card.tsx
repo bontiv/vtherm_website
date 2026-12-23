@@ -43,7 +43,7 @@ export function PluginCard({ plugin }: PluginCardProps) {
                     <h3 className="m-0 p-0 line-clamp-2 text-base font-semibold text-slate-900 dark:text-white">
                         {name}
                     </h3>
-                    <p className="m-0 p-0 truncate text-xs text-slate-500 dark:text-slate-400">
+                    <p className="m-0 p-0 truncate text-sm text-slate-500 dark:text-slate-400">
                         {plugin.family && <>{t(`families.${plugin.family}`)} ·{' '}</>}
                         <Trans t={t} i18nKey="from" values={{ author: plugin.author ?? plugin?.slug?.split('/')[0] }}
                             components={[
@@ -82,7 +82,7 @@ export function PluginCard({ plugin }: PluginCardProps) {
                 </span>
                 <span className="flex-1" />
                 {!!plugin.stars && (
-                    <span className="inline-flex items-center gap-1 text-xs text-slate-500 dark:text-slate-400" title={t('stars', { count: plugin.stars })}>
+                    <span className="inline-flex items-center gap-1 text-sm text-slate-500 dark:text-slate-400" title={t('stars', { count: plugin.stars })}>
                         <StarIcon className="size-4" aria-hidden="true" />
                         {plugin.stars}
                     </span>

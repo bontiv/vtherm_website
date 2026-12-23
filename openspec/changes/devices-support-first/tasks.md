@@ -1,0 +1,43 @@
+# Tasks
+
+Implementation follows after the owner answers the open questions of `design.md` (each has a default). Each step is one pull request. The last implementation PR closes the issue by its own body; the earlier ones only refer to it. Every PR that edits a `.tsx` file runs the Impeccable review of `.kiro/steering/design-review.md`. A PR that edits `devicesdb/devices.json` runs `npm run sort-devices` first.
+
+## 0. Before any code
+
+- [ ] 0.1 Merge #229 (touch targets) or agree to rebase on it; it edits `ListDevices.tsx`.
+- [ ] 0.2 Record the "before" values on staging in the first implementation PR: devices fully visible in the first screen at 390x844 and 1280x800 (today 0 cards at 390x844 and 0 at the 657 px tall desktop viewport), page height (23,731 px mobile, 8,649 px desktop at 657 px tall), Lighthouse CLS, LCP and total weight for `/fr/devices/` (no baseline exists), image weight of the 68 photos.
+- [ ] 0.3 Owner answers Q1 to Q12 (defaults in `design.md`). Q1, Q2, Q6, Q7, Q9 and Q12 gate step 3. Q3, Q4, Q5 and Q11 gate step 4. Q8 gates step 2.
+
+## 1. Tests first (no UI)
+
+- [ ] 1.1 `tests/devices/order.test.ts` (vitest, node): `devicesdb/devices.json` is ordered by state (supported, community, partially, unsupported), then a to z by card name with the same comparison as `scripts/sort-devices.mjs` (`localeCompare`, `sensitivity: 'base'`; the script passes `undefined` as the locale, which follows the machine, so the test pins the locale `fr` and the limit is noted in a comment: `shortcut: pinned locale, same result only if the script runs under a French-compatible collation`); every `state` is one of the four.
+- [ ] 1.2 Add the missing German key: `public/locales/de/devices.json` has no `contributing` (checked on `latest` at `0afbbc0`: `en` and `fr` have it, 73 keys each side otherwise equal; `de` has 72). Add `"contributing": "Gerät hinzufügen"` (en: "Add a device", fr: "Ajouter un appareil"). Today the German page falls back to English for the notice button.
+- [ ] 1.3 `tests/devices/i18n.test.ts`: the key sets of `public/locales/{en,fr,de}/devices.json` are equal. It fails on `latest` today (only `contributing` is missing in `de`) and passes after 1.2; it then guards the new keys of step 3.
+- [ ] 1.4 A pure helper (for example `lib/devices-list.ts`) that groups a device array by state in the fixed order without sorting, counts devices per state, and lists the brands with at least 3 devices, case-insensitively. Tests: 13, 20, 31, 4 from the real file; six chips with Moes at 8.
+- Check: `npm test` passes.
+
+## 2. State component
+
+- [ ] 2.1 Add `components/devices/SupportState.tsx` (icon from Heroicons, word from `states.<state>`, color from `state-color.css` classes or, after #241, status tokens). Props: `state`, optional `quirk` label for the detail page (it uses `deviceStateLabel`).
+- [ ] 2.2 Use it in `app/[lng]/devices/[slug]/page.tsx` (lines 102 to 107) with no visual change other than the icon.
+- Check: contrast of the four states measured in light and dark mode (4.5:1 text, 3:1 icon); grayscale screenshot shows four distinct states.
+
+## 3. List, groups, photo box
+
+- [ ] 3.1 Rewrite the render part of `ListDevices.tsx`, and remove the existing `<h2 className="sr-only">{t('all-devices')}</h2>` (line 146) so the outline has only the four state `h2`: `section` per state with `h2`, count and description; `ul` of rows; row link with state, name, brand, type; separate buy link when `affiliate` exists for the language; photo box with `alt=""`; empty state and `role="status"` count. Keep `parseFilters`, `serializeFilters`, `updateFilters` and the 300 ms debounce unchanged.
+- [ ] 3.2 Move the notice below the list (Q6). Use `Button` with `href` and `Callout` if #238's tasks 3 and 4 have landed; otherwise keep the markup and leave the migration to them.
+- [ ] 3.3 Add the new keys in `en`, `fr` and `de`.
+- Check: first screen shows at least 5 rows at 390x844 and 5 at 1280x800; page height at 390 px at most 8,000 px; Lighthouse CLS at most 0.01; `?state=`, `?type=`, `?manufacturer=`, `?model=` links still work; the heading outline is `h1` then `h2`; targets at least 44 px below `md`.
+
+## 4. Filters
+
+- [ ] 4.1 Four state toggles with counts replace the state select (Q3). Same `?state=` parameter.
+- [ ] 4.2 Brand chips from the helper of 1.4 (Q4, Q5); the chip sets `manufacturer`.
+- [ ] 4.3 Mobile disclosure for the secondary filters (Q11), with the count of active filters.
+- Check: Tab and Space walk; `aria-pressed` follows the URL; fr, en and de labels at 390 px stay on at most 2 lines; the first-screen counts of step 3 still hold.
+
+## 5. Close-out
+
+- [ ] 5.1 Re-run the verification plan of `design.md` on `latest` and compare with the "before" set of 0.2; attach to the last PR. That PR closes the issue by its own body; earlier PRs only refer to it.
+- [ ] 5.2 Tell #238 and #241 that `ListDevices.tsx` and the state colors are done, so that they drop the `ListDevices.tsx` rows from their lists.
+- [ ] 5.3 Archive this change with `openspec archive` once the code tasks are merged.

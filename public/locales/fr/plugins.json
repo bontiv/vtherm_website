@@ -67,5 +67,6 @@
     "stars_one": "{{count}} étoile sur GitHub",
     "stars_other": "{{count}} étoiles sur GitHub",
     "reset_filters": "Réinitialiser les filtres",
-    "no_results": "Aucun complément ne correspond à ces critères."
+    "no_results": "Aucun complément ne correspond à ces critères.",
+    "list_title": "Compléments disponibles"
 }

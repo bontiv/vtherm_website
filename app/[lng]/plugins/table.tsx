@@ -322,6 +322,7 @@ const PluginTable: React.FC<{ plugins: VTPlugin[] }> = ({ plugins }) => {
                 {/* Plugin Grid */}
                 {filteredPlugins.length > 0 ? (
                     <div className="@container">
+                        <h2 className="sr-only">{t('list_title')}</h2>
                         <div className="grid grid-cols-1 @2xl:grid-cols-2 @6xl:grid-cols-3 gap-4">
                             {filteredPlugins.map(plugin => (
                                 <button

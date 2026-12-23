@@ -14,6 +14,29 @@
         }
     },
     {
+        "img": "https://www.zigbee2mqtt.io/images/devices/BTH-RA.png",
+        "manufacturer": "Bosch",
+        "model": "BTH-RA",
+        "slug": "bosch-bth-ra",
+        "state": "supported",
+        "title": "Bosch Radiator Thermostat II [+M]",
+        "type": "trv",
+        "affiliate": {
+            "fr": "https://www.domadoo.fr/fr/compatible-amazon-echo/7687-bosch-smart-home-tete-thermostatique-connectee-ii-compatible-matter-et-zigbee-bht-rad-4062321894702.html?domid=97",
+            "en": "https://www.domadoo.fr/en/compatible-amazon-echo/7687-bosch-smart-home-tete-thermostatique-connectee-ii-compatible-matter-et-zigbee-bht-rad-4062321894702.html?domid=97",
+            "de": "https://www.domadoo.fr/de/compatible-amazon-echo/7687-bosch-smart-home-tete-thermostatique-connectee-ii-compatible-matter-et-zigbee-bht-rad-4062321894702.html?domid=97"
+        }
+    },
+    {
+        "img": "https://www.zigbee2mqtt.io/images/devices/SPZB0001.png",
+        "manufacturer": "Eurotronic",
+        "model": "SPZB0001",
+        "slug": "eurotronic-comet",
+        "state": "supported",
+        "title": "Eurotronic Spirit Zigbee",
+        "type": "trv"
+    },
+    {
         "img": "https://images.squarespace-cdn.com/content/v1/57d112cb9f7456d72f62cd0f/1937c67e-c931-40b9-a66c-ae0fea0a4d43/heatzy-pilote-co%CC%82te%CC%81.jpg",
         "manufacturer": "heatzy",
         "model": "pilote",
@@ -93,6 +116,19 @@
             "fr": "https://www.domadoo.fr/fr/chauffage-connecte/6732-sonoff-capteur-de-temperature-et-d-humidite-zigbee-30-avec-support.html?domid=97",
             "en": "https://www.domadoo.fr/en/chauffage-connecte/6732-sonoff-capteur-de-temperature-et-d-humidite-zigbee-30-avec-support.html?domid=97",
             "de": "https://www.domadoo.fr/de/chauffage-connecte/6732-sonoff-capteur-de-temperature-et-d-humidite-zigbee-30-avec-support.html?domid=97"
+        }
+    },
+    {
+        "img": "https://sonoff.tech/cdn/shop/files/TRV-ZBT-1.avif?v=1787121997&width=800",
+        "manufacturer": "Sonoff",
+        "model": "TRV-ZBT",
+        "slug": "sonoff-trv-zbt",
+        "state": "supported",
+        "type": "trv",
+        "affiliate": {
+            "fr": "https://www.domadoo.fr/fr/produits-de-domotique/9944-sonoff-trv-vanne-thermostatique-zigbee-ble-gen2-avec-ecran-couleur-ips.html?domid=97",
+            "de": "https://www.domadoo.fr/de/produits-de-domotique/9944-sonoff-trv-vanne-thermostatique-zigbee-ble-gen2-avec-ecran-couleur-ips.html?domid=97",
+            "en": "https://www.domadoo.fr/en/produits-de-domotique/9944-sonoff-trv-vanne-thermostatique-zigbee-ble-gen2-avec-ecran-couleur-ips.html?domid=97"
         }
     },
     {
@@ -403,20 +439,6 @@
         "type": "trv"
     },
     {
-        "img": "https://www.zigbee2mqtt.io/images/devices/BTH-RA.png",
-        "manufacturer": "Bosch",
-        "model": "BTH-RA",
-        "slug": "bosch-bth-ra",
-        "state": "supported",
-        "title": "Bosch Radiator Thermostat II [+M]",
-        "type": "trv",
-        "affiliate": {
-            "fr": "https://www.domadoo.fr/fr/compatible-amazon-echo/7687-bosch-smart-home-tete-thermostatique-connectee-ii-compatible-matter-et-zigbee-bht-rad-4062321894702.html?domid=97",
-            "en": "https://www.domadoo.fr/en/compatible-amazon-echo/7687-bosch-smart-home-tete-thermostatique-connectee-ii-compatible-matter-et-zigbee-bht-rad-4062321894702.html?domid=97",
-            "de": "https://www.domadoo.fr/de/compatible-amazon-echo/7687-bosch-smart-home-tete-thermostatique-connectee-ii-compatible-matter-et-zigbee-bht-rad-4062321894702.html?domid=97"
-        }
-    },
-    {
         "img": "/img/daikin.png",
         "manufacturer": "Daikin",
         "model": "",
@@ -447,15 +469,6 @@
         "state": "partially",
         "title": "ecobee",
         "type": "climate"
-    },
-    {
-        "img": "https://www.zigbee2mqtt.io/images/devices/SPZB0001.png",
-        "manufacturer": "Eurotronic",
-        "model": "SPZB0001",
-        "slug": "eurotronic-comet",
-        "state": "supported",
-        "title": "Eurotronic Spirit Zigbee",
-        "type": "trv"
     },
     {
         "img": "/img/eve-thermo.jpg",
@@ -636,19 +649,6 @@
             "fr": "https://www.domadoo.fr/fr/black-friday-domotique/7567-shelly-robinet-thermostatique-de-radiateur-a-commande-bluetooth-shelly-blu-trv-3800235264980.html?domid=97",
             "en": "https://www.domadoo.fr/en/black-friday-domotique/7567-shelly-robinet-thermostatique-de-radiateur-a-commande-bluetooth-shelly-blu-trv-3800235264980.html?domid=97",
             "de": "https://www.domadoo.fr/de/black-friday-domotique/7567-shelly-robinet-thermostatique-de-radiateur-a-commande-bluetooth-shelly-blu-trv-3800235264980.html?domid=97"
-        }
-    },
-    {
-        "img": "https://sonoff.tech/cdn/shop/files/TRV-ZBT-1.avif?v=1787121997&width=800",
-        "manufacturer": "Sonoff",
-        "model": "TRV-ZBT",
-        "slug": "sonoff-trv-zbt",
-        "state": "supported",
-        "type": "trv",
-        "affiliate": {
-            "fr": "https://www.domadoo.fr/fr/produits-de-domotique/9944-sonoff-trv-vanne-thermostatique-zigbee-ble-gen2-avec-ecran-couleur-ips.html?domid=97",
-            "de": "https://www.domadoo.fr/de/produits-de-domotique/9944-sonoff-trv-vanne-thermostatique-zigbee-ble-gen2-avec-ecran-couleur-ips.html?domid=97",
-            "en": "https://www.domadoo.fr/en/produits-de-domotique/9944-sonoff-trv-vanne-thermostatique-zigbee-ble-gen2-avec-ecran-couleur-ips.html?domid=97"
         }
     },
     {

@@ -11,7 +11,7 @@ web
 
 Home Assistant users who run, or want to run, a home heating or cooling system and who install community integrations through HACS. They are hobbyists and home-automation enthusiasts, mostly in the French-, English- and German-speaking Home Assistant communities (assumed: to confirm). They come to the site in three situations (assumed: to confirm):
 
-- Evaluating: "will Versatile Thermostat work with my heating?" (home page, heating-type choice, comparisons, device compatibility).
+- Evaluating: "will Versatile Thermostat work with my heating?" (home page, heating-type cards, comparisons, device compatibility).
 - Setting up: following a quick-start tutorial or a documentation page while Home Assistant is open in another tab.
 - Troubleshooting: reading the reference and troubleshooting pages, or loading a log in the log analyzer before opening a GitHub issue.
 
@@ -19,7 +19,7 @@ Secondary audiences: contributors who add a device or a plugin (through GitHub i
 
 ## Product Purpose
 
-The site is the official documentation and promotion site of Versatile Thermostat (VTherm), a free, open-source custom integration for Home Assistant that turns any heating or cooling device into a smart thermostat. The site helps a visitor decide whether VTherm fits their heating, install it through HACS, configure a first thermostat, and fix problems. Success is a visitor who picks the right thermostat type for their heating, completes the setup without YAML, and finds the answer to a problem without leaving the site (assumed: to confirm).
+The site is the community website of Versatile Thermostat (VTherm), a free, open-source custom integration for Home Assistant that turns any heating or cooling device into a smart thermostat. The site helps a visitor decide whether VTherm fits their heating, install it through HACS, configure a first thermostat, and fix problems (assumed: to confirm). Success is a visitor who picks the right thermostat type for their heating, completes the setup without YAML, and finds the answer to a problem without leaving the site (assumed: to confirm).
 
 The site is declared as the official website, endorsed by the creator of the project (jmcollin78) and maintained by a project collaborator.
 
@@ -32,7 +32,7 @@ VTherm works on top of any existing thermostat, valve, switch or climate entity 
 - Statically exported Next.js site (App Router, TypeScript, Tailwind CSS, i18next), with Pagefind full-text search. Hosted as a static site; a staging and a production deployment workflow exist.
 - Three languages: English (default and reference), French and German, under `/en/`, `/fr/` and `/de/`. The language is detected from the browser on the root page. Other languages are accepted only if they are first supported by the Versatile Thermostat integration itself (see CONTRIBUTING.md).
 - Documentation pages are not written in this repository. They are read from the `main` branch of the `jmcollin78/versatile_thermostat` repository (docs and release notes) and rendered with a defined reading order.
-- Site areas: home, quick start (trv, pilot-wire, heat-pump, pellet-stove tutorials), documentation, device compatibility database (`devicesdb`, with a configuration wizard per device), plugins directory (`pluginsdb`), comparisons ("versus"), a log analyzer, and a statistics page.
+- Site areas: home, quick start (trv, pilot-wire, heat-pump, pellet-stove tutorials), documentation, device compatibility database (`devicesdb`, with per-device configuration steps), plugins directory (`pluginsdb`), comparisons ("versus"), a log analyzer, and a statistics page.
 - The site also publishes `llms.txt` indexes (home and per section, per language) for AI assistants, and device pages as Markdown.
 - Contributors add devices and plugins through GitHub issue templates (recommended) or pull requests; contribution rules are in CONTRIBUTING.md (TypeScript only, App Router, Server Components by default, dependency justification, performance rules, Conventional Commits).
 
@@ -44,10 +44,10 @@ VTherm works on top of any existing thermostat, valve, switch or climate entity 
 - Plugin certification levels: `official`, `recommended`, `community`.
 - The log analyzer runs entirely in the browser: nothing is uploaded.
 - "Better Thermostat" is the proper name of another integration, and "Better" is part of that name (stated in `public/llms.txt`).
-- Comparisons carry a dated disclaimer ("checked against the documentation and source code ... please report any mistake on GitHub") and must stay factual.
+- Comparisons carry a dated disclaimer ("checked against the documentation and source code ... please report any mistake on GitHub"). They must stay factual (assumed: to confirm).
 - Site code is licensed AGPL-3.0 (from the root `LICENSE` file; assumed: to confirm).
-- Static export: no server runtime and no secrets in the client.
-- The site loads Matomo analytics (only when a Matomo URL and site id are set at build time; cookies disabled) and a third-party Buy Me a Coffee widget script (`components/Statisctics.tsx`, `components/CoffeeWidget.tsx`). Both matter for privacy and performance reviews.
+- Static export: no server runtime, and no secrets in the client (assumed: to confirm).
+- The site loads Matomo analytics (only when a Matomo URL and site id are set at build time; cookies disabled) and a third-party Buy Me a Coffee widget script (`components/Statisctics.tsx`, `components/CoffeeWidget.tsx`).
 - Visitors may use both light and dark themes (the site already supports a dark mode).
 
 ## Brand Commitments
@@ -61,7 +61,7 @@ VTherm works on top of any existing thermostat, valve, switch or climate entity 
 - A device compatibility database of 68 devices in `devicesdb/devices.json`, with per-device descriptions, configuration and references.
 - A plugins directory of 23 entries in `pluginsdb/plugins.json`, with certification levels.
 - Three comparison pages (Better Thermostat, Smart Autotune Thermostat, Generic Thermostat).
-- Press references shown on the home page: videos, articles and a podcast about VTherm, with their source logos, in `public/press/` and `lib/press.ts` (at most 6 per language, only content where VTherm is the main subject).
+- Press references shown on the home page: 5 articles about VTherm (HACF x2, My Canaletto, PRO IT Rocks, Technikheim), with their source logos, in `public/press/` and `lib/press.ts` (at most 6 per language, only content where VTherm is the main subject).
 - Screenshots and images: device pictures in `public/img/`, a screenshot of VTherm Dashboard on the home page.
 - A project support link (Buy me a coffee) and the GitHub repositories.
 - Absences future work must not fabricate: no customer testimonials, no user-count or download figures beyond what the site already states, no pricing (the integration is free), and no performance benchmarks (assumed: to confirm).

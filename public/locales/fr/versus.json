@@ -1,7 +1,7 @@
 {
     "index": {
         "meta": {
-            "title": "VTherm face aux alternatives : comparatifs",
+            "title": "Versatile Thermostat face aux alternatives : comparatifs",
             "description": "Comparez Versatile Thermostat à Better Thermostat, Smart Autotune Thermostat (SAT) et Generic Thermostat : fonctionnalités, algorithmes, cas d'usage."
         },
         "title": "Versatile Thermostat face aux alternatives",
@@ -72,7 +72,7 @@
     "better_thermostat": {
         "name_note": "« Better Thermostat » est le nom propre d'une autre intégration Home Assistant (https://github.com/KartoffelToby/better_thermostat). « Better » (« meilleur » en anglais) fait partie de ce nom : il ne signifie pas que ce thermostat est meilleur que Versatile Thermostat ou qu'une autre solution.",
         "meta": {
-            "title": "VTherm vs Better Thermostat : comparatif",
+            "title": "Versatile Thermostat vs Better Thermostat : comparatif",
             "description": "Versatile Thermostat ou Better Thermostat ? Têtes thermostatiques, radiateurs, PAC, présence, délestage : comparatif détaillé pour Home Assistant."
         },
         "title": "Versatile Thermostat vs Better Thermostat",
@@ -125,7 +125,7 @@
     },
     "smart_autotune_thermostat": {
         "meta": {
-            "title": "VTherm vs Smart Autotune Thermostat (SAT)",
+            "title": "Versatile Thermostat vs Smart Autotune Thermostat (SAT)",
             "description": "Versatile Thermostat ou Smart Autotune Thermostat (SAT) ? Régulation pièce par pièce ou chaudière OpenTherm : le comparatif pour Home Assistant."
         },
         "title": "Versatile Thermostat vs Smart Autotune Thermostat",
@@ -171,7 +171,7 @@
     },
     "generic_thermostat": {
         "meta": {
-            "title": "VTherm vs Generic Thermostat : comparatif",
+            "title": "Versatile Thermostat vs Generic Thermostat : comparatif",
             "description": "Generic Thermostat ou Versatile Thermostat ? Hystérésis contre TPI, présence, fenêtres, délestage : pourquoi passer au thermostat avancé de Home Assistant."
         },
         "title": "Versatile Thermostat vs Generic Thermostat",
@@ -181,7 +181,7 @@
             "builtin": "Versatile Thermostat s'installe en un clic depuis HACS.",
             "heat_cool": "Generic Thermostat chauffe ou refroidit, mais pas les deux dans la même entité.",
             "proportional": "Generic Thermostat fonctionne en tout-ou-rien avec une hystérésis.",
-            "plugins": "Le plugin VTherm Hysteresis reproduit la régulation tout-ou-rien du Generic Thermostat, si vous la préférez."
+            "plugins": "Le plugin Versatile Thermostat Hysteresis reproduit la régulation tout-ou-rien du Generic Thermostat, si vous la préférez."
         },
         "strengths": {
             "tpi": {

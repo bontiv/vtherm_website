@@ -5,7 +5,7 @@ import Semantic from "@/components/Semantic";
 import { LinkLocale } from "@/components/LinkLocale";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { pageMetadata } from "@/lib/metadata";
+import { pageMetadata, pageTitle } from "@/lib/metadata";
 import { VERSUS_PAGES } from "@/lib/pages";
 import { breadcrumb, pageUrl, SITE_ID } from "@/lib/semantic";
 
@@ -14,8 +14,11 @@ const PATH = '/versus/';
 export async function generateMetadata({ params }: { params: Promise<{ lng: string }> }): Promise<Metadata> {
     const { lng } = await params;
     const { t } = await getT('versus', { lng });
-    return pageMetadata(PATH, lng, t('index.meta.title'), t('index.meta.description'),
-        ['Home Assistant', 'thermostat', ...VERSUS_PAGES.map(page => page.competitor)], pageUrl(lng, '/versus/llms.txt'));
+    return {
+        ...pageMetadata(PATH, lng, t('index.meta.title'), t('index.meta.description'),
+        ['Home Assistant', 'thermostat', ...VERSUS_PAGES.map(page => page.competitor)], pageUrl(lng, '/versus/llms.txt')),
+        title: pageTitle(t('index.meta.title')),
+    };
 }
 
 export default async function VersusIndexPage({ params }: { params: Promise<{ lng: string }> }) {

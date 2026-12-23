@@ -13,7 +13,7 @@ import rehypeSlug from "rehype-slug";
 import remarkNotes from 'remark-github-blockquote-alert';
 import 'remark-github-blockquote-alert/alert.css';
 import '@/app/[lng]/docs/[docFile]/markdown.css';
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import rehypeRaw from 'rehype-raw';
 import rehypeSanitize from 'rehype-sanitize';
 
@@ -107,6 +107,7 @@ const FundingBadge: React.FC<{ funding: FundingInfo }> = ({ funding }) => {
 
 const PluginModal: React.FC<PluginModalProps> = ({ plugin, onClose }) => {
     const { t, i18n } = useT('plugins');
+    const reduceMotion = useReducedMotion();
     const [funding, setFunding] = useState<FundingInfo>({});
     const [readme, setReadme] = useState<string>('');
 
@@ -270,7 +271,7 @@ const PluginModal: React.FC<PluginModalProps> = ({ plugin, onClose }) => {
                                 )}
                             </div>
 
-                            <motion.div className="px-5 py-4 overflow-y-scroll" style={{ maxHeight: '70vh' }} initial={{ height: 0 }} animate={{ height: '70vh' }} exit={{ height: 0 }}>
+                            <motion.div className="px-5 py-4 overflow-y-scroll" style={{ maxHeight: '70vh' }} initial={{ height: 0 }} animate={{ height: '70vh' }} exit={{ height: 0 }} transition={reduceMotion ? { duration: 0 } : undefined}>
                                 <Description as="div" className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                                     {readme.length > 0 ?
                                         <div className="markdown-body">

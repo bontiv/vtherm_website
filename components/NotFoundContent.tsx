@@ -64,15 +64,11 @@ export const NotFoundContent: React.FC = () => {
                     <h1 className="text-3xl md:text-4xl font-light text-vtherm-dark dark:text-vtherm-light">{t.title}</h1>
                     <p className="text-lg md:text-xl leading-relaxed text-[#52525b] dark:text-[#a1a1aa] max-w-2xl mx-auto">{t.desc}</p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-2">
-                        <a href={`/${lng}/`}>
-                            <Button size="lg">{t.home}</Button>
-                        </a>
-                        <a href={`/${lng}/docs/presentation/`}>
-                            <Button variant="secondary" size="lg">
-                                <BookOpenIcon className="w-5 h-5 mr-2" />
-                                {t.docs}
-                            </Button>
-                        </a>
+                        <Button href={`/${lng}/`} localized={false} size="lg">{t.home}</Button>
+                        <Button href={`/${lng}/docs/presentation/`} localized={false} variant="secondary" size="lg">
+                            <BookOpenIcon className="w-5 h-5 mr-2" />
+                            {t.docs}
+                        </Button>
                     </div>
                 </section>
 

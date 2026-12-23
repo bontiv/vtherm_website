@@ -259,15 +259,11 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
             </section>}
 
             <CtaSection title={t('cta.title')} description={t('cta.desc')}>
-                <LinkLocale href="/quick-start/">
-                    <Button variant="primary" size="lg">
-                        <span>{t('cta.quickstart')}</span>
-                        <ArrowRightIcon className="w-5 h-5 ml-2" />
-                    </Button>
-                </LinkLocale>
-                <LinkLocale href="/docs/installation/">
-                    <Button variant="secondary" size="lg">{t('install-guide')}</Button>
-                </LinkLocale>
+                <Button href="/quick-start/" variant="primary" size="lg">
+                    <span>{t('cta.quickstart')}</span>
+                    <ArrowRightIcon className="w-5 h-5 ml-2" />
+                </Button>
+                <Button href="/docs/installation/" variant="secondary" size="lg">{t('install-guide')}</Button>
             </CtaSection>
 
             {/* Back to Top */}

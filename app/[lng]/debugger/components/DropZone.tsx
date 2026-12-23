@@ -3,6 +3,7 @@
 import { DragEvent, useRef, useState } from "react";
 import { ArrowUpTrayIcon, CheckIcon, ClipboardDocumentIcon, LockClosedIcon } from "@heroicons/react/24/outline";
 import { useAnalyzerT } from "./useAnalyzerT";
+import { Button } from "@/components/ui/Button";
 
 const LOGGER_YAML = `logger:
   logs:
@@ -52,13 +53,9 @@ const DropZone: React.FC<{ onFile: (file: File) => void }> = ({ onFile }) => {
                         evt.target.value = '';
                     }}
                 />
-                <button
-                    type="button"
-                    onClick={() => inputRef.current?.click()}
-                    className="min-h-10 px-5 rounded-lg font-medium text-white bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-400 dark:text-slate-950 cursor-pointer transition-colors"
-                >
+                <Button onClick={() => inputRef.current?.click()}>
                     {t('empty.browse')}
-                </button>
+                </Button>
                 <p className="m-0 flex items-center gap-1.5 text-sm text-slate-500 dark:text-slate-400">
                     <LockClosedIcon className="size-4" aria-hidden="true" />
                     {t('empty.privacy')}

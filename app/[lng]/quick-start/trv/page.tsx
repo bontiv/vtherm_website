@@ -141,12 +141,10 @@ export default async function TrvQuickStartPage({ params }: { params: Promise<{ 
             </section>
 
             <CtaSection title={qs_t('cta.title')} description={qs_t('cta.desc')}>
-                <LinkLocale href="/docs/installation/">
-                    <Button variant="primary" size="lg">
-                        <span>{qs_t('cta.install')}</span>
-                        <ArrowRightIcon className="w-5 h-5 ml-2" />
-                    </Button>
-                </LinkLocale>
+                <Button href="/docs/installation/" variant="primary" size="lg">
+                    <span>{qs_t('cta.install')}</span>
+                    <ArrowRightIcon className="w-5 h-5 ml-2" />
+                </Button>
             </CtaSection>
         </article>
     </>

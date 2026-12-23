@@ -2,7 +2,6 @@ import { Metadata } from "next";
 import { ArrowRightIcon, ArrowTopRightOnSquareIcon, ScaleIcon } from "@heroicons/react/24/outline";
 import { getT } from "@/app/i18n";
 import Semantic from "@/components/Semantic";
-import { LinkLocale } from "@/components/LinkLocale";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
 import { CtaSection } from "@/components/ui/CtaSection";
@@ -122,15 +121,11 @@ export default async function GenericThermostatVersusPage({ params }: { params: 
             </section>
 
             <CtaSection title={vs_t('common.cta.title')} description={vs_t('common.cta.desc')}>
-                <LinkLocale href="/quick-start/">
-                    <Button variant="primary" size="lg">
-                        <span>{vs_t('common.cta.quickstart')}</span>
-                        <ArrowRightIcon className="w-5 h-5 ml-2" />
-                    </Button>
-                </LinkLocale>
-                <LinkLocale href="/docs/installation/">
-                    <Button variant="secondary" size="lg">{vs_t('common.cta.install')}</Button>
-                </LinkLocale>
+                <Button href="/quick-start/" variant="primary" size="lg">
+                    <span>{vs_t('common.cta.quickstart')}</span>
+                    <ArrowRightIcon className="w-5 h-5 ml-2" />
+                </Button>
+                <Button href="/docs/installation/" variant="secondary" size="lg">{vs_t('common.cta.install')}</Button>
             </CtaSection>
         </article>
     </>

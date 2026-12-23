@@ -11,17 +11,21 @@ Muted text (counts, line numbers, hints) MUST reach 4.5:1 against its own backgr
 
 #### Scenario: Plugin filter count
 - **WHEN** the chip count at `app/[lng]/plugins/table.tsx` line 376 is rendered in light mode, for a count of 3 and a count of 0
-- **THEN** its color is `slate-500` or darker, 4.76:1 on white (2.63:1 today)
+- **THEN** its color is `slate-500` or darker, 4.77:1 on white (2.63:1 today)
 - **AND** the chip has no `opacity-50` (1.55:1 today when the count is 0)
+
+#### Scenario: Plugin filter count in dark mode
+- **WHEN** the chip count at `table.tsx` line 376 is rendered in dark mode, on an inactive chip
+- **THEN** its color is `slate-400`, 5.56:1 on `slate-800` (a bare `slate-500` would be 3.07:1, so the class pair `text-slate-500 dark:text-slate-400` is required)
 
 #### Scenario: Log line number
 - **WHEN** the line number at `app/[lng]/debugger/components/LogViewer.tsx` line 243 is rendered on a normal and on a picked row
-- **THEN** light mode is at least 6:1 (`slate-600`: 7.58:1 on white, 6.22:1 on `blue-100`; today 2.63:1 and 2.16:1)
-- **AND** dark mode is at least 5:1 (`slate-400`: 6.78:1 on `slate-900`, 5.07:1 on a picked row; today 3.74:1 and 2.80:1)
+- **THEN** light mode is at least 6:1 (`slate-600`: 7.56:1 on white, 6.22:1 on `blue-100`; today 2.63:1 and 2.16:1)
+- **AND** dark mode is at least 5:1 (`slate-400`: 6.79:1 on `slate-900`, 5.07:1 on a picked row; today 3.74:1 and 2.80:1)
 
 #### Scenario: Other cells of a picked log row
 - **WHEN** the level, source and message cells of `LogViewer.tsx` (lines 16 to 18, 246, 247) are rendered on a picked row in light mode
-- **THEN** each reaches 4.5:1 (`slate-600` 6.20:1, `green-800` 5.82:1, `amber-800` 5.85:1 on `blue-100`; `slate-500` 3.91:1, `green-700` 4.05:1 and `amber-700` 4.14:1 today)
+- **THEN** each reaches 4.5:1 (`slate-600` 6.20:1, `green-800` 5.82:1, `amber-800` 5.85:1 on `blue-100`; `slate-500` 3.91:1, `green-700` 4.05:1 and `amber-700` 4.14:1 today). If `palette-logic` step 8 has replaced the `LEVEL_STYLES` classes first, this scenario only checks its result
 
 #### Scenario: Regex toggle in dark mode
 - **WHEN** the `.*` toggle at `LogViewer.tsx` line 268 is rendered off, in dark mode
@@ -53,15 +57,21 @@ A field placeholder MUST set its own color; it MUST NOT rely on the default 50% 
 
 #### Scenario: Unused input components
 - **WHEN** `git grep -nE "components/ui/(Input|SearchBar)" -- app components` is run
-- **THEN** it returns no import, and the two files are deleted or their placeholders reach 4.5:1 (`#71717a` on `#1f1f23` is 3.40:1)
+- **THEN** it returns no import; this change does not edit or delete the two files (`palette-logic` 7.4 owns them)
+- **AND** if they are kept after 7.4, their placeholders reach 4.5:1 (`#71717a` on `#1f1f23` is 3.40:1 today)
 
 ### Requirement: UI icons reach 3:1
 A UI icon that has no text next to it MUST reach 3:1 against its background.
 
 #### Scenario: Plugin search clear icon
 - **WHEN** the clear button at `app/[lng]/plugins/table.tsx` line 225 is rendered
-- **THEN** its icon color is `slate-500` or darker, 4.76:1 on white (2.63:1 today)
+- **THEN** its icon color is `slate-500` or darker, 4.77:1 on white (2.63:1 today)
+- **AND** in dark mode it is `slate-400`, 5.56:1 on `slate-800` (a bare `slate-500` is 3.07:1)
 - **AND** the hover color keeps the 3:1 minimum in dark mode
+
+#### Scenario: Other icons of the plugin table
+- **WHEN** the search icon (line 211) and the select chevron (line 410) of `table.tsx` are rendered
+- **THEN** they use the same pair and reach 3:1 in both modes (2.63:1 in light today)
 
 ### Requirement: Links on a tinted card reach 4.5:1
 A link on the home page that uses `text-cyan-700` MUST reach 4.5:1 in its normal and hover states in both modes. This requirement is checked after `home-reduce-panels` and `palette-logic` task 6.2, which rewrite the page; this change does not patch it before.

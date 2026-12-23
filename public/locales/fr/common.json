@@ -2,6 +2,7 @@
     "title": "Le thermostat intelligent pour votre maison",
     "title_doc": "{{- title}}",
     "description": "Versatile Thermostat : intégration de thermostat avancée pour Home Assistant, avec calibration intelligente, pilotage de chaudière et algorithme TPI.",
+    "select_language": "Choisir la langue",
     "breadcrumb": "Fil d'Ariane",
     "menu": {
         "home": "Accueil",
@@ -32,7 +33,8 @@
         "feature-autotpi": "AutoTPI",
         "feature-central-boiler": "Chaudière centrale",
         "feature-central-mode": "Configuration centrale",
-        "feature-heating-failure-detection": "Détection de panne",
+        "feature-heating-failure-detection": "Détection de panne",
+
         "feature-humidity": "Humidité",
         "feature-llm-mcp": "MCP",
         "feature-lock": "Verrouillage",

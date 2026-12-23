@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Chart from "react-apexcharts";
 import useSWR from 'swr';
 
@@ -102,7 +102,26 @@ const StatsPageDetails: React.FC<{ pluginStats: PluginStat[], vthermTotal: numbe
         return () => mq.removeEventListener('change', handler)
     }, []);
 
-    return <div className="container mx-auto">
+    const chartRef = useRef<HTMLDivElement>(null)
+
+    // ApexCharts toolbar icons are injected as unnamed SVGs: hide them from assistive tech
+    // and give the parent control (which has a title) an accessible name.
+    useEffect(() => {
+        const el = chartRef.current
+        if (!el) return
+        const fix = () => {
+            el.querySelectorAll('svg').forEach(svg => svg.setAttribute('aria-hidden', 'true'))
+            el.querySelectorAll<HTMLElement>('[class*="apexcharts-"][title]').forEach(btn => {
+                if (!btn.getAttribute('aria-label')) btn.setAttribute('aria-label', btn.getAttribute('title') ?? '')
+            })
+        }
+        fix()
+        const observer = new MutationObserver(fix)
+        observer.observe(el, { childList: true, subtree: true })
+        return () => observer.disconnect()
+    }, []);
+
+    return <div className="container mx-auto" ref={chartRef}>
         <h1>Statistiques Versatile Thermostat</h1>
         {ha_stats.error && (
             <p className="text-red-600">Impossible de charger les dernières statistiques ; valeurs issues du dernier build affichées.</p>

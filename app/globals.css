@@ -4,7 +4,7 @@
 /* Configuration des couleurs personnalisées pour Tailwind v4 */
 @theme {
   --color-background: var(--color-white);
-  --color-forground: var(--color-slate-800);
+  --color-foreground: var(--color-slate-800);
 
   --color-vtherm-primary: #800000;
   /* Assombri en clair pour un contraste AA (≥ 4.5:1 sur blanc et blue-50) ; #E67249 conservé en sombre */
@@ -26,7 +26,7 @@
     --color-primary: var(--color-vtherm-primary);
     --color-secondary: var(--color-sky-500);
     --color-background: #0d1117;
-    --color-forground: #f0f6fc;
+    --color-foreground: #f0f6fc;
   }
 }
 
@@ -35,7 +35,7 @@ html {
 }
 
 main {
-  @apply bg-background text-forground;
+  @apply bg-background text-foreground;
 }
 
 nav.vtherm-navigation {
@@ -48,14 +48,28 @@ nav.vtherm-navigation {
 }
 
 /* Styles pour les focus accessibles */
-*:focus-visible {
-  outline: 2px solid var(--color-vtherm-cyan);
-  outline-offset: 2px;
+/* In @layer base so Tailwind utilities (e.g. focus:outline-none) still win.
+   --focus-ring is the ring color. Surfaces where the default is under 3:1
+   (WCAG 1.4.11) set their own value with a utility class, e.g. [--focus-ring:var(--color-vtherm-dark)]. */
+@layer base {
+  :root {
+    --focus-ring: var(--color-vtherm-tertiary);
+
+    @variant dark {
+      --focus-ring: var(--color-vtherm-quaternary);
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
 }
 
 /* Styles pour les sélections de texte */
 ::selection {
-  @apply bg-green-500 text-blue-700;
+  /* White on #306BE5: 4.8:1. #121214 on #3EB0F2: 7.8:1 (AA needs 4.5:1) */
+  @apply bg-vtherm-tertiary text-white dark:bg-vtherm-quaternary dark:text-vtherm-dark;
 }
 
 /* Animation pour les accordéons */
@@ -89,6 +103,18 @@ nav.vtherm-navigation {
 
 .accordion-exit {
   animation: slideUp 0.2s ease-out;
+}
+
+/* Must stay after the base rules above: same specificity, last rule wins. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .accordion-enter,
+  .accordion-exit {
+    animation: none;
+  }
 }
 
 @layer components {

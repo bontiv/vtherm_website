@@ -215,7 +215,7 @@ const PluginTable: React.FC<{ plugins: VTPlugin[] }> = ({ plugins }) => {
                             onChange={e => setQuery(e.target.value)}
                             placeholder={t('search_placeholder')}
                             aria-label={t('search_label')}
-                            className="w-full pl-9 pr-11 md:pr-9 py-2 min-h-11 md:min-h-0 rounded-lg text-sm border border-slate-300 bg-white dark:bg-slate-800 dark:border-slate-600 dark:text-white placeholder:text-slate-400 hover:border-slate-400 dark:hover:border-slate-500 focus:outline-none focus:ring-2 focus:ring-(--color-primary) [&::-webkit-search-cancel-button]:hidden"
+                            className="w-full pl-9 pr-11 md:pr-9 py-2 min-h-11 md:min-h-0 rounded-lg text-sm border border-slate-300 bg-white dark:bg-slate-800 dark:border-slate-600 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 hover:border-slate-400 dark:hover:border-slate-500 focus:outline-none focus:ring-2 focus:ring-(--color-primary) [&::-webkit-search-cancel-button]:hidden"
                         />
                         {query && (
                             <button
@@ -244,7 +244,7 @@ const PluginTable: React.FC<{ plugins: VTPlugin[] }> = ({ plugins }) => {
                 <div className="flex flex-col gap-3 mb-6 pb-6 border-b border-slate-200 dark:border-slate-700">
 
                     <div className="flex flex-wrap gap-2 items-center">
-                        <span className="text-xs text-slate-500 dark:text-slate-400 me-1">{t('filters.family')}</span>
+                        <span className="text-sm text-slate-500 dark:text-slate-400 me-1">{t('filters.family')}</span>
                         {pluginFamilies.map(family => {
                             const FamilyIcon = familyConfig[family].icon;
                             return (
@@ -264,7 +264,7 @@ const PluginTable: React.FC<{ plugins: VTPlugin[] }> = ({ plugins }) => {
 
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                         <div className="flex flex-wrap items-center gap-2">
-                            <span className="text-xs text-slate-500 dark:text-slate-400 me-1">{t('filters.certification')}</span>
+                            <span className="text-sm text-slate-500 dark:text-slate-400 me-1">{t('filters.certification')}</span>
                             {certificationLevels.map(level => {
                                 const CertIcon = certConfig[level].Icon;
                                 return (

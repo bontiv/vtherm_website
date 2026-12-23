@@ -21,7 +21,7 @@ export default function Buymeacoffee({ name }: { name?: string }) {
             data-name="BMC-Widget"
             data-color="#FFDD00"
             data-description={t('bmc.description')}
-            data-message={t('bmc.message')}
+            data-message="" // no bubble: it covered content; only the round button stays
             onLoad={onLoadDispatcher}
         />
         <div id="supportByBMC" />

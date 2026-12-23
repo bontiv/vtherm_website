@@ -9,7 +9,7 @@ export const Footer: React.FC<{ lng: string }> = async ({ lng }) => {
     const { t } = await getT('common', { lng });
 
     return (
-        <footer className="mt-auto w-full border-t border-[#3a3a3a] bg-blue-400">
+        <footer className="mt-auto w-full border-t border-[#3a3a3a] bg-blue-400 [--focus-ring:var(--color-vtherm-dark)]">
             <div className="container px-6 py-6">
                 <div className="flex flex-col gap-4 text-sm text-gray-900">
                     <nav aria-label={t('footer_versus')} className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 mx-auto [&_a]:flex [&_a]:items-center [&_a]:min-h-11 md:[&_a]:min-h-0">
@@ -45,7 +45,7 @@ export const Footer: React.FC<{ lng: string }> = async ({ lng }) => {
                             {t('contribute')}
                         </Link>
                     </div>
-                    <p className="text-xs block mx-auto">
+                    <p className="text-sm block mx-auto">
                         {t('footer')}
                     </p>
                 </div>

@@ -32,14 +32,25 @@
 
 /* Ajustements pour le header */
 .pagefind-container .pagefind-ui__search-input {
-    height: 44px;
+    height: 40px;
     border-radius: 0.5rem;
     /* position: static !important; */
 }
 
-@media (min-width: 768px) {
-    .pagefind-container .pagefind-ui__search-input {
-        height: 40px;
+/*
+ * Mobile: Pagefind reserves 48.6 px on the left and 63 px on the right of the
+ * input, which leaves about 83 px for the placeholder at 390 px. The clear
+ * button is hidden while the field is empty (:placeholder-shown), so the right
+ * padding is only reduced then. The extra `.pagefind-ui__form` class makes the
+ * selector more specific than Pagefind's own rule, which loads later.
+ */
+@media (max-width: 767px) {
+    .pagefind-container .pagefind-ui__form .pagefind-ui__search-input {
+        padding-left: 40px;
+    }
+
+    .pagefind-container .pagefind-ui__form .pagefind-ui__search-input:placeholder-shown {
+        padding-right: 8px;
     }
 }
 

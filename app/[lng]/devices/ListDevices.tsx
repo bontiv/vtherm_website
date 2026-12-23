@@ -141,7 +141,7 @@ const ListDevices: React.FC<{ devices: DeviceSpec[] }> = ({ devices }) => {
                 <InformationCircleIcon className="h-8 min-w-8" />
                 <p>{t('notice')}</p>
             </div>
-            <Button variant="secondary" className="text-nowrap"><a className="block -mx-6 -my-3 px-6 py-3" href="https://github.com/bontiv/vtherm-website/issues/new?template=new_device.yml" target="_blank">{t('contributing')}</a></Button>
+            <Button variant="secondary" className="text-nowrap"><a className="block rounded-full -mx-6 -my-3 px-6 py-3" href="https://github.com/bontiv/vtherm-website/issues/new?template=new_device.yml" target="_blank">{t('contributing')}</a></Button>
         </div>
         <h2 className="sr-only">{t('all-devices')}</h2>
         <div className="flex flex-wrap gap-3 justify-center my-5">

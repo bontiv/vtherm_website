@@ -79,7 +79,7 @@ export const PagefindSearch: React.FC = () => {
                     searching: 'Searching for [SEARCH_TERM]...'
                 },
                 fr: {
-                    placeholder: narrow ? 'Rechercher...' : 'Rechercher dans la documentation...',
+                    placeholder: narrow ? 'Chercher...' : 'Rechercher dans la documentation...',
                     clear_search: 'Effacer',
                     load_more: 'Charger plus de résultats',
                     search_label: 'Rechercher sur ce site',

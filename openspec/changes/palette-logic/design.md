@@ -50,7 +50,7 @@ Scope `app`, `components`, `lib` (`.ts`, `.tsx`, `.css`), at c2e2962. The number
 | Palette classes | `git grep -ohE "\b(slate\|gray\|zinc\|neutral\|stone\|red\|orange\|amber\|yellow\|lime\|green\|emerald\|teal\|cyan\|sky\|blue\|indigo\|violet\|purple\|fuchsia\|pink\|rose)-(50\|100\|200\|300\|400\|500\|600\|700\|800\|900\|950)\b" -- app components lib \| wc -l` | **787** on 342 lines in 50 files |
 | of which `slate` | same, family `slate` only | 441 (100 outside the debugger) |
 | of which not `slate` | same, the other families | **346** |
-| Hex literals | `git grep -ohE "#([0-9a-fA-F]{8}\|[0-9a-fA-F]{6}\|[0-9a-fA-F]{3})\b" -- app components lib \| wc -l` | **135** on 84 lines; 13 in `app/globals.css` (token definitions), 122 elsewhere, 3 lines are comments |
+| Hex literals | `git grep -I -ohE "#([0-9a-fA-F]{8}\|[0-9a-fA-F]{6}\|[0-9a-fA-F]{3})\b" -- app components lib \| wc -l` | **134** on 83 lines; 13 in `app/globals.css` (token definitions), **121** elsewhere, 3 lines are comments. `-I` skips binary files: without it `git grep -o` also prints `Binary file app/icon1.png matches` and the count is 135 (122 elsewhere) |
 | `rgb()`, `hsl()`, `oklch()` | `git grep -ohE "\b(rgba?\|hsla?\|oklch)\(" -- app components lib \| wc -l` | 12 |
 | `vtherm-*` utility uses | `git grep -ohE "vtherm-(primary\|secondary\|tertiary\|quaternary\|light\|dark)" -- app components lib ':!app/globals.css' \| wc -l` | **139** outside `globals.css` (165 with it; with it, per token: primary 23, secondary 38, tertiary 38, quaternary 21, light 27, dark 18) |
 | `white` and `black` classes | `git grep -ohE "\b(bg\|text\|border\|ring\|fill\|stroke\|from\|to\|via)-(white\|black)\b" -- app components lib \| wc -l` | 94 |
@@ -77,14 +77,15 @@ By file group (palette = all families; non-slate = the rest; hex = literals, inc
 | `app/(nolang)/**` (stats) | 4 | 4 | 5 | 0 |
 | `app/globals.css` | 5 | 4 | 13 | 26 |
 | `lib/*` (`plugindb.ts` plugin and certification colors) | 0 | 0 | 11 | 0 |
-| Total | 787 | 346 | 135 | 165 (139 without `globals.css`) |
+| `components/CoffeeWidget.tsx` (Buy Me a Coffee `data-color`) | 0 | 0 | 1 | 0 |
+| Total | 787 | 346 | 134 | 165 (139 without `globals.css`) |
 
 Findings:
 
 - 60% of the palette classes (476 of 787) and 39% of the non-slate ones (135 of 346) are in the log analyzer (`app/[lng]/debugger/**`), an Operate-mode tool with chart colors. It is the largest block and the least visible one.
 - `slate` is 56% of all palette classes. It is already a cool blue-gray (hue about 215 degrees, like the logo blue), so it can stay as the neutral scale. The inconsistent part is the 346 uses of other families.
-- Hex literals outside tokens repeat a few values: `#a1a1aa` 13, `#7cfc00` 11 (6 of them in a comment and a hover), `#3a3a3a` 10, `#52525b` 8, `#71717a` 6. Several equal a token value written as hex (`#306be5` 5, `#e67249` 4, `#3eb0f2` 3).
-- `#7CFC00` (lawn green) appears as a hover color in `components/layout/Footer.tsx` (5 occurrences) and `components/ui/Button.tsx` (`outline` variant, no caller). On the blue-400 footer it is 1.91:1.
+- Hex literals outside tokens repeat a few values: `#a1a1aa` 13, `#7cfc00` 11 (6 of them in a comment and a hover), `#3a3a3a` 10, `#52525b` 8, `#71717a` 6. Several equal a token value written as hex (`#306be5` 3, `#e67249` 2, `#3eb0f2` 1, outside `app/globals.css`).
+- `#7CFC00` (lawn green) appears as a hover color in `components/layout/Footer.tsx` (4 occurrences) and `components/ui/Button.tsx` (`outline` variant, no caller). On the blue-400 footer it is 1.91:1.
 - Dead or unused: the `outline` button variant, `Input.tsx` (not used), `Construction.tsx` (imported nowhere, per #233).
 
 ### Colors seen in the interface today (measured examples)
@@ -115,7 +116,7 @@ Read from `public/logo.webp` (820x820, transparent) with a script (Pillow, opaqu
 | Orange half (heat) | `#FF9918` | `#FF7C14` | `#FD5314` |
 | Word mark | "V" `#FF7313` | "herm" `#3489E5` | |
 
-Hues: blue 202 to 220 degrees, orange 16 to 34 degrees. The existing tokens `#3EB0F2` and `#306BE5` already sit on the logo blue gradient. The orange tokens (`#B9471E`, hue 15; `#E67249`, hue 14) are redder and duller than the logo orange. The maroon `#800000` (hue 0) is in neither half.
+Hues: blue 202 to 220 degrees, orange 16 to 34 degrees. The existing tokens `#3EB0F2` and `#306BE5` already sit on the logo blue gradient. The orange tokens (`#B9471E`, hue 16; `#E67249`, hue 16) are redder and duller than the logo orange. The maroon `#800000` (hue 0) is in neither half.
 
 ### Product and design references
 
@@ -194,6 +195,13 @@ Names `chrome-*` and `heat-*` are proposed so they do not collide with the Tailw
 | Focus ring (default) | `#306BE5` | `#FFFFFF` | 4.82 | 3 |
 | Focus ring on header | `#121214` | `#3EB0F2` | 7.75 | 3 |
 | Focus ring on sidebar | `#FFFFFF` | `#0F1E3D` | 16.49 | 3 |
+| Focus ring on footer (footer uses the header tokens) | `#121214` | `#3EB0F2` | 7.75 | 3 |
+| Focus ring on CTA block (default of question 13) | `#306BE5` | `#E7EFF9` | 4.15 | 3 |
+| Focus ring on info banner | `#306BE5` | `#EFF6FF` | 4.43 | 3 |
+| Secondary button on CTA block | `#2757C7` | `#E7EFF9` | 5.53 | 4.5 |
+| Header bottom border against the page | `#17305C` (chrome-800) | `#FFFFFF` | 13.01 | 3 |
+| Header bottom border against the header | `#17305C` | `#3EB0F2` | 5.39 | 3 |
+| Sidebar against the page (no border needed) | `#0F1E3D` | `#FFFFFF` | 16.49 | 3 |
 | Input border | `#6B7C95` | `#FFFFFF` | 4.25 | 3 |
 
 ### Roles and pairs, dark mode
@@ -222,8 +230,23 @@ Page background `#0D1117` and text `#F0F6FC` are kept (already in `app/globals.c
 | Info | `#93C5FD` | `#172554` | 8.15 | 4.5 |
 | Focus ring | `#3EB0F2` | `#0D1117` | 7.84 | 3 |
 | Focus ring on header, option B | `#3EB0F2` | `#17305C` | 5.39 | 3 |
+| Footer text, default of question 12 | `#F0F6FC` | `#17305C` | 11.96 | 4.5 |
+| Focus ring on footer, default of question 12 | `#3EB0F2` | `#17305C` | 5.39 | 3 |
+| Focus ring on sidebar | `#FFFFFF` | `#0F1E3D` | 16.49 | 3 |
+| Focus ring on CTA block (default of question 13) | `#3EB0F2` | `#131A26` | 7.23 | 3 |
+| Focus ring on info banner | `#3EB0F2` | `#172554` | 6.09 | 3 |
+| Secondary button on CTA block | `#3EB0F2` | `#131A26` | 7.23 | 4.5 |
+| Sidebar against the page (fill only) | `#0F1E3D` | `#0D1117` | 1.15 | border needed |
+| Sidebar border against the page | `#306BE5` (chrome-600) | `#0D1117` | 3.93 | 3 |
+| Sidebar border against the sidebar | `#306BE5` | `#0F1E3D` | 3.42 | 3 |
+| (rejected) ink focus ring on the dark page | `#121214` | `#0D1117` | 1.01 | fails |
+| (rejected) ink focus ring on the dark header or footer | `#121214` | `#17305C` | 1.44 | fails |
 | (today) maroon on page | `#800000` | `#0D1117` | 1.73 | fails |
 | (today) dark header text | `#F8FAFC` | `#800000` | 10.47 | passes, but red |
+
+**Focus ring rule.** `app/globals.css` draws the ring as `outline: 2px solid var(--focus-ring)` with `outline-offset: 2px` (merged #234), so the ring sits on the surface behind the control, not on the control. Its contrast (3:1) is measured against that surface. The default is `--focus-ring: #306BE5` on the white page and `#3EB0F2` on the dark page, and a surface where the default is under 3:1 sets its own value. The earlier text "ink focus ring on the orange button, 7.26:1" measured ink against the button fill; that is not the pair the user sees (ink on the white page is 18.71:1, but ink on the dark page is 1.01:1). The primary button therefore keeps the default ring of the surface it stands on. The per-surface values are the ring rows of the two tables above: page (default), header, footer (ink on `chrome-400` in light, `chrome-400` on `#17305C` in dark), sidebar (white), CTA block and info banner (default, no override: the CTA gradient and the dark `vtherm-tertiary` banner are the reasons their overrides exist today), and the orange button (default of its surface). The footer today uses ink with no dark variant (`[--focus-ring:var(--color-vtherm-dark)]`): on the dark footer that is 1.44:1.
+
+A button fill need not reach 3:1 against its surface when its label identifies it: the orange fill is 2.58:1 on white and 2.22:1 on `chrome-100`, and the ink label is 7.26:1 (WCAG 1.4.11 asks for 3:1 only for the parts a user needs to identify the control). It is recorded as a risk below.
 
 The status values equal Tailwind green, amber, red and blue shades (800 on 50 in light; 300 on 950 in dark), so they are standard values, not new hues.
 
@@ -236,7 +259,7 @@ The status values equal Tailwind green, amber, red and blue shades (800 on 50 in
 | Action (warm orange) | the primary button, its hover | heat-500 + ink | same | `action`, `on-action` |
 | Heat (warm orange) | heating-related accents: heating-type icons, temperature or heat badges, one accent line per page | heat-700 text, heat-500 fill | heat-500 | `heat-*` |
 | Status | success, warning, danger, info (state badges, callouts) | text and tint pairs above | pairs above | `success`, `success-bg`, ... (8 tokens) |
-| Chart series | graph lines and bars (debugger, stats) | 8 to 10 distinguishable colors | same | one file, `lib/chart-colors.ts` |
+| Chart series | graph lines and bars (debugger, stats) | `CHART_COLORS_LIGHT`: 11 colors, each at least 3:1 on white | `CHART_COLORS_DARK`: 11 colors, each at least 3:1 on `#0D1117` | one file, `lib/chart-colors.ts` (ApexCharts needs hex, so these are not CSS tokens) |
 
 Headings are `foreground` (neutral), as #212 proposes as its default (its open question O2). Orange and blue are not used for headings.
 
@@ -261,21 +284,33 @@ Recommendation: **B**. The issue asks that the dark header match the light one. 
 
 Other shell changes in the same step: the footer uses the header tokens (no `blue-400`); the sidebar is chrome-900 in both modes (no charcoal and no `sky-950`); hover colors in header and footer are underline plus ink or foreground (no `orange-200`, no `#7CFC00`); the dark scrollbar uses chrome tokens (it is maroon today, `app/globals.css` `nav.vtherm-navigation`).
 
+Borders that separate the chrome from the page (the fill alone is not enough):
+
+| Edge | Fill against the page | Border | Border against the page / the fill |
+|---|---|---|---|
+| Header, light | 2.41 (`#3EB0F2` on white) | 1 px `chrome-800` bottom | 13.01 / 5.39 |
+| Header, dark (option B) | 1.45 | 1 px `chrome-400` bottom | 7.84 / 5.39 |
+| Footer, dark (default of question 12) | 1.45 | 1 px `chrome-400` top | 7.84 / 5.39 |
+| Sidebar, light | 16.49 | none | |
+| Sidebar, dark | 1.15 | 1 px `chrome-600` on the edge facing the page | 3.93 / 3.42 |
+
+The dark footer color is open question 12. The header (`#17305C`) and the sidebar (`#0F1E3D`) differ by 1.27:1; the borders above and their position separate them.
+
 ### Other things the same step touches
 
 - `components/layout/Header.tsx`: 18 non-slate palette classes, the 5 `dark:vtherm-*` lines, the language listbox colors.
 - `components/layout/Sidebar.tsx`: 5 non-slate classes, 10 hex literals (`#3a3a3a` 6, `#71717a` 2, `#2b2b2b`, `#ffffff`).
-- `components/layout/Footer.tsx`: 2 non-slate classes, 5 `#7CFC00` occurrences (link hovers), one `#3a3a3a` border.
+- `components/layout/Footer.tsx`: 2 non-slate classes, 4 `#7CFC00` occurrences (link hovers), one `#3a3a3a` border (5 hex literals in the file).
 - PR #229 (open, draft) edits these three files (touch targets). This step starts after #229 merges or is rebased on it.
 
 ## Options for the whole palette
 
 | | 1. Minimum: fix the header and remove maroon only | 2. Roles on top of the existing scale, migrate by role (recommended) | 3. New design tokens from scratch, replace Tailwind palette entirely |
 |---|---|---|---|
-| What changes | Header classes, `#800000`, `--color-primary` aliases | Add role tokens, keep `slate` as the neutral scale, move the other 346 palette uses and 122 hex literals to roles | Add a full custom scale for every role, ban every Tailwind palette class including `slate` |
+| What changes | Header classes, `#800000`, `--color-primary` aliases | Add role tokens, keep `slate` as the neutral scale, move the other 346 palette uses and 121 hex literals to roles | Add a full custom scale for every role, ban every Tailwind palette class including `slate` |
 | Work | 1 small PR | 9 small PRs | about 10 PRs, 787 class edits |
 | Fixes the dark header | yes | yes | yes |
-| Gives color a logic | no (346 non-slate palette classes and 122 hex literals stay) | yes | yes |
+| Gives color a logic | no (346 non-slate palette classes and 121 hex literals stay) | yes | yes |
 | Guard against drift | none | test with a shrinking allowlist | test with an empty allowlist |
 | Visible change | header only | header, footer, sidebar, buttons, callouts, accents | everything, including the debugger's neutrals |
 | Risk | low | medium: touches many files, conflicts with #212 and #215 | high: churn on 441 `slate` classes, little visible gain |
@@ -290,10 +325,10 @@ Recommendation: **2**. Option 1 could be extracted as the first deliverable if t
 3. **Heat orange is a fill with dark text, and `heat-700` is the text orange.** White on the logo orange fails (2.58:1). Dark text on orange passes (7.26:1). This is a visible difference from the typical white-on-orange button.
 4. **Blue links, orange actions.** The link color is chrome-700 in light (5.53:1 on the tint) because the current `#306BE5` is 4.15:1 on `vtherm-light`.
 5. **Headings are neutral.** Matches #212's default. The maroon h1 and the rust h2 go away; the orange appears as an accent, not as heading color.
-6. **Old tokens stay as aliases until their last use is migrated, then are removed.** `vtherm-tertiary`, `vtherm-quaternary`, `vtherm-light`, `vtherm-dark` map to chrome tokens and ink; `vtherm-primary` (maroon) has no alias and is removed at once in step 2 where it is in the shell, and in step 3 elsewhere; `vtherm-secondary` maps to `heat-700` in light and `heat-500` in dark (its current dark value is `#E67249`, hue 14; the new one is closer to the logo).
+6. **Old tokens stay as aliases until their last use is migrated, then are removed.** `vtherm-tertiary`, `vtherm-quaternary`, `vtherm-light`, `vtherm-dark` map to chrome tokens and ink; `vtherm-primary` (maroon) has no alias and is removed at once in step 2 where it is in the shell, and in step 3 elsewhere; `vtherm-secondary` maps to `heat-700` in light and `heat-500` in dark (its current dark value is `#E67249`, hue 16; the new one is closer to the logo).
 7. **`--color-primary` and `--color-secondary` are removed.** Their 6 users in `app/[lng]/plugins/table.tsx` move to `link` or `chrome-600`. The names `primary` and `secondary` mean "button variant" in `Button.tsx` and "brand" in `@theme`, which is confusing.
 8. **The guard is a Vitest file**, like the planned `tests/design/visual-system.test.ts` of #212 (`tests/` already holds Vitest tests for the debugger, llms and markdown). It reads files, so it needs no browser and no build. It has two parts: token contrast (reads `app/globals.css`) and the off-token scan with an allowlist that only shrinks.
-9. **Chart colors are data, not brand.** Debugger and stats chart series colors move to one file, `lib/chart-colors.ts`, with 8 to 10 colors checked for 3:1 against the chart background and distinguishable by more than hue (line style or labels, already present in the debugger). Scope in open question 7.
+9. **Chart colors are data, not brand.** ApexCharts takes hex strings, and `LogGraph.tsx` already picks its colors in JS from two sets (`LIGHT_COLORS`, `DARK_COLORS`, 11 colors each). Chart series colors therefore move to one file, `lib/chart-colors.ts`, as two exported index-aligned sets of 11 colors, one per mode, each color at least 3:1 against the chart background of its mode. The dark set already passes (5.06 to 11.77); five of the 11 light colors fail on white (`#FEB019` 1.84, `#00E396` 1.69, `#33b2df` 2.45, `#A5978B` 2.84, `#4ecdc4` 1.93) and are replaced by darker values (proposed in `tasks.md` 7.3). Series stay distinguishable by more than hue (name, legend, line style, already present in the debugger). Scope in open question 7.
 10. **Spec stays at behavior level.** Class names are in this design and `tasks.md`, not in the spec requirements, except the header class check used as a regression test.
 
 ## Impacted files
@@ -307,7 +342,7 @@ Recommendation: **2**. Option 1 could be extracted as the first deliverable if t
 | `components/quickstart/*`, `app/[lng]/quick-start/**` | 54 non-slate classes: callouts become status/info, accents become heat |
 | `components/versus/*`, `app/[lng]/versus/**` | 13 non-slate classes: strengths and weaknesses become status tokens |
 | `app/[lng]/devices/**` | 49 non-slate classes: device support state badges (shared with #216) and filters |
-| `app/[lng]/plugins/**`, `lib/plugindb.ts` | 11 non-slate classes, 11 hex literals: type and certification colors become tokens (open question 8); `--color-primary` users |
+| `app/[lng]/plugins/**`, `lib/plugindb.ts` | 11 non-slate classes, 11 hex literals: type and certification colors move to `CATEGORY_COLORS` in `lib/chart-colors.ts` or to tokens (open question 8); `--color-primary` users |
 | `app/[lng]/page.tsx` | 14 non-slate classes, 12 hex literals (shared with #213, #215) |
 | `components/search/pagefind.css`, `PagefindSearch.tsx` | 10 hex literals into the Pagefind CSS variables, from tokens |
 | `components/navigation/NavAccordion.tsx` | non-slate classes; 5 hex literals in a comment are deleted |
@@ -320,21 +355,39 @@ Recommendation: **2**. Option 1 could be extracted as the first deliverable if t
 
 ## Dependencies and conflicts
 
-State on 2026-12-23, read from GitHub.
+State on 2026-12-23, read from GitHub (`origin/latest` is c2e2962; this branch contains it).
 
 Open pull requests:
 
 | PR | State | Files that matter here | Effect on this change |
 |---|---|---|---|
-| #229 Enlarge mobile touch targets | open, draft | `components/layout/{Footer,Header,LanguageLinks,Sidebar}.tsx`, `components/ui/Breadcrumbs.tsx`, `app/[lng]/devices/ListDevices.tsx`, `app/[lng]/plugins/table.tsx`, search | Same files as the shell step (step 2) and the plugins step. Step 2 starts after #229 merges. |
+| #229 Enlarge mobile touch targets | open, draft | `components/layout/{Footer,Header,LanguageLinks,Sidebar}.tsx`, `components/ui/Breadcrumbs.tsx`, `app/[lng]/devices/ListDevices.tsx`, `app/[lng]/plugins/table.tsx`, search | Same files as the shell step (step 2) and the plugins step. Step 2 starts after #229 merges or is rebased on it. |
 | #237 Spec: home first viewport (#213) | open, draft | `openspec/changes/home-first-viewport/**` | No file conflict (this PR adds only `openspec/changes/palette-logic/`). Its design says it uses existing tokens only and adds none. |
-| #238 Spec: unify the visual system (#212) | open, draft | `openspec/changes/unify-visual-system/**` | No file conflict. Its design says #214 owns color values and that it adds token names first. See #212 below. |
+| #238 Spec: unify the visual system (#212) | open, draft | `openspec/changes/unify-visual-system/**` | No file conflict. Its design says #214 owns color values and that it adds token names first. Token names are not reconciled: see below. |
+| #240 Spec: reduce stacked panels on home (#215) | open, draft | `openspec/changes/home-reduce-panels/**` | No file conflict. It removes the home call-to-action block and decides how many tinted panels a page has, so it gates step 6 (home page) and the home blocks of step 5. The quick-start and versus CTA blocks stay (see #238 D4), so the CTA decision of question 13 still applies. |
+| #243 chore: initialize OpenSpec | open, draft | `openspec/config.yaml`, `openspec/specs/.gitkeep`, `openspec/changes/archive/.gitkeep`, `.kiro/skills/*`, `.agents/skills/*`, `.kiro/steering/openspec.md` | Creates the `openspec/` folder; this PR adds only `openspec/changes/palette-logic/`, so no file overlaps. Whichever merges second is rebased; `openspec validate` here ran without the config of #243. |
+| #245 Sort devices | open, not draft | `devicesdb/devices.json`, `.kiro/steering/data-sort.md` | No overlap: data and steering only. |
+
+Merged and relevant: #234 (`--focus-ring`, selection, `foreground`) and #236 (placeholder contrast). Both are in this branch.
+
+### Token names against #238
+
+#238 task 1.1 adds "semantic tokens in `@theme` for heading color, callout tones (`info`, `warning`: background, border, text, icon) and button (`primary`, `secondary`)", and its design D3 names the callout tokens `--color-callout-info-*` and `--color-callout-warning-*`. This spec names the same roles differently and removes `--color-primary` and `--color-secondary`. Proposed mapping, to be agreed by both PRs; until then the naming is open for #238 and for this change, and the values never conflict (#238 changes no rendered color, this spec owns the values):
+
+| #238 | This spec | Note |
+|---|---|---|
+| heading color = `--color-foreground` (exists since #234) | `foreground` | same name |
+| callout `info` / `warning`: background, border, text, icon (`--color-callout-{info,warning}-{bg,border,text,icon}`, 8 tokens) | `info-bg`, `info`, `warning-bg`, `warning` (4 tokens, 2 of the 8 status tokens) | border and icon take the text token; if #238 needs a distinct border, add `info-border` and `warning-border` here |
+| button `primary` (fill, label) | `action`, `on-action` (hover `heat-400`, pressed `heat-600`) | |
+| button `secondary` (outline, label) | `link` (`chrome-700` light, `chrome-400` dark) for label and border | no `secondary` token here |
+| gradient stop tokens (only if O3 keeps a gradient) | none | flat colors, the default of #238 O3 |
+| existing `--color-primary`, `--color-secondary` | removed in step 3 | #238 adds no reader of them |
 
 Open issues:
 
 | Issue | Overlap | Resolution proposed |
 |---|---|---|
-| #212 Unify the visual system | Same tokens (`globals.css`), `Button.tsx`, callouts, headings. Its design takes "task 1: token names with current values", then #214 changes values. | Agree on one token naming before either starts. Proposed: #212 task 1 uses the role names of this spec (`action`, `chrome-*`, `heat-*`, `success`...), still with today's values; #214 step 1 then fills in the logo-derived values. If #212 lands first, step 1 here is smaller. If this lands first, #212 uses the names defined here. Whoever lands second rebases. |
+| #212 Unify the visual system | Same tokens (`globals.css`), `Button.tsx`, callouts, headings. Its design takes "task 1: token names with current values", then #214 changes values. | Agree on one token naming before either starts. The names are **not reconciled yet** (see "Token names against #238" below): both PRs mark them open. Proposed: #212 task 1 adds tokens under the names of the mapping, still with today's values; #214 step 1 then fills in the logo-derived values. If #212 lands first, step 1 here is smaller. If this lands first, #212 uses the names defined here. Whoever lands second rebases. |
 | #213 Home first viewport, #215 Reduce stacked tinted panels | `app/[lng]/page.tsx` (14 non-slate classes, 12 hex) and the panel colors | The home page color step (step 6) waits for #213 and #215 to land, so the same lines are not edited three times. |
 | #216 Devices: lead with the support state | state badge colors (`supported`, `community`, `partially`, `unsupported`) | Those four states map to status tokens (success, info, warning, danger or neutral). #216 decides the states and wording; this change provides the colors. Open question 3. |
 | #217 (closed), #234 (merged) design-system hygiene | `--focus-ring`, selection, `foreground` | Built on, not changed. The focus ring values in this spec equal #234's. |
@@ -343,7 +396,7 @@ Open issues:
 | #239 Plugin modal README black in dark | dark surface color | Fix with the `surface` token (open question 10). If #239 is fixed first with a one-off color, step 5 replaces it. |
 | #204 to #211 accessibility | contrast | #210 (closed, placeholders and small text) and #234 are the base. This change keeps those ratios. |
 
-Merge order: (1) #229 and #234-style small PRs merge first; (2) agree token names with #212; (3) steps 1 to 5 here; (4) step 6 after #213 and #215; (5) steps 7 and 8 last.
+Merge order: (1) #229 (the only open code PR; #234 and #236 are merged); (2) agree token names with #212 (mapping above); (3) steps 1 to 5 here; (4) step 6 after #213 and #215 are implemented (their specs are #237 and #240); (5) steps 7 and 8 last. #243 and #245 do not constrain the order.
 
 ## Risks / Trade-offs
 
@@ -352,6 +405,8 @@ Merge order: (1) #229 and #234-style small PRs merge first; (2) agree token name
 - [Header B and sidebar are both deep blue] `#17305C` and `#0F1E3D` differ little. → They are separated by the sidebar's border and by position; check at 1280 px dark. If it looks heavy, use `#163563` or option A/C.
 - [Visible change on almost every page] Colors are the most visible layer. → 9 small PRs, one area each, screenshots before and after at two sizes and two modes, each step revertible alone.
 - [Conflicts with #212, #215, #229] Same files and same lines. → Order above; each step rebases onto `latest` before the push; step 6 waits.
+- [Token names differ from #238] #238 plans `primary`/`secondary` button and callout `info`/`warning` tokens; this spec uses `action`, `chrome-*`, `success`... → The mapping in "Token names against #238" is a proposal; both PRs keep the naming open until one lands or the owner decides.
+- [Orange fill is under 3:1 against its surface] 2.58:1 on white, 2.22:1 on `chrome-100`. → The ink label (7.26:1) identifies the button; the screenshot of task 4.3 lets the owner judge; an ink 1 px border is the fallback.
 - [No visual test in CI] The repo has Vitest only. → Contrast is tested from token values; the layout and the look are checked by screenshots in the PR body (scripted browser, same method as the #213 measurements). A Playwright suite is out of scope.
 - [Debugger migration is large and low visibility] 476 palette classes, charts. → Last step, separate PR, can be cut from this change (open question 7).
 - [Tailwind arbitrary classes hide colors from grep] Values written as `text-[#ffffff]` are counted as hex, values built from template strings may not be. → The guard test scans source text; template strings with color names are listed in the allowlist review.
@@ -376,26 +431,33 @@ Rollback: each step is its own pull request and can be reverted alone. Reverting
 
 ## Open Questions for the owner
 
-Each is a decision the author cannot make.
+Each is a decision the author cannot make. Each has a default: if the owner does not answer, the step that needs the question uses the default and says so in its pull request. The specs state these defaults as defaults ("unless the owner answers Qn otherwise"), not as settled decisions.
 
-1. **Final brand colors.** Do you accept the logo-derived values (blue `#3EB0F2` and `#306BE5`, orange `#FF7C14` with `#AD4C0B` for text), or do you have official brand hex values? Everything else is computed from these.
-2. **Dark header.** A (same sky blue as light), B (deep blue `#17305C`, recommended) or C (neutral dark `#131A26`)?
-3. **Do status colors stay, and which?** Proposed: success, warning, danger, info (four), each with an icon or word. Alternatives: drop warning amber and use orange (heat) for it; or reduce to info and danger only. Do the device support states (`supported`, `community`, `partially`, `unsupported`) use them (with #216)?
-4. **Sidebar.** Navy chrome-900 in both modes (recommended), or keep the charcoal in light mode?
-5. **Primary button color.** Orange fill with dark text (recommended: "warm orange for actions", as the issue says), or blue fill with white text, or keep the blue-to-orange gradient? This is the same question as O3 of #212.
-6. **Headings.** Neutral `foreground` for all headings (recommended, same as #212's default), or a brand accent for h1 only? This is O2 of #212.
-7. **Debugger scope.** Include the log analyzer (476 palette classes, 36 hex) as step 8 of this change, or leave it to a separate issue, keeping the guard allowlist for `app/[lng]/debugger/**` until then?
-8. **Plugin type and certification colors** (`lib/plugindb.ts`, 4 type colors, 3 certification colors). Keep four categorical hues (the violet `#9F7EEA` appears nowhere else), or reduce them to brand colors plus neutrals with an icon per type?
-9. **Scope edges.** Should #235's hex-color work be closed by this change? Should the Buy Me a Coffee button (third-party script, `data-color="#FFDD00"`, set in `CoffeeWidget.tsx`) take a brand color, or stay yellow? Should the markdown rendered from the integration repository (documentation pages) be restyled to the new tokens in a later change?
-10. **Dark surface.** Introduce `#131A26` for dark panels, cards and modals (also fixes #239), or keep the current mix of `slate-800`, `slate-900` and `sky-950`?
-11. **`PRODUCT.md`.** It records no visual identity. Should the roles and values you confirm be written into it as the brand colors?
+Questions each step needs: step 1 Q1, Q10, Q11; step 2 Q2, Q4, Q12; step 3 Q6; step 4 Q5, Q13; step 5 Q3; step 6 none beyond steps 1 to 5; step 7 Q8, Q9; step 8 Q7.
+
+1. **Final brand colors.** Do you accept the logo-derived values (blue `#3EB0F2` and `#306BE5`, orange `#FF7C14` with `#AD4C0B` for text), or do you have official brand hex values? Everything else is computed from these. Default: the logo-derived values.
+2. **Dark header.** A (same sky blue as light), B (deep blue `#17305C`) or C (neutral dark `#131A26`)? Default: B. The 1 px `chrome-400` border exists for B and C only.
+3. **Do status colors stay, and which?** Proposed: success, warning, danger, info (four), each with an icon or word. Alternatives: drop warning amber and use orange (heat) for it; or reduce to info and danger only. Do the device support states (`supported`, `community`, `partially`, `unsupported`) use them (with #216)? Default: four status colors; the four device states use them, each with its text label.
+4. **Sidebar.** Navy chrome-900 in both modes, or keep the charcoal in light mode? Default: navy in both modes.
+5. **Primary button color.** Orange fill with dark text ("warm orange for actions", as the issue says), blue fill with white text, or keep the blue-to-orange gradient? Same question as O3 of #212. Default: orange fill with dark text.
+6. **Headings.** Neutral `foreground` for all headings, or a brand accent for h1 only? O2 of #212. Default: neutral.
+7. **Debugger scope.** Include the log analyzer (476 palette classes, 36 hex) as step 8 of this change, or leave it to a separate issue, keeping the guard allowlist for `app/[lng]/debugger/**` until then? Default: include it as step 8, the last pull request.
+8. **Plugin type and certification colors** (`lib/plugindb.ts`, 4 type colors, 3 certification colors). Keep four categorical hues (the violet `#9F7EEA` appears nowhere else), or reduce them to brand colors plus neutrals with an icon per type? Default: keep the categorical hues, exported from `lib/chart-colors.ts` as `CATEGORY_COLORS`, each at least 3:1 in both modes (the violet may need a darker value).
+9. **Scope edges**, three separate questions:
+   - **9a.** Is #235's hex-color work closed by this change? Default: yes, step 7 is that work; #235 keeps only the 12 px text.
+   - **9b.** Should the Buy Me a Coffee button (third-party script, `data-color="#FFDD00"` in `CoffeeWidget.tsx`) take a brand color, or stay yellow? Default: stays yellow, as the one named exception in the guard test (not in the shrinking allowlist).
+   - **9c.** Should the markdown rendered from the integration repository (documentation pages) be restyled to the new tokens? Default: not in this change; a later issue.
+10. **Dark surface.** Introduce `#131A26` for dark panels, cards and modals (also addresses #239), or keep the current mix of `slate-800`, `slate-900` and `sky-950`? Default: introduce `#131A26` as the `surface` token. Step 1 needs this answer because `surface` is one of its tokens.
+11. **`PRODUCT.md`.** It records no visual identity. Should the roles and values you confirm be written into it as the brand colors? Default: yes, in step 9 (task 9.5).
+12. **Footer color in dark mode.** Today the footer is `blue-400` in both modes. Default: the dark `header` token (`#17305C` under B) with a 1 px `chrome-400` top border, text 11.96:1, focus ring `#3EB0F2` 5.39:1. Alternatives: `surface` `#131A26` (text 16.03:1, needs a border: 1.06:1 against the page), or the sidebar `chrome-900` (1.15:1 against the page).
+13. **Call-to-action block: background, and the button on it.** `CtaSection` is a blue gradient (`blue-300` to `sky-200`; `#306BE5` to `#3EB0F2` at 80% in dark) today, and its buttons fail AA there (#238 D2). Default: a flat `chrome-100` background in light and `surface` (`#131A26`) in dark; primary button orange with ink text (7.26:1); secondary button a chrome outline and label (`chrome-700` 5.53:1 in light, `chrome-400` 7.23:1 in dark); default focus ring (4.15:1 and 7.23:1). Alternatives: keep a gradient made of chrome tokens (each end must be measured), or a flat `chrome-800` block with light text in both modes.
 
 ## Not checked
 
 - No `next build`, no dev server, no Lighthouse and no unit test run (spec only). The staging check is one screenshot of `/en/` in dark appearance at 1280x800.
 - The logo gradient values come from sampling pixels of `public/logo.webp`; they are close to, not necessarily equal to, the designer's source values.
 - Contrast ratios are computed from hex values (WCAG 2.1 formula). Colors with opacity (`/60`, `/50`, `/10`) in the current code were not computed; the new tokens avoid opacity on text.
-- The 787, 346, 135 and 139 counts use the commands above. A tool that parses Tailwind class names could count differently (the issue says 832, 123 and 135).
+- The 787, 346, 134 and 139 counts use the commands above. A tool that parses Tailwind class names could count differently (the issue says 832, 123 and 135; the hex count here is 134 with `-I`, 121 outside `globals.css`).
 - The Pagefind widget, the Home Assistant badge image and the documentation markdown styles were not inspected for their own colors beyond `components/search/pagefind.css`.
 - Which pages use the dark `surface` color today was not mapped page by page.
 - The estimate "9 steps" and the order depend on the owner's answers and on when #212, #213, #215 and #229 land.

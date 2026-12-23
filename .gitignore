@@ -24,7 +24,9 @@
 .DS_Store
 *.pem
 .kilo/
-.claude/
+.claude/*
+!.claude/skills/
+!.claude/agents/
 
 # debug
 npm-debug.log*

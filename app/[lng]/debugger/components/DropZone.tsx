@@ -44,6 +44,7 @@ const DropZone: React.FC<{ onFile: (file: File) => void }> = ({ onFile }) => {
                     ref={inputRef}
                     type="file"
                     accept=".log,.txt"
+                    aria-label={t('empty.browse')}
                     className="hidden"
                     onChange={(evt) => {
                         const file = evt.target.files?.[0];

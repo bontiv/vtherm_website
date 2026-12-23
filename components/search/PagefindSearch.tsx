@@ -114,6 +114,9 @@ export const PagefindSearch: React.FC = () => {
                     return therm;
                 }),
             });
+            // Pagefind labels the form, not the input: name the input too.
+            const labels = translations[lng] || translations.en;
+            containerRef.current.querySelector('.pagefind-ui__search-input')?.setAttribute('aria-label', labels.search_label);
             return () => {
                 pagefnd?.destroy();
             }

@@ -20,6 +20,11 @@ export type PluginStat = {
     percent: number,
 }
 
+// Table style shared with components/versus/ComparisonTable.tsx
+const TABLE_WRAPPER = "overflow-x-auto rounded-xl border border-blue-200 dark:border-vtherm-tertiary"
+const THEAD = "bg-vtherm-quaternary/40 dark:bg-vtherm-tertiary/40"
+const ROW = "border-t border-blue-100 dark:border-vtherm-tertiary/50"
+
 type HAStatsJson = Record<string, { total?: number; versions?: Record<string, number> }>
 
 const StatsPageDetails: React.FC<{ pluginStats: PluginStat[], vthermTotal: number }> = ({ pluginStats, vthermTotal }) => {
@@ -121,7 +126,7 @@ const StatsPageDetails: React.FC<{ pluginStats: PluginStat[], vthermTotal: numbe
         return () => observer.disconnect()
     }, []);
 
-    return <div className="container mx-auto" ref={chartRef}>
+    return <div ref={chartRef}>
         <h1>Statistiques Versatile Thermostat</h1>
         {ha_stats.error && (
             <p className="text-red-600">Impossible de charger les dernières statistiques ; valeurs issues du dernier build affichées.</p>
@@ -185,56 +190,56 @@ const StatsPageDetails: React.FC<{ pluginStats: PluginStat[], vthermTotal: numbe
                 ]
             }}
         />
-        <table border={1} className="border">
-            <thead>
+        <div className={`${TABLE_WRAPPER} my-6`}><table className="w-full min-w-[480px] text-left">
+            <thead className={THEAD}>
                 <tr>
-                    <th className="px-4">Version</th>
-                    <th className="px-4">Téléchargements</th>
-                    <th className="px-4">Actives</th>
+                    <th scope="col" className="px-4 py-3 font-medium">Version</th>
+                    <th scope="col" className="px-4 py-3 font-medium text-right">Téléchargements</th>
+                    <th scope="col" className="px-4 py-3 font-medium text-right">Actives</th>
                 </tr>
             </thead>
             <tbody>
                 {releases.data.map((relinfo: ReleaseInfos) =>
-                    <tr className="border-t" key={relinfo.tag_name}>
-                        <td className="px-4">{relinfo.tag_name}</td>
-                        <td className="px-4 text-right">{formater.format(github_assets.data[relinfo.tag_name] || 0)}</td>
-                        <td className="px-4 text-right">{formater.format(ha_analytics_versions[relinfo.tag_name] || 0)}</td>
+                    <tr className={ROW} key={relinfo.tag_name}>
+                        <td className="px-4 py-3">{relinfo.tag_name}</td>
+                        <td className="px-4 py-3 text-right">{formater.format(github_assets.data[relinfo.tag_name] || 0)}</td>
+                        <td className="px-4 py-3 text-right">{formater.format(ha_analytics_versions[relinfo.tag_name] || 0)}</td>
                     </tr>
                 )}
             </tbody>
             <tfoot>
-                <tr className="border-t font-bold">
-                    <td className="px-4">Total</td>
-                    <td className="px-4 text-right">{formater.format((Object.values(github_assets.data) as number[]).reduce((a, b) => a + b, 0))}</td>
-                    <td className="px-4 text-right">{formater.format((Object.values(ha_analytics_versions) as number[]).reduce((a, b) => a + b, 0))}</td>
+                <tr className={`${ROW} font-bold`}>
+                    <td className="px-4 py-3">Total</td>
+                    <td className="px-4 py-3 text-right">{formater.format((Object.values(github_assets.data) as number[]).reduce((a, b) => a + b, 0))}</td>
+                    <td className="px-4 py-3 text-right">{formater.format((Object.values(ha_analytics_versions) as number[]).reduce((a, b) => a + b, 0))}</td>
                 </tr>
             </tfoot>
-        </table>
+        </table></div>
         <h2>Statistiques des plugins</h2>
-        <table border={1} className="border">
-            <thead>
+        <div className={`${TABLE_WRAPPER} my-6`}><table className="w-full min-w-[480px] text-left">
+            <thead className={THEAD}>
                 <tr>
-                    <th className="px-4">Plugin</th>
-                    <th className="px-4">Type</th>
-                    <th className="px-4">Étoiles</th>
-                    <th className="px-4">Nb. Téléchargements</th>
-                    <th className="px-4">Nb. Actifs</th>
-                    <th className="px-4">Pourcentage</th>
+                    <th scope="col" className="px-4 py-3 font-medium">Plugin</th>
+                    <th scope="col" className="px-4 py-3 font-medium">Type</th>
+                    <th scope="col" className="px-4 py-3 font-medium text-right">Étoiles</th>
+                    <th scope="col" className="px-4 py-3 font-medium text-right">Nb. Téléchargements</th>
+                    <th scope="col" className="px-4 py-3 font-medium text-right">Nb. Actifs</th>
+                    <th scope="col" className="px-4 py-3 font-medium text-right">Pourcentage</th>
                 </tr>
             </thead>
             <tbody>
                 {live_plugin_stats.map((plugin) =>
-                    <tr className="border-t" key={plugin.name}>
-                        <td className="px-4">{plugin.name}</td>
-                        <td className="px-4">{plugin.type === 'integration' ? 'Intégration' : 'Add-on'}</td>
-                        <td className="px-4 text-right">{formater.format(plugin.stars)}</td>
-                        <td className="px-4 text-right">{formater.format(plugin.downloads)}</td>
-                        <td className="px-4 text-right">{formater.format(plugin.actives)}</td>
-                        <td className="px-4 text-right">{percentFormater.format(plugin.percent)}</td>
+                    <tr className={ROW} key={plugin.name}>
+                        <td className="px-4 py-3">{plugin.name}</td>
+                        <td className="px-4 py-3">{plugin.type === 'integration' ? 'Intégration' : 'Add-on'}</td>
+                        <td className="px-4 py-3 text-right">{formater.format(plugin.stars)}</td>
+                        <td className="px-4 py-3 text-right">{formater.format(plugin.downloads)}</td>
+                        <td className="px-4 py-3 text-right">{formater.format(plugin.actives)}</td>
+                        <td className="px-4 py-3 text-right">{percentFormater.format(plugin.percent)}</td>
                     </tr>
                 )}
             </tbody>
-        </table>
+        </table></div>
         <Chart
             series={[
                 {

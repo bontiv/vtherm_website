@@ -129,22 +129,6 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
                 </div>
             </section>
 
-            {/* VTherm Dashboard */}
-            <section className="max-w-4xl mx-auto -mt-4 space-y-6 rounded-2xl p-6 md:p-8 bg-vtherm-quaternary/30 dark:bg-vtherm-tertiary/30 border border-vtherm-secondary/40">
-                <div className="flex flex-col md:flex-row items-center gap-6">
-                <Squares2X2Icon className="w-14 h-14 shrink-0 text-vtherm-secondary" aria-hidden="true" />
-                <div className="space-y-3 text-center md:text-left">
-                    <h2 className="text-3xl font-normal py-0">{t('dashboard.title')}</h2>
-                    <p className="text-lg leading-relaxed">{t('dashboard.desc')}</p>
-                    <LinkLocale href="/plugins/#bontiv/vtherm_dashboard" className="inline-flex items-center gap-2 text-lg text-cyan-700 hover:text-cyan-500 transition-colors">
-                        {t('dashboard.cta')}
-                        <ArrowRightIcon className="w-4 h-4" />
-                    </LinkLocale>
-                </div>
-                </div>
-                <Image src={`/img/vtherm-dashboard-${lng}.png`} width={1440} height={900} alt={t('dashboard.alt')} className="w-full h-auto rounded-xl border border-vtherm-secondary/40" />
-            </section>
-
             {/* Heating types */}
             <section className="space-y-6 rounded-2xl p-6 md:p-10 bg-blue-50 dark:bg-sky-950/60 border border-blue-200 dark:border-vtherm-tertiary/60">
                 <div className="text-center space-y-2">
@@ -160,6 +144,20 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
                         description={t(`heating.${page.key}.desc`)}
                     />)}
                 </div>
+            </section>
+
+            {/* VTherm Dashboard */}
+            <section className="grid grid-cols-1 lg:grid-cols-2 items-center gap-8 rounded-2xl p-6 md:p-10 bg-vtherm-quaternary/30 dark:bg-vtherm-tertiary/30 border border-vtherm-secondary/40">
+                <div className="space-y-4 text-center lg:text-left">
+                    <Squares2X2Icon className="w-14 h-14 mx-auto lg:mx-0 text-vtherm-secondary" aria-hidden="true" />
+                    <h2 className="text-3xl md:text-4xl font-normal py-0">{t('dashboard.title')}</h2>
+                    <p className="text-lg leading-relaxed text-[#52525b] dark:text-[#a1a1aa]">{t('dashboard.desc')}</p>
+                    <LinkLocale href="/plugins/#bontiv/vtherm_dashboard" className="inline-flex items-center gap-2 text-lg text-cyan-700 hover:text-cyan-500 transition-colors">
+                        {t('dashboard.cta')}
+                        <ArrowRightIcon className="w-4 h-4" />
+                    </LinkLocale>
+                </div>
+                <Image src={`/img/vtherm-dashboard-${lng}.png`} width={1440} height={900} alt={t('dashboard.alt')} className="w-full h-auto rounded-xl border border-vtherm-secondary/40 shadow-lg" />
             </section>
 
             {/* Features Grid */}

@@ -104,10 +104,11 @@ export const PagefindSearch: React.FC = () => {
                 }
             };
 
+            const labels = translations[lng] || translations.en;
             const pagefnd = new window.PagefindUI({
                 element: '#pagefind-search',
                 showSubResults: true,
-                translations: translations[lng] || translations.en,
+                translations: labels,
                 debounceTimeoutMs: 500,
                 processTerm: (therm => {
                     push(['trackSiteSearch', therm])
@@ -115,8 +116,8 @@ export const PagefindSearch: React.FC = () => {
                 }),
             });
             // Pagefind labels the form, not the input: name the input too.
-            const labels = translations[lng] || translations.en;
-            containerRef.current.querySelector('.pagefind-ui__search-input')?.setAttribute('aria-label', labels.search_label);
+            // Same text as the visible placeholder, without the ellipsis (WCAG 2.5.3).
+            containerRef.current.querySelector('.pagefind-ui__search-input')?.setAttribute('aria-label', labels.placeholder.replace(/\.{3}$/, ''));
             return () => {
                 pagefnd?.destroy();
             }

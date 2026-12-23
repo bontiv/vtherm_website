@@ -181,7 +181,7 @@
             "builtin": "Versatile Thermostat wird mit einem Klick über HACS installiert.",
             "heat_cool": "Generic Thermostat heizt oder kühlt, aber nicht beides in derselben Entität.",
             "proportional": "Generic Thermostat arbeitet im Ein/Aus-Betrieb mit einer Hysterese.",
-            "plugins": "Das Plugin VTherm Hysteresis bildet die Ein/Aus-Regelung des Generic Thermostat nach, falls Sie diese bevorzugen."
+            "plugins": "Das Plugin Versatile Thermostat Hysteresis bildet die Ein/Aus-Regelung des Generic Thermostat nach, falls Sie diese bevorzugen."
         },
         "strengths": {
             "tpi": {

@@ -181,7 +181,7 @@
             "builtin": "Versatile Thermostat installs in one click from HACS.",
             "heat_cool": "Generic Thermostat heats or cools, but not both in the same entity.",
             "proportional": "Generic Thermostat works on/off with a hysteresis.",
-            "plugins": "The VTherm Hysteresis plugin reproduces the Generic Thermostat on/off regulation, if you prefer it."
+            "plugins": "The Versatile Thermostat Hysteresis plugin reproduces the Generic Thermostat on/off regulation, if you prefer it."
         },
         "strengths": {
             "tpi": {

@@ -2,6 +2,7 @@
     "title": "The smart thermostat for your home",
     "title_doc": "{{- title}}",
     "description": "Versatile Thermostat: advanced thermostat integration for Home Assistant with smart calibration, boiler control and TPI algorithm for comfort and savings.",
+    "select_language": "Select language",
     "breadcrumb": "Breadcrumb",
     "menu": {
         "home": "Home",
@@ -33,7 +34,8 @@
         "feature-autotpi": "AutoTPI",
         "feature-central-boiler": "Central boiler",
         "feature-central-mode": "Central configuration",
-        "feature-heating-failure-detection": "Heating failure detection",
+        "feature-heating-failure-detection": "Heating failure detection",
+
         "feature-humidity": "Humidity",
         "feature-llm-mcp": "MCP",
         "feature-lock": "Lock feature",

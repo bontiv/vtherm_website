@@ -9,7 +9,7 @@ import { CtaSection } from "@/components/ui/CtaSection";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ComparisonTable } from "@/components/versus/ComparisonTable";
 import { StrengthList } from "@/components/versus/StrengthList";
-import { pageMetadata } from "@/lib/metadata";
+import { pageMetadata, pageTitle } from "@/lib/metadata";
 import { getVersusPage, VERSUS_SHARED_STRENGTHS } from "@/lib/pages";
 import { breadcrumb, pageUrl, SITE_ID, SOFTWARE_ID } from "@/lib/semantic";
 
@@ -19,8 +19,11 @@ const PATH = `/versus/${PAGE.slug}/`;
 export async function generateMetadata({ params }: { params: Promise<{ lng: string }> }): Promise<Metadata> {
     const { lng } = await params;
     const { t } = await getT('versus', { lng, keyPrefix: PAGE.key });
-    return pageMetadata(PATH, lng, t('meta.title'), t('meta.description'),
-        ['Versatile Thermostat', PAGE.competitor, 'Home Assistant', 'thermostat'], pageUrl(lng, '/versus/llms.txt'));
+    return {
+        ...pageMetadata(PATH, lng, t('meta.title'), t('meta.description'),
+        ['Versatile Thermostat', PAGE.competitor, 'Home Assistant', 'thermostat'], pageUrl(lng, '/versus/llms.txt')),
+        title: pageTitle(t('meta.title')),
+    };
 }
 
 export default async function GenericThermostatVersusPage({ params }: { params: Promise<{ lng: string }> }) {

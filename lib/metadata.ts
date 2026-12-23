@@ -15,12 +15,13 @@ export function pageTitle(title: string): Metadata['title'] {
 
 /**
  * Standard metadata of a localized page: title, description, alternates and OpenGraph.
+ * The title always receives the site name suffix of the layout template.
  * `path` must start and end with a slash.
  * @param markdown URL of the Markdown version of the page
  */
 export function pageMetadata(path: string, lng: string, title: string, description: string, keywords?: string[], markdown?: string): Metadata {
     return {
-        title: pageTitle(title),
+        title,
         description,
         keywords,
         alternates: getAlternatesMetadata(path, lng, { markdown }),

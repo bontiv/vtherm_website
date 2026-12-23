@@ -181,7 +181,7 @@
             "builtin": "Versatile Thermostat s'installe en un clic depuis HACS.",
             "heat_cool": "Generic Thermostat chauffe ou refroidit, mais pas les deux dans la même entité.",
             "proportional": "Generic Thermostat fonctionne en tout-ou-rien avec une hystérésis.",
-            "plugins": "Le plugin VTherm Hysteresis reproduit la régulation tout-ou-rien du Generic Thermostat, si vous la préférez."
+            "plugins": "Le plugin Versatile Thermostat Hysteresis reproduit la régulation tout-ou-rien du Generic Thermostat, si vous la préférez."
         },
         "strengths": {
             "tpi": {

@@ -1,0 +1,156 @@
+# Design
+
+## Context and measurements
+
+Source of truth: `latest` at `0afbbc0` (2026-12-23). Page measurements come from `https://staging.versatile-thermostat.org/fr/devices/` (browser, light mode). Items marked "unverified" were not measured; the way to measure them is in `tasks.md`.
+
+### Data (`devicesdb/devices.json`, counted with Node)
+
+| Fact | Value |
+| --- | --- |
+| Devices | 68 (28 distinct `slug`: several devices share one detail page) |
+| By state | supported 13 (19.1 %), community 20 (29.4 %), partially 31 (45.6 %), unsupported 4 (5.9 %) |
+| By type | trv 23, climate 21, electric 17, sensor 7 |
+| Brands | 37 spellings, 36 once case is ignored (`Moes` 6 and `MOES` 2 are one brand: 8). 27 brands have one device |
+| Brands with 3 devices or more | Sonoff 8, Moes 8, Aqara 6, Tuya 5, Shelly 5, Eurotronic 3 (6 brands, 35 devices) |
+| Images | 42 remote (5 hosts: www.zigbee2mqtt.io, images.squarespace-cdn.com, www.domadoo.fr, sonoff.tech, www.robot-advance.com), 26 local in `public/img` (16 png, 9 jpg, 1 svg). Every device has an `img` |
+| Card name | 36 devices have a `title`; 32 show "manufacturer - model" |
+| Buy link | 29 devices have an `affiliate` entry |
+| Order | The file is sorted: support state in the order supported, community, partially, unsupported, then a to z by card name (PR #245, `scripts/sort-devices.mjs`). `ListDevices.tsx` renders the file order with no sort of its own |
+
+Every device already appears under one `states.*` label in `public/locales/{en,fr,de}/devices.json` (fr: Supporté, Communautaire, Partiel, Incompatible; en: Supported, Community, Partial, Unsupported; de: Unterstützt, Community, Teilweise, Inkompatibel). `status.descriptions.*` holds one sentence per state in three languages; `llms.txt` and the device detail page already use them.
+
+### Page today (`app/[lng]/devices/ListDevices.tsx`, client component)
+
+- Cards: `w-3xs` (256 px) wide, 337 px and 365 px high on staging (the 28 px difference was seen, its cause is not isolated). A card is one link (title bar `h3` `text-lg`, a 256x256 `next/image`, the state `<p class="badge">` absolutely placed at the bottom-left of the image area) and, for 29 devices, a second link "Buy" below.
+- State pill: 14 px bold, 28 px high, 84 to 158 px wide in French, tint `color/40` over white with `gray-700` text. Measured contrast of the text on the tint: supported 7.22:1, community 6.28:1, partially 7.92:1, unsupported 5.70:1 (light mode; the card is `bg-white` in dark mode too, so the same pairs apply, dark mode unverified).
+- Reading order inside the card link: title, image alt text ("manufacturer model", so the name is read twice), state.
+- Controls: 4 fields (`manufacturer`, `model` free text; `state`, `type` selects), 29 to 32 px high on staging (below the 44 px of #229, which is still a draft). Their values live in the URL (`?manufacturer=&model=&state=&type=`), parsed by `parseFilters`, so selections can be shared. Unknown values are ignored.
+- Above the first card: a notice banner "this list is not exhaustive" with the "Add a device" button.
+
+| At | Viewport | Filters | Notice | First card top | Cards fully visible | Page height |
+| --- | --- | --- | --- | --- | --- | --- |
+| Mobile | 390x844 | y 149, height 146 (4 stacked fields) | y 319, height 364 | 703 | 0 (1 partly) | 23,731 px |
+| Desktop | 1280 wide, 657 high in the tool | one row | above the cards | 369 | 0 (3 partly); at 800 high the first row of 3 (ends at 734) is complete, computed | 8,649 px (23 rows of 3, 68 cards) |
+
+At 390 px the notice alone takes 43 % of the screen height and the first card starts at 83 % of it. The mobile page is 23,731 px, about 28 screens of 844 px.
+
+## Decisions
+
+### D1. A list of rows, not a grid of cards (Open Question Q1)
+
+Each device is one row of about 64 px on mobile and 56 px on desktop. Reading order and visual order are the same: state, name, brand and type, photo, buy link.
+
+```
+Group heading   [icon] Supporté  · 13 appareils   (one sentence of status.descriptions.supported)
+Row             [icon Supporté] Aqara W100            capteur · Aqara      [48 px photo]  [Acheter]
+```
+
+On mobile the row has two lines: state and name on the first, brand, type and the buy link on the second; the photo stays on the right.
+
+| Option | For | Against |
+| --- | --- | --- |
+| **A. List of link rows (recommended)** | Rows are links, so the markup is a `ul` of `a`. About 68 x 64 + 4 x 56 = 4,576 px on mobile (19 % of today's 23,731, computed). The state is the first item of each row | Not a data table: no column headers for screen readers |
+| B. Real `<table>` | Column headers, sortable columns later | Tables on 390 px need horizontal scroll or a card layout in disguise; rows still need a link |
+| C. Keep the cards, move the pill to the top | Smallest code change | 337 px cards stay: 0 devices in the first screen, 70 screens |
+
+### D2. Group by support state, in the data order (Q2)
+
+Four `section` blocks, each with an `h2` ("Supporté 13"), the description sentence and a `ul`. The order of the sections is the order of `deviceStates` in `ListDevices.tsx` and of `STATE_ORDER` in `scripts/sort-devices.mjs`. Inside a section the order is the file order (a to z by card name). The list never sorts by itself: it groups by `state` and keeps the relative order, so the file stays the single source of order. `scripts/sort-devices.mjs` runs on import and exports nothing, so the code does not reuse it; a vitest check (task 1.1) fails if the file order and the state order diverge.
+
+A section with no device (after a filter) is not rendered. With no filter the page shows 4 sections: 13, 20, 31 and 4 rows.
+
+### D3. The support state is an icon plus a word
+
+One component, `SupportState`, renders the icon (`aria-hidden`), the word from `states.<state>` and nothing else. The four icons differ by shape, not only by color, so the state survives grayscale and color-vision differences (WCAG 1.4.1):
+
+| State | Icon (Heroicons, already a dependency) | Meaning |
+| --- | --- | --- |
+| supported | check circle | works, maintained |
+| community | user group | works, reported by users |
+| partially | exclamation triangle | works with limits |
+| unsupported | x circle | does not work |
+
+Colors: today's tints (`state-color.css`, measured above) are kept until #241 maps the four states to status tokens; the component takes the color from the CSS class, so the change is in one file. The text color keeps at least 4.5:1 on its background and the icon at least 3:1. The same component replaces the badge of the device detail page (`[slug]/page.tsx` lines 102 to 107), which shares the CSS classes `badge` and `alert-box`.
+
+### D4. Filters: state toggles with counts, brand chips, existing fields kept (Q3, Q4, Q5, Q11)
+
+- **State toggles.** Four `button` elements with `aria-pressed`, each "word + count" (for example "Supporté 13"), replace the `state` select. They write the existing `?state=` parameter (one value at a time, as today; pressing the active one clears it). The counts are computed from the data, not typed.
+- **Brand chips.** One toggle per brand with 3 devices or more (6 today: Sonoff, Moes, Aqara, Tuya, Shelly, Eurotronic), with the count. A chip writes the existing `?manufacturer=` parameter, so old links and the free-text field stay in sync (the field shows the chip's text). The list of chips is computed from the data at build time, case-insensitively (Moes and MOES count as 8). The other 30 brands are reached with the free-text field. 27 of the 36 brands have one device, so a chip for each brand would add 27 chips that each show 1 device; this is why the threshold exists (Q4).
+- **Kept.** Brand and model text fields, the type select, `parseFilters`, `serializeFilters`, the 300 ms URL debounce. A shared URL keeps working; no new parameter is introduced.
+- **Sizes.** Every control is at least 44 px high below `md` (#207, #229) and at least 24 px from `md` (WCAG 2.2 SC 2.5.8).
+- **Mobile.** The state toggles are always visible (2 x 2 grid). The brand chips, the two text fields and the type select sit behind a "Filters" disclosure `button` (`aria-expanded`) that is open by default from `md` up and closed below it, with the number of active filters in its label (Q11). Without the disclosure the filters would take about 216 px at 44 px per field (4 x 44 + 3 x 8 + 16, computed), 25 % of the screen.
+- **Empty and count.** A `role="status"` line states the number of devices shown ("31 appareils"). When no device matches, it says so and offers a reset button that clears the four parameters. Today an empty filter shows an empty page.
+
+### D5. Photos are secondary, in a reserved box (Q7)
+
+- The image sits in a 48 x 48 px box (56 px from `md`) with a neutral background, `object-contain`, `width` and `height` attributes equal to the box, `loading="lazy"` kept. The box exists before the image loads and stays if the image fails, so there is no blank card and no layout shift.
+- `alt=""`: the name is in the same row, so a screen reader no longer reads it twice. The image is decorative here; the detail page keeps its own images.
+- The photo is not the link target on its own: the row has one main link whose name is "state, device name"; the buy link is a separate 44 px target at the row end (an `a` cannot contain an `a`).
+- Limit (shortcut): the site uses `images.unoptimized: true`, so a 48 px thumbnail still downloads the original file (256 px class for most). The download size of the 68 images was not measured. Upgrade path: hold a local copy of the 42 remote images at thumbnail size; not proposed here (copyright and hosting of third-party images is the owner's call).
+
+### D6. Accessibility rules (from #204 to #211, #229, #234, #236, #241)
+
+- Heading outline: the page `h1` (visually hidden today), then four `h2` (the states), no `h3` in rows. This also removes the `ListDevices.tsx:37` `h3` that the heading work of #238 would have to migrate.
+- Row link name: state word, device name, brand and type, in that order.
+- Keyboard: Tab order equals visual order; toggles and chips are native buttons (Space and Enter); the focus ring is the `--focus-ring` of #234, at least 3:1.
+- Contrast: text 4.5:1, icons and control borders 3:1, in light and dark mode, measured in the browser.
+- Motion: no animation on the list; nothing to add for `prefers-reduced-motion`.
+- Color is never the only carrier of the state (D3).
+
+### D7. Translations (Q8)
+
+New keys in the three language files, same key set in each (checked by a test): `list.group_count` (plural: one and other), `list.results` (plural), `list.empty`, `list.reset`, `filters.toggle`, `filters.active`, `filters.brands`, `filters.states`. Existing keys are reused: `states.*`, `status.descriptions.*`, `manufacturer`, `model`, `type_label`, `types.*`, `all-types`, `notice`, `contributing`, `buy`. Wording of the four states is not changed (Q8).
+
+## Dependencies and conflicts
+
+State read from GitHub on 2026-12-23. `latest` is at `0afbbc0`.
+
+| PR | State | Files shared with this change | What to do |
+| --- | --- | --- | --- |
+| #243 OpenSpec init | merged | None | The base of this change (`openspec/config.yaml`, `.kiro/steering/openspec.md`) |
+| #245 Sort devices | merged | `devicesdb/devices.json` is read, not changed | The list relies on the file order; rule `.kiro/steering/data-sort.md` applies if a later step edits the file |
+| #237 Home first viewport | merged (spec only) | None (home page) | None |
+| #238 Unify visual system | merged (spec only; code not started) | `ListDevices.tsx`: heading `:37`, `Button` `:144`, banner callout `:139` | Its task 3.2 says "after #216 or in the same PR": this change rewrites the file, so the `Button` and `Callout` migration of this file happens in step 3 and 4 here if `Button` and `Callout` exist by then, else #238 migrates it afterwards. The `h3` disappears here |
+| #229 Touch targets (#207) | open, draft | `ListDevices.tsx` (inputs, select, buy link, contribute button) | Merge #229 first. This change then keeps its 44 px rule (`min-h-11 md:min-h-0`) on every new control. If #229 is still open when step 3 starts, rebase on it and take this change's markup for the lines it touches |
+| #241 Palette logic | open, draft | `state-color.css`, 49 non-slate classes in `app/[lng]/devices/**`, the banner at `ListDevices.tsx:139` | Its question 3 maps the four states to status tokens and says #216 decides the states and wording. Default: this change decides (D3: four states, icon and word, wording unchanged); #241 provides the colors. Whichever lands second rebases; the `SupportState` component is the only place that names a color |
+| #240 Home reduce panels | open, draft | None (home and quick-start) | None |
+| #246 Plugin modal black background | open, draft | None (plugins) | None |
+
+Order that avoids conflicts: #229, then step 1 and 2 of `tasks.md` (no overlap with #241), then step 3 and 4. Open issues #233 (font) and #235 (hard-coded colors) touch fonts and colors, not the markup.
+
+## Verification plan
+
+Run on staging before step 1 (the "before" values) and after each step:
+
+1. Count the devices fully visible in the first screen: at 390x844 and at 1280x800, `[...document.querySelectorAll('li a')]` rows with `getBoundingClientRect()` inside the viewport. Today: 0 and 0 (cards; 3 are complete at 800 px high, computed).
+2. Lighthouse (CLI, mobile and desktop, `/fr/devices/`): CLS, LCP, total byte weight. No baseline exists yet; step 0 records it.
+3. `getComputedStyle` of each state mark: text and icon contrast in light and dark mode.
+4. Keyboard walk: Tab through toggles, chips, fields, 5 rows; screen reader order read once (NVDA or VoiceOver).
+5. Grayscale screenshot at 390 and 1280 px (`filter: grayscale(1)`): each state is still readable from its icon and word.
+6. URL compatibility: `?state=partially&type=trv`, `?manufacturer=moes`, `?model=trv`, and an unknown value still give a valid page.
+7. fr, en and de at both sizes: the longest label ("Communautaire", "Unterstützt") does not wrap the toggles into 3 lines.
+
+## Open Questions
+
+Each has a default; the work does not wait for an answer, except where noted.
+
+- **Q1. List or table?** Default A, a list of link rows (D1). Gates step 3. Alternatives: B (table), C (cards kept).
+- **Q2. Group by state with headings, or one flat list with a state column?** Default: grouped (D2); the first thing a visitor reads is "Supporté 13". Gates step 3. Flat list: the state word on every row is then the only state cue.
+- **Q3. Do the state toggles replace the state select?** Default: yes (D4). Gates step 4. Alternative: keep the select and add the counts to the group headings only.
+- **Q4. Brand chips: which brands?** Default: brands with 3 devices or more, computed (6 today). Gates step 4. Alternatives: no chips (text field only), or all 36.
+- **Q5. Moes and MOES.** Default: treat as one brand in code, no data change. Alternative: normalize the spelling in `devicesdb/devices.json` (then `npm run sort-devices` runs and the sort result goes in its own commit, per `.kiro/steering/data-sort.md`). Gates step 4.
+- **Q6. Where does the "list is not exhaustive" notice go?** Default: below the list, with its button. Gates step 3 and the mobile first-screen target. Alternative: a one-line text above the list with a link "Add a device".
+- **Q7. Photo size and mobile.** Default: 48 px (56 px from `md`), shown on mobile. Alternatives: 96 px, or hide photos below `md`. Gates step 3.
+- **Q8. State wording and the count of states.** Default: no change of wording (fr "Communautaire", the issue quotes "Communauté"), four states. Shared with #241 question 3. Gates step 2.
+- **Q9. The buy links (29 devices).** Default: keep them in the row, as a 44 px target. Alternative: move them to the detail page only. This changes affiliate visibility; the owner decides. Gates step 3.
+- **Q10. Sort control?** Default: none (YAGNI); order is state, then name. Alternative: a "sort by brand" toggle later.
+- **Q11. Mobile filter disclosure.** Default: state toggles visible, the rest behind a "Filters" button. Alternative: everything visible (about 216 px). Gates step 4 and the first-screen target.
+- **Q12. Row repeats the state word under a state heading.** Default: keep (the row stays meaningful when a filter hides the other groups and when read alone). Alternative: icon only inside a group. Gates step 2.
+
+## Risks
+
+- Remote photos can disappear (42 of 68 are on 5 third-party hosts); the reserved box keeps the row stable, but the photo is lost. Not addressed here.
+- The first-screen counts for the new layout (at least 5 rows on mobile, 8 on desktop; computed about 6 and 8 from row heights: mobile list starts near y 450 after 149 px of shell, 2 x 2 toggles, the filter button, the count line and the first heading) are not measured; step 3 measures them.
+- The client-side filter rewrite touches the code that keeps URLs shareable. Mitigation: `parseFilters` and `serializeFilters` are not changed, and verification step 6 checks old links.
+- Impeccable: this PR changes no `.tsx` file, so `.kiro/steering/design-review.md` does not apply to it. It applies to every implementation PR (`critique`, `audit`, pinned `detect`, section "Impeccable review" in the body).

@@ -7,11 +7,11 @@ const UnderConstruction: React.FC = () => {
             <div className="min-h-screen bg-linear-to-br from-blue-50 via-cyan-50 to-sky-50 flex items-center justify-center p-4 overflow-hidden relative">
                 {/* Animated background elements */}
                 <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                    <div className="absolute top-20 left-10 w-64 h-64 bg-blue-200/30 rounded-full blur-3xl animate-pulse"
+                    <div className="absolute top-20 left-10 w-64 h-64 bg-blue-200/30 rounded-full blur-3xl animate-pulse motion-reduce:animate-none"
                         style={{ animationDuration: '4s' }} />
-                    <div className="absolute bottom-20 right-10 w-96 h-96 bg-cyan-200/30 rounded-full blur-3xl animate-pulse"
+                    <div className="absolute bottom-20 right-10 w-96 h-96 bg-cyan-200/30 rounded-full blur-3xl animate-pulse motion-reduce:animate-none"
                         style={{ animationDuration: '6s', animationDelay: '1s' }} />
-                    <div className="absolute top-1/2 left-1/2 w-72 h-72 bg-sky-200/20 rounded-full blur-3xl animate-pulse"
+                    <div className="absolute top-1/2 left-1/2 w-72 h-72 bg-sky-200/20 rounded-full blur-3xl animate-pulse motion-reduce:animate-none"
                         style={{ animationDuration: '5s', animationDelay: '2s' }} />
                 </div>
 
@@ -21,15 +21,15 @@ const UnderConstruction: React.FC = () => {
                     {/* Header with icons */}
                     <div className="flex justify-center gap-6 mb-12">
                         <div className="animate-fadeInRotate" style={{ animationDelay: '0.1s' }}>
-                            <WrenchScrewdriverIcon className="w-16 h-16 text-blue-600 drop-shadow-lg animate-bounce"
+                            <WrenchScrewdriverIcon className="w-16 h-16 text-blue-600 drop-shadow-lg animate-bounce motion-reduce:animate-none"
                                 style={{ animationDuration: '2s' }} />
                         </div>
                         <div className="animate-fadeInRotate" style={{ animationDelay: '0.3s' }}>
-                            <SparklesIcon className="w-16 h-16 text-cyan-500 drop-shadow-lg animate-pulse"
+                            <SparklesIcon className="w-16 h-16 text-cyan-500 drop-shadow-lg animate-pulse motion-reduce:animate-none"
                                 style={{ animationDuration: '2.5s' }} />
                         </div>
                         <div className="animate-fadeInRotate" style={{ animationDelay: '0.5s' }}>
-                            <RocketLaunchIcon className="w-16 h-16 text-sky-600 drop-shadow-lg animate-bounce"
+                            <RocketLaunchIcon className="w-16 h-16 text-sky-600 drop-shadow-lg animate-bounce motion-reduce:animate-none"
                                 style={{ animationDuration: '2.2s', animationDelay: '0.3s' }} />
                         </div>
                     </div>
@@ -80,8 +80,8 @@ const UnderConstruction: React.FC = () => {
                 </div>
 
                 {/* Decorative corner elements */}
-                <div className="absolute top-0 left-0 w-32 h-32 border-t-4 border-l-4 border-blue-300/30 rounded-tl-3xl" />
-                <div className="absolute bottom-0 right-0 w-32 h-32 border-b-4 border-r-4 border-cyan-300/30 rounded-br-3xl" />
+                <div className="absolute top-0 left-0 w-32 h-32 border-t border-l border-blue-300/30 rounded-tl-3xl" />
+                <div className="absolute bottom-0 right-0 w-32 h-32 border-b border-r border-cyan-300/30 rounded-br-3xl" />
             </div>
         </>
     );

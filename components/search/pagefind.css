@@ -51,3 +51,8 @@
 .pagefind-container .pagefind-ui__drawer {
     @apply bg-neutral-100 rounded px-4 dark:bg-neutral-800 pb-3 fixed left-0 md:relative;
 }
+
+/* Pagefind dims the placeholder to 20% opacity (1.5:1 on white). Use AA colors, 4.77:1 on white and 5.57:1 on the dark background. */
+.pagefind-container .pagefind-ui__form .pagefind-ui__search-input {
+    @apply placeholder:text-slate-500 placeholder:opacity-100 dark:placeholder:text-slate-400;
+}

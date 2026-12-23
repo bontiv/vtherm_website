@@ -45,7 +45,7 @@ export const Footer: React.FC<{ lng: string }> = async ({ lng }) => {
                             {t('contribute')}
                         </Link>
                     </div>
-                    <p className="text-xs block mx-auto">
+                    <p className="text-sm block mx-auto">
                         {t('footer')}
                     </p>
                 </div>

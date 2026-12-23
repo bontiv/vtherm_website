@@ -1,24 +1,24 @@
 ---
 inclusion: fileMatch
-fileMatchPattern: ["devicesdb/**", "pluginsdb/**"]
+fileMatchPattern: ["devicesdb/devices.json", "pluginsdb/plugins.json"]
 ---
 
 # Sort the data files before publishing a pull request
 
-This rule applies to every Kiro agent that publishes work on this repository. Kiro loads it when a file under `devicesdb/` or `pluginsdb/` is in context.
+This rule applies to every Kiro agent that publishes work on this repository. Kiro loads it when `devicesdb/devices.json` or `pluginsdb/plugins.json` is in context. These are the only two files the sort commands rewrite.
 
 ## When it applies
 
 | The change touches | Run |
 | --- | --- |
-| a file under `devicesdb/` | `npm run sort-devices` |
-| a file under `pluginsdb/` | `npm run sort-plugins` |
+| `devicesdb/devices.json` | `npm run sort-devices` |
+| `pluginsdb/plugins.json` | `npm run sort-plugins` |
 
 Check with:
 
 ```sh
 git fetch origin latest
-git diff --name-only origin/latest...HEAD -- devicesdb pluginsdb
+git diff --name-only origin/latest...HEAD -- devicesdb/devices.json pluginsdb/plugins.json
 ```
 
 If the list is empty, the rule does not apply. It also applies to a later fix commit pushed to an existing pull request.

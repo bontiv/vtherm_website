@@ -33,12 +33,12 @@
         "mandatory": {
             "title": "Pflichtabschnitte der Konfiguration",
             "desc": "Im Konfigurationsmenü von Versatile Thermostat sind einige Abschnitte Pflicht. Öffnen Sie jeden dieser Abschnitte und bestätigen Sie ihn, auch wenn Sie die Standardwerte behalten möchten: Die in einem Formular angezeigten Werte sind nur Vorschläge und werden erst gespeichert, wenn Sie den Abschnitt bestätigen.",
-            "symptom": "Solange ein Pflichtabschnitt fehlt, zeigt das Menü „Konfiguration unvollständig“ statt „Alles erledigt“ an, und der Thermostat kann nicht gespeichert werden. Die Fehlermeldung nennt nicht, welche Abschnitte fehlen.",
+            "symptom": "Solange ein Pflichtabschnitt fehlt, zeigt das Menü „Konfiguration unvollständig“ statt „Alles erledigt“ an, und der Thermostat kann nicht gespeichert werden. Nichts zeigt Ihnen, welche Abschnitte fehlen.",
             "always_title": "Immer erforderlich",
             "always": [
-                "Wichtigste Eigenschaften: Name, Raumtemperatursensor, Zykluslänge und Außentemperatursensor (der Außensensor ist nicht nötig, wenn „zentrale Konfiguration verwenden“ aktiviert ist).",
+                "Wichtigste Eigenschaften: Name, Raumtemperatursensor, Zykluslänge und Außentemperatursensor (der Außensensor ist nicht nötig, wenn „Zusätzliche zentrale Konfiguration verwenden“ aktiviert ist).",
                 "Basiswerte: mindestens eine zugrunde liegende Entität.",
-                "Erweiterte Einstellungen: maximale Zeitspanne zwischen zwei Temperaturmessungen, Mindestprozentsatz der Leistung und prozentuale Leistungsaufnahme im Sicherheitsmodus (nicht nötig, wenn „erweiterte zentrale Konfiguration verwenden“ aktiviert ist)."
+                "Erweiterte Einstellungen: maximale Zeitspanne zwischen zwei Temperaturmessungen, Mindestprozentsatz der Leistung und prozentuale Leistungsaufnahme im Sicherheitsmodus (nicht nötig, wenn „Erweiterte zentrale Konfiguration verwenden“ aktiviert ist)."
             ],
             "sometimes_title": "In bestimmten Fällen erforderlich",
             "sometimes": [
@@ -46,7 +46,7 @@
                 "Bewegungserkennung: wenn die Bewegungsfunktion aktiviert ist (Bewegungssensor).",
                 "Powermanagement: wenn die Leistungsfunktion aktiviert ist und die zentrale Konfiguration nicht verwendet wird (Leistungs-Preset).",
                 "Anwesenheitserkennung: wenn die Anwesenheitsfunktion aktiviert ist und die zentrale Konfiguration nicht verwendet wird (Anwesenheitssensor).",
-                "Temperaturvoreinstellungen: wenn für die Voreinstellungen „zentrale Konfiguration verwenden“ aktiviert ist, aber keine zentrale Konfiguration existiert.",
+                "Temperaturvoreinstellungen: wenn „Zentralen Temperaturvoreinstellungen verwenden“ aktiviert ist, aber keine zentrale Konfiguration existiert.",
                 "Konfiguration Ventilsteuerung und Synchronisierung der Gerätetemperatur: wenn aktiviert, muss die Anzahl der Entitäten der Anzahl der zugrunde liegenden Geräte entsprechen."
             ],
             "not_required_title": "Nicht erforderlich",

@@ -95,7 +95,8 @@
             "type": "« Sous-jacents »",
             "advanced": "« Paramètres avancés »",
             "tpi": "« Paramètres TPI »",
-            "outro": "Tant qu'une de ces sections manque, le menu affiche « Configuration incomplète » au lieu de « Finaliser la création » et le thermostat ne peut pas être enregistré. L'erreur n'indique pas quelle section manque."
+            "valve_regulation": "« Configuration de la régulation par vanne »",
+            "outro": "Tant qu'une de ces sections manque, le menu affiche « Configuration incomplète » au lieu de « Finaliser la création » et le thermostat ne peut pas être enregistré. Rien n'indique quelle section manque."
         }
     }
 }

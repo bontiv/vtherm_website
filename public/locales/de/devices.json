@@ -89,12 +89,13 @@
         },
         "mandatory": {
             "title": "Pflichtabschnitte",
-            "section": "Stellen Sie vor dem Abschluss sicher, dass jeder dieser Pflichtabschnitte geöffnet und bestätigt wurde, auch wenn Sie die Standardwerte behalten. Die Standardwerte sind nur Vorschläge und werden erst gespeichert, wenn Sie den Abschnitt bestätigen.",
+            "section": "Stelle vor dem Abschluss sicher, dass jeder dieser Pflichtabschnitte geöffnet und bestätigt wurde, auch wenn du die Standardwerte behältst. Die Standardwerte sind nur Vorschläge und werden erst gespeichert, wenn du den Abschnitt bestätigst.",
             "main": "„Wichtigste Eigenschaften“",
             "type": "„Basiswerte“",
             "advanced": "„Erweiterte Einstellungen“",
             "tpi": "„TPI-Parameter“",
-            "outro": "Solange einer dieser Abschnitte fehlt, zeigt das Menü „Konfiguration unvollständig“ statt „Alles erledigt“ an, und der Thermostat kann nicht gespeichert werden. Die Fehlermeldung nennt nicht, welcher Abschnitt fehlt."
+            "valve_regulation": "„Konfiguration Ventilsteuerung“",
+            "outro": "Solange einer dieser Abschnitte fehlt, zeigt das Menü „Konfiguration unvollständig“ statt „Alles erledigt“ an, und der Thermostat kann nicht gespeichert werden. Nichts zeigt dir, welcher Abschnitt fehlt."
         }
     }
 }

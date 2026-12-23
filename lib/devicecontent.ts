@@ -137,6 +137,13 @@ export function deviceConfigSections(config: DeviceDefinition['config'], t: TFun
         });
     }
 
+    // The proportional function defaults to TPI for over_switch, over_valve and valve regulation, and the TPI coefficients are then mandatory
+    const valveRegulation = config.auto_regulation_mode == 'auto_regulation_valve';
+    const needsTpi = valveRegulation
+        || config.thermostat_type == 'thermostat_over_switch'
+        || config.thermostat_type == 'thermostat_over_valve'
+        || stepNeed(['minimal_activation_delay', 'minimal_deactivation_delay']);
+
     sections.push({
         title: t('conf.mandatory.title'),
         paragraphs: [t('conf.mandatory.section')],
@@ -144,7 +151,8 @@ export function deviceConfigSections(config: DeviceDefinition['config'], t: TFun
             t('conf.mandatory.main'),
             t('conf.mandatory.type'),
             t('conf.mandatory.advanced'),
-            ...(stepNeed(['minimal_activation_delay', 'minimal_deactivation_delay']) ? [t('conf.mandatory.tpi')] : []),
+            ...(needsTpi ? [t('conf.mandatory.tpi')] : []),
+            ...(valveRegulation ? [t('conf.mandatory.valve_regulation')] : []),
         ],
         outro: t('conf.mandatory.outro'),
     });

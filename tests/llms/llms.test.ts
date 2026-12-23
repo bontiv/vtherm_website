@@ -72,11 +72,31 @@ describe('deviceConfigSections', () => {
         expect(sections[3].items).toEqual(['conf.step4.activation_delay {"delay":30}']);
     });
 
-    it('lists the mandatory sections to validate, with TPI only when the device needs it', () => {
-        const withoutTpi = deviceConfigSections((sonoffTrvzb as DeviceDefinition).config, t)[3];
-        expect(withoutTpi.items).toEqual(['conf.mandatory.main', 'conf.mandatory.type', 'conf.mandatory.advanced']);
-        const withTpi = deviceConfigSections({ thermostat_type: 'thermostat_over_switch', underlying_entity_ids: [], minimal_activation_delay: 30 }, t)[4];
-        expect(withTpi.items).toEqual(['conf.mandatory.main', 'conf.mandatory.type', 'conf.mandatory.advanced', 'conf.mandatory.tpi']);
+    describe('mandatory sections', () => {
+        const mandatoryItems = (config: DeviceDefinition['config']) =>
+            deviceConfigSections(config, t).find(s => s.title === 'conf.mandatory.title')!.items;
+        const base = ['conf.mandatory.main', 'conf.mandatory.type', 'conf.mandatory.advanced'];
+        const device = (slug: string) => JSON.parse(fs.readFileSync(path.join(process.cwd(), 'devicesdb', slug, 'config.json'), 'utf8')).config as DeviceDefinition['config'];
+
+        it.each(['over-switch', 'moes-rp5z', 'pilot-wire-module'])('adds TPI for the over_switch device %s', slug => {
+            expect(mandatoryItems(device(slug))).toEqual([...base, 'conf.mandatory.tpi']);
+        });
+
+        it('adds TPI for an over_valve device', () => {
+            expect(mandatoryItems(device('over-valve'))).toEqual([...base, 'conf.mandatory.tpi']);
+        });
+
+        it.each(['sonoff-trvzb', 'sonoff-trv-zbt', 'bosch-bth-ra', 'eurotronic-comet'])('adds TPI and valve regulation for the direct valve control device %s', slug => {
+            expect(mandatoryItems(device(slug))).toEqual([...base, 'conf.mandatory.tpi', 'conf.mandatory.valve_regulation']);
+        });
+
+        it('adds TPI when the device has a minimal delay', () => {
+            expect(mandatoryItems({ thermostat_type: 'thermostat_over_climate', underlying_entity_ids: [], minimal_activation_delay: 30 })).toEqual([...base, 'conf.mandatory.tpi']);
+        });
+
+        it('adds neither TPI nor valve regulation to an over_climate device without direct valve control', () => {
+            expect(mandatoryItems({ thermostat_type: 'thermostat_over_climate', underlying_entity_ids: ['climate.*'], auto_regulation_mode: 'auto_regulation_none' })).toEqual(base);
+        });
     });
 });
 

@@ -95,7 +95,8 @@
             "type": "\"Underlyings\"",
             "advanced": "\"Advanced parameters\"",
             "tpi": "\"TPI parameters\"",
-            "outro": "As long as one of them is missing, the menu shows \"Configuration not complete\" instead of \"All done\" and the thermostat cannot be saved. The error does not say which section is missing."
+            "valve_regulation": "\"Valve regulation configuration\"",
+            "outro": "As long as one of them is missing, the menu shows \"Configuration not complete\" instead of \"All done\" and the thermostat cannot be saved. Nothing tells you which section is missing."
         }
     }
 }

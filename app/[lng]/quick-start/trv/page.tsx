@@ -5,6 +5,7 @@ import Semantic from "@/components/Semantic";
 import { LinkLocale } from "@/components/LinkLocale";
 import { HeatingIcon } from "@/components/icons/HeatingIcon";
 import { RelatedLinks } from "@/components/quickstart/RelatedLinks";
+import { DashboardSection } from "@/components/quickstart/DashboardSection";
 import { TutorialSteps } from "@/components/quickstart/TutorialSteps";
 import { HacsInstallBadge } from "@/components/HacsInstallBadge";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -99,6 +100,23 @@ export default async function TrvQuickStartPage({ params }: { params: Promise<{ 
                     description: t(`strengths.${key}.desc`),
                 }))} />
             </section>
+
+            <section id="quirks" className="space-y-6 rounded-2xl p-6 md:p-8 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800">
+                <h2 className="text-3xl font-normal py-0">{t('quirks.title')}</h2>
+                <p className="text-lg leading-relaxed">{t('quirks.desc')}</p>
+                <ol className="space-y-4 list-decimal pl-6">
+                    {[0, 1, 2].map(i => <li key={i} className="leading-relaxed">
+                        {t(`quirks.steps.${i}`)}
+                        {i === 0 && <div className="mt-3"><HacsInstallBadge className="inline-block" owner="bontiv" repository="vtherm_quirks" /></div>}
+                    </li>)}
+                </ol>
+                <LinkLocale href="/plugins/#bontiv/vtherm_quirks" className="inline-flex items-center gap-2 text-cyan-700 hover:text-cyan-500 transition-colors">
+                    {t('quirks.more')}
+                    <ArrowRightIcon className="w-4 h-4" />
+                </LinkLocale>
+            </section>
+
+            <DashboardSection lng={lng} />
 
             <section className="space-y-6">
                 <h2 className="text-3xl font-normal">{t('tutorial.title')}</h2>

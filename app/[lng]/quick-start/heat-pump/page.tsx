@@ -5,6 +5,7 @@ import Semantic from "@/components/Semantic";
 import { LinkLocale } from "@/components/LinkLocale";
 import { HeatingIcon } from "@/components/icons/HeatingIcon";
 import { RelatedLinks } from "@/components/quickstart/RelatedLinks";
+import { DashboardSection } from "@/components/quickstart/DashboardSection";
 import { TutorialSteps } from "@/components/quickstart/TutorialSteps";
 import { HacsInstallBadge } from "@/components/HacsInstallBadge";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -99,6 +100,8 @@ export default async function HeatPumpQuickStartPage({ params }: { params: Promi
                     description: t(`strengths.${key}.desc`),
                 }))} />
             </section>
+
+            <DashboardSection lng={lng} />
 
             <section className="space-y-6">
                 <h2 className="text-3xl font-normal">{t('tutorial.title')}</h2>

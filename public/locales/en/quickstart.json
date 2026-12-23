@@ -19,6 +19,16 @@
             "title": "What's next?",
             "desc": "Install Versatile Thermostat, then follow the documentation to go further.",
             "install": "Installation guide"
+        },
+        "dashboard": {
+            "title": "The easiest way to configure: VTherm Dashboard",
+            "desc": "VTherm Dashboard is a Home Assistant dashboard to monitor and configure Versatile Thermostat. It is the easiest way to set up your thermostats, so install it right after Versatile Thermostat and use it for the configuration steps below.",
+            "steps": [
+                "Install Versatile Thermostat first (see the tutorial below), then open the VTherm Dashboard repository in HACS with the button below and download it.",
+                "Restart Home Assistant, then add the \"VTherm Dashboard\" integration from Settings > Devices & services.",
+                "Open the new dashboard in the sidebar to see your thermostats and configure them."
+            ],
+            "more": "See the VTherm Dashboard plugin"
         }
     },
     "trv": {
@@ -92,6 +102,16 @@
                     "text": "Once the thermostat works, enable open window detection (sensor or automatic) in the “Features” menu. If a boiler feeds the radiators, declare it in the central configuration so it follows the valves' demand."
                 }
             }
+        },
+        "quirks": {
+            "title": "Quirks plugin: required for most TRVs",
+            "desc": "Many TRVs do not behave like a generic thermostat: a valve may ignore a new opening while idle, go to a fixed position when switched off, or need its setpoint sent again after a mode change. The Versatile Thermostat Quirks plugin handles these behaviours, so install it for most TRVs.",
+            "steps": [
+                "Open the Versatile Thermostat Quirks repository in HACS with the button below and download it.",
+                "Restart Home Assistant, then add the \"Versatile Thermostat Quirks\" integration from Settings > Devices & services.",
+                "Your TRV thermostats then get the quirks matching their device automatically."
+            ],
+            "more": "See the Versatile Thermostat Quirks plugin"
         }
     },
     "pilot_wire": {

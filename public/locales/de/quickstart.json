@@ -19,6 +19,16 @@
             "title": "Und jetzt?",
             "desc": "Installieren Sie Versatile Thermostat und folgen Sie dann der Dokumentation, um weiterzugehen.",
             "install": "Installationsanleitung"
+        },
+        "dashboard": {
+            "title": "Der einfachste Weg zur Konfiguration: VTherm Dashboard",
+            "desc": "VTherm Dashboard ist ein Home-Assistant-Dashboard zur Überwachung und Konfiguration von Versatile Thermostat. Es ist der einfachste Weg, Ihre Thermostate einzurichten: Installieren Sie es direkt nach Versatile Thermostat und nutzen Sie es für die folgenden Konfigurationsschritte.",
+            "steps": [
+                "Installieren Sie zuerst Versatile Thermostat (siehe Anleitung unten), öffnen Sie dann das Repository VTherm Dashboard mit der Schaltfläche unten in HACS und laden Sie es herunter.",
+                "Starten Sie Home Assistant neu und fügen Sie dann die Integration „VTherm Dashboard“ unter Einstellungen > Geräte & Dienste hinzu.",
+                "Öffnen Sie das neue Dashboard in der Seitenleiste, um Ihre Thermostate zu sehen und zu konfigurieren."
+            ],
+            "more": "VTherm-Dashboard-Plugin ansehen"
         }
     },
     "trv": {
@@ -92,6 +102,16 @@
                     "text": "Sobald das Thermostat funktioniert, aktivieren Sie im Menü „Funktionen“ die Öffnungserkennung (Sensor oder automatisch). Wenn ein Heizkessel die Heizkörper versorgt, deklarieren Sie ihn in der zentralen Konfiguration, damit er der Nachfrage der Ventile folgt."
                 }
             }
+        },
+        "quirks": {
+            "title": "Quirks-Plugin: für die meisten TRVs notwendig",
+            "desc": "Viele TRVs verhalten sich nicht wie ein generischer Thermostat: Ein Ventil ignoriert im Ruhezustand eine neue Öffnung, fährt beim Ausschalten in eine feste Position oder braucht den Sollwert nach einem Moduswechsel erneut. Das Plugin Versatile Thermostat Quirks behandelt diese Eigenheiten, installieren Sie es daher für die meisten TRVs.",
+            "steps": [
+                "Öffnen Sie das Repository Versatile Thermostat Quirks mit der Schaltfläche unten in HACS und laden Sie es herunter.",
+                "Starten Sie Home Assistant neu und fügen Sie dann die Integration „Versatile Thermostat Quirks“ unter Einstellungen > Geräte & Dienste hinzu.",
+                "Ihre TRV-Thermostate erhalten danach automatisch die zu ihrem Gerät passenden Quirks."
+            ],
+            "more": "Das Plugin Versatile Thermostat Quirks ansehen"
         }
     },
     "pilot_wire": {

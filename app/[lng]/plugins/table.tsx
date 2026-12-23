@@ -208,7 +208,7 @@ const PluginTable: React.FC<{ plugins: VTPlugin[] }> = ({ plugins }) => {
                 {/* Search and sort */}
                 <div className="flex flex-wrap items-center gap-3 mb-4">
                     <div className="relative flex-1 min-w-60">
-                        <MagnifyingGlassIcon className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-slate-400 pointer-events-none" aria-hidden="true" />
+                        <MagnifyingGlassIcon className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-slate-500 dark:text-slate-400 pointer-events-none" aria-hidden="true" />
                         <input
                             type="search"
                             value={query}
@@ -222,7 +222,7 @@ const PluginTable: React.FC<{ plugins: VTPlugin[] }> = ({ plugins }) => {
                                 type="button"
                                 onClick={() => setQuery('')}
                                 aria-label={t('search_clear')}
-                                className="absolute right-0 md:right-2 top-1/2 -translate-y-1/2 p-3.5 md:p-1 rounded text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
+                                className="absolute right-0 md:right-2 top-1/2 -translate-y-1/2 p-3.5 md:p-1 rounded text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
                             >
                                 <XMarkIcon className="size-4" />
                             </button>
@@ -369,11 +369,10 @@ function Chip({
             className={`inline-flex items-center gap-1.5 px-3 py-1 min-h-11 md:min-h-0 rounded-full text-sm border cursor-pointer transition-colors duration-150
                 ${active
                     ? 'border-transparent bg-slate-900 text-white dark:bg-white dark:text-slate-900'
-                    : 'border-slate-300 bg-white text-slate-700 hover:border-slate-400 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-slate-500'}
-                ${!active && count === 0 ? 'opacity-50' : ''}`}
+                    : 'border-slate-300 bg-white text-slate-700 hover:border-slate-400 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-slate-500'}`}
         >
             {children}
-            <span className={`text-xs ${active ? 'text-slate-300 dark:text-slate-600' : 'text-slate-400'}`}>{count}</span>
+            <span className={`text-xs ${active ? 'text-slate-300 dark:text-slate-600' : 'text-slate-500 dark:text-slate-400'}`}>{count}</span>
         </button>
     );
 }
@@ -407,7 +406,7 @@ function FilterSelect<T extends string>({
                     >
                         {selected.label}
                     </span>
-                    <svg className="w-4 h-4 shrink-0 text-slate-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <svg className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                         <path fillRule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clipRule="evenodd" />
                     </svg>
                 </ListboxButton>

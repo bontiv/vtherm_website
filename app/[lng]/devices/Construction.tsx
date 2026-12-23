@@ -80,8 +80,8 @@ const UnderConstruction: React.FC = () => {
                 </div>
 
                 {/* Decorative corner elements */}
-                <div className="absolute top-0 left-0 w-32 h-32 border-t border-l border-blue-300/30 rounded-tl-3xl" />
-                <div className="absolute bottom-0 right-0 w-32 h-32 border-b border-r border-cyan-300/30 rounded-br-3xl" />
+                <div className="absolute top-0 left-0 w-32 h-32 border-t border-l border-blue-300/50 rounded-tl-3xl" />
+                <div className="absolute bottom-0 right-0 w-32 h-32 border-b border-r border-cyan-300/50 rounded-br-3xl" />
             </div>
         </>
     );

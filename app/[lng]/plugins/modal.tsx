@@ -184,7 +184,7 @@ const PluginModal: React.FC<PluginModalProps> = ({ plugin, onClose }) => {
                     open={!!plugin}
                     onClose={onClose}
                     static
-                    className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-600/70 duration-300 transition-all"
+                    className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-600/70 duration-300 transition-all motion-reduce:transition-none"
                 >
                     <div className="fixed w-screen items-center justify-center p-4">
                         <DialogPanel

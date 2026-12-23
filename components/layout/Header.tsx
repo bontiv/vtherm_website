@@ -71,7 +71,7 @@ export const Header: React.FC = () => {
                                 bg-white border border-gray-200
                                 dark:bg-gray-900 dark:border-vtherm-secondary/50
                                 focus:outline-none
-                                transition duration-100 ease-in
+                                transition duration-100 ease-in motion-reduce:transition-none
                                 data-leave:opacity-0
                             "
                         >

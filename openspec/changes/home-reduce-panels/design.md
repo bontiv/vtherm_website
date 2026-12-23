@@ -6,7 +6,7 @@ Issue: #215 "Home page: reduce stacked tinted panels and repeated blocks" (P2). 
 
 ### What the home page is today
 
-Source: `app/[lng]/page.tsx` at `origin/latest` (c2e2962). The section structure and class names below match what staging serves (checked with the measurements below). The page is a statically exported Next.js route. Sections sit in `<div className="space-y-16">` (64 px between sections). The order, with what each section looks like and where its text comes from:
+Source: `app/[lng]/page.tsx` at `origin/latest` (396bdfd). The section structure and class names below match what staging serves (checked with the measurements below). The page is a statically exported Next.js route. Sections sit in `<div className="space-y-16">` (64 px between sections). The order, with what each section looks like and where its text comes from:
 
 | # | Section | Look (classes) | i18n keys (`public/locales/*/home.json`) | Links |
 |---|---|---|---|---|
@@ -57,7 +57,7 @@ Measured on https://staging.versatile-thermostat.org on 2026-12-23 with a script
 What the numbers say:
 
 - Panels 1 and 2 are 64 px apart and both have the same shape (`rounded-2xl`, tint, thin border). Between them and the third panel there is no calm stretch longer than the feature grid. At 390 px the three panels plus the whole feature section (heading, description, six cards, comparison link) take 5,053 of 8,584 px (59%) on `/fr/`.
-- Boxed content, counted with the rule of "Measuring script" below: 20 content boxes in `/fr/`, `/en/` and `/de/` alike, at both sizes (3 panels, 4 heating tiles, 6 feature cards, 2 tool tiles, 5 press cards). The rule has two exclusions: icon chips (width and height at most 48 px) and button faces (the only child of an `a`). Without them the same elements give 28 raw, because the 6 feature icon chips (44x44 px, filled, rounded) and the 2 button faces of the closing block (257x60 and 168x64 px) also pass the border or fill, radius and height tests.
+- Boxed content, counted with the rule of "Measuring script" below: 20 content boxes if all 5 press cards are counted, but the press section shows only the cards in the page language (`lib/press.ts`: 3 `fr`, 1 `en`, 1 `de`) and puts the others in a closed `details`, where they have no box (height 0). So the script count is 18 in `/fr/` and 16 in `/en/` and `/de/` (3 panels, 4 heating tiles, 6 feature cards, 2 tool tiles, 3 or 1 press cards), at both sizes. The section heights below (638 / 386 / 364 px at 390x844) match a closed `details`; the box count itself was not re-measured with the script, and task 1.1 must reproduce 18 / 16 / 16. The rule has two exclusions: icon chips (width and height at most 48 px) and button faces (the only child of an `a`). Without them the same elements give 26 raw in `fr` and 24 in `en` and `de`, because the 6 feature icon chips (44x44 px, filled, rounded) and the 2 button faces of the closing block (257x60 and 168x64 px) also pass the border or fill, radius and height tests.
 - Eight `h2` on one page with the press section on, seven with it off (heating, dashboard, features, why, easy install, tools, press, closing block).
 - The issue says no section reads as the main message. On the page, the first `h2` ("What is your heating system?") is the only one that leads to a task, and the Dashboard panel directly under it has the same size and the same visual weight.
 
@@ -89,14 +89,14 @@ Arithmetic from the measured section heights, `/fr/`, 390x844, press section on,
 | Main features | 2,416 | 1,452 | table above |
 | Why and installation | 724 | about 770 | two `h2` become `h2` + `h3` (about -10), the installation link is added (+44 px target) |
 | Community tools | 562 | about 480 | two tiles lose their 20 px padding |
-| Press references | 638 | about 440 | five cards lose their 20 px padding |
+| Press references | 638 | about 520 | the 3 cards of the page language lose their 20 px padding top and bottom (120 px); the other 2 are in a closed `details`. `en`: 386 to about 346 (1 card), `de`: 364 to about 324 (1 card) |
 | Closing call to action | 514 | 0 | removed |
 | Back to top | 52 | 52 | |
 | Gaps between sections | 8 x 64 = 512 | 7 x 64 = 448 | |
 | Top offset and footer | 458 | 458 | |
-| **Page height** | **8,584** | **about 6,550** | below the hero: 7,999 before, about 5,970 after |
+| **Page height** | **8,584** | **about 6,630** | below the hero: 7,999 before, about 6,050 after |
 
-The first draft said about 5,800 because it counted about 220 px per feature row. The same arithmetic gives about 5,580 below the hero in `en` and about 5,890 in `de` at 390x844, and about 3,340, 3,130 and 3,240 px below the hero at 1280x800 (`fr`, `en`, `de`). The spec limits are 6,150 and 3,500 px below the hero. With the press section off the page is about 440 + 64 px shorter. Question 8 asks whether the owner agrees.
+The first draft said about 5,800 because it counted about 220 px per feature row. The same arithmetic gives about 5,625 below the hero in `en` and about 5,940 in `de` at 390x844, and about 3,380, 3,210 and 3,320 px below the hero at 1280x800 (`fr`, `en`, `de`; the press saving is redone with 2, 1 and 1 rows of cards). The spec limits are 6,150 and 3,500 px below the hero, so the margin at 390x844 is about 100 px in `fr` (525 in `en`, 210 in `de`). With the press section off the page is about 520 + 64 px shorter in `fr`. An earlier version counted five cards in every language and gave 5,970 / 5,580 / 5,890 px, which was too low. Question 8 asks whether the owner agrees.
 
 ### Production and the press section
 
@@ -186,8 +186,8 @@ All options keep the heating-type chooser. They differ in how much of the rest i
 | Tools and press | stay boxed | plain rows | tools removed, press behind a link |
 | Quick-start Dashboard block | stays | one link line | one link line |
 | Tinted panels on the home page | 1 | 1 | 1 |
-| Content boxes (baseline 20) | 18 | 1 | 1 |
-| Estimated page height, 390x844, `/fr/` (baseline 8,584; hero 585) | about 8,300 | about 6,550 (about 5,970 below the hero) | about 4,500 or less (not re-derived) |
+| Content boxes (baseline 18 in `fr`, 16 in `en` and `de`, press section on, `details` closed) | 16 / 14 / 14 | 1 | 1 |
+| Estimated page height, 390x844, `/fr/` (baseline 8,584; hero 585) | about 8,300 | about 6,630 (about 6,050 below the hero) | about 4,500 or less (not re-derived) |
 | Content loss | none | closing block strings, six "Learn more" labels, rewritten feature copy | whole sections |
 | Work and review size | small, 2 PRs | medium, 8 small PRs | medium, mostly deletions |
 | Main risk | the page is still long and card-heavy: the issue's complaint stays | three-row copy needs owner approval in three languages | removes content nobody asked to remove |
@@ -240,21 +240,21 @@ Quick-start index after option B: header, four tiles, one link line to the Dashb
 
 ## Dependencies and conflicts
 
-State on 2026-12-23, read from GitHub (`gh pr list`, `gh issue view`). `latest` is at c2e2962, which already holds #234 and #236.
+State on 2026-12-23, read from GitHub (`gh pr list`, `gh issue view`). `latest` is at 396bdfd, which already holds #234, #236, #243 and #245.
 
 | Item | State | Overlap with this change |
 |---|---|---|
 | #213 Home first viewport (PR #237, spec) | open, draft | **High, same file.** #213 edits the hero and the gap above the heating section in `app/[lng]/page.tsx`; this change edits everything below. Its non-goals leave the lower sections to #215 and its design says it must land before #215 or be planned with it. Its review estimates the hero at +164 px at 1280x800 (412 to 576 px) and, on mobile, puts a hero image after the heating section. This change budgets the height below the hero and excludes that image (spec "Page height budget"). It may also remove the image of the Dashboard section (its Open Question 5; ours is Q5). Order: #213 steps 3 and 4 first, then this change; or one plan. |
-| #212 Unify the visual system (PR #238, spec) | open, draft | **High, same blocks.** #212 task 4 migrates `MandatorySections`, `DashboardSection` and the home Dashboard block to a `Callout` and says "do not migrate a block that #215 removes" and "Run #215 first". It also migrates the home buttons and the `h2` classes in `page.tsx`. Order: this change first, then #212 migrates what remains. This change must not add a hand-written amber or blue panel. Whether the surviving heating panel becomes a `Callout` is Question 12. |
+| #212 Unify the visual system (PR #238, spec) | open, draft | **High, same blocks.** #212 task 4 migrates `MandatorySections`, `DashboardSection` and the home Dashboard block to a `Callout` and says "do not migrate a block that #215 removes" and "Run #215 first". Its tasks 2.2 and 2.3 also edit `PressReferenceCard` and the `h2` classes of the home page, and it migrates the home buttons. Both overlap with the press rows and the section headings of this change. Order: this change first, then #212 migrates what remains. This change must not add a hand-written amber or blue panel. Whether the surviving heating panel becomes a `Callout` is Question 12. |
 | #214 Palette (PR #241, spec, `openspec/changes/palette-logic/`) | open, draft | **Medium.** Its task 4.2 recolours `HeatingTypeCard` hover and border, task 5.1 replaces the info blue panels (`bg-blue-50 dark:bg-sky-950/60`) and the `CtaSection` gradient, task 6.2 does the home page after #213 and #215. This change removes two of the three panels and the gradient block from the home page, so there is less to recolour, and adds no colour. Whether the heating panel keeps its blue tint is Question 12. |
 | #233 Brand font | open | **Heights.** A font changes text widths, so every height and budget of this change. No file overlap (`layout.tsx`, `globals.css`). Measure again after it merges; the budgets are re-checked in task 9. |
 | #235 Hard-coded colours and 12 px text left after #210 | open | **Same file.** Most of its hex literals (zinc and slate values) are in `app/[lng]/page.tsx`, in blocks this change deletes or rewrites (cards, closing block, tool tiles). Run this change before the `page.tsx` part of #235, or rebase. |
 | #216 Devices page support state | open | None. |
 | #229 Mobile touch targets (issue #207, code PR) | open, draft | No shared file (devices and plugins tables, header, sidebar, footer, search, breadcrumbs). The feature-row links and the press rows must keep the 44 px mobile rule it sets. |
-| #243 `openspec init` (issue #242) | open, draft | No file overlap: it adds `openspec/config.yaml`, `openspec/specs/.gitkeep`, `openspec/changes/archive/.gitkeep` and the OpenSpec skills. Re-run `openspec validate home-reduce-panels --strict` after it merges. |
-| #245 Sort devices | open | None (`devicesdb/devices.json`, `.kiro/steering/data-sort.md`). |
+| #243 OpenSpec setup (issue #242) | merged | No file overlap: it added `openspec/config.yaml`, `openspec/specs/.gitkeep`, `openspec/changes/archive/.gitkeep` and the OpenSpec skills. `openspec validate home-reduce-panels --strict` passes with the repo config. |
+| #245 Sort devices | merged | None (`devicesdb/devices.json`, `.kiro/steering/data-sort.md`). |
 | #217 Design-system hygiene | closed | Done by PR #234 (merged): focus and selection colours, token rename. `components/ui/CtaSection.tsx` was touched there; this change does not touch that file. |
-| PR #234, #236 (merged) and #204 to #211 accessibility issues | merged or closed | In the baseline `c2e2962`. No overlap. |
+| PR #234, #236 (merged) and #204 to #211 accessibility issues | merged or closed | Merged before the baseline `c2e2962` of the measurements (`latest` is now 396bdfd). No overlap. |
 
 Merge order proposed: #213 (steps 3 and 4), this change, then #212 task 4 and the `page.tsx` part of #235, then #214 recolouring. Tasks 1 to 3 of this change touch only the quick-start index and the lower part of `page.tsx` and can start before #213 lands, with a rebase before each push.
 
@@ -267,7 +267,7 @@ Merge order proposed: #213 (steps 3 and 4), this change, then #212 task 4 and th
 - [German text is longer] → test `de` at 390x844 for every changed section; budgets are set from the measured `de` page.
 - [Production has no press section and an older build] `.env.production` sets `FEATURE_PRESS_REFERENCES=false`, so production shows 7 `h2` and 15 content boxes at most (6 and 14 on the build it serves today), not the 8 and 20 of staging. The staging baselines are staging-only, and task 7.2 changes a section production does not show (Question 6). → The spec budgets hold with the press section on and off, and the count of content boxes is given for both.
 - [`id="dashboard"` leaves the quick-start index] `DashboardSection` carries `id="dashboard"`; once the index shows one link line instead, a link from outside to `/quick-start/#dashboard` lands at the top of the page. No link in the repository uses it (`git grep` finds only the component). → Task 2.1 puts `id="dashboard"` on the link line, which costs nothing.
-- [A new brand font (#233) changes every height] → measure again after it merges; the limits keep a margin of about 160 px (below the hero) and task 9 re-checks them.
+- [A new brand font (#233) changes every height] → measure again after it merges; the limits keep a margin of about 100 px in `fr` (below the hero) and task 9 re-checks them.
 - [Conflicts with #213 and #212 on `page.tsx`] → order above, small PRs, rebase before each push.
 - [No automated layout test] → measuring script, numbers in each PR body. A browser test in CI would add a dependency and is out of scope.
 - [Heading order] Merging two `h2` into one `h2` plus `h3` changes the outline; the spec checks no level is skipped.
@@ -297,9 +297,9 @@ Each one changes what is built. The recommendation is the default if you do not 
 3. **Closing call to action.** Remove it (recommended; also removes the unsourced "Join thousands of users who have already optimized their comfort and energy consumption"), or keep a one-line plain text link to the quick start and the installation guide?
 4. **"Why use Versatile Thermostat?" paragraph.** Keep as written (recommended), shorten it, or drop it because the hero subtitle already says what the integration is?
 5. **Dashboard section.** Keep it unboxed (recommended). If #213 puts the Dashboard screenshot in the hero, do you want the lower section to lose its image, keep it, or be removed?
-6. **Tools and press, and production.** Tools as plain rows (recommended). `FEATURE_PRESS_REFERENCES` is `false` in `.env.production` and production has no press section (see "Production and the press section"). Is the press work (task 7.2, `PressReferenceCard` as a plain row) in scope while production hides it? Recommended: yes, as the last and separate PR, checked on staging, with the height limits measured with the flag off and on. Alternative: leave `PressReferenceCard` as it is until the flag is set; then the page has 5 boxed press cards when the flag is on (content boxes 5 on staging, 0 on production) and the spec's count of 1 holds with the flag off only.
+6. **Tools and press, and production.** Tools as plain rows (recommended). `FEATURE_PRESS_REFERENCES` is `false` in `.env.production` and production has no press section (see "Production and the press section"). Is the press work (task 7.2, `PressReferenceCard` as a plain row) in scope while production hides it? Recommended: yes, as the last and separate PR, checked on staging, with the height limits measured with the flag off and on. Alternative: leave `PressReferenceCard` as it is until the flag is set; then the page has boxed press cards when the flag is on (3 in `fr`, 1 in `en` and `de`, so content boxes 3 or 1 on staging, 0 on production) and the spec's count of 1 holds with the flag off only.
 7. **Quick-start index.** Replace the Dashboard block by one link line (recommended). Keep the mandatory-sections block as it is (recommended: it is already below the heating-type choice), or shorten or collapse it? The issue says it opens the page; on the current build it does not.
-8. **Budgets.** Measured text heights changed the numbers of the first draft (see "Feature rows, measured" and "Page height after the change"). The feature section is about 60% of its baseline, not 40%, and the page is about 6,550 px at 390x844 in `fr`, not 5,800. Recommended: keep every fact in the three rows; the feature section at most 65% of its baseline (1,570 / 1,444 / 1,563 px in `fr` / `en` / `de`); the height below the hero (page minus hero) at most 6,150 px at 390x844 and 3,500 px at 1280x800; the quick-start index at most 5,200 px and 2,500 px (margin about 80 px in `fr` at 390x844). Alternative: shorten each row to at most four lines (about 150 characters), drop the "no fact lost" scenario for rows, and set the section at most 50% (about 1,090 px in `fr`) and the height below the hero at most 5,800 px at 390x844. The limits are estimates, not targets the owner set.
+8. **Budgets.** Measured text heights changed the numbers of the first draft (see "Feature rows, measured" and "Page height after the change"). The feature section is about 60% of its baseline, not 40%, and the page is about 6,630 px at 390x844 in `fr`, not 5,800. Recommended: keep every fact in the three rows; the feature section at most 65% of its baseline (1,570 / 1,444 / 1,563 px in `fr` / `en` / `de`); the height below the hero (page minus hero) at most 6,150 px at 390x844 and 3,500 px at 1280x800; the quick-start index at most 5,200 px and 2,500 px (margin about 80 px in `fr` at 390x844; the home limit of 6,150 px has a margin of about 100 px in `fr`). Alternative: shorten each row to at most four lines (about 150 characters), drop the "no fact lost" scenario for rows, and set the section at most 45% (about 1,090 px in `fr`; 50% would be 1,208 px) and the height below the hero at most 5,800 px at 390x844. The limits are estimates, not targets the owner set.
 9. **Order with #213 and #212.** Confirm: #213 first, then this change, then #212 task 4. Or do you prefer this change first because it is smaller?
 10. **Removed strings.** Confirm that `cta.*`, `cards.*` (replaced by the three rows) and `learn-more` may leave the three `home.json` files.
 11. **`PRODUCT.md` is tagged "assumed: to confirm"** for the audience and the principles. The recommendation relies on principle 1 (start from the heating system). Please confirm or correct.
@@ -312,7 +312,7 @@ The numbers above come from these measurements. Implementation task 1 stores the
 - Sections: children of `main .space-y-16` (home) or of `main div[data-pagefind-body]` (quick-start), ignoring `SCRIPT` and `LINK`. For each: first `h1` or `h2` text, `top + scrollY`, `height`. The hero is the first of them.
 - Page height: `document.documentElement.scrollHeight`. Height below the hero: that value minus the height of the hero and minus the height of any hero image block that `home-first-viewport` puts outside the hero on mobile.
 - Tinted panel: a `section` whose computed `background-color` is not transparent or whose `background-image` is not `none`, and whose `border-radius` is at least 12 px.
-- Content box: any element inside `main` and outside the hero with a border width above 0 or a non-transparent fill (or a background image), `border-radius` at least 8 px, height above 40 px, that is not an `img`, an `svg` descendant or a `button`, and that is not excluded as an icon chip (width and height both at most 48 px) or a button face (an element whose parent is an `a` with no other child). Without the two exclusions the baseline count is 28; with them it is 20 on staging with the press section on (15 with it off).
+- Content box: any element inside `main` and outside the hero with a border width above 0 or a non-transparent fill (or a background image), `border-radius` at least 8 px, height above 40 px, that is not an `img`, an `svg` descendant or a `button`, and that is not excluded as an icon chip (width and height both at most 48 px) or a button face (an element whose parent is an `a` with no other child). Without the two exclusions the baseline count is 26 in `fr` and 24 in `en` and `de`; with them it is 18 in `fr` and 16 in `en` and `de` on staging with the press section on and the press `details` closed (15 with the section off).
 - Feature rows: `getBoundingClientRect().height` of a hidden `p` with the classes of the card paragraph, the width of the section, and the merged text of the two descriptions of a row.
 - Headings: all `h1` to `h4` in document order with their level.
 

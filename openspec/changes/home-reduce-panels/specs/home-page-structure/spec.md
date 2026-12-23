@@ -26,7 +26,7 @@ Below the hero, the home page SHALL contain exactly one tinted panel, the heatin
 #### Scenario: Count of content boxes
 - **WHEN** content boxes are counted below the hero with the measuring script
 - **THEN** the count is 1
-- **AND** the baseline measured on staging on 2026-12-23, with the press section on, was 20 after the exclusions (3 panels, 4 heating tiles, 6 feature cards, 2 tool tiles, 5 press cards) and 28 before them (plus 6 icon chips and 2 button faces), the same in `en`, `fr` and `de`
+- **AND** the baseline measured on staging on 2026-12-23, with the press section on, was 18 in `fr` and 16 in `en` and `de` after the exclusions (3 panels, 4 heating tiles, 6 feature cards, 2 tool tiles, and the press cards of the page language: 3 in `fr`, 1 in `en` and `de`; the other press cards sit in a closed `details` and have no box) and 26 and 24 before them (plus 6 icon chips and 2 button faces)
 - **AND** with the press section off (what production serves, `FEATURE_PRESS_REFERENCES=false`) the baseline is 15
 
 #### Scenario: No card in a card
@@ -140,12 +140,12 @@ The height below the hero SHALL stay within these limits in `en`, `fr` and `de`,
 #### Scenario: Mobile budget
 - **WHEN** the height below the hero is measured at 390x844 in the three languages
 - **THEN** each value is at most 6,150 px
-- **AND** the estimate is about 5,970 / 5,580 / 5,890 px (`fr` / `en` / `de`)
+- **AND** the estimate is about 6,050 / 5,625 / 5,940 px (a margin of about 100 px in `fr`) (`fr` / `en` / `de`)
 
 #### Scenario: Desktop budget
 - **WHEN** the height below the hero is measured at 1280x800 in the three languages
 - **THEN** each value is at most 3,500 px
-- **AND** the estimate is about 3,340 / 3,130 / 3,240 px
+- **AND** the estimate is about 3,380 / 3,210 / 3,320 px
 
 #### Scenario: Where the baselines come from
 - **WHEN** a baseline of the table is recomputed

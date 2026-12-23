@@ -56,7 +56,7 @@ const ThermostatSummary: React.FC<SummaryProps> = ({ parser, thermostat, display
                         <strong className="text-lg text-slate-900 dark:text-white">{thermostat}</strong>
                         {badges.map(b => <span key={b} className="px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">{b}</span>)}
                     </div>
-                    <div className="text-xs text-slate-500 dark:text-slate-400">
+                    <div className="text-sm text-slate-500 dark:text-slate-400">
                         {config.source === 'header'
                             ? t('summary.source_header', { date: fmt(config.timestamp) })
                             : t('summary.source_setup', { line: config.line, date: fmt(config.timestamp) })}
@@ -84,7 +84,7 @@ const ThermostatSummary: React.FC<SummaryProps> = ({ parser, thermostat, display
                 <div className="grid gap-x-5 gap-y-2 grid-cols-[repeat(auto-fit,minmax(240px,1fr))]">
                     {sensors.map(s => (
                         <div key={s.label} className="flex flex-col min-w-0">
-                            <span className="text-xs text-slate-500 dark:text-slate-400">{s.label}</span>
+                            <span className="text-sm text-slate-500 dark:text-slate-400">{s.label}</span>
                             <span className="font-mono text-xs text-slate-800 dark:text-slate-200 break-all">{formatConfigValue(s.value)}</span>
                         </div>
                     ))}

@@ -273,7 +273,7 @@ const LogViewer: React.FC<LogViewerProps> = ({ parser, thermostat, zoom, selecte
                     {LOG_LEVELS.map((name, i) => (
                         <button key={name} type="button" disabled={counts[i] === 0} aria-pressed={levels[i] && counts[i] > 0}
                             onClick={() => setLevels(l => l.map((v, j) => j === i ? !v : v))}
-                            className={`inline-flex items-center gap-1.5 min-h-8 px-2.5 rounded-full border text-xs font-semibold cursor-pointer disabled:opacity-45 disabled:cursor-default
+                            className={`inline-flex items-center gap-1.5 min-h-8 px-2.5 rounded-full border text-sm font-semibold cursor-pointer disabled:opacity-45 disabled:cursor-default
                                 ${levels[i] && counts[i] > 0 ? 'border-slate-400 bg-slate-100 text-slate-900 dark:border-slate-500 dark:bg-slate-800 dark:text-white' : 'border-slate-200 text-slate-500 dark:border-slate-700 dark:text-slate-400'}`}>
                             <span className={`size-2 rounded-full ${LEVEL_DOTS[i]}`} aria-hidden="true" />
                             {name}
@@ -292,7 +292,7 @@ const LogViewer: React.FC<LogViewerProps> = ({ parser, thermostat, zoom, selecte
                     {t('logs.export')}
                 </button>
             </div>
-            <div className="flex flex-wrap gap-x-3 gap-y-1 px-4 py-2 text-xs text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
+            <div className="flex flex-wrap gap-x-3 gap-y-1 px-4 py-2 text-sm text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50">
                 <span aria-live="polite">{filtering ? t('logs.filtering') : t('logs.count', { shown: filtered.length.toLocaleString(i18n.language), total: index.length.toLocaleString(i18n.language) })}</span>
                 {matcher.error && <span className="text-red-700 dark:text-red-400">{t('logs.regex_error')}</span>}
                 {zoom.enabled && zoom.mindate && zoom.maxdate && <span>{t('logs.zoom', {

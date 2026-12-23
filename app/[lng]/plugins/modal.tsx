@@ -208,7 +208,7 @@ const PluginModal: React.FC<PluginModalProps> = ({ plugin, onClose }) => {
 
                                     {/* Type badge */}
                                     <div
-                                        className="px-2.5 py-1 rounded-md font-mono text-[0.6875rem] font-medium uppercase shrink-0"
+                                        className="px-2.5 py-1 rounded-md font-mono text-xs font-medium uppercase shrink-0"
                                         style={{
                                             background: typeStyle.bgColor,
                                             color: typeStyle.color,

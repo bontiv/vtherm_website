@@ -119,8 +119,8 @@ const FeatureTimeline: React.FC<TimelineProps> = ({ parser, thermostat, range, d
                     <div key={row.id} className="grid grid-cols-[110px_minmax(0,1fr)] sm:grid-cols-[150px_minmax(0,1fr)] gap-1.5 items-center">
                         <div className="flex flex-col leading-tight">
                             <span className="text-sm font-medium text-slate-800 dark:text-slate-100">{t(`graph.${row.kind}`)}</span>
-                            {row.sub && <span className="truncate font-mono text-[11px] text-slate-500 dark:text-slate-400" title={row.sub}>{row.sub}</span>}
-                            {row.disabled && <span className="text-xs text-slate-500 dark:text-slate-400">{t('timeline.disabled_short')}</span>}
+                            {row.sub && <span className="truncate font-mono text-xs text-slate-500 dark:text-slate-400" title={row.sub}>{row.sub}</span>}
+                            {row.disabled && <span className="text-sm text-slate-500 dark:text-slate-400">{t('timeline.disabled_short')}</span>}
                         </div>
                         <div className="relative h-7 rounded-md bg-slate-100 dark:bg-slate-800 overflow-hidden">
                             {showNoData && <div className="absolute inset-y-0 vt-hatch" style={{ left: `${pct(noDataStart)}%`, width: `${pct(noDataEnd!) - pct(noDataStart)}%` }} title={t('graph.no_data', { time: fmt(noDataEnd!) })} />}

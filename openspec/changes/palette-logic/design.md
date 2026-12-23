@@ -51,7 +51,7 @@ Scope `app`, `components`, `lib` (`.ts`, `.tsx`, `.css`), at 396bdfd. The number
 | of which `slate` | same, family `slate` only | 441 (100 outside the debugger) |
 | of which not `slate` | same, the other families | **346** |
 | Hex literals | `git grep -I -ohE "#([0-9a-fA-F]{8}\|[0-9a-fA-F]{6}\|[0-9a-fA-F]{3})\b" -- app components lib \| wc -l` | **134** on 83 lines; 13 in `app/globals.css` (token definitions), **121** elsewhere, 3 lines are comments. `-I` skips binary files: without it `git grep -o` also prints `Binary file app/icon1.png matches` and the count is 135 (122 elsewhere) |
-| `rgb()`, `hsl()`, `oklch()` | `git grep -ohE "\b(rgba?\|hsla?\|oklch)\(" -- app components lib \| wc -l` | 12 |
+| `rgb()`, `hsl()`, `oklch()` | `git grep -ohE "(^\|[^a-z])(rgba?\|hsla?\|oklch)\(" -- app components lib \| wc -l` | 14 (none in `app/globals.css`; the pattern has no `\b` because `\b` misses `_rgba(` inside a Tailwind class) |
 | `vtherm-*` utility uses | `git grep -ohE "vtherm-(primary\|secondary\|tertiary\|quaternary\|light\|dark)" -- app components lib ':!app/globals.css' \| wc -l` | **139** outside `globals.css` (165 with it; with it, per token: primary 23, secondary 38, tertiary 38, quaternary 21, light 27, dark 18) |
 | `white` and `black` classes | `git grep -ohE "\b(bg\|text\|border\|ring\|fill\|stroke\|from\|to\|via)-(white\|black)\b" -- app components lib \| wc -l` | 94 |
 | `dark:` palette classes | `git grep -ohE "dark:[a-z-]*-?(<families>)-[0-9]+" -- app components lib \| wc -l` | 263, in 39 files with a `dark:` variant |
@@ -85,7 +85,7 @@ Findings:
 - 60% of the palette classes (476 of 787) and 39% of the non-slate ones (135 of 346) are in the log analyzer (`app/[lng]/debugger/**`), an Operate-mode tool with chart colors. It is the largest block and the least visible one.
 - `slate` is 56% of all palette classes. It is already a cool blue-gray (hue about 215 degrees, like the logo blue), so it can stay as the neutral scale. The inconsistent part is the 346 uses of other families.
 - Hex literals outside tokens repeat a few values: `#a1a1aa` 13, `#7cfc00` 11 (6 of them in a comment and a hover), `#3a3a3a` 10, `#52525b` 8, `#71717a` 6. Several equal a token value written as hex (`#306be5` 3, `#e67249` 2, `#3eb0f2` 1, outside `app/globals.css`).
-- `#7CFC00` (lawn green) appears as a hover color in `components/layout/Footer.tsx` (4 occurrences) and `components/ui/Button.tsx` (`outline` variant, no caller). On the blue-400 footer it is 1.91:1.
+- `#7CFC00` (lawn green) appears as a hover color in `components/layout/Footer.tsx` (4 occurrences), `components/layout/LanguageLinks.tsx:27` (1, the footer language links), a commented line in `components/navigation/NavAccordion.tsx` and `components/ui/Button.tsx` (`outline` variant, no caller). On the blue-400 footer it is 1.91:1.
 - Dead or unused: the `outline` button variant, `Input.tsx` (not used), `Construction.tsx` (imported nowhere, per #233).
 
 ### Colors seen in the interface today (measured examples)
@@ -301,6 +301,7 @@ The dark footer color is open question 12. The header (`#17305C`) and the sideba
 - `components/layout/Header.tsx`: 18 non-slate palette classes, the 5 `dark:vtherm-*` lines, the language listbox colors.
 - `components/layout/Sidebar.tsx`: 5 non-slate classes, 10 hex literals (`#3a3a3a` 6, `#71717a` 2, `#2b2b2b`, `#ffffff`).
 - `components/layout/Footer.tsx`: 2 non-slate classes, 4 `#7CFC00` occurrences (link hovers), one `#3a3a3a` border (5 hex literals in the file).
+- `components/layout/LanguageLinks.tsx`: 1 `#7CFC00` hover (line 27); it renders the footer language links.
 - PR #229 (open, draft) edits these three files (touch targets). This step starts after #229 merges or is rebased on it.
 
 ## Options for the whole palette
@@ -362,8 +363,8 @@ Open pull requests (#243 and #245 are merged and listed below):
 | PR | State | Files that matter here | Effect on this change |
 |---|---|---|---|
 | #229 Enlarge mobile touch targets | open, draft (read from GitHub on 2026-12-23, not merged) | `components/layout/{Footer,Header,LanguageLinks,Sidebar}.tsx`, `components/ui/Breadcrumbs.tsx`, `app/[lng]/devices/ListDevices.tsx`, `app/[lng]/plugins/table.tsx`, search | Same files as the shell step (step 2) and the plugins step. Step 2 starts after #229 merges or is rebased on it. |
-| #237 Spec: home first viewport (#213) | open, draft | `openspec/changes/home-first-viewport/**` | No file conflict (this PR adds only `openspec/changes/palette-logic/`). Its design says it uses existing tokens only and adds none. |
-| #238 Spec: unify the visual system (#212) | open, draft | `openspec/changes/unify-visual-system/**` | No file conflict. Its design says #214 owns color values and that it adds token names first. Token names are not reconciled: see below. |
+| #237 Spec: home first viewport (#213) | open, ready for review (not draft) | `openspec/changes/home-first-viewport/**` | No file conflict (this PR adds only `openspec/changes/palette-logic/`). Its design says it uses existing tokens only and adds none. |
+| #238 Spec: unify the visual system (#212) | open, ready for review (not draft) | `openspec/changes/unify-visual-system/**` | No file conflict. Its design says #214 owns color values and that it adds token names first. Token names are not reconciled: see below. |
 | #240 Spec: reduce stacked panels on home (#215) | open, draft | `openspec/changes/home-reduce-panels/**` | No file conflict. It removes the home call-to-action block and decides how many tinted panels a page has, so it gates step 6 (home page) and the home blocks of step 5. The quick-start and versus CTA blocks stay (see #238 D4), so the CTA decision of question 13 still applies. |
 
 Merged and relevant: #234 (`--focus-ring`, selection, `foreground`), #236 (placeholder contrast), #243 (OpenSpec initialized: `openspec/config.yaml`, `.kiro/steering/openspec.md`; this PR adds only `openspec/changes/palette-logic/`, no file overlap; `openspec validate palette-logic --strict` passes with that config) and #245 (devices sort, data and steering only, no overlap). All four are in this branch.
@@ -449,7 +450,7 @@ Questions each step needs: step 1 Q1, Q10, Q11; step 2 Q2, Q4, Q12; step 3 Q6; s
 11. **`PRODUCT.md`.** It records no visual identity. Should the roles and values you confirm be written into it as the brand colors? Default: yes, in step 9 (task 9.5).
 12. **Footer color in dark mode.** Today the footer is `blue-400` in both modes. Default: the dark `header` token (`#17305C` under B) with a 1 px `chrome-400` top border, text 11.96:1, focus ring `#3EB0F2` 5.39:1. Alternatives: `surface` `#131A26` (text 16.03:1, needs a border: 1.08:1 against the page), or the sidebar `chrome-900` (1.15:1 against the page).
 13. **Call-to-action block: background, and the button on it.** `CtaSection` is a blue gradient (`blue-300` to `sky-200`; `#306BE5` to `#3EB0F2` at 80% in dark) today, and its buttons fail AA there (#238 D2). Default: a flat `chrome-100` background in light and `surface` (`#131A26`) in dark; primary button orange with ink text (7.26:1); secondary button a chrome outline and label (`chrome-700` 5.53:1 in light, `chrome-400` 7.23:1 in dark); default focus ring (4.15:1 and 7.23:1). Alternatives: keep a gradient made of chrome tokens (each end must be measured), or a flat `chrome-800` block with light text in both modes.
-14. **Functional color notations** (`rgb()`, `rgba()`, `hsl()`, `oklch()`). The issue asks to remove hex literals; 12 lines outside `app/globals.css` use a functional notation (8 `bgColor: 'rgba(...)'` tints in `lib/plugindb.ts`, 1 in `app/[lng]/plugins/modal.tsx`, 2 in `app/[lng]/devices/Construction.tsx` (one is a comment), 1 shadow in `components/search/pagefind.css`). Default: the ban covers hex literals only; the 8 plugin tints move with the category colors (task 7.2) and the other 4 lines stay as shadows and borders. Alternative: ban them too, add a counter R and an allowlist entry per file, and give each a token.
+14. **Functional color notations** (`rgb()`, `rgba()`, `hsl()`, `oklch()`). The issue asks to remove hex literals; 14 lines outside `app/globals.css` use a functional notation (8 `bgColor: 'rgba(...)'` tints in `lib/plugindb.ts`, 1 in `app/[lng]/plugins/modal.tsx`, 2 in `app/[lng]/devices/Construction.tsx` (one is a comment), 1 shadow in `components/search/pagefind.css`, 2 `focus:shadow-[0_0_0_3px_rgba(0,217,255,0.1)]` classes in `components/ui/Input.tsx:32` and `components/ui/SearchBar.tsx:39`). Default: the ban covers hex literals only; the 8 plugin tints move with the category colors (task 7.2) and the other 6 lines stay as shadows and borders. Alternative: ban them too, add a counter R and an allowlist entry per file, and give each a token.
 
 ## Not checked
 

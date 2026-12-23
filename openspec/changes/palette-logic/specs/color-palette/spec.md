@@ -32,7 +32,7 @@ The chrome blue and the heat orange SHALL be taken from the logo `public/logo.we
 
 #### Scenario: Orange matches the logo hue
 - **WHEN** the heat tokens are compared with the logo orange
-- **THEN** each heat token has a hue within 12 degrees of 26 degrees (the logo orange mid stop `#FF7C14`)
+- **THEN** each heat token has a hue within 12 degrees of 27 degrees (the logo orange mid stop `#FF7C14`)
 
 ### Requirement: Every role pair meets WCAG contrast in both modes
 Every pair in `tests/design/palette-pairs.json` SHALL reach at least 4.5:1 for text and 3:1 for icons, borders of controls and focus rings, in light mode and in dark mode. White text SHALL NOT be placed on the heat orange fill (`#FF7C14`, 2.58:1); the action fill SHALL carry the ink color `#121214` (7.26:1).
@@ -92,7 +92,7 @@ After the last migration step, application code under `app`, `components` and `l
 
 #### Scenario: Functional notations
 - **WHEN** the owner has not answered Q14
-- **THEN** `rgb()`, `rgba()`, `hsl()` and `oklch()` are not covered by this requirement (12 lines outside `app/globals.css` at the time of writing: `git grep -nE "\b(rgba?|hsla?|oklch)\(" -- app components lib ':!app/globals.css'`)
+- **THEN** `rgb()`, `rgba()`, `hsl()` and `oklch()` are not covered by this requirement (14 lines outside `app/globals.css` at the time of writing: `git grep -nE "(^|[^a-z])(rgba?|hsla?|oklch)\(" -- app components lib ':!app/globals.css'`)
 
 #### Scenario: Exceptions pending owner answers
 - **WHEN** the owner has not answered Q7, Q8 or Q9b

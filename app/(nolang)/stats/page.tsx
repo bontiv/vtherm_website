@@ -3,6 +3,7 @@ import { GitHubAPI, getRepoLatestReleaseDownloads, getRepoStars } from "@/lib/gi
 import StatsPageDetails from "./statsPageDetails";
 import type { PluginStat } from "./statsPageDetails";
 import { SWRConfig } from 'swr';
+import Link from 'next/link';
 import plugins from '@/pluginsdb/plugins.json';
 import type { VTPlugin } from '@/lib/plugindb';
 
@@ -82,13 +83,13 @@ const StatsPage: React.FC = async () => {
         <>
         <header className='container mx-auto py-4'>
             <nav aria-label="Navigation principale" className='flex gap-4'>
-                <a href="/fr/">Accueil Versatile Thermostat</a>
-                <a href="/fr/docs/">Documentation</a>
+                <Link href="/fr/">Accueil Versatile Thermostat</Link>
+                <Link href="/fr/docs/">Documentation</Link>
             </nav>
         </header>
         <main className='min-h-dvh'><StatsPageDetails pluginStats={pluginStats} vthermTotal={vthermTotal} /></main>
         <footer className='container mx-auto py-4'>
-            <a href="/fr/">Retour à l&apos;accueil</a>
+            <Link href="/fr/">Retour à l&apos;accueil</Link>
         </footer>
     </>
     </SWRConfig>

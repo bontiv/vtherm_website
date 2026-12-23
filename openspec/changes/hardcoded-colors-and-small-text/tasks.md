@@ -52,7 +52,7 @@ git grep -nE 'text-slate-400 dark:text-slate-500' -- 'app/[lng]/debugger/compone
 
 ## 5. Pagefind clear button
 
-- [ ] 5.1 Read the clear-button class in the built `pagefind-ui.css` (`npx pagefind --site out` after `next build` is run by CI, not locally here); add `font-size: 0.875rem` for it in `components/search/pagefind.css`. Verify: computed `font-size` is 14 px at `--pagefind-ui-scale: 0.9` (staging); the touch target is not smaller than today.
+- [x] 5.1 Read the clear-button class in the built `pagefind-ui.css` (`npx pagefind --site out` after `next build` is run by CI, not locally here); add `font-size: 0.875rem` for it in `components/search/pagefind.css`. Verify: computed `font-size` is 14 px at `--pagefind-ui-scale: 0.9` (staging); the touch target is not smaller than today.
 - Depends on: Q7.
 
 ## 6. Items handled by other changes

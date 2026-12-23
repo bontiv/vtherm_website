@@ -2,7 +2,6 @@ import { Metadata } from "next";
 import { ArrowRightIcon, InformationCircleIcon, LightBulbIcon } from "@heroicons/react/24/outline";
 import { getT } from "@/app/i18n";
 import Semantic from "@/components/Semantic";
-import { LinkLocale } from "@/components/LinkLocale";
 import { HeatingIcon } from "@/components/icons/HeatingIcon";
 import { RelatedLinks } from "@/components/quickstart/RelatedLinks";
 import { DashboardSection } from "@/components/quickstart/DashboardSection";
@@ -126,12 +125,10 @@ export default async function PilotWireQuickStartPage({ params }: { params: Prom
             </section>
 
             <CtaSection title={qs_t('cta.title')} description={qs_t('cta.desc')}>
-                <LinkLocale href="/docs/installation/">
-                    <Button variant="primary" size="lg">
-                        <span>{qs_t('cta.install')}</span>
-                        <ArrowRightIcon className="w-5 h-5 ml-2" />
-                    </Button>
-                </LinkLocale>
+                <Button href="/docs/installation/" variant="primary" size="lg">
+                    <span>{qs_t('cta.install')}</span>
+                    <ArrowRightIcon className="w-5 h-5 ml-2" />
+                </Button>
             </CtaSection>
         </article>
     </>

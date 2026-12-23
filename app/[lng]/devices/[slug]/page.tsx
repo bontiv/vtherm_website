@@ -102,7 +102,7 @@ const DevicePage: React.FC<{ params: Promise<{ slug: string, lng: string }> }> =
                 {deviceStates.map(state => {
                     const stateDevices = deviceEntries.filter(device => device.state === state);
 
-                    return <div key={state} className={`alert-box ${state} flex flex-col items-start gap-1 rounded border-l-4 border-solid px-4 py-3`}>
+                    return <div key={state} className={`alert-box ${state} flex flex-col items-start gap-1 rounded border border-solid px-4 py-3`}>
                         <span className={`badge ${state} shrink-0 rounded px-3 py-1 font-semibold`}>{deviceStateLabel(state, t, config.quirk)}</span>
                         <p className='m-0'>{t('status.descriptions.' + state)}</p>
                         <p className='m-0 text-sm italic'>

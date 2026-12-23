@@ -91,6 +91,18 @@ nav.vtherm-navigation {
   animation: slideUp 0.2s ease-out;
 }
 
+/* Must stay after the base rules above: same specificity, last rule wins. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .accordion-enter,
+  .accordion-exit {
+    animation: none;
+  }
+}
+
 @layer components {
   h1 {
     @apply text-4xl text-vtherm-primary font-medium py-4;

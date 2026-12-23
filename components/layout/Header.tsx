@@ -14,7 +14,7 @@ const PagefindSearch = dynamic(
     () => import('@/components/search/PagefindSearch').then(mod => ({ default: mod.PagefindSearch })),
     {
         ssr: false,
-        loading: () => <div className="h-10 animate-pulse bg-gray-200 dark:bg-gray-700 rounded w-full max-w-md" />
+        loading: () => <div className="h-10 animate-pulse motion-reduce:animate-none bg-gray-200 dark:bg-gray-700 rounded w-full max-w-md" />
     }
 );
 
@@ -71,7 +71,7 @@ export const Header: React.FC = () => {
                                 bg-white border border-gray-200
                                 dark:bg-gray-900 dark:border-vtherm-secondary/50
                                 focus:outline-none
-                                transition duration-100 ease-in
+                                transition duration-100 ease-in motion-reduce:transition-none
                                 data-leave:opacity-0
                             "
                         >
@@ -101,7 +101,7 @@ export const Header: React.FC = () => {
 
                 {/* Barre de recherche Pagefind */}
                 <div className="flex-1 md:pl-0  self-start mt-1">
-                    <Suspense fallback={<div className="h-10 animate-pulse bg-gray-200 dark:bg-gray-700 rounded w-full" />}>
+                    <Suspense fallback={<div className="h-10 animate-pulse motion-reduce:animate-none bg-gray-200 dark:bg-gray-700 rounded w-full" />}>
                         <PagefindSearch />
                     </Suspense>
                 </div>

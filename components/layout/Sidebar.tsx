@@ -131,7 +131,7 @@ export const Sidebar: React.FC<{ docfiles?: (string | undefined)[] }> = ({ docfi
           text-gray-200
           border-r border-[#3a3a3a]
           flex flex-col
-          transition-transform duration-300 ease-in-out
+          transition-transform duration-300 ease-in-out motion-reduce:transition-none
           ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}
           md:translate-x-0
         `}

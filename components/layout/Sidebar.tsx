@@ -48,7 +48,7 @@ export const Sidebar: React.FC<{ docfiles?: (string | undefined)[] }> = ({ docfi
             </div>
 
             {/* Navigation Menu */}
-            <nav className="vtherm-navigation flex-1 px-3 py-6 space-y-1 overflow-y-auto" aria-label="Main navigation">
+            <nav className="vtherm-navigation flex-1 px-3 py-6 space-y-1 overflow-y-auto [&_a]:min-h-11 [&_button]:min-h-11 md:[&_a]:min-h-0 md:[&_button]:min-h-0" aria-label="Main navigation">
                 <NavItem
                     href="/"
                     label={t('menu.home')}
@@ -105,7 +105,7 @@ export const Sidebar: React.FC<{ docfiles?: (string | undefined)[] }> = ({ docfi
             {/* Mobile Menu Button */}
             <button
                 onClick={toggleMobileMenu}
-                className="fixed top-4 left-4 z-50 p-2 rounded-lg bg-blue-300 dark:bg-[#2b2b2b] border border-blue-400 text-blue-600 dark:border-[#3a3a3a] dark:text-white md:hidden dark:hover:bg-[#3a3a3a] transition-colors [--focus-ring:var(--color-vtherm-dark)] dark:[--focus-ring:var(--color-vtherm-quaternary)]"
+                className="fixed top-4 left-4 z-50 p-2.5 rounded-lg bg-blue-300 dark:bg-[#2b2b2b] border border-blue-400 text-blue-600 dark:border-[#3a3a3a] dark:text-white md:hidden dark:hover:bg-[#3a3a3a] transition-colors [--focus-ring:var(--color-vtherm-dark)] dark:[--focus-ring:var(--color-vtherm-quaternary)]"
                 aria-label="Toggle menu"
             >
                 {isMobileMenuOpen ? <XMarkIcon className="w-6 h-6" /> : <Bars3Icon className="w-6 h-6" />}

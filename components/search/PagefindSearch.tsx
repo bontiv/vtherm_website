@@ -62,9 +62,16 @@ export const PagefindSearch: React.FC = () => {
     useEffect(() => {
         if (isLoaded && containerRef.current && window.PagefindUI) {
             // Traductions personnalisées par langue
+            // shortcut: the short placeholder is chosen once, at load, not when the window is resized.
+            const narrow = window.matchMedia('(max-width: 767px)').matches;
+            const longPlaceholder: Record<string, string> = {
+                en: 'Search documentation...',
+                fr: 'Rechercher dans la documentation...',
+                de: 'Dokumentation durchsuchen...'
+            };
             const translations: Record<string, Record<string, string>> = {
                 en: {
-                    placeholder: 'Search documentation...',
+                    placeholder: narrow ? 'Search...' : longPlaceholder.en,
                     clear_search: 'Clear',
                     load_more: 'Load more results',
                     search_label: 'Search this site',
@@ -77,7 +84,7 @@ export const PagefindSearch: React.FC = () => {
                     searching: 'Searching for [SEARCH_TERM]...'
                 },
                 fr: {
-                    placeholder: 'Rechercher dans la documentation...',
+                    placeholder: narrow ? 'Chercher...' : longPlaceholder.fr,
                     clear_search: 'Effacer',
                     load_more: 'Charger plus de résultats',
                     search_label: 'Rechercher sur ce site',
@@ -90,7 +97,7 @@ export const PagefindSearch: React.FC = () => {
                     searching: 'Recherche de [SEARCH_TERM]...'
                 },
                 de: {
-                    placeholder: 'Dokumentation durchsuchen...',
+                    placeholder: narrow ? 'Suchen...' : longPlaceholder.de,
                     clear_search: 'Löschen',
                     load_more: 'Mehr Ergebnisse laden',
                     search_label: 'Diese Seite durchsuchen',
@@ -116,8 +123,9 @@ export const PagefindSearch: React.FC = () => {
                 }),
             });
             // Pagefind labels the form, not the input: name the input too.
-            // Same text as the visible placeholder, without the ellipsis (WCAG 2.5.3).
-            containerRef.current.querySelector('.pagefind-ui__search-input')?.setAttribute('aria-label', labels.placeholder.replace(/\.{3}$/, ''));
+            // Always the long text, even when the visible placeholder is the short mobile one:
+            // the short text ("Chercher", "Search", "Suchen") is contained in it (WCAG 2.5.3).
+            containerRef.current.querySelector('.pagefind-ui__search-input')?.setAttribute('aria-label', (longPlaceholder[lng] || longPlaceholder.en).replace(/\.{3}$/, ''));
             return () => {
                 pagefnd?.destroy();
             }

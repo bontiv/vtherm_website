@@ -50,7 +50,7 @@ export const Header: React.FC = () => {
                         <ListboxButton
                             className="
                                 relative flex items-center gap-1 cursor-pointer rounded-md
-                                px-3 py-1.5 text-sm font-semibold
+                                min-h-11 md:min-h-0 px-3 py-1.5 text-sm font-semibold
                                 bg-white/80 text-gray-800 border border-gray-300
                                 hover:bg-white hover:border-blue-500
                                 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500
@@ -81,7 +81,7 @@ export const Header: React.FC = () => {
                                     value={lang.value}
                                     className="
                                         group relative flex items-center gap-2 cursor-pointer select-none
-                                        px-3 py-2 text-sm font-medium
+                                        min-h-11 md:min-h-0 px-3 py-2 text-sm font-medium
                                         text-gray-800 data-focus:bg-blue-50 data-focus:text-blue-700
                                         dark:text-slate-100 dark:data-focus:bg-vtherm-secondary/30 dark:data-focus:text-white
                                         data-selected:font-bold data-selected:text-blue-700 dark:data-selected:text-vtherm-quaternary

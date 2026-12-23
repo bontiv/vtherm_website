@@ -22,7 +22,7 @@ export const Breadcrumbs: React.FC<{ lng: string, items: Crumb[] }> = async ({ l
                     {i > 0 && <ChevronRightIcon className="w-4 h-4 shrink-0" aria-hidden="true" />}
                     {last
                         ? <span aria-current="page" className="text-vtherm-dark dark:text-vtherm-light">{crumb.name}</span>
-                        : <LinkLocale href={crumb.path} className="hover:text-vtherm-secondary transition-colors">{crumb.name}</LinkLocale>}
+                        : <LinkLocale href={crumb.path} className="inline-flex items-center min-h-11 px-2 -mx-2 md:min-h-0 md:px-0 md:mx-0 hover:text-vtherm-secondary transition-colors">{crumb.name}</LinkLocale>}
                 </li>;
             })}
         </ol>

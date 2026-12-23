@@ -9,7 +9,7 @@ web
 
 ## Users
 
-Home Assistant users who run, or want to run, a home heating or cooling system and who install community integrations through HACS. They are hobbyists and home-automation enthusiasts, mostly in the French-, English- and German-speaking Home Assistant communities (assumed: to confirm). They come to the site in three situations (assumed: to confirm):
+Home Assistant users who run, or want to run, a home heating or cooling system and who install community integrations through HACS (assumed: to confirm). They are hobbyists and home-automation enthusiasts, mostly in the French-, English- and German-speaking Home Assistant communities (assumed: to confirm). They come to the site in three situations (assumed: to confirm):
 
 - Evaluating: "will Versatile Thermostat work with my heating?" (home page, heating-type cards, comparisons, device compatibility).
 - Setting up: following a quick-start tutorial or a documentation page while Home Assistant is open in another tab.
@@ -25,7 +25,7 @@ The site is declared as the official website, endorsed by the creator of the pro
 
 ## Positioning
 
-VTherm works on top of any existing thermostat, valve, switch or climate entity in Home Assistant, and is configured entirely in the Home Assistant interface. Its documented mechanism is the TPI regulation with Auto-TPI learning per room, combined with home-level features: open-window detection (with or without a sensor), presence and motion, power shedding, central boiler and central mode, and safety and failure detection (assumed: to confirm). The site compares VTherm point by point with Better Thermostat, Smart Autotune Thermostat (SAT) and Generic Thermostat.
+VTherm works on top of any existing thermostat, valve, switch or climate entity in Home Assistant, and is configured in the Home Assistant interface, without YAML. Its documented mechanism is the TPI regulation with Auto-TPI learning per room, combined with home-level features: open-window detection (with or without a sensor), presence and motion, power shedding, central boiler and central mode, and safety and failure detection (assumed: to confirm). The site compares VTherm point by point with Better Thermostat, Smart Autotune Thermostat (SAT) and Generic Thermostat.
 
 ## Operating Context
 
@@ -33,7 +33,7 @@ VTherm works on top of any existing thermostat, valve, switch or climate entity 
 - Three languages: English (default and reference), French and German, under `/en/`, `/fr/` and `/de/`. The language is detected from the browser on the root page. Other languages are accepted only if they are first supported by the Versatile Thermostat integration itself (see CONTRIBUTING.md).
 - Documentation pages are not written in this repository. They are read from the `main` branch of the `jmcollin78/versatile_thermostat` repository (docs and release notes) and rendered with a defined reading order.
 - Site areas: home, quick start (trv, pilot-wire, heat-pump, pellet-stove tutorials), documentation, device compatibility database (`devicesdb`, with per-device configuration steps), plugins directory (`pluginsdb`), comparisons ("versus"), a log analyzer, and a statistics page.
-- The site also publishes `llms.txt` indexes (home and per section, per language) for AI assistants, and device pages as Markdown.
+- The site also publishes one English `llms.txt` home file and per-section `llms.txt` indexes in English, French and German for AI assistants, and device pages as Markdown.
 - Contributors add devices and plugins through GitHub issue templates (recommended) or pull requests; contribution rules are in CONTRIBUTING.md (TypeScript only, App Router, Server Components by default, dependency justification, performance rules, Conventional Commits).
 
 ## Capabilities and Constraints

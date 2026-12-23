@@ -102,6 +102,16 @@
                     "text": "Une fois le thermostat vérifié, activez la détection d'ouverture (capteur ou automatique) dans le menu « Fonctions ». Si une chaudière alimente les radiateurs, déclarez-la dans la configuration centrale pour qu'elle suive la demande des vannes."
                 }
             }
+        },
+        "quirks": {
+            "title": "Plugin Quirks : indispensable pour la plupart des TRV",
+            "desc": "Beaucoup de TRV ne se comportent pas comme un thermostat générique : une vanne peut ignorer une nouvelle ouverture au repos, se placer sur une position fixe quand on l'éteint ou exiger que la consigne soit renvoyée après un changement de mode. Le plugin Versatile Thermostat Quirks prend en charge ces comportements, installez-le donc pour la plupart des TRV.",
+            "steps": [
+                "Ouvrez le dépôt Versatile Thermostat Quirks dans HACS avec le bouton ci-dessous et téléchargez-le.",
+                "Redémarrez Home Assistant, puis ajoutez l'intégration « Versatile Thermostat Quirks » depuis Paramètres > Appareils et services.",
+                "Vos thermostats TRV reçoivent alors automatiquement les quirks correspondant à leur appareil."
+            ],
+            "more": "Voir le plugin Versatile Thermostat Quirks"
         }
     },
     "pilot_wire": {

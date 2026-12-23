@@ -130,16 +130,19 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
             </section>
 
             {/* VTherm Dashboard */}
-            <section className="max-w-4xl mx-auto -mt-4 flex flex-col md:flex-row items-center gap-6 rounded-2xl p-6 md:p-8 bg-vtherm-quaternary/30 dark:bg-vtherm-tertiary/30 border border-vtherm-secondary/40">
+            <section className="max-w-4xl mx-auto -mt-4 space-y-6 rounded-2xl p-6 md:p-8 bg-vtherm-quaternary/30 dark:bg-vtherm-tertiary/30 border border-vtherm-secondary/40">
+                <div className="flex flex-col md:flex-row items-center gap-6">
                 <Squares2X2Icon className="w-14 h-14 shrink-0 text-vtherm-secondary" aria-hidden="true" />
                 <div className="space-y-3 text-center md:text-left">
                     <h2 className="text-3xl font-normal py-0">{t('dashboard.title')}</h2>
                     <p className="text-lg leading-relaxed">{t('dashboard.desc')}</p>
-                    <LinkLocale href="/plugins/" className="inline-flex items-center gap-2 text-lg text-cyan-700 hover:text-cyan-500 transition-colors">
+                    <LinkLocale href="/plugins/#bontiv/vtherm_dashboard" className="inline-flex items-center gap-2 text-lg text-cyan-700 hover:text-cyan-500 transition-colors">
                         {t('dashboard.cta')}
                         <ArrowRightIcon className="w-4 h-4" />
                     </LinkLocale>
                 </div>
+                </div>
+                <Image src={`/img/vtherm-dashboard-${lng}.png`} width={1440} height={900} alt={t('dashboard.alt')} className="w-full h-auto rounded-xl border border-vtherm-secondary/40" />
             </section>
 
             {/* Heating types */}

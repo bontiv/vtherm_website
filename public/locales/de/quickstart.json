@@ -102,6 +102,16 @@
                     "text": "Sobald das Thermostat funktioniert, aktivieren Sie im Menü „Funktionen“ die Öffnungserkennung (Sensor oder automatisch). Wenn ein Heizkessel die Heizkörper versorgt, deklarieren Sie ihn in der zentralen Konfiguration, damit er der Nachfrage der Ventile folgt."
                 }
             }
+        },
+        "quirks": {
+            "title": "Quirks-Plugin: für die meisten TRVs notwendig",
+            "desc": "Viele TRVs verhalten sich nicht wie ein generischer Thermostat: Ein Ventil ignoriert im Ruhezustand eine neue Öffnung, fährt beim Ausschalten in eine feste Position oder braucht den Sollwert nach einem Moduswechsel erneut. Das Plugin Versatile Thermostat Quirks behandelt diese Eigenheiten, installieren Sie es daher für die meisten TRVs.",
+            "steps": [
+                "Öffnen Sie das Repository Versatile Thermostat Quirks mit der Schaltfläche unten in HACS und laden Sie es herunter.",
+                "Starten Sie Home Assistant neu und fügen Sie dann die Integration „Versatile Thermostat Quirks“ unter Einstellungen > Geräte & Dienste hinzu.",
+                "Ihre TRV-Thermostate erhalten danach automatisch die zu ihrem Gerät passenden Quirks."
+            ],
+            "more": "Das Plugin Versatile Thermostat Quirks ansehen"
         }
     },
     "pilot_wire": {

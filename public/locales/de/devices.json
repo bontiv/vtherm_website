@@ -86,6 +86,16 @@
             "task0": "Gehe zu Einstellungen, dann Geräte & Dienste und klicke auf \"Integration hinzufügen\". Suche nach Versatile Thermostat Quirks.",
             "task1": "Wähle das soeben erstellte VTherm.",
             "task2": "Wähle den Quirk {{quirk}}."
+        },
+        "mandatory": {
+            "title": "Pflichtabschnitte",
+            "section": "Stelle vor dem Abschluss sicher, dass jeder dieser Pflichtabschnitte geöffnet und bestätigt wurde, auch wenn du die Standardwerte behältst. Die Standardwerte sind nur Vorschläge und werden erst gespeichert, wenn du den Abschnitt bestätigst.",
+            "main": "„Wichtigste Eigenschaften“",
+            "type": "„Basiswerte“",
+            "advanced": "„Erweiterte Einstellungen“",
+            "tpi": "„TPI-Parameter“",
+            "valve_regulation": "„Konfiguration Ventilsteuerung“",
+            "outro": "Solange einer dieser Abschnitte fehlt, zeigt das Menü „Konfiguration unvollständig“ statt „Alles erledigt“ an, und der Thermostat kann nicht gespeichert werden. Nichts zeigt dir, welcher Abschnitt fehlt."
         }
     }
 }

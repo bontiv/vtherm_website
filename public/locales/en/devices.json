@@ -87,6 +87,16 @@
             "task0": "Go to your settings, then Devices & services, then click on add a new integration. Search for Versatile Thermostat Quirks.",
             "task1": "Choose the VTherm you just created.",
             "task2": "Select the quirk {{quirk}}."
+        },
+        "mandatory": {
+            "title": "Mandatory sections",
+            "section": "Before you finish, make sure that each of these mandatory sections has been opened and validated, even if you keep the default values. The default values are only suggestions: they are saved only when you validate the section.",
+            "main": "\"Main attributes\"",
+            "type": "\"Underlyings\"",
+            "advanced": "\"Advanced parameters\"",
+            "tpi": "\"TPI parameters\"",
+            "valve_regulation": "\"Valve regulation configuration\"",
+            "outro": "As long as one of them is missing, the menu shows \"Configuration not complete\" instead of \"All done\" and the thermostat cannot be saved. Nothing tells you which section is missing."
         }
     }
 }

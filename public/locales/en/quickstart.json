@@ -29,6 +29,32 @@
                 "Open the new dashboard in the sidebar to see your thermostats and configure them."
             ],
             "more": "See the VTherm Dashboard plugin"
+        },
+        "mandatory": {
+            "title": "Mandatory sections of the configuration",
+            "desc": "In the Versatile Thermostat configuration menu, some sections are mandatory. Open each of them and validate it, even if you want to keep the default values: the values shown in a form are only suggestions, and they are saved only when you validate the section.",
+            "symptom": "While a mandatory section is missing, the menu shows “Configuration not complete” instead of “All done” and the thermostat cannot be saved. Nothing tells you which sections are missing.",
+            "always_title": "Always required",
+            "always": [
+                "Main attributes: name, room temperature sensor, cycle duration and outdoor temperature sensor (the outdoor sensor is not needed if “Use additional central main configuration” is ticked).",
+                "Underlyings: at least one underlying entity.",
+                "Advanced parameters: safety delay, minimum power percent to enable safety mode and power percent to use in safety mode (not needed if “Use central advanced configuration” is ticked)."
+            ],
+            "sometimes_title": "Required in some cases",
+            "sometimes": [
+                "TPI parameters: when the proportional function is TPI and the central TPI configuration is not used (internal and external coefficients).",
+                "Motion detection: when the motion feature is enabled (motion sensor).",
+                "Power management: when the power feature is enabled and the central configuration is not used (power preset).",
+                "Presence detection: when the presence feature is enabled and the central configuration is not used (presence sensor).",
+                "Presets: when “Use central presets configuration” is ticked but no central configuration exists.",
+                "Valve regulation and Synchronize device temperature: when enabled, the number of entities must match the number of underlyings."
+            ],
+            "not_required_title": "Not required",
+            "not_required": "Features, Lock, Window detection, Humidity and Auto TPI.",
+            "central_title": "Central configuration",
+            "central": "For the central configuration, the required sections are: Main attributes (name and outdoor temperature sensor), plus Power management (power and maximum power sensors), Presence detection (presence sensor) and Central boiler (activation and deactivation services) when these features are enabled.",
+            "note": "Remember to open and validate every mandatory section of the configuration menu, even if you keep the default values. Otherwise the menu shows “Configuration not complete” and the thermostat cannot be saved.",
+            "note_link": "See the mandatory sections"
         }
     },
     "trv": {

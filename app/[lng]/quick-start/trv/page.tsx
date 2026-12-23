@@ -6,6 +6,7 @@ import { LinkLocale } from "@/components/LinkLocale";
 import { HeatingIcon } from "@/components/icons/HeatingIcon";
 import { RelatedLinks } from "@/components/quickstart/RelatedLinks";
 import { DashboardSection } from "@/components/quickstart/DashboardSection";
+import { MandatoryNote } from "@/components/quickstart/MandatorySections";
 import { TutorialSteps } from "@/components/quickstart/TutorialSteps";
 import { HacsInstallBadge } from "@/components/HacsInstallBadge";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -122,6 +123,7 @@ export default async function TrvQuickStartPage({ params }: { params: Promise<{ 
                 <h2 className="text-3xl font-normal">{t('tutorial.title')}</h2>
                 <p className="text-lg leading-relaxed">{t('tutorial.example')}</p>
                 <TutorialSteps steps={steps} />
+                <MandatoryNote lng={lng} />
                 <div className="flex gap-4 p-5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800">
                     <LightBulbIcon className="w-7 h-7 shrink-0 text-amber-500" aria-hidden="true" />
                     <p className="leading-relaxed">{t('tutorial.tip')}</p>

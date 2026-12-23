@@ -87,5 +87,10 @@
             "fr": "Français",
             "de": "Allemand"
         }
+    },
+    "dashboard": {
+        "title": "Configurez Versatile Thermostat simplement",
+        "desc": "VTherm Dashboard est un tableau de bord Home Assistant dédié pour suivre et configurer vos thermostats. C'est le moyen le plus simple de configurer Versatile Thermostat : vue d'ensemble du logement, état en direct et pages de configuration guidées.",
+        "cta": "Découvrir VTherm Dashboard"
     }
 }

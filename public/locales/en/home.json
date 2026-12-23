@@ -87,5 +87,10 @@
             "fr": "French",
             "de": "German"
         }
+    },
+    "dashboard": {
+        "title": "Configure Versatile Thermostat the easy way",
+        "desc": "VTherm Dashboard is a dedicated Home Assistant dashboard to monitor and configure your thermostats. It is the easiest way to configure Versatile Thermostat: an overview of your home, live status and guided configuration pages.",
+        "cta": "Discover VTherm Dashboard"
     }
 }

@@ -19,6 +19,16 @@
             "title": "What's next?",
             "desc": "Install Versatile Thermostat, then follow the documentation to go further.",
             "install": "Installation guide"
+        },
+        "dashboard": {
+            "title": "The easiest way to configure: VTherm Dashboard",
+            "desc": "VTherm Dashboard is a Home Assistant dashboard to monitor and configure Versatile Thermostat. It is the easiest way to set up your thermostats, so install it right after Versatile Thermostat and use it for the configuration steps below.",
+            "steps": [
+                "Install Versatile Thermostat first (see the tutorial below), then open the VTherm Dashboard repository in HACS with the button below and download it.",
+                "Restart Home Assistant, then add the \"VTherm Dashboard\" integration from Settings > Devices & services.",
+                "Open the new dashboard in the sidebar to see your thermostats and configure them."
+            ],
+            "more": "See the VTherm Dashboard plugin"
         }
     },
     "trv": {

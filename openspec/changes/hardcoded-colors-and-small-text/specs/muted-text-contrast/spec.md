@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Defines the minimum contrast of muted text, placeholders and UI icons that issue #235 lists, with the values measured on `latest` at `8a576dc`, so each fix can be checked by a test and by `getComputedStyle`.
+Defines the minimum contrast of muted text, placeholders and UI icons that issue #235 lists, with the values measured on `latest` at `b2c4283`, so each fix can be checked by a test and by `getComputedStyle`.
 
 ## ADDED Requirements
 
@@ -19,13 +19,26 @@ Muted text (counts, line numbers, hints) MUST reach 4.5:1 against its own backgr
 - **THEN** light mode is at least 6:1 (`slate-600`: 7.58:1 on white, 6.22:1 on `blue-100`; today 2.63:1 and 2.16:1)
 - **AND** dark mode is at least 5:1 (`slate-400`: 6.78:1 on `slate-900`, 5.07:1 on a picked row; today 3.74:1 and 2.80:1)
 
-#### Scenario: Sidebar footer text
-- **WHEN** the paragraph at `components/layout/Sidebar.tsx` line 96 is rendered
-- **THEN** it reaches 4.5:1 on the sidebar in both modes (today `#71717a`: 2.97:1 light, 2.87:1 dark)
+#### Scenario: Other cells of a picked log row
+- **WHEN** the level, source and message cells of `LogViewer.tsx` (lines 16 to 18, 246, 247) are rendered on a picked row in light mode
+- **THEN** each reaches 4.5:1 (`slate-600` 6.20:1, `green-800` 5.82:1, `amber-800` 5.85:1 on `blue-100`; `slate-500` 3.91:1, `green-700` 4.05:1 and `amber-700` 4.14:1 today)
+
+#### Scenario: Regex toggle in dark mode
+- **WHEN** the `.*` toggle at `LogViewer.tsx` line 268 is rendered off, in dark mode
+- **THEN** its text reaches 4.5:1 on its background and on its hover background (`slate-300`: 12.02:1 on `slate-900`, 6.97:1 on `slate-700`; `slate-500` is 3.74:1 on `slate-900` today)
+
+#### Scenario: Debugger count badge and timeline label
+- **WHEN** the count badge at `app/[lng]/debugger/debugger.tsx` line 163 (no count) and the "no event" label at `FeatureTimeline.tsx` line 132 are rendered in light mode
+- **THEN** both reach 4.5:1 (`slate-600` on `slate-100`: 6.90:1; `slate-500` is 4.35:1 today)
+
+#### Scenario: Timeline segment labels
+- **WHEN** the labels of the `heat`, `heating`, `auto` and `heat_cool` segments of `FeatureTimeline.tsx` are rendered
+- **THEN** each reaches 4.5:1 (`slate-950` on `orange-500` 6.98:1, white on `teal-700` 5.39:1; white on `orange-500` is 2.89:1 and on `teal-600` 3.66:1 today)
 
 #### Scenario: Back to top link in dark mode
 - **WHEN** `components/ui/BackToTop.tsx` is rendered in dark mode
-- **THEN** its text reaches 4.5:1 on the page (3.92:1 today, no dark class)
+- **THEN** its text reaches 4.5:1 on the page (`slate-400` on `#0d1117`: 7.20:1; 3.92:1 today, no dark class)
+- **AND** the hex literal on the same line stays until `palette-logic` 7.4 replaces it
 
 ### Requirement: Placeholders reach 4.5:1
 A field placeholder MUST set its own color; it MUST NOT rely on the default 50% of the text color. If a form is rewritten by another change, the new form carries this requirement.
@@ -51,9 +64,13 @@ A UI icon that has no text next to it MUST reach 3:1 against its background.
 - **AND** the hover color keeps the 3:1 minimum in dark mode
 
 ### Requirement: Links on a tinted card reach 4.5:1
-A link on the home Dashboard card MUST reach 4.5:1 in its normal and hover states in both modes. This requirement is checked after `home-reduce-panels` and `palette-logic` task 6.2, which rewrite the block; this change does not patch it before.
+A link on the home page that uses `text-cyan-700` MUST reach 4.5:1 in its normal and hover states in both modes. This requirement is checked after `home-reduce-panels` and `palette-logic` task 6.2, which rewrite the page; this change does not patch it before.
 
 #### Scenario: Dashboard link
-- **WHEN** the link at `app/[lng]/page.tsx` line 153 is measured, or its replacement
+- **WHEN** the link at `app/[lng]/page.tsx` line 155 is measured, or its replacement
 - **THEN** light is at least 4.5:1 (`cyan-700` is 4.07:1, `cyan-800` is 5.57:1) and dark is at least 4.5:1 (`cyan-700` is 2.60:1, `cyan-300` is 9.51:1)
 - **AND** the hover color is at least 4.5:1 in both modes (`cyan-500` is 1.82:1 in light mode)
+
+#### Scenario: Other cyan links of the home page
+- **WHEN** the links at `app/[lng]/page.tsx` lines 182, 201, 243 and 296 (`text-cyan-700`, no `dark:` class) are measured, or their replacements
+- **THEN** each reaches 4.5:1 in dark mode (`cyan-700` on the `#0d1117` page is 3.59:1; line 296 sits on a card, so it is measured on that card)

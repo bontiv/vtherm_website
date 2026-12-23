@@ -48,13 +48,21 @@ nav.vtherm-navigation {
 }
 
 /* Styles pour les focus accessibles */
-*:focus-visible {
-  /* 4.8:1 on white, 4.4:1 on blue-50; #3EB0F2 is 7.8:1 on the dark background (WCAG 1.4.11 needs 3:1) */
-  outline: 2px solid var(--color-vtherm-tertiary);
-  outline-offset: 2px;
+/* In @layer base so Tailwind utilities (e.g. focus:outline-none) still win.
+   --focus-ring is the ring color. Surfaces where the default is under 3:1
+   (WCAG 1.4.11) set their own value with a utility class, e.g. [--focus-ring:var(--color-vtherm-dark)]. */
+@layer base {
+  :root {
+    --focus-ring: var(--color-vtherm-tertiary);
 
-  @variant dark {
-    outline-color: var(--color-vtherm-quaternary);
+    @variant dark {
+      --focus-ring: var(--color-vtherm-quaternary);
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
   }
 }
 

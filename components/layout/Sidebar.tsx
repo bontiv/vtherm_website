@@ -105,7 +105,7 @@ export const Sidebar: React.FC<{ docfiles?: (string | undefined)[] }> = ({ docfi
             {/* Mobile Menu Button */}
             <button
                 onClick={toggleMobileMenu}
-                className="fixed top-4 left-4 z-50 p-2 rounded-lg bg-blue-300 dark:bg-[#2b2b2b] border border-blue-400 text-blue-600 dark:border-[#3a3a3a] dark:text-white md:hidden dark:hover:bg-[#3a3a3a] transition-colors"
+                className="fixed top-4 left-4 z-50 p-2 rounded-lg bg-blue-300 dark:bg-[#2b2b2b] border border-blue-400 text-blue-600 dark:border-[#3a3a3a] dark:text-white md:hidden dark:hover:bg-[#3a3a3a] transition-colors [--focus-ring:var(--color-vtherm-dark)] dark:[--focus-ring:var(--color-vtherm-quaternary)]"
                 aria-label="Toggle menu"
             >
                 {isMobileMenuOpen ? <XMarkIcon className="w-6 h-6" /> : <Bars3Icon className="w-6 h-6" />}
@@ -129,6 +129,7 @@ export const Sidebar: React.FC<{ docfiles?: (string | undefined)[] }> = ({ docfi
           dark:bg-sky-950
           dark:text-slate-400
           text-gray-200
+          [--focus-ring:var(--color-white)]
           border-r border-[#3a3a3a]
           flex flex-col
           transition-transform duration-300 ease-in-out

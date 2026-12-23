@@ -32,9 +32,15 @@
 
 /* Ajustements pour le header */
 .pagefind-container .pagefind-ui__search-input {
-    height: 40px;
+    height: 44px;
     border-radius: 0.5rem;
     /* position: static !important; */
+}
+
+@media (min-width: 768px) {
+    .pagefind-container .pagefind-ui__search-input {
+        height: 40px;
+    }
 }
 
 /* Conteneur des résultats */

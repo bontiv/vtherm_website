@@ -1,6 +1,6 @@
 import { getT } from "@/app/i18n";
 import { languages } from "@/app/i18n/settings";
-import { deviceConfigSections, deviceName, getDeviceDefinition, getDeviceEntries, getDeviceSlugs, readDeviceReadme, readSlugFile } from "@/lib/devicecontent";
+import { deviceConfigSections, deviceName, deviceStateLabel, getDeviceDefinition, getDeviceEntries, getDeviceSlugs, readDeviceReadme, readSlugFile } from "@/lib/devicecontent";
 import { absolutizeLinks, textResponse } from "@/lib/llms";
 
 export const dynamic = "force-static";
@@ -26,11 +26,10 @@ export async function GET(_request: Request, { params }: { params: Promise<{ lng
 
     const parts: string[] = [
         readme?.trim() ?? `# ${t('details.title', t_opts)}`,
-        ...(config.quirk ? [`**[${t('quirk.badge')}](https://github.com/bontiv/vtherm_quirks)**: ${t('quirk.badge_title', { quirk: config.quirk })}`] : []),
         `## ${t('status.title')}`,
         deviceStates.map(state => {
             const names = deviceEntries.filter(device => device.state === state).map(deviceName).join(', ');
-            return `- **${t('states.' + state)}**: ${t('status.descriptions.' + state)} ${t('status.devices')} ${names}`;
+            return `- **${deviceStateLabel(state, t, config.quirk)}**: ${t('status.descriptions.' + state)} ${t('status.devices')} ${names}`;
         }).join('\n'),
     ];
 
@@ -38,6 +37,9 @@ export async function GET(_request: Request, { params }: { params: Promise<{ lng
         parts.push(`## ${t('conf.title')}`);
         for (const section of deviceConfigSections(config.config, t, config.quirk)) {
             parts.push(`### ${section.title}`, ...section.paragraphs);
+            if (section.badge) {
+                parts.push(`[![${section.badge.alt}](${section.badge.src})](${section.badge.href})`);
+            }
             if (section.items.length > 0) {
                 parts.push(section.items.map((item, i) => `${i + 1}. ${item}`).join('\n'));
             }

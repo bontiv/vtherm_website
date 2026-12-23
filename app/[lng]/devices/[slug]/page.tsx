@@ -1,7 +1,7 @@
 import { getAlternatesMetadata, getT } from '@/app/i18n';
 import { ShoppingCartIcon } from '@heroicons/react/16/solid';
 import type { DeviceDefinition } from '@/lib/devicedb';
-import { deviceConfigSections, deviceName, getDeviceDefinition, getDeviceEntries, getDeviceSlugs, readDeviceReadme, readSlugFile } from '@/lib/devicecontent';
+import { deviceConfigSections, deviceName, deviceStateLabel, getDeviceDefinition, getDeviceEntries, getDeviceSlugs, readDeviceReadme, readSlugFile } from '@/lib/devicecontent';
 import React from 'react';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -52,6 +52,12 @@ const DeviceConfig: React.FC<{ config: DeviceDefinition['config'], quirk?: Devic
         {deviceConfigSections(config, t, quirk).map(section => <React.Fragment key={section.title}>
             <h3>{section.title}</h3>
             {section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+            {section.badge && <p>
+                <a href={section.badge.href} target='_blank' rel='noopener noreferrer'>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={section.badge.src} alt={section.badge.alt} />
+                </a>
+            </p>}
             {section.items.length > 0 && <ol>
                 {section.items.map(item => <li key={item}>{item}</li>)}
             </ol>}
@@ -92,18 +98,12 @@ const DevicePage: React.FC<{ params: Promise<{ slug: string, lng: string }> }> =
             breadcrumb: breadcrumb(lng, commont('menu.home'), crumbs),
         }} />
         <div className='main-content device-doc' lang={lng} data-pagefind-body>
-            {config.quirk && <p className='mb-3'>
-                <a href='https://github.com/bontiv/vtherm_quirks' target='_blank' rel='noopener noreferrer' title={t('quirk.badge_title', { quirk: config.quirk })}
-                    className='quirk-badge inline-block rounded bg-amber-100 px-3 py-1 font-semibold text-amber-900 no-underline hover:underline'>
-                    {t('quirk.badge')}
-                </a>
-            </p>}
             <section className='mb-6 flex flex-col gap-3' aria-label={t('status.title')}>
                 {deviceStates.map(state => {
                     const stateDevices = deviceEntries.filter(device => device.state === state);
 
                     return <div key={state} className={`alert-box ${state} flex flex-col items-start gap-1 rounded border-l-4 border-solid px-4 py-3`}>
-                        <span className={`badge ${state} shrink-0 rounded px-3 py-1 font-semibold`}>{t('states.' + state)}</span>
+                        <span className={`badge ${state} shrink-0 rounded px-3 py-1 font-semibold`}>{deviceStateLabel(state, t, config.quirk)}</span>
                         <p className='m-0'>{t('status.descriptions.' + state)}</p>
                         <p className='m-0 text-sm italic'>
                             <strong className='font-bold not-italic'>{t('status.devices')} </strong>

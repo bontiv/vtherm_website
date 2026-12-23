@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { TFunction } from 'i18next';
 import { absolutizeLinks, htmlToText, linkItem, textResponse } from '@/lib/llms';
-import { deviceConfigSections } from '@/lib/devicecontent';
+import { deviceConfigSections, deviceStateLabel } from '@/lib/devicecontent';
 import type { DeviceDefinition } from '@/lib/devicedb';
 import fs from 'fs';
 import path from 'path';
@@ -84,9 +84,29 @@ describe('quirk steps', () => {
         expect(sections[4].items).toContain('conf.quirk_select.task2 {"quirk":"sonoff_trvzb"}');
     });
 
+    it('links the plugin installation to the Marketplace with a My Home Assistant button', () => {
+        const install = deviceConfigSections(config, t, 'sonoff_trvzb')[3];
+        expect(install.badge?.href).toBe('https://my.home-assistant.io/redirect/marketplace_repository/?owner=bontiv&repository=vtherm_quirks&category=integration');
+        expect(install.badge?.src).toBe('https://my.home-assistant.io/badges/marketplace_repository.svg');
+        expect(install.items.join(' ')).not.toMatch(/hacs/i);
+    });
+
     it('adds no quirk step without quirk', () => {
         const titles = deviceConfigSections(config, t).map(s => s.title);
         expect(titles.some(title => title.startsWith('conf.quirk'))).toBe(false);
+    });
+});
+
+describe('deviceStateLabel', () => {
+    it('adds "via a quirk" to the supported and partial states of a device with a quirk', () => {
+        expect(deviceStateLabel('supported', t, 'sonoff_trvzb')).toBe('states_quirk.supported');
+        expect(deviceStateLabel('partially', t, 'sonoff_trvzb')).toBe('states_quirk.partially');
+    });
+
+    it('keeps the plain title without quirk, and for the other states', () => {
+        expect(deviceStateLabel('supported', t)).toBe('states.supported');
+        expect(deviceStateLabel('community', t, 'sonoff_trvzb')).toBe('states.community');
+        expect(deviceStateLabel('unsupported', t, 'sonoff_trvzb')).toBe('states.unsupported');
     });
 });
 

@@ -18,6 +18,22 @@ export interface ConfigSection {
     /** Ordered list of tasks */
     items: string[];
     outro?: string;
+    /** Image link displayed after the paragraphs */
+    badge?: { href: string, src: string, alt: string };
+}
+
+/** My Home Assistant link opening vtherm_quirks in the Marketplace of the user */
+export const QUIRKS_MARKETPLACE_BADGE = {
+    href: 'https://my.home-assistant.io/redirect/marketplace_repository/?owner=bontiv&repository=vtherm_quirks&category=integration',
+    src: 'https://my.home-assistant.io/badges/marketplace_repository.svg',
+};
+
+/**
+ * Title of a compatibility status. A supported or partial device that needs a quirk gets a "via a quirk" title
+ * @param t translation function of the `devices` namespace
+ */
+export function deviceStateLabel(state: DeviceEntry['state'], t: TFunction, quirk?: DeviceDefinition['quirk']): string {
+    return quirk && (state === 'supported' || state === 'partially') ? t('states_quirk.' + state) : t('states.' + state);
 }
 
 /**
@@ -125,10 +141,10 @@ export function deviceConfigSections(config: DeviceDefinition['config'], t: TFun
         sections.push({
             title: t('conf.quirk_install.title'),
             paragraphs: [t('conf.quirk_install.section')],
+            badge: { ...QUIRKS_MARKETPLACE_BADGE, alt: t('conf.quirk_install.button') },
             items: [
                 t('conf.quirk_install.task1'),
                 t('conf.quirk_install.task2'),
-                t('conf.quirk_install.task3'),
             ],
         });
 
@@ -136,6 +152,7 @@ export function deviceConfigSections(config: DeviceDefinition['config'], t: TFun
             title: t('conf.quirk_select.title'),
             paragraphs: [t('conf.quirk_select.section')],
             items: [
+                t('conf.quirk_select.task0'),
                 t('conf.quirk_select.task1'),
                 t('conf.quirk_select.task2', { quirk }),
             ],

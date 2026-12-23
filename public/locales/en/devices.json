@@ -24,6 +24,10 @@
         "community": "Community",
         "partially": "Partial"
     },
+    "states_quirk": {
+        "supported": "Supported via a quirk",
+        "partially": "Partial via a quirk"
+    },
     "status": {
         "title": "Compatibility status",
         "devices": "Devices:",
@@ -72,20 +76,17 @@
         },
         "quirk_install": {
             "title": "Quirks plugin installation",
-            "section": "Install the vtherm_quirks plugin, which needs Versatile Thermostat 10.6.5.beta2 or above.",
-            "task1": "In HACS, add the custom repository https://github.com/bontiv/vtherm_quirks with the category Integration, then download it.",
-            "task2": "Restart Home Assistant.",
-            "task3": "Go to your settings, then Devices & services, then click on add a new integration. Search for Versatile Thermostat Quirks."
+            "section": "Install the vtherm_quirks plugin, which needs Versatile Thermostat 10.6.5.beta2 or above. The button below opens the plugin in the Marketplace of your Home Assistant.",
+            "button": "Open vtherm_quirks in your Home Assistant Marketplace",
+            "task1": "Click the button, then install the plugin from the Marketplace.",
+            "task2": "The Marketplace starts the configuration flow of the integration right after the installation. Validate it: the first time, it only creates the Dashboard integration service."
         },
         "quirk_select": {
             "title": "Quirk selection",
-            "section": "In the Versatile Thermostat Quirks integration:",
+            "section": "Configure the quirk of the VTherm:",
+            "task0": "Go to your settings, then Devices & services, then click on add a new integration. Search for Versatile Thermostat Quirks.",
             "task1": "Choose the VTherm you just created.",
             "task2": "Select the quirk {{quirk}}."
         }
-    },
-    "quirk": {
-        "badge": "Works better with a quirk",
-        "badge_title": "This device works better with the {{quirk}} quirk of the vtherm_quirks plugin."
     }
 }

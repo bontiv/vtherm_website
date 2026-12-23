@@ -165,9 +165,10 @@ Open pull requests:
 | #240 Spec: reduce stacked panels and repeated blocks on home (issue #215, change `home-reduce-panels`; created 2026-12-23 16:09Z) | open, draft, spec only | Files: `openspec/changes/home-reduce-panels/*` only. Code overlap: HIGH on `app/[lng]/page.tsx` (it edits every section below the hero). Its order is consistent with this one: #213 steps 3 and 4 first, then #215. Note: its page-height limits assume a hero at most 150 px taller than today's, while option B estimates +164 px (412 to 576 px): the limits need a re-check against option B, or against the owner's answer to Open Question 10 |
 | #241 Add OpenSpec change: color palette logic and dark-mode header (issue #214, change `palette-logic`; created 2026-12-23 16:11Z) | open, draft, spec only | Files: `openspec/changes/palette-logic/*` only. No file conflict. Its home-page step 6 (task 6.2, `app/[lng]/page.tsx` colors) waits for #213 (and #215) |
 | #243 chore: initialize OpenSpec with Kiro skills (issue #242) | open, draft | Adds `openspec/config.yaml`, `openspec/specs/.gitkeep`, `openspec/changes/archive/.gitkeep` and the OpenSpec skills (`.agents/skills/`, `.kiro/skills/`). No file conflict. Re-run `openspec validate home-first-viewport --strict` after #243 merges (a new `config.yaml` may change the validation context) |
+| #245 Sort devices and add data-sort steering rule | open | `devicesdb/devices.json` and `.kiro/steering/data-sort.md` only. No overlap |
 | #237 this change | open, draft | spec only |
 
-Result: no file conflict with any open PR (none of them touches `app/[lng]/page.tsx`, `home.json` or `public/img/`). #234 renamed the token to `--color-foreground` and fixed the focus colour in `globals.css`; the hero must not add its own focus style.
+Result: no file conflict with any open PR, #245 included (none of them touches `app/[lng]/page.tsx`, `home.json` or `public/img/`). #234 renamed the token to `--color-foreground` and fixed the focus colour in `globals.css`; the hero must not add its own focus style.
 
 The specs for #214 (PR #241) and #215 (PR #240, same page) are open as draft pull requests; re-read them before task 3.1.
 

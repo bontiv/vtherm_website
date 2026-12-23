@@ -2,7 +2,9 @@
 
 ## Purpose
 
-Defines what the home page shows without scrolling, on a 1280x800 desktop and a 390x844 phone, and the loading and stability budget of that first screen, so that a visitor sees the product and the way to choose a heating type before any scroll.
+Defines what the home page shows without scrolling, on a 1280x800 desktop and a 390x844 phone, and the loading and stability budget of that first screen, so that a visitor sees the way to choose a heating type before any scroll, and, on desktop, the product too.
+
+On mobile the default does not show the product in the first screen (Open Question 6): the image sits after the heating-type section, which puts it far below the fold (about y 2000 once the band is removed; 2,734 today). The expectation of issue #213 ("a visitor sees a result in the first viewport") therefore holds on desktop only. On mobile the first screen shows the heating-type chooser and the proof line instead. The owner can choose the alternative of Open Question 6 (image above the title) to meet the expectation on mobile, at the cost of pushing the chooser below the first screen.
 
 Choices that belong to the owner are not fixed here. Each requirement that depends on one names the Open Question of `design.md` and states the default that applies until the owner answers.
 

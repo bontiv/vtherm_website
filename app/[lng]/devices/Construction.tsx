@@ -36,7 +36,7 @@ const UnderConstruction: React.FC = () => {
 
                     {/* Main heading */}
                     <div className="text-center mb-8">
-                        <h1 className="animate-fadeInScale text-7xl md:text-8xl font-black mb-4 bg-linear-to-r from-blue-600 via-cyan-600 to-sky-600 bg-clip-text text-shadow-blue-900 tracking-tight leading-none"
+                        <h1 className="animate-fadeInScale text-7xl md:text-8xl font-black mb-4 bg-linear-to-r from-blue-600 via-cyan-600 to-sky-600 bg-clip-text text-transparent text-shadow-blue-900 tracking-tight leading-none"
                             style={{
                                 fontFamily: '"Playfair Display", Georgia, serif',
                                 // textShadow: '0 0 40px rgba(59, 130, 246, 0.3)',
@@ -47,7 +47,6 @@ const UnderConstruction: React.FC = () => {
 
                         <p className="animate-fadeInUp text-xl md:text-2xl text-blue-900/80 font-light tracking-wide"
                             style={{
-                                fontFamily: '"Inter", sans-serif',
                                 animationDelay: '1s'
                             }}>
                             Quelque chose d&apos;extraordinaire arrive bientôt

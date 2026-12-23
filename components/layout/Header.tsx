@@ -42,7 +42,7 @@ export const Header: React.FC = () => {
     const currentLang = LANGUAGES.find(l => l.value === i18n.language) ?? LANGUAGES[0];
 
     return (
-        <header className="sticky top-0 z-40 w-full border-b border-blue-900 dark:border-vtherm-secondary/60 backdrop-blur bg-vtherm-quaternary text-vtherm-dark dark:bg-vtherm-primary dark:text-slate-50">
+        <header className="sticky top-0 z-40 w-full border-b border-blue-900 dark:border-vtherm-secondary/60 backdrop-blur bg-vtherm-quaternary text-vtherm-dark dark:bg-vtherm-primary dark:text-slate-50 [--focus-ring:var(--color-vtherm-dark)] dark:[--focus-ring:var(--color-vtherm-quaternary)]">
             <div className="container flex h-16 items-center justify-between px-6 gap-4">
                 {/* Sélecteur de langue */}
                 <div className="pl-12 relative">

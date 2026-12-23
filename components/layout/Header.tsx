@@ -58,7 +58,7 @@ export const Header: React.FC = () => {
                                 dark:hover:bg-vtherm-secondary/30 dark:hover:border-vtherm-secondary
                                 transition-colors duration-150
                             "
-                            aria-label="Select language"
+                            aria-label={t('select_language')}
                         >
                             <span>{currentLang.label}</span>
                             <ChevronUpDownIcon className="w-4 h-4 text-gray-500 dark:text-slate-400" aria-hidden="true" />

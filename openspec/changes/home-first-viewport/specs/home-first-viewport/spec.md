@@ -31,19 +31,20 @@ The hero image SHALL stay legible and visibly bounded when the visitor uses dark
 - **AND** the text of the hero keeps a contrast ratio at or above its current dark-mode level
 
 ### Requirement: Heating-type title stays in the first viewport on mobile
-At 390x844 the home page SHALL keep the heating-type title inside the first viewport. Where the hero image sits on mobile is Open Question 6 (default: after the proof line and before the heating-type section, which may put it below the first screen).
+At 390x844 the home page SHALL keep the heating-type title inside the first viewport. Where the hero image sits on mobile is Open Question 6 (default: after the heating-type section, so that it never pushes the title down; it is not hidden).
 
 #### Scenario: Quiz entry wins over the image on mobile
 - **WHEN** the page is loaded at 390x844 and not scrolled
 - **THEN** the heating-type title is fully inside the viewport (its bottom edge is at or above y=844)
-- **AND** the hero image does not push the heating-type title below y=844
+- **AND** the top edge of the hero image is below the bottom edge of the heating-type section, so the image does not push the heating-type title down
 
 ### Requirement: Entry to the heating-type quiz in the first viewport
-The home page SHALL start the heating-type section ("What is your heating system?") in the first viewport on both reference sizes, with no empty band between the hero and that section. How much of the first card row shows on desktop is Open Question 10.
+The home page SHALL start the heating-type section ("What is your heating system?") in the first viewport on both reference sizes, with no empty band between the hero and that section. How much of the first card row shows on desktop, and whether the proof line must fit on one line, is Open Question 10 (default: one line, and the top edge of each card above y=800).
 
 #### Scenario: Desktop quiz entry
 - **WHEN** the page is loaded at 1280x800 and not scrolled
-- **THEN** the heating-type title is fully inside the viewport
+- **THEN** the proof line takes exactly one line (when it is rendered)
+- **AND** the heating-type title is fully inside the viewport
 - **AND** the top edge of each card of the first row is above y=800
 
 #### Scenario: Mobile quiz entry
@@ -53,6 +54,7 @@ The home page SHALL start the heating-type section ("What is your heating system
 #### Scenario: No empty band
 - **WHEN** the layout is measured at 1280x800 and at 390x844
 - **THEN** the vertical distance between the bottom of the last in-flow element of the hero and the top edge of the heating-type section is at most 32 px
+- **AND** that element is, on desktop, the lower of the two hero columns and, on mobile, the last hero element that precedes the heating-type section (with the default of Open Question 6 the image is not part of that flow)
 
 ### Requirement: One proof line replaces the badge row
 The hero SHALL show at most one proof line, as text, in place of the five third-party badges, and the hero SHALL NOT load any image from shields.io.

@@ -7,9 +7,9 @@ Order of the pull requests: 1, 3, 5, then 2, then 4, then 6 to 8 (design.md, Dep
 
 ## 1. Tokens and guard (no visible change)
 
-- [ ] 1.1 In `app/globals.css` add semantic tokens in `@theme` for heading color, callout tones (`info`, `warning`: background, border, text, icon) and button (`primary`, `secondary`). Where a value exists today as one color, use it (`--color-foreground` from #234 for headings; the callout colors of the inventory in design.md D3). The button gradient has no single value: it needs two stop tokens, or none if the flat default of O3 is taken in task 3.1. Add only the tokens that the later tasks use; do not change a rendered color. Do the hex-color part of `Button.tsx` here only if #235 has not done it.
+- [x] 1.1 In `app/globals.css` add semantic tokens in `@theme` for heading color, callout tones (`info`, `warning`: background, border, text, icon) and button (`primary`, `secondary`). Where a value exists today as one color, use it (`--color-foreground` from #234 for headings; the callout colors of the inventory in design.md D3). The button gradient has no single value: it needs two stop tokens, or none if the flat default of O3 is taken in task 3.1. Add only the tokens that the later tasks use; do not change a rendered color. Do the hex-color part of `Button.tsx` here only if #235 has not done it.
 - [ ] 1.2 Check: build passes, screenshots equal to the "before" set (pixel-identical except for noise).
-- [ ] 1.3 Add `tests/design/visual-system.test.ts` (whole-file scan, see design.md D6) with the heading check and an allow-list that names the 30 files with an override today. The test passes on `latest`; each later task removes its files from the list; the list is empty at the end of task 2.
+- [x] 1.3 Add `tests/design/visual-system.test.ts` (whole-file scan, see design.md D6) with the heading check and an allow-list that names the 30 files with an override today. The test passes on `latest`; each later task removes its files from the list; the list is empty at the end of task 2.
 
 ## 2. Headings
 

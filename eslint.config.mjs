@@ -13,6 +13,10 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     "public/pagefind/**",
+    // Vendored AI agent skills (Impeccable), not site code.
+    ".agents/**",
+    ".claude/**",
+    ".kiro/**",
   ]),
 ]);
 

@@ -145,7 +145,7 @@ The height below the hero SHALL stay within these limits in `en`, `fr` and `de`,
 #### Scenario: Desktop budget
 - **WHEN** the height below the hero is measured at 1280x800 in the three languages
 - **THEN** each value is at most 3,500 px
-- **AND** the estimate is about 3,380 / 3,210 / 3,320 px
+- **AND** the estimate is about 3,380 / 3,210 / 3,320 px (rough: arithmetic estimates, not measurements; there is no desktop table like the mobile one)
 
 #### Scenario: Where the baselines come from
 - **WHEN** a baseline of the table is recomputed

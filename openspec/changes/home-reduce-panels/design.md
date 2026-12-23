@@ -40,6 +40,8 @@ Measured on https://staging.versatile-thermostat.org on 2026-12-23 with a script
 | Closing call to action (panel 3) | 386 | 346 | 346 |
 | **Page height (`scrollHeight`)** | **4,566** | **4,310** | **4,419** |
 
+The sections sum to 3,697 / 3,420 / 3,531. The rest (gaps, top offset, footer) is 869 / 890 / 888 px. The `/fr/` figure is about 20 px lower than the other two, so one `/fr/` cell is probably about 20 px too high. It was not measured again.
+
 **Home, 390x844**
 
 | Section | `/fr/` | `/en/` | `/de/` |
@@ -75,7 +77,7 @@ The first version of this design assumed about 220 px per feature row. That hold
 
 The review measured the same `fr` text at 342 px (260, 182 and 208 px). The section is 327 px wide, so the Comfort paragraph wraps to 208 px, not 182. If a row title wraps to two lines the section grows by 28 px per row (at most 84 px, 64% in `fr`). So a limit of 40% (966 px in `fr`) cannot hold while the six descriptions are kept: the three paragraphs alone take 676 px. Two ways out, both asked in Question 8: raise the limit to 65% (1,570 / 1,444 / 1,563 px, recommended, keeps every fact), or shorten each row to at most four lines (about 150 characters, 104 px) and drop the "no fact lost" scenario for rows: the section is then about 1,090 px in `fr` (45%), and the dropped facts stay on the documentation pages the two links reach.
 
-At 1280x800 the section is 970 px wide. The merged paragraphs are 104 / 78 / 78 px (`fr`, `de`) and 78 / 78 / 78 px (`en`), a row is 170 to 196 px with the two links on one line, and the section is about 770 px in `fr` (baseline 994, 77%), 740 in `en` and 770 in `de`.
+At 1280x800 the section is 970 px wide. The merged paragraphs are 104 / 78 / 78 px (`fr`, `de`) and 78 / 78 / 78 px (`en`), a row is about 174 to 200 px with the two links on one line, and the section is about 770 px in `fr` (baseline 994, 77%), 740 in `en` and 770 in `de`.
 
 ### Page height after the change
 
@@ -96,7 +98,7 @@ Arithmetic from the measured section heights, `/fr/`, 390x844, press section on,
 | Top offset and footer | 458 | 458 | |
 | **Page height** | **8,584** | **about 6,630** | below the hero: 7,999 before, about 6,050 after |
 
-The first draft said about 5,800 because it counted about 220 px per feature row. The same arithmetic gives about 5,625 below the hero in `en` and about 5,940 in `de` at 390x844, and about 3,380, 3,210 and 3,320 px below the hero at 1280x800 (`fr`, `en`, `de`; the press saving is redone with 2, 1 and 1 rows of cards). The spec limits are 6,150 and 3,500 px below the hero, so the margin at 390x844 is about 100 px in `fr` (525 in `en`, 210 in `de`). With the press section off the page is about 520 + 64 px shorter in `fr`. An earlier version counted five cards in every language and gave 5,970 / 5,580 / 5,890 px, which was too low. Question 8 asks whether the owner agrees.
+The first draft said about 5,800 because it counted about 220 px per feature row. The same arithmetic gives about 5,625 below the hero in `en` and about 5,940 in `de` at 390x844, and about 3,380, 3,210 and 3,320 px below the hero at 1280x800 (rough: arithmetic estimates, not measurements, and without a table like the mobile one; the 770 px feature section and the row heights are rounded to about 10 px, so read them as +/- 100 px) (`fr`, `en`, `de`; the press saving is redone with 2, 1 and 1 rows of cards). The spec limits are 6,150 and 3,500 px below the hero, so the margin at 390x844 is about 100 px in `fr` (525 in `en`, 210 in `de`). With the press section off the page is about 520 + 64 px shorter in `fr`. An earlier version counted five cards in every language and gave 5,970 / 5,580 / 5,890 px, which was too low. Question 8 asks whether the owner agrees.
 
 ### Production and the press section
 
@@ -244,8 +246,8 @@ State on 2026-12-23, read from GitHub (`gh pr list`, `gh issue view`). `latest` 
 
 | Item | State | Overlap with this change |
 |---|---|---|
-| #213 Home first viewport (PR #237, spec) | open, draft | **High, same file.** #213 edits the hero and the gap above the heating section in `app/[lng]/page.tsx`; this change edits everything below. Its non-goals leave the lower sections to #215 and its design says it must land before #215 or be planned with it. Its review estimates the hero at +164 px at 1280x800 (412 to 576 px) and, on mobile, puts a hero image after the heating section. This change budgets the height below the hero and excludes that image (spec "Page height budget"). It may also remove the image of the Dashboard section (its Open Question 5; ours is Q5). Order: #213 steps 3 and 4 first, then this change; or one plan. |
-| #212 Unify the visual system (PR #238, spec) | open, draft | **High, same blocks.** #212 task 4 migrates `MandatorySections`, `DashboardSection` and the home Dashboard block to a `Callout` and says "do not migrate a block that #215 removes" and "Run #215 first". Its tasks 2.2 and 2.3 also edit `PressReferenceCard` and the `h2` classes of the home page, and it migrates the home buttons. Both overlap with the press rows and the section headings of this change. Order: this change first, then #212 migrates what remains. This change must not add a hand-written amber or blue panel. Whether the surviving heating panel becomes a `Callout` is Question 12. |
+| #213 Home first viewport (PR #237, spec) | open, ready for review (not draft) | **High, same file.** #213 edits the hero and the gap above the heating section in `app/[lng]/page.tsx`; this change edits everything below. Its non-goals leave the lower sections to #215 and its design says it must land before #215 or be planned with it. Its review estimates the hero at +164 px at 1280x800 (412 to 576 px) and, on mobile, puts a hero image after the heating section. This change budgets the height below the hero and excludes that image (spec "Page height budget"). It may also remove the image of the Dashboard section (its Open Question 5; ours is Q5). Order: #213 steps 3 and 4 first, then this change; or one plan. |
+| #212 Unify the visual system (PR #238, spec) | open, ready for review (not draft) | **High, same blocks.** #212 task 4 migrates `MandatorySections`, `DashboardSection` and the home Dashboard block to a `Callout` and says "do not migrate a block that #215 removes" and "Run #215 first". Its tasks 2.2 and 2.3 also edit `PressReferenceCard` and the `h2` classes of the home page, and it migrates the home buttons. Both overlap with the press rows and the section headings of this change. Order: this change first, then #212 migrates what remains. #212 tasks 2.2, 2.3 and 3.2 run before this change (its own order does headings and the Button before the Callout); rebase. This change must not add a hand-written amber or blue panel. Whether the surviving heating panel becomes a `Callout` is Question 12. |
 | #214 Palette (PR #241, spec, `openspec/changes/palette-logic/`) | open, draft | **Medium.** Its task 4.2 recolours `HeatingTypeCard` hover and border, task 5.1 replaces the info blue panels (`bg-blue-50 dark:bg-sky-950/60`) and the `CtaSection` gradient, task 6.2 does the home page after #213 and #215. This change removes two of the three panels and the gradient block from the home page, so there is less to recolour, and adds no colour. Whether the heating panel keeps its blue tint is Question 12. |
 | #233 Brand font | open | **Heights.** A font changes text widths, so every height and budget of this change. No file overlap (`layout.tsx`, `globals.css`). Measure again after it merges; the budgets are re-checked in task 9. |
 | #235 Hard-coded colours and 12 px text left after #210 | open | **Same file.** Most of its hex literals (zinc and slate values) are in `app/[lng]/page.tsx`, in blocks this change deletes or rewrites (cards, closing block, tool tiles). Run this change before the `page.tsx` part of #235, or rebase. |
@@ -256,7 +258,7 @@ State on 2026-12-23, read from GitHub (`gh pr list`, `gh issue view`). `latest` 
 | #217 Design-system hygiene | closed | Done by PR #234 (merged): focus and selection colours, token rename. `components/ui/CtaSection.tsx` was touched there; this change does not touch that file. |
 | PR #234, #236 (merged) and #204 to #211 accessibility issues | merged or closed | Merged before the baseline `c2e2962` of the measurements (`latest` is now 396bdfd). No overlap. |
 
-Merge order proposed: #213 (steps 3 and 4), this change, then #212 task 4 and the `page.tsx` part of #235, then #214 recolouring. Tasks 1 to 3 of this change touch only the quick-start index and the lower part of `page.tsx` and can start before #213 lands, with a rebase before each push.
+Merge order proposed: #213 (steps 3 and 4), this change (after #212 tasks 2.2, 2.3 and 3.2, which run before it; rebase), then #212 task 4 and the `page.tsx` part of #235, then #214 recolouring. Tasks 1 to 3 of this change touch only the quick-start index and the lower part of `page.tsx` and can start before #213 lands, with a rebase before each push.
 
 ## Risks / Trade-offs
 

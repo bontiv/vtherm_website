@@ -51,5 +51,5 @@ Each task is one reviewable PR-sized step, in order. Do not start a group before
 ## Workflow follow-up
 
 - Review the specs with the owner and get the answers to the Open Questions before starting group 3.
-- Merge order with other work: #213 steps 3 and 4 before group 5 and group 8; this change before #212 task 4, before the `page.tsx` part of #235 and before the recolouring of #214. Measure again after #233 (font) merges.
+- Merge order with other work: #213 steps 3 and 4 before group 5 and group 8; #212 tasks 2.2, 2.3 and 3.2 run before this change (rebase); this change before #212 task 4, before the `page.tsx` part of #235 and before the recolouring of #214. Measure again after #233 (font) merges.
 - Archive this change after the last PR is merged.

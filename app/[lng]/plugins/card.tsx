@@ -17,7 +17,11 @@ export function PluginCard({ plugin }: PluginCardProps) {
     const nameKey = `name_${i18n.language}` as keyof VTPlugin;
     const name = i18n.language != 'en' && nameKey in plugin ? plugin[nameKey] as string : plugin.name;
     const descriptionKey = `description_${i18n.language}` as keyof VTPlugin;
-    const description = i18n.language != 'en' && descriptionKey in plugin ? plugin[descriptionKey] as string : plugin.description;
+    const rawDescription = i18n.language != 'en' && descriptionKey in plugin ? plugin[descriptionKey] as string : plugin.description;
+    // The whole card is a button that opens the details, so a link inside it is an
+    // invalid nested control, a tab stop clipped by the line clamp and a 16 px target.
+    // The modal keeps the real links.
+    const description = rawDescription.replace(/<a\b[^>]*>([\s\S]*?)<\/a>/gi, '$1');
 
     return (
         <div

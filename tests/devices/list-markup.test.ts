@@ -36,3 +36,17 @@ describe('ListDevices.tsx markup', () => {
         expect(SRC).toContain('aria-expanded={showMore}');
     });
 });
+
+// `lib/devicecontent.ts` imports `fs` and `path`: a client component that imports a value from it fails `next build`
+// (Module not found: Can't resolve 'fs'). Type-only imports are erased and fine.
+describe('client files stay free of Node modules', () => {
+    it.each([
+        'app/[lng]/devices/ListDevices.tsx',
+        'components/devices/SupportState.tsx',
+        'lib/devices-list.ts',
+    ])('%s imports no value from lib/devicecontent', (file) => {
+        const src = readFileSync(path.resolve(__dirname, '../..', file), 'utf8');
+        expect(src).not.toMatch(/^import (?!type\b)[^;]*from ['"]@\/lib\/devicecontent['"]/m);
+        expect(src).not.toMatch(/from ['"](fs|path|node:[a-z]+)['"]/);
+    });
+});

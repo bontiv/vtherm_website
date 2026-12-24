@@ -38,7 +38,7 @@ git grep -nEi "800000|vtherm-primary" -- app components lib | wc -l
 
 - [x] 3.1 `app/globals.css`: heading and link rules read tokens (h1 to h3 `foreground`, links `link`, hover underline). Coordinate with #212's typography task, which owns sizes and weights; this task only moves colors.
 - [x] 3.2a Replace the 18 `vtherm-primary` uses outside `app/globals.css` (23 with `globals.css`; counter M counts 22 lines for `800000|vtherm-primary`) and remove the token (maroon gone, counter M is 0).
-- [ ] 3.2b Replace `vtherm-secondary` (23 uses outside `globals.css` at the time of writing, 12 of them outside `ListDevices.tsx` (4) and the home page (7); plus 2 in `globals.css`) by `heat-700` (light) and `heat-500` (dark) where it is accent text, by a neutral where it is a heading, then remove the alias with step 9.2. `ListDevices.tsx` and the home page are owned by #266 and #269.
+- [ ] 3.2b Replace `vtherm-secondary` (23 uses on 22 lines outside `globals.css` at the time of writing: `ListDevices.tsx` 4, the home page 8 (7 lines), and 11 elsewhere; plus 2 in `globals.css`) by `heat-700` (light) and `heat-500` (dark) where it is accent text, by a neutral where it is a heading, then remove the alias with step 9.2. `ListDevices.tsx` and the home page are owned by #266 and #269.
 - [x] 3.3 Remove `--color-primary` and `--color-secondary`; in `app/[lng]/plugins/table.tsx` (l.218, 316, 331, 341, 402, 434) use `link` or `chrome-600`. The "reset filters" buttons must reach 4.5:1 in dark.
 - [x] 3.4 Verify: counter M is 0; `git grep -n "color-primary\|color-secondary" -- app components lib` returns nothing; links on `chrome-100` use chrome-700 (5.53:1).
 - [ ] 3.5 Screenshots of `/fr/plugins/` filters in dark (blocked: no browser here; done with 9.3).

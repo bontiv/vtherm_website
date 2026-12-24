@@ -1,5 +1,5 @@
 import { useT } from "@/app/i18n/client";
-import { certConfig, familyConfig, typeConfig, VTPlugin } from "@/lib/plugindb";
+import { BADGE_TEXT_CLASS, badgeTextVars, certConfig, familyConfig, typeConfig, VTPlugin } from "@/lib/plugindb";
 import { ChevronRightIcon, StarIcon } from "@heroicons/react/24/outline";
 import { Trans } from "react-i18next";
 
@@ -22,8 +22,8 @@ export function PluginCard({ plugin }: PluginCardProps) {
     return (
         <div
             className="group h-full flex flex-col gap-3 p-4 rounded-xl
-            bg-white dark:bg-gray-800
-            border border-slate-200 dark:border-slate-700
+            bg-surface
+            border border-border
             shadow-sm hover:shadow-md hover:border-(--card-color)/50
             transition-all duration-200"
             style={{
@@ -55,10 +55,10 @@ export function PluginCard({ plugin }: PluginCardProps) {
 
                 {plugin.certification !== 'community' && (
                     <span
-                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium shrink-0"
+                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium shrink-0 ${BADGE_TEXT_CLASS}`}
                         style={{
                             background: `color-mix(in srgb, ${certStyle.color}, transparent 88%)`,
-                            color: certStyle.color,
+                            ...badgeTextVars(plugin.certification),
                         }}
                     >
                         <CertIcon className="size-3.5" aria-hidden="true" />

@@ -1,11 +1,11 @@
 {
     "title": "Appareils compatibles",
     "description": "Liste des appareils compatibles avec Versatile Thermostat : têtes thermostatiques, modules fil pilote, PAC, interrupteurs et sondes, avec guides.",
+    "skip_results": "Aller aux résultats",
     "title_details": "Configuration de {{device}}",
     "description_details": "Comment configurer {{device}} avec Versatile Thermostat. Manuel et explications.",
     "manufacturer": "Marque",
     "model": "Modèle",
-    "all-devices": "Tous les appareils",
     "all-types": "Tout types",
     "type_label": "Type d'appareil",
     "notice": "Ceci est une liste non exhaustive des appareils compatibles avec Versatile Thermostat. Si votre appareil n'y figure pas, il n'a peut-être pas encore été ajouté. Consultez la documentation pour savoir comment ajouter votre appareil.",
@@ -27,7 +27,8 @@
     },
     "states_quirk": {
         "supported": "Supporté via un Quirk",
-        "partially": "Partiel via un Quirk"
+        "partially": "Partiel via un Quirk",
+        "community": "Communautaire via un Quirk"
     },
     "status": {
         "title": "État de compatibilité",
@@ -99,5 +100,20 @@
             "valve_regulation": "« Configuration de la régulation par vanne »",
             "outro": "Tant qu'une de ces sections manque, le menu affiche « Configuration incomplète » au lieu de « Finaliser la création » et le thermostat ne peut pas être enregistré. Rien n'indique quelle section manque."
         }
+    },
+    "list": {
+        "group_count_one": "{{count}} appareil",
+        "group_count_other": "{{count}} appareils",
+        "results_one": "{{count}} appareil affiché",
+        "results_other": "{{count}} appareils affichés",
+        "empty": "Aucun appareil ne correspond à ces filtres.",
+        "reset": "Effacer les filtres"
+    },
+    "filters": {
+        "states": "État de support",
+        "brands": "Marques",
+        "toggle": "Filtres",
+        "active_one": "{{count}} actif",
+        "active_other": "{{count}} actifs"
     }
 }

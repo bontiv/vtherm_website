@@ -78,7 +78,7 @@ export default async function QuickStartIndexPage({ params }: { params: Promise<
 
             <p className="text-center">
                 {t('index.other')}{' '}
-                <LinkLocale href="/docs/quick-start/" className="inline-flex items-center gap-1 text-cyan-600 hover:text-cyan-400 transition-colors">
+                <LinkLocale href="/docs/quick-start/" className="inline-flex items-center gap-1 text-link hover:text-foreground transition-colors">
                     {t('common.docs_quickstart')}
                     <ArrowRightIcon className="w-4 h-4" />
                 </LinkLocale>

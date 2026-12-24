@@ -19,7 +19,7 @@ export type ParsingState = {
 const Step: React.FC<{ ok: boolean, title: string, detail?: string }> = ({ ok, title, detail }) => (
     <li className="flex gap-2.5 items-start">
         {ok
-            ? <CheckCircleIcon className="size-5 shrink-0 text-green-700 dark:text-green-400" aria-hidden="true" />
+            ? <CheckCircleIcon className="size-5 shrink-0 text-success" aria-hidden="true" />
             : <MinusCircleIcon className="size-5 shrink-0 text-slate-400" aria-hidden="true" />}
         <div>
             <div className="font-medium text-slate-900 dark:text-white">{title}</div>
@@ -41,14 +41,14 @@ const ParsingProgress: React.FC<{ file: File, state: ParsingState, onCancel: () 
                     <div className="truncate font-mono text-sm font-medium text-slate-900 dark:text-white">{file.name}</div>
                     <div className="text-sm text-slate-500 dark:text-slate-400">{formatFileSize(file.size, i18n.language)}</div>
                 </div>
-                <button type="button" onClick={onCancel} className="min-h-10 px-4 rounded-lg border border-slate-300 dark:border-slate-600 font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+                <button type="button" onClick={onCancel} className="min-h-10 pointer-coarse:min-h-11 px-4 rounded-lg border border-slate-300 dark:border-slate-600 font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
                     {t('parsing.cancel')}
                 </button>
             </div>
 
             <div className="flex flex-col gap-1.5">
                 <div className="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}>
-                    <div className="h-full rounded-full bg-blue-600 dark:bg-blue-400 transition-[width]" style={{ width: `${percent}%` }} />
+                    <div className="h-full rounded-full bg-link transition-[width]" style={{ width: `${percent}%` }} />
                 </div>
                 <div className="flex justify-between text-sm text-slate-500 dark:text-slate-400">
                     <span>{t('parsing.reading')}</span>
@@ -57,7 +57,7 @@ const ParsingProgress: React.FC<{ file: File, state: ParsingState, onCancel: () 
             </div>
 
             {file.size > BIG_FILE_SIZE && (
-                <div className="flex gap-2.5 items-start p-3 rounded-lg border text-sm border-orange-300 bg-orange-50 text-orange-900 dark:border-orange-800 dark:bg-orange-950/40 dark:text-orange-200">
+                <div className="flex gap-2.5 items-start p-3 rounded-lg border text-sm border-warning bg-warning-bg text-warning">
                     <ExclamationTriangleIcon className="size-5 shrink-0" aria-hidden="true" />
                     {t('parsing.big_file')}
                 </div>

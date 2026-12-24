@@ -86,8 +86,8 @@ export default async function TrvQuickStartPage({ params }: { params: Promise<{ 
                 intro={t('intro')}
             />
 
-            <aside className="flex gap-4 p-5 rounded-xl border border-vtherm-tertiary/40 bg-blue-50 dark:bg-sky-950/60">
-                <InformationCircleIcon className="w-7 h-7 shrink-0 text-vtherm-tertiary" aria-hidden="true" />
+            <aside className="flex gap-4 p-5 rounded-xl border border-info/30 bg-info-bg">
+                <InformationCircleIcon className="w-7 h-7 shrink-0 text-info" aria-hidden="true" />
                 <div>
                     <h2 className="py-0 mb-1 heading-sm">{qs_t('vtherm_type')}</h2>
                     <p className="leading-relaxed">{t('vtherm_type')}</p>
@@ -102,7 +102,7 @@ export default async function TrvQuickStartPage({ params }: { params: Promise<{ 
                 }))} />
             </section>
 
-            <section id="quirks" className="space-y-6 rounded-2xl p-6 md:p-8 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800">
+            <section id="quirks" className="space-y-6 rounded-2xl p-6 md:p-8 bg-warning-bg border border-warning/30">
                 <h2 className="py-0">{t('quirks.title')}</h2>
                 <p className="text-lg leading-relaxed">{t('quirks.desc')}</p>
                 <ol className="space-y-4 list-decimal pl-6">
@@ -111,7 +111,7 @@ export default async function TrvQuickStartPage({ params }: { params: Promise<{ 
                         {i === 0 && <div className="mt-3"><HacsInstallBadge className="inline-block" owner="bontiv" repository="vtherm_quirks" /></div>}
                     </li>)}
                 </ol>
-                <LinkLocale href="/plugins/#bontiv/vtherm_quirks" className="inline-flex items-center gap-2 text-cyan-700 hover:text-cyan-500 transition-colors">
+                <LinkLocale href="/plugins/#bontiv/vtherm_quirks" className="inline-flex items-center gap-2 pointer-coarse:min-h-11 text-link hover:text-foreground transition-colors">
                     {t('quirks.more')}
                     <ArrowRightIcon className="w-4 h-4" />
                 </LinkLocale>
@@ -124,8 +124,8 @@ export default async function TrvQuickStartPage({ params }: { params: Promise<{ 
                 <p className="text-lg leading-relaxed">{t('tutorial.example')}</p>
                 <TutorialSteps steps={steps} />
                 <MandatoryNote lng={lng} />
-                <div className="flex gap-4 p-5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800">
-                    <LightBulbIcon className="w-7 h-7 shrink-0 text-amber-500" aria-hidden="true" />
+                <div className="flex gap-4 p-5 rounded-xl bg-warning-bg border border-warning/30">
+                    <LightBulbIcon className="w-7 h-7 shrink-0 text-warning" aria-hidden="true" />
                     <p className="leading-relaxed">{t('tutorial.tip')}</p>
                 </div>
             </section>

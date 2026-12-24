@@ -52,17 +52,17 @@ export const NotFoundContent: React.FC = () => {
     const t = TRANSLATIONS[lng] ?? en;
 
     return (
-        <main className="min-h-screen flex flex-col items-center justify-center px-6 py-12 bg-linear-to-b from-blue-50 to-white dark:from-sky-950 dark:to-[#0d1117]">
+        <main className="min-h-screen flex flex-col items-center justify-center px-6 py-12 bg-linear-to-b from-chrome-50 to-background dark:from-surface dark:to-background">
             <div className="w-full max-w-4xl space-y-12">
                 <section className="text-center space-y-6">
                     <a href={`/${lng}/`} className="inline-block">
                         <Image loading="eager" src={logo} alt="Versatile Thermostat" width={160} height={160} className="mx-auto w-32 h-auto" />
                     </a>
-                    <p className="text-8xl md:text-9xl font-light leading-none bg-linear-to-r from-vtherm-tertiary to-vtherm-secondary bg-clip-text text-transparent select-none" aria-hidden="true">
+                    <p className="text-8xl md:text-9xl font-light leading-none bg-linear-to-r from-chrome-600 to-heat-700 dark:from-chrome-400 dark:to-heat-500 bg-clip-text text-transparent select-none" aria-hidden="true">
                         404
                     </p>
                     <h1>{t.title}</h1>
-                    <p className="text-lg md:text-xl leading-relaxed text-[#52525b] dark:text-[#a1a1aa] max-w-2xl mx-auto">{t.desc}</p>
+                    <p className="text-lg md:text-xl leading-relaxed text-foreground-muted max-w-2xl mx-auto">{t.desc}</p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-2">
                         <Button href={`/${lng}/`} localized={false} size="lg">{t.home}</Button>
                         <Button href={`/${lng}/docs/presentation/`} localized={false} variant="secondary" size="lg">
@@ -72,18 +72,18 @@ export const NotFoundContent: React.FC = () => {
                     </div>
                 </section>
 
-                <section className="space-y-6 rounded-2xl p-6 md:p-10 bg-blue-50 dark:bg-sky-950/60 border border-blue-200 dark:border-vtherm-tertiary/60">
+                <section className="space-y-6 rounded-2xl p-6 md:p-10 bg-info-bg border border-info/30">
                     <h2 className="text-center">{t.explore}</h2>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                         {LINKS.map(link => <a
                             key={link.key}
                             href={`/${lng}${link.href}`}
-                            className="group flex flex-col items-center text-center gap-3 p-6 rounded-xl bg-white dark:bg-vtherm-dark/60 border border-blue-200 dark:border-vtherm-tertiary/60 hover:border-vtherm-secondary/60 hover:shadow-lg transition-all duration-300"
+                            className="group flex flex-col items-center text-center gap-3 p-6 rounded-xl bg-surface border border-border hover:border-heat-700 dark:hover:border-heat-500 hover:shadow-lg transition-all duration-300"
                         >
-                            <link.icon className="w-10 h-10 text-vtherm-secondary group-hover:scale-110 transition-transform" />
-                            <span className="text-lg font-medium text-vtherm-primary dark:text-vtherm-light">{t.links[link.key]}</span>
-                            <span className="text-sm leading-relaxed dark:text-vtherm-light/70">{t.links[`${link.key}-desc`]}</span>
-                            <ArrowRightIcon className="w-5 h-5 mt-auto text-vtherm-primary dark:text-vtherm-light group-hover:translate-x-1 transition-transform" />
+                            <link.icon className="w-10 h-10 text-heat-700 dark:text-heat-500 group-hover:scale-110 transition-transform" />
+                            <span className="text-lg font-medium text-foreground">{t.links[link.key]}</span>
+                            <span className="text-sm leading-relaxed text-foreground-muted">{t.links[`${link.key}-desc`]}</span>
+                            <ArrowRightIcon className="w-5 h-5 mt-auto text-foreground group-hover:translate-x-1 transition-transform" />
                         </a>)}
                     </div>
                 </section>
@@ -96,7 +96,7 @@ export const NotFoundContent: React.FC = () => {
                         lang={l}
                         aria-pressed={l === lng}
                         className={`px-3 py-1.5 rounded-md border text-sm transition-colors ${l === lng
-                            ? 'border-vtherm-tertiary bg-white dark:bg-vtherm-primary/60 dark:border-vtherm-secondary'
+                            ? 'border-chrome-600 bg-surface dark:border-heat-500'
                             : 'border-transparent opacity-60 hover:opacity-100'}`}
                     >
                         <span className={`fi fi-${FLAGS[l]}`} aria-hidden="true"></span>

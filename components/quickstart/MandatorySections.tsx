@@ -10,7 +10,7 @@ const SOMETIMES = [0, 1, 2, 3, 4, 5];
 export async function MandatorySections({ lng }: { lng: string }) {
     const { t } = await getT('quickstart', { lng, keyPrefix: 'common.mandatory' });
 
-    return <section id="mandatory-sections" className="space-y-6 rounded-2xl p-6 md:p-8 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800">
+    return <section id="mandatory-sections" className="space-y-6 rounded-2xl p-6 md:p-8 bg-warning-bg border border-warning/30">
         <h2 className="py-0">{t('title')}</h2>
         <p className="text-lg leading-relaxed">{t('desc')}</p>
         <p className="leading-relaxed">{t('symptom')}</p>
@@ -33,11 +33,11 @@ export async function MandatorySections({ lng }: { lng: string }) {
 export async function MandatoryNote({ lng }: { lng: string }) {
     const { t } = await getT('quickstart', { lng, keyPrefix: 'common.mandatory' });
 
-    return <div className="flex gap-4 p-5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800">
-        <ExclamationTriangleIcon className="w-7 h-7 shrink-0 text-amber-500" aria-hidden="true" />
+    return <div className="flex gap-4 p-5 rounded-xl bg-warning-bg border border-warning/30">
+        <ExclamationTriangleIcon className="w-7 h-7 shrink-0 text-warning" aria-hidden="true" />
         <div className="space-y-2">
             <p className="leading-relaxed">{t('note')}</p>
-            <LinkLocale href="/quick-start/#mandatory-sections" className="inline-flex items-center gap-2 text-cyan-700 hover:text-cyan-500 transition-colors">
+            <LinkLocale href="/quick-start/#mandatory-sections" className="inline-flex items-center gap-2 pointer-coarse:min-h-11 text-link hover:text-foreground transition-colors">
                 {t('note_link')}
                 <ArrowRightIcon className="w-4 h-4" />
             </LinkLocale>

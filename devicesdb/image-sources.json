@@ -1,0 +1,313 @@
+{
+  "$comment": "Original URL and host of each device photo copied into public/img/devices (owner decision 2026-12-24). Kept for origin and rights checks. A photo used by two devices appears once. `bytes` is the size of the original download. `resized` appears when the copy was shrunk to at most 512 px on the long side (scripts/resize-device-photos.mjs); its `bytes` is the size of the file now in public/.",
+  "images": {
+    "/img/devices/aqara-w100.png": {
+      "url": "https://www.zigbee2mqtt.io/images/devices/TH-S04D.png",
+      "host": "www.zigbee2mqtt.io",
+      "type": "image/png",
+      "bytes": 77561,
+      "httpStatus": 200
+    },
+    "/img/devices/aqara-w600.jpg": {
+      "url": "https://www.robot-advance.com/ori-thermostat-de-radiateur-w600-aqara-6436.jpg",
+      "host": "www.robot-advance.com",
+      "type": "image/jpeg",
+      "bytes": 8295,
+      "httpStatus": 200,
+      "resized": {
+        "maxLongSidePx": 512,
+        "bytes": 7354
+      }
+    },
+    "/img/devices/bosch-bth-ra.png": {
+      "url": "https://www.zigbee2mqtt.io/images/devices/BTH-RA.png",
+      "host": "www.zigbee2mqtt.io",
+      "type": "image/png",
+      "bytes": 161788,
+      "httpStatus": 200
+    },
+    "/img/devices/danfoss-ally.png": {
+      "url": "https://www.zigbee2mqtt.io/images/devices/014G2461.png",
+      "host": "www.zigbee2mqtt.io",
+      "type": "image/png",
+      "bytes": 17044,
+      "httpStatus": 200
+    },
+    "/img/devices/eurotronic-comet-cozb-dha.png": {
+      "url": "https://www.zigbee2mqtt.io/images/devices/CoZB_dha.png",
+      "host": "www.zigbee2mqtt.io",
+      "type": "image/png",
+      "bytes": 110405,
+      "httpStatus": 200
+    },
+    "/img/devices/eurotronic-comet-cozb0001.png": {
+      "url": "https://www.zigbee2mqtt.io/images/devices/COZB0001.png",
+      "host": "www.zigbee2mqtt.io",
+      "type": "image/png",
+      "bytes": 14833,
+      "httpStatus": 200
+    },
+    "/img/devices/eurotronic-comet-spzb0001.png": {
+      "url": "https://www.zigbee2mqtt.io/images/devices/SPZB0001.png",
+      "host": "www.zigbee2mqtt.io",
+      "type": "image/png",
+      "bytes": 19087,
+      "httpStatus": 200
+    },
+    "/img/devices/heatzy.webp": {
+      "url": "https://images.squarespace-cdn.com/content/v1/57d112cb9f7456d72f62cd0f/1937c67e-c931-40b9-a66c-ae0fea0a4d43/heatzy-pilote-co%CC%82te%CC%81.jpg",
+      "host": "images.squarespace-cdn.com",
+      "type": "image/webp",
+      "bytes": 23582,
+      "httpStatus": 200,
+      "resized": {
+        "maxLongSidePx": 512,
+        "bytes": 3102
+      }
+    },
+    "/img/devices/incompatible-701721.png": {
+      "url": "https://www.zigbee2mqtt.io/images/devices/701721.png",
+      "host": "www.zigbee2mqtt.io",
+      "type": "image/png",
+      "bytes": 13430,
+      "httpStatus": 200
+    },
+    "/img/devices/incompatible-bht-002.png": {
+      "url": "https://www.zigbee2mqtt.io/images/devices/BHT-002.png",
+      "host": "www.zigbee2mqtt.io",
+      "type": "image/png",
+      "bytes": 25523,
+      "httpStatus": 200
+    },
+    "/img/devices/known-limitations.png": {
+      "url": "https://www.zigbee2mqtt.io/images/devices/GW003-AS-IN-TE-FC.png",
+      "host": "www.zigbee2mqtt.io",
+      "type": "image/png",
+      "bytes": 13082,
+      "httpStatus": 200
+    },
+    "/img/devices/moes-brt100.png": {
+      "url": "https://www.zigbee2mqtt.io/images/devices/BRT-100-TRV.png",
+      "host": "www.zigbee2mqtt.io",
+      "type": "image/png",
+      "bytes": 11041,
+      "httpStatus": 200
+    },
+    "/img/devices/moes-rp5z.png": {
+      "url": "https://www.zigbee2mqtt.io/images/devices/ZHT-PT01-M-MS.png",
+      "host": "www.zigbee2mqtt.io",
+      "type": "image/png",
+      "bytes": 58822,
+      "httpStatus": 200
+    },
+    "/img/devices/moes-trv601-trv601.png": {
+      "url": "https://www.zigbee2mqtt.io/images/devices/TRV601.png",
+      "host": "www.zigbee2mqtt.io",
+      "type": "image/png",
+      "bytes": 147516,
+      "httpStatus": 200
+    },
+    "/img/devices/moes-trv601-trv801.png": {
+      "url": "https://www.zigbee2mqtt.io/images/devices/TRV801_1.png",
+      "host": "www.zigbee2mqtt.io",
+      "type": "image/png",
+      "bytes": 83445,
+      "httpStatus": 200
+    },
+    "/img/devices/over-switch-4chpror3.jpg": {
+      "url": "https://www.domadoo.fr/15174-large_default/sonoff-wifi-and-433-mhz-onoff-smart-switch-4-channels.jpg",
+      "host": "www.domadoo.fr",
+      "type": "image/jpeg",
+      "bytes": 44459,
+      "httpStatus": 200,
+      "resized": {
+        "maxLongSidePx": 512,
+        "bytes": 15713
+      }
+    },
+    "/img/devices/over-switch-aqara.png": {
+      "url": "https://www.zigbee2mqtt.io/images/devices/SSM-U02.png",
+      "host": "www.zigbee2mqtt.io",
+      "type": "image/png",
+      "bytes": 53846,
+      "httpStatus": 200
+    },
+    "/img/devices/over-switch-b2z.png": {
+      "url": "https://www.zigbee2mqtt.io/images/devices/B2Z.png",
+      "host": "www.zigbee2mqtt.io",
+      "type": "image/png",
+      "bytes": 219479,
+      "httpStatus": 200
+    },
+    "/img/devices/over-switch-llkzmk12lm-dcm-k01.png": {
+      "url": "https://www.zigbee2mqtt.io/images/devices/LLKZMK12LM.png",
+      "host": "www.zigbee2mqtt.io",
+      "type": "image/png",
+      "bytes": 86371,
+      "httpStatus": 200
+    },
+    "/img/devices/over-switch-powr3.jpg": {
+      "url": "https://www.domadoo.fr/18819-large_default/sonoff-high-power-wifi-smart-switch-25a.jpg",
+      "host": "www.domadoo.fr",
+      "type": "image/jpeg",
+      "bytes": 61867,
+      "httpStatus": 200,
+      "resized": {
+        "maxLongSidePx": 512,
+        "bytes": 21902
+      }
+    },
+    "/img/devices/over-switch-sin-4-1-20.png": {
+      "url": "https://www.zigbee2mqtt.io/images/devices/SIN-4-1-20.png",
+      "host": "www.zigbee2mqtt.io",
+      "type": "image/png",
+      "bytes": 49087,
+      "httpStatus": 200
+    },
+    "/img/devices/over-switch-zbmini.png": {
+      "url": "https://www.zigbee2mqtt.io/images/devices/ZBMINI.png",
+      "host": "www.zigbee2mqtt.io",
+      "type": "image/png",
+      "bytes": 52894,
+      "httpStatus": 200
+    },
+    "/img/devices/over-switch-zbminil2.png": {
+      "url": "https://www.zigbee2mqtt.io/images/devices/ZBMINIL2.png",
+      "host": "www.zigbee2mqtt.io",
+      "type": "image/png",
+      "bytes": 87387,
+      "httpStatus": 200
+    },
+    "/img/devices/over-valve.png": {
+      "url": "https://www.domadoo.fr/31597-large_default/shelly-bluetooth-thermostatic-radiator-valve-shelly-blu-trv.jpg",
+      "host": "www.domadoo.fr",
+      "type": "image/png",
+      "bytes": 97176,
+      "httpStatus": 200,
+      "resized": {
+        "maxLongSidePx": 512,
+        "bytes": 49386
+      }
+    },
+    "/img/devices/pilot-wire-module-064879-064882.png": {
+      "url": "https://www.zigbee2mqtt.io/images/devices/064882.png",
+      "host": "www.zigbee2mqtt.io",
+      "type": "image/png",
+      "bytes": 10924,
+      "httpStatus": 200
+    },
+    "/img/devices/pilot-wire-module-sin-4-fp-21-equ.png": {
+      "url": "https://www.zigbee2mqtt.io/images/devices/SIN-4-FP-21.png",
+      "host": "www.zigbee2mqtt.io",
+      "type": "image/png",
+      "bytes": 50098,
+      "httpStatus": 200
+    },
+    "/img/devices/smartir.png": {
+      "url": "https://www.zigbee2mqtt.io/images/devices/UFO-R11.png",
+      "host": "www.zigbee2mqtt.io",
+      "type": "image/png",
+      "bytes": 16182,
+      "httpStatus": 200
+    },
+    "/img/devices/sonoff-trv-zbt.jpg": {
+      "url": "https://sonoff.tech/cdn/shop/files/TRV-ZBT-1.avif?v=1787121997&width=800",
+      "host": "sonoff.tech",
+      "type": "image/jpeg",
+      "bytes": 25897,
+      "httpStatus": 200,
+      "resized": {
+        "maxLongSidePx": 512,
+        "bytes": 11294
+      }
+    },
+    "/img/devices/sonoff-trvzb.png": {
+      "url": "https://www.zigbee2mqtt.io/images/devices/TRVZB.png",
+      "host": "www.zigbee2mqtt.io",
+      "type": "image/png",
+      "bytes": 38132,
+      "httpStatus": 200
+    },
+    "/img/devices/thermometer-nas-th07b3.png": {
+      "url": "https://www.zigbee2mqtt.io/images/devices/NAS-TH07B2.png",
+      "host": "www.zigbee2mqtt.io",
+      "type": "image/png",
+      "bytes": 37520,
+      "httpStatus": 200
+    },
+    "/img/devices/thermometer-snzb-02d.png": {
+      "url": "https://www.zigbee2mqtt.io/images/devices/SNZB-02D.png",
+      "host": "www.zigbee2mqtt.io",
+      "type": "image/png",
+      "bytes": 95969,
+      "httpStatus": 200
+    },
+    "/img/devices/thermometer-snzb-02p.png": {
+      "url": "https://www.zigbee2mqtt.io/images/devices/SNZB-02P.png",
+      "host": "www.zigbee2mqtt.io",
+      "type": "image/png",
+      "bytes": 118281,
+      "httpStatus": 200
+    },
+    "/img/devices/thermometer-wsdcgq12lm.png": {
+      "url": "https://www.zigbee2mqtt.io/images/devices/WSDCGQ12LM.png",
+      "host": "www.zigbee2mqtt.io",
+      "type": "image/png",
+      "bytes": 25828,
+      "httpStatus": 200
+    },
+    "/img/devices/thermometer-zss-kb-th-lf-c.png": {
+      "url": "https://www.domadoo.fr/25997-large_default/moes-temperature-and-humidity-sensor-with-zigbee-display-tuya.jpg",
+      "host": "www.domadoo.fr",
+      "type": "image/png",
+      "bytes": 102940,
+      "httpStatus": 200,
+      "resized": {
+        "maxLongSidePx": 512,
+        "bytes": 68553
+      }
+    },
+    "/img/devices/trv-no-valve-cctfr6100z3.png": {
+      "url": "https://www.zigbee2mqtt.io/images/devices/CCTFR6100Z3.png",
+      "host": "www.zigbee2mqtt.io",
+      "type": "image/png",
+      "bytes": 65969,
+      "httpStatus": 200
+    },
+    "/img/devices/trv-no-valve-srts-a01.png": {
+      "url": "https://www.zigbee2mqtt.io/images/devices/SRTS-A01.png",
+      "host": "www.zigbee2mqtt.io",
+      "type": "image/png",
+      "bytes": 131838,
+      "httpStatus": 200
+    },
+    "/img/devices/trv-no-valve-trv06.png": {
+      "url": "https://www.zigbee2mqtt.io/images/devices/TRV06.png",
+      "host": "www.zigbee2mqtt.io",
+      "type": "image/png",
+      "bytes": 68202,
+      "httpStatus": 200
+    },
+    "/img/devices/tuya-trv602.png": {
+      "url": "https://www.zigbee2mqtt.io/images/devices/TRV602.png",
+      "host": "www.zigbee2mqtt.io",
+      "type": "image/png",
+      "bytes": 75205,
+      "httpStatus": 200
+    },
+    "/img/devices/tuya-tv02-tv01-zb.png": {
+      "url": "https://www.zigbee2mqtt.io/images/devices/TV01-ZB.png",
+      "host": "www.zigbee2mqtt.io",
+      "type": "image/png",
+      "bytes": 86544,
+      "httpStatus": 200
+    },
+    "/img/devices/tuya-tv02-tv02-zigbee.png": {
+      "url": "https://www.zigbee2mqtt.io/images/devices/TV02-Zigbee.png",
+      "host": "www.zigbee2mqtt.io",
+      "type": "image/png",
+      "bytes": 6100,
+      "httpStatus": 200
+    }
+  }
+}

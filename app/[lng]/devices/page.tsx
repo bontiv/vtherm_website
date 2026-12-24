@@ -32,6 +32,7 @@ const DevicesPage: React.FC<{ params: Promise<{ lng: string }> }> = async ({ par
     const { t: commont } = await getT('common', { lng });
     const crumbs = [{ name: commont('menu.devices'), path: '/devices/' }];
     return <>
+        <a href="#devices-results" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-2 focus:rounded focus:bg-background focus:px-4 focus:py-2 focus:text-link focus:underline pointer-coarse:focus:min-h-11 pointer-coarse:focus:inline-flex pointer-coarse:focus:items-center">{t('skip_results')}</a>
         <Breadcrumbs lng={lng} items={crumbs} />
         <h1 className="sr-only">{t('title')}</h1>
         <Semantic id={`devices-${lng}`} data={{

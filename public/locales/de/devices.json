@@ -1,11 +1,11 @@
 {
     "title": "Gerätekompotibilität",
     "description": "Liste der mit Versatile Thermostat kompatiblen Geräte: Thermostatköpfe, Steuerleitungsmodule, Wärmepumpen, Schalter und Sensoren mit Anleitungen.",
+    "skip_results": "Zu den Ergebnissen",
     "title_details": "Kompatibilität von {{device}}",
     "description_details": "So wird {{device}} mit Versatile Thermostat konfiguriert. Anleitung und Erläuterung",
     "manufacturer": "Marke",
     "model": "Modell",
-    "all-devices": "Alle Geräte",
     "all-types": "Alle Typen",
     "type_label": "Gerätetyp",
     "notice": "Dies ist keine vollständige Liste der mit Versatile Thermostat kompatiblen Geräte. Wenn ein Gerät nicht aufgeführt ist, wurde es möglicherweise noch nicht hinzugefügt. Wie man ein Gerät hinzufügen kann, wird in der Dokumentation leicht erklärt.",
@@ -27,7 +27,8 @@
     },
     "states_quirk": {
         "supported": "Unterstützt über einen Quirk",
-        "partially": "Teilweise über einen Quirk"
+        "partially": "Teilweise über einen Quirk",
+        "community": "Community über einen Quirk"
     },
     "status": {
         "title": "Kompatibilitätsstatus",
@@ -99,5 +100,20 @@
             "valve_regulation": "„Konfiguration Ventilsteuerung“",
             "outro": "Solange einer dieser Abschnitte fehlt, zeigt das Menü „Konfiguration unvollständig“ statt „Alles erledigt“ an, und der Thermostat kann nicht gespeichert werden. Nichts zeigt dir, welcher Abschnitt fehlt."
         }
+    },
+    "list": {
+        "group_count_one": "{{count}} Gerät",
+        "group_count_other": "{{count}} Geräte",
+        "results_one": "{{count}} Gerät angezeigt",
+        "results_other": "{{count}} Geräte angezeigt",
+        "empty": "Kein Gerät passt zu diesen Filtern.",
+        "reset": "Filter zurücksetzen"
+    },
+    "filters": {
+        "states": "Unterstützungsstatus",
+        "brands": "Marken",
+        "toggle": "Filter",
+        "active_one": "{{count}} aktiv",
+        "active_other": "{{count}} aktiv"
     }
 }

@@ -1,33 +1,35 @@
 @reference '../../globals.css';
 
+/* Support states use the status roles (success, danger, warning, info): text and fill pairs are in tests/design/palette-pairs.json. Each state also has an icon and a word. */
+
 .supported.badge {
-    @apply bg-green-500/40;
+    @apply bg-success-bg text-success border border-success;
 }
 
 .supported.alert-box {
-    @apply bg-green-500/10 border-green-500;
+    @apply bg-success-bg text-success border-success;
 }
 
 .unsupported.badge {
-    @apply bg-red-500/40;
+    @apply bg-danger-bg text-danger border border-danger;
 }
 
 .unsupported.alert-box {
-    @apply bg-red-500/10 border-red-500;
+    @apply bg-danger-bg text-danger border-danger;
 }
 
 .partially.badge {
-    @apply bg-yellow-500/40;
+    @apply bg-warning-bg text-warning border border-warning;
 }
 
 .partially.alert-box {
-    @apply bg-yellow-500/10 border-yellow-500;
+    @apply bg-warning-bg text-warning border-warning;
 }
 
 .community.badge {
-    @apply bg-blue-500/40;
+    @apply bg-info-bg text-info border border-info;
 }
 
 .community.alert-box {
-    @apply bg-blue-500/10 border-blue-500;
+    @apply bg-info-bg text-info border-info;
 }

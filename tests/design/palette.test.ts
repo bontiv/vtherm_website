@@ -116,6 +116,31 @@ describe('palette pairs', () => {
     });
 });
 
+describe('state values are bound to the code', () => {
+    const read = (f: string) => readFileSync(path.join(ROOT, f), 'utf8');
+    const mix = (v: Record<string, string>) => v['button-secondary-hover'];
+
+    it('secondary hover fill is 20% in light and 15% in dark (4.5:1 on the info banner)', () => {
+        expect(mix(lightVars)).toContain('chrome-400) 20%');
+        expect(mix(darkVars)).toContain('chrome-400) 15%');
+    });
+
+    it('Pagefind dark border is chrome-400, not the page border', () => {
+        const css = read('components/search/pagefind.css');
+        expect(css).toMatch(/@variant dark \{\s*--pagefind-ui-border:\s*var\(--color-chrome-400\)/);
+    });
+
+    it('primary button is brand blue with white text; hover and pressed fills are chrome-700 and chrome-800', () => {
+        expect(lightVars['action']).toBe('var(--color-chrome-600)');
+        expect(lightVars['on-action']).toBe('var(--color-white)');
+        expect(darkVars['action']).toBeUndefined();
+        const btn = read('components/ui/Button.tsx');
+        expect(btn).toContain('hover:bg-chrome-700 active:bg-chrome-800');
+        expect(btn).not.toMatch(/heat-/);
+        expect(btn).not.toContain('brightness');
+    });
+});
+
 // ---- off-token scan ----
 
 // Same patterns as the counters P, N and H of openspec/changes/palette-logic/tasks.md.
@@ -132,6 +157,15 @@ function sources(dir: string): string[] {
     });
 }
 
+/* Permanent exceptions (task 9.2, the allowlist file is empty): `app/globals.css` defines the tokens
+   (callout tokens read Tailwind colors), `lib/chart-colors.ts` holds the chart hex strings that
+   ApexCharts needs, `components/CoffeeWidget.tsx` keeps the Buy Me a Coffee yellow (question 9b). */
+const PERMANENT: Record<string, { classes: number; hex: number }> = {
+    'app/globals.css': { classes: Infinity, hex: Infinity },
+    'lib/chart-colors.ts': { classes: 0, hex: Infinity },
+    'components/CoffeeWidget.tsx': { classes: 0, hex: 1 },
+};
+
 const files = ['app', 'components', 'lib'].flatMap(sources).sort();
 const allowlist: { classes: Record<string, number>; hex: Record<string, number> } = JSON.parse(
     readFileSync(path.join(__dirname, 'palette-allowlist.json'), 'utf8'),
@@ -144,8 +178,8 @@ describe('off-token scan', () => {
             const text = readFileSync(path.join(ROOT, file), 'utf8');
             const classes = text.match(CLASS_RE)?.length ?? 0;
             const hex = file === 'app/globals.css' ? 0 : (text.match(HEX_RE)?.length ?? 0);
-            const okClasses = allowlist.classes[file] ?? 0;
-            const okHex = allowlist.hex[file] ?? 0;
+            const okClasses = PERMANENT[file]?.classes ?? allowlist.classes[file] ?? 0;
+            const okHex = PERMANENT[file]?.hex ?? allowlist.hex[file] ?? 0;
             if (classes > okClasses) over.push(`${file}: ${classes} palette classes, allowed ${okClasses}`);
             if (hex > okHex) over.push(`${file}: ${hex} hex literals, allowed ${okHex}`);
         }
@@ -156,5 +190,12 @@ describe('off-token scan', () => {
         const known = new Set(files);
         const stale = [...Object.keys(allowlist.classes), ...Object.keys(allowlist.hex)].filter((f) => !known.has(f));
         expect(stale).toEqual([]);
+    });
+});
+
+describe('removed aliases (task 9.2)', () => {
+    it('leaves no vtherm-* color token or class in app, components or lib', () => {
+        const used = files.filter((f) => /vtherm-(primary|secondary|tertiary|quaternary|light|dark)\b/.test(readFileSync(path.join(ROOT, f), 'utf8')));
+        expect(used).toEqual([]);
     });
 });

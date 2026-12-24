@@ -28,7 +28,7 @@ export type ButtonProps = LinkProps | ActionProps;
 const baseStyles = 'inline-flex items-center justify-center pointer-coarse:min-h-11 font-medium text-center rounded-full cursor-pointer transition-colors duration-200 motion-reduce:transition-none disabled:opacity-50 disabled:cursor-not-allowed';
 
 const variantStyles: Record<Variant, string> = {
-    primary: 'bg-button-primary-bg text-button-primary-text border-2 border-transparent hover:brightness-90',
+    primary: 'bg-button-primary-bg text-button-primary-text border-2 border-transparent hover:bg-chrome-700 active:bg-chrome-800',
     secondary: 'border-2 border-button-secondary-border text-button-secondary-text hover:bg-button-secondary-hover',
 };
 

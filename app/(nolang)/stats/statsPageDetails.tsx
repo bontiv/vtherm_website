@@ -33,6 +33,8 @@ const StatsPageDetails: React.FC<{ pluginStats: PluginStat[], vthermTotal: numbe
         return document.documentElement.classList.contains('dark') || mq.matches
     })
 
+    const palette = isDark ? CHART_COLORS_DARK : CHART_COLORS_LIGHT
+
     const releases = useSWR('https://api.github.com/repos/jmcollin78/versatile_thermostat/releases', {
         fetcher: (url) => fetch(url).then(res => res.json()).then(releases => releases.filter((x: ReleaseInfos) => x.prerelease == false)),
     })
@@ -154,7 +156,7 @@ const StatsPageDetails: React.FC<{ pluginStats: PluginStat[], vthermTotal: numbe
                         borderRadius: 5,
                     },
                     style: {
-                        colors: [isDark ? 'darkskyblue' : 'darkblue', 'green'],
+                        colors: [palette[1], palette[2]],
                     }
                 },
                 tooltip: {
@@ -170,7 +172,7 @@ const StatsPageDetails: React.FC<{ pluginStats: PluginStat[], vthermTotal: numbe
                         seriesName: 'Downloads',
                         labels: {
                             style: {
-                                colors: 'lightblue'
+                                colors: palette[1]
                             }
                         }
                     },
@@ -179,7 +181,7 @@ const StatsPageDetails: React.FC<{ pluginStats: PluginStat[], vthermTotal: numbe
                         opposite: true,
                         labels: {
                             style: {
-                                colors: 'green'
+                                colors: palette[2]
                             }
                         }
                     }
@@ -263,7 +265,7 @@ const StatsPageDetails: React.FC<{ pluginStats: PluginStat[], vthermTotal: numbe
                         horizontal: true,
                     }
                 },
-                colors: [isDark ? CHART_COLORS_DARK[2] : CHART_COLORS_LIGHT[2], isDark ? CHART_COLORS_DARK[7] : CHART_COLORS_LIGHT[7]],
+                colors: [palette[2], palette[7]],
                 xaxis: {
                     categories: live_plugin_stats.map((plugin) => plugin.name),
                     max: 100,

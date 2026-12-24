@@ -56,7 +56,7 @@
   --color-header: var(--color-chrome-400);
   --color-on-header: var(--color-ink);
   --color-sidebar: var(--color-chrome-900);
-  /* Owner decision 2026-12-25 (task 4.3): the primary button is brand blue with white text (4.82:1), like the debugger buttons. */
+  /* Owner decision 2026-12-24 (task 4.3): the primary button is brand blue with white text (4.82:1), like the debugger buttons. */
   --color-action: var(--color-chrome-600);
   --color-on-action: var(--color-white);
 

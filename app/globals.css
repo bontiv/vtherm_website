@@ -72,6 +72,11 @@
   --color-info-bg: #EFF6FF;
 }
 
+/* Brand font (issue 233), loaded in app/fonts.ts. `inline` because --font-brand is set on <html> by next/font. */
+@theme inline {
+  --font-sans: var(--font-brand), ui-sans-serif, system-ui, sans-serif;
+}
+
 /* Variables CSS globales */
 :root {
   --sidebar-width: 247px;
@@ -117,12 +122,8 @@ main {
 }
 
 nav.vtherm-navigation {
-  scrollbar-color: var(--color-vtherm-quaternary) var(--color-neutral-900);
+  scrollbar-color: var(--color-chrome-400) var(--color-chrome-900);
   scrollbar-width: auto;
-
-  @variant dark {
-    scrollbar-color: var(--color-vtherm-primary) var(--color-blue-900);
-  }
 }
 
 /* Styles pour les focus accessibles */

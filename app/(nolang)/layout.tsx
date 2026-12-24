@@ -3,9 +3,10 @@ import Statistics from "@/components/Statisctics";
 import { fallbackLng, languages } from "../i18n/settings";
 import { Metadata } from "next";
 import { getT } from "../i18n";
+import { brandFont } from "../fonts";
 import { opengraph_defaults } from "@/lib/opengraph";
 
-const GlobalLayout: React.FC<PropsWithChildren<object>> = async ({ children }) => <html lang="fr"><body>
+const GlobalLayout: React.FC<PropsWithChildren<object>> = async ({ children }) => <html lang="fr" className={brandFont.variable}><body>
     {children}
     <Suspense fallback={null}>
         <Statistics />

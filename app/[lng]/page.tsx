@@ -15,6 +15,7 @@ import {
 } from "@heroicons/react/24/outline";
 import { WindowIcon } from "@/components/icons/WindowIcon";
 import { HacsInstallBadge } from "@/components/HacsInstallBadge";
+import { HeroProofLine } from "@/components/HeroProofLine";
 import { LinkLocale } from "@/components/LinkLocale";
 import { getAlternatesMetadata, getT } from "../i18n";
 import Image from "next/image";
@@ -29,9 +30,6 @@ import { getPressReferences, PressReference } from "@/lib/press";
 import { PressReferenceCard } from "@/components/PressReferenceCard";
 import { languages } from "../i18n/settings";
 import "flag-icons/css/flag-icons.min.css";
-
-/// Last stable release pattern
-const stable_release = "9.3.*";
 
 type Icon = React.ComponentType<React.SVGProps<SVGSVGElement>>;
 
@@ -93,8 +91,6 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
 
     return (
         <div className="space-y-16">
-            {/* Hero badges are loaded from shields.io: open the connection early (hoisted to <head>, no crossOrigin for plain <img>) */}
-            <link rel="preconnect" href="https://img.shields.io" />
             <Semantic id={`home-${lng}`} data={{
                 "@context": "https://schema.org",
                 "@type": "WebPage",
@@ -106,22 +102,13 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
                 breadcrumb: breadcrumb(lng, common_t('menu.home'), []),
             }} />
             {/* Hero Section */}
-            <section className="pt-8 pb-12 text-center">
+            {/* pb-0 and mb-8!: the gap above the heating section is 32 px, not the 48 px padding plus the 64 px of the page wrapper. The important flag beats the wrapper rule `space-y-16`. */}
+            <section className="pt-8 pb-0 mb-8! text-center">
                 <div className="max-w-4xl mx-auto space-y-6">
                     <h1 className="mb-0">
                         Versatile Thermostat
                     </h1>
-                    <div className="flex justify-center items-center gap-x-3 gap-y-2 flex-wrap">
-                        <a href="https://github.com/jmcollin78/versatile_thermostat">
-                            <Image height={20} width={90} alt="GitHub Repo stars" src="https://img.shields.io/github/stars/jmcollin78/versatile_thermostat" />
-                        </a>
-                        <Image height={20} width={162} alt="Home Assistant install count" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fanalytics.home-assistant.io%2Fcustom_integrations.json&query=%24.versatile_thermostat.total&style=plastic&logo=homeassistantcommunitystore&label=Current%20instances&cacheSeconds=3600" />
-                        {/*<Image height={20} width={145} alt="GitHub Downloads (all assets, latest release)" src="https://img.shields.io/github/downloads/jmcollin78/versatile_thermostat/latest/total?style=plastic" />*/}
-                        <Image height={20} width={108} alt="GitHub Downloads (all assets, all releases)" src="https://img.shields.io/github/downloads/jmcollin78/versatile_thermostat/total?style=plastic&cacheSeconds=3600" />
-                        <Image height={20} width={95} alt="GitHub Release" src="https://img.shields.io/github/v/release/jmcollin78/versatile_thermostat?style=plastic&cacheSeconds=3600" />
-                        <Image height={20} width={139} alt="GitHub Stable Release" src={`https://img.shields.io/github/v/release/jmcollin78/versatile_thermostat?filter=${stable_release}&style=plastic&label=release%40stable&color=green&cacheSeconds=3600`} />
-
-                    </div>
+                    <HeroProofLine lng={lng} />
                     <p className="text-xl md:text-2xl text-[#52525b] dark:text-[#a1a1aa] leading-relaxed py-5">
                         {t('subtitle')}
                     </p>

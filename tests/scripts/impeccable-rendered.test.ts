@@ -56,7 +56,7 @@ describe('design:detect script', () => {
             { page: '/bad', viewport: '1x1', findings: [f('r', 'y'), f('r', 'z')] },
         ];
         const rows = buildRows(cur, base, new Set(['/bad\u00001x1']));
-        expect(rows.filter((r: { page: string }) => r.page === '/bad').map((r: { status: string }) => r.status)).toEqual(['baseline not scanned', 'baseline not scanned']);
+        expect(rows.find((r: { page: string }) => r.page === '/bad')).toMatchObject({ status: 'baseline not scanned', count: 2 });
         expect(rows.find((r: { page: string }) => r.page === '/ok')).toMatchObject({ status: 'new' });
         expect(summary(rows, 2, true)).toBe('2 scans, 3 findings, 1 new, 0 already on baseline, 2 baseline not scanned');
     });

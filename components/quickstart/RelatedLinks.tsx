@@ -11,7 +11,7 @@ const LinkList: React.FC<{ title: string, links: RelatedLink[] }> = ({ title, li
     <h3 className="py-0">{title}</h3>
     <ul className="space-y-2">
         {links.map(link => <li key={link.href}>
-            <LinkLocale href={link.href} className="inline-flex items-center gap-2 text-link hover:text-foreground transition-colors">
+            <LinkLocale href={link.href} className="inline-flex items-center gap-2 pointer-coarse:min-h-11 text-link hover:text-foreground transition-colors">
                 <ArrowRightIcon className="w-4 h-4" />
                 {link.label}
             </LinkLocale>

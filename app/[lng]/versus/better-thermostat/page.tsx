@@ -71,7 +71,7 @@ export default async function BetterThermostatVersusPage({ params }: { params: P
             <section className="space-y-4">
                 <h2>{vs_t('common.about', competitor)}</h2>
                 <p className="text-lg leading-relaxed">{t('about')}</p>
-                <a href={PAGE.competitorUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-link hover:text-foreground transition-colors">
+                <a href={PAGE.competitorUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 pointer-coarse:min-h-11 text-link hover:text-foreground transition-colors">
                     {vs_t('common.official', competitor)}
                     <ArrowTopRightOnSquareIcon className="w-4 h-4" />
                 </a>

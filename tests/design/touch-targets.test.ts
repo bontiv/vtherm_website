@@ -34,6 +34,23 @@ const POINTER_COARSE_FILES: [string, number][] = [
     ['components/layout/Sidebar.tsx', 2],
     ['components/layout/Footer.tsx', 2],
     ['components/layout/LanguageLinks.tsx', 1],
+    ['app/[lng]/page.tsx', 4],
+    ['app/[lng]/quick-start/trv/page.tsx', 1],
+    ['app/[lng]/versus/better-thermostat/page.tsx', 1],
+    ['app/[lng]/versus/generic-thermostat/page.tsx', 1],
+    ['app/[lng]/versus/smart-autotune-thermostat/page.tsx', 1],
+    ['components/quickstart/DashboardSection.tsx', 1],
+    ['components/quickstart/MandatorySections.tsx', 1],
+    ['components/quickstart/RelatedLinks.tsx', 1],
+    ['components/ui/BackToTop.tsx', 1],
+    ['components/versus/StrengthList.tsx', 1],
+    ['components/HacsInstallBadge.tsx', 1],
+    ['app/[lng]/debugger/components/ConfigPanel.tsx', 4],
+    ['app/[lng]/debugger/components/LogGraph.tsx', 1],
+    ['app/[lng]/debugger/components/LogViewer.tsx', 5],
+    ['app/[lng]/debugger/components/ParsingProgress.tsx', 1],
+    ['app/[lng]/debugger/components/ThermostatSummary.tsx', 1],
+    ['app/[lng]/debugger/components/Toolbar.tsx', 3],
 ];
 
 describe('touch targets use the input type', () => {
@@ -54,5 +71,10 @@ describe('touch targets use the input type', () => {
         expect(existsSync(path.join(ROOT, file))).toBe(true);
         const matches = readFileSync(path.join(ROOT, file), 'utf8').match(/pointer-coarse:(?:\[[^\]\s]+\]:)?min-h-11/g);
         expect(matches?.length ?? 0).toBe(expected);
+    });
+
+    it('keeps a 44 px target for the ApexCharts legend on touch', () => {
+        const css = readFileSync(path.join(ROOT, 'app/globals.css'), 'utf8');
+        expect(css).toMatch(/@media \(pointer: coarse\)\s*\{\s*\.apexcharts-legend-series\s*\{[^}]*min-height: 44px/);
     });
 });

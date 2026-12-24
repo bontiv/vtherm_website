@@ -154,7 +154,7 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
                     <Squares2X2Icon className="w-14 h-14 mx-auto lg:mx-0 text-vtherm-secondary" aria-hidden="true" />
                     <h2 className="py-0">{t('dashboard.title')}</h2>
                     <p className="text-lg leading-relaxed text-[#52525b] dark:text-[#a1a1aa]">{t('dashboard.desc')}</p>
-                    <LinkLocale href="/plugins/#bontiv/vtherm_dashboard" className="inline-flex items-center gap-2 text-lg text-cyan-700 hover:text-cyan-500 transition-colors">
+                    <LinkLocale href="/plugins/#bontiv/vtherm_dashboard" className="inline-flex items-center gap-2 pointer-coarse:min-h-11 text-lg text-cyan-700 hover:text-cyan-500 transition-colors">
                         {t('dashboard.cta')}
                         <ArrowRightIcon className="w-4 h-4" />
                     </LinkLocale>
@@ -181,7 +181,7 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
                 <div className="text-center">
                     <LinkLocale
                         href="/versus/"
-                        className="inline-flex items-center gap-2 text-lg text-cyan-700 hover:text-cyan-500 transition-colors"
+                        className="inline-flex items-center gap-2 pointer-coarse:min-h-11 text-lg text-cyan-700 hover:text-cyan-500 transition-colors"
                     >
                         {t('versus-link')}
                         <ArrowRightIcon className="w-4 h-4" />
@@ -200,7 +200,7 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
                     <p className="text-lg leading-relaxed">{t('easy-install-explain')}</p>
                     <LinkLocale
                         href="/docs/creation/"
-                        className="inline-flex items-center gap-2 text-cyan-700 hover:text-cyan-500 transition-colors"
+                        className="inline-flex items-center gap-2 pointer-coarse:min-h-11 text-cyan-700 hover:text-cyan-500 transition-colors"
                     >
                         {t('config-guide')}
                         <ArrowRightIcon className="w-4 h-4" />
@@ -242,7 +242,7 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
                     {press.map(pressCard)}
                 </div>}
                 {otherPress.length > 0 && <details open={press.length === 0} className="group/press max-w-5xl mx-auto">
-                    <summary className="cursor-pointer list-none flex items-center justify-center gap-2 text-lg text-cyan-700 hover:text-cyan-500 transition-colors">
+                    <summary className="cursor-pointer list-none flex items-center pointer-coarse:min-h-11 justify-center gap-2 text-lg text-cyan-700 hover:text-cyan-500 transition-colors">
                         {t('press.other-languages')}
                         <ChevronDownIcon className="w-4 h-4 group-open/press:rotate-180 transition-transform" aria-hidden="true" />
                     </summary>

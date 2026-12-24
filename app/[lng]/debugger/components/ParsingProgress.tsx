@@ -41,7 +41,7 @@ const ParsingProgress: React.FC<{ file: File, state: ParsingState, onCancel: () 
                     <div className="truncate font-mono text-sm font-medium text-slate-900 dark:text-white">{file.name}</div>
                     <div className="text-sm text-slate-500 dark:text-slate-400">{formatFileSize(file.size, i18n.language)}</div>
                 </div>
-                <button type="button" onClick={onCancel} className="min-h-10 px-4 rounded-lg border border-slate-300 dark:border-slate-600 font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+                <button type="button" onClick={onCancel} className="min-h-10 pointer-coarse:min-h-11 px-4 rounded-lg border border-slate-300 dark:border-slate-600 font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
                     {t('parsing.cancel')}
                 </button>
             </div>

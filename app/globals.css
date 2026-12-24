@@ -236,3 +236,11 @@ nav.vtherm-navigation {
 #bmc-wbtn {
   z-index: 20 !important;
 }
+/* Touch: the interactive legend of the ApexCharts graphs (debugger) needs a 44 px target. */
+@media (pointer: coarse) {
+  .apexcharts-legend-series {
+    display: inline-flex !important;
+    align-items: center;
+    min-height: 44px;
+  }
+}

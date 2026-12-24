@@ -57,7 +57,7 @@ const ConfigPanel: React.FC<ConfigPanelProps> = ({ parser, thermostat, displayTz
                 <h2 className="m-0 p-0 heading-sm">{t('config.empty_title')}</h2>
                 <p className="m-0 max-w-xl text-sm text-slate-600 dark:text-slate-300">{t('config.empty_text')}</p>
                 <p className="m-0 max-w-xl text-sm text-slate-600 dark:text-slate-300">{t('config.empty_hint')}</p>
-                <button type="button" onClick={onBack} className="min-h-10 px-4 rounded-lg border border-slate-300 dark:border-slate-600 text-sm font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+                <button type="button" onClick={onBack} className="min-h-10 pointer-coarse:min-h-11 px-4 rounded-lg border border-slate-300 dark:border-slate-600 text-sm font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
                     {t('config.back')}
                 </button>
             </div>
@@ -90,7 +90,7 @@ const ConfigPanel: React.FC<ConfigPanelProps> = ({ parser, thermostat, displayTz
         });
     };
 
-    const smallButton = "inline-flex items-center gap-1.5 min-h-9 px-3 rounded-lg border border-slate-300 dark:border-slate-600 text-sm font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer";
+    const smallButton = "inline-flex items-center gap-1.5 min-h-9 pointer-coarse:min-h-11 px-3 rounded-lg border border-slate-300 dark:border-slate-600 text-sm font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer";
 
     return (
         <div className="flex flex-col gap-5">
@@ -144,10 +144,10 @@ const ConfigPanel: React.FC<ConfigPanelProps> = ({ parser, thermostat, displayTz
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder={t('config.filter')}
                     aria-label={t('config.filter')}
-                    className="flex-[1_1_260px] max-w-sm min-h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm text-slate-900 dark:text-white"
+                    className="flex-[1_1_260px] max-w-sm min-h-10 pointer-coarse:min-h-11 px-3 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm text-slate-900 dark:text-white"
                 />
                 {diff.size > 0 && (
-                    <label className="inline-flex items-center gap-1.5 text-sm text-slate-700 dark:text-slate-200 cursor-pointer">
+                    <label className="inline-flex items-center gap-1.5 pointer-coarse:min-h-11 text-sm text-slate-700 dark:text-slate-200 cursor-pointer">
                         <input type="checkbox" checked={onlyChanged} onChange={(e) => onOnlyChanged(e.target.checked)} />
                         {t('config.only_changed', { count: diff.size })}
                     </label>

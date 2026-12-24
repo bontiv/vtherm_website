@@ -172,7 +172,7 @@ const LogGraph: React.FC<LogGraphProps> = ({ parser, thermostat, domain, zoom, o
                     <div className="inline-flex rounded-lg border border-slate-300 dark:border-slate-600 overflow-hidden" role="group" aria-label={t('graph.scale')}>
                         {(['auto', 'room'] as YScale[]).map(scale => (
                             <button key={scale} type="button" aria-pressed={yScale === scale} onClick={() => setYScale(scale)}
-                                className={`min-h-8 px-3 text-sm font-medium cursor-pointer ${yScale === scale ? 'bg-blue-600 text-white dark:bg-blue-500 dark:text-slate-950' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`}>
+                                className={`min-h-8 pointer-coarse:min-h-11 px-3 text-sm font-medium cursor-pointer ${yScale === scale ? 'bg-blue-600 text-white dark:bg-blue-500 dark:text-slate-950' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`}>
                                 {t(`graph.scale_${scale}`)}
                             </button>
                         ))}

@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { buildRows, cell, formatTable, joinUrl, parseArgs, summary } from '../../scripts/impeccable-rendered.mjs';
+import { readdirSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { buildRows, cell, formatTable, joinUrl, parseArgs, shQuote, summary, withWrapper, wrapperScript } from '../../scripts/impeccable-rendered.mjs';
 
 const f = (rule: string, snippet: string) => ({ antipattern: rule, snippet });
 
@@ -45,5 +47,32 @@ describe('design:detect script', () => {
         expect(cell('a|b')).toBe('a\\|b');
         expect(cell('a\\|b')).toBe('a\\\\\\|b');
         expect(cell('a\nb\t c')).toBe('a b c');
+    });
+
+    it('labels rows whose baseline scan failed as unknown, not new', () => {
+        const base = [{ page: '/ok', viewport: '1x1', findings: [] }];
+        const cur = [
+            { page: '/ok', viewport: '1x1', findings: [f('r', 'x')] },
+            { page: '/bad', viewport: '1x1', findings: [f('r', 'y'), f('r', 'z')] },
+        ];
+        const rows = buildRows(cur, base, new Set(['/bad\u00001x1']));
+        expect(rows.filter((r: { page: string }) => r.page === '/bad').map((r: { status: string }) => r.status)).toEqual(['baseline not scanned', 'baseline not scanned']);
+        expect(rows.find((r: { page: string }) => r.page === '/ok')).toMatchObject({ status: 'new' });
+        expect(summary(rows, 2, true)).toBe('2 scans, 3 findings, 1 new, 0 already on baseline, 2 baseline not scanned');
+    });
+
+    it('single-quotes the Chrome path in the wrapper', () => {
+        expect(shQuote("/o'dd/$HOME/`x`\"y")).toBe(`'/o'\\''dd/$HOME/\`x\`"y'`);
+        expect(wrapperScript("/a'b/$c")).toContain(`exec '/a'\\''b/$c' --no-sandbox`);
+    });
+
+    it('removes the temp wrapper dir after a run and after an error', async () => {
+        const count = () => readdirSync(tmpdir()).filter((n) => n.startsWith('impeccable-browser-')).length;
+        const before = count();
+        await withWrapper('/bin/true', async () => {
+            expect(count()).toBe(before + 1);
+        });
+        await expect(withWrapper('/bin/true', async () => { throw new Error('boom'); })).rejects.toThrow('boom');
+        expect(count()).toBe(before);
     });
 });

@@ -4,7 +4,7 @@
 // Usage: npm run design:detect -- --base http://localhost:3000 [--baseline https://staging.versatile-thermostat.org]
 // The script does not start a server. It always exits 0 when the scans ran; 1 when a scan could not run.
 import { spawnSync } from 'node:child_process';
-import { chmodSync, existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -53,8 +53,9 @@ export function joinUrl(base, p) {
 export const findingKey = (f) => `${f.antipattern}\u0000${f.snippet ?? ''}`;
 
 // scans: [{ page, viewport, findings }]. baselineScans: same shape or null.
+// failedBaseline: Set of `${page}\u0000${viewport}` whose baseline scan failed; their rows are 'baseline not scanned', not 'new'.
 // Returns rows: { page, viewport, rule, count, status, example }.
-export function buildRows(scans, baselineScans) {
+export function buildRows(scans, baselineScans, failedBaseline = new Set()) {
     const known = new Map();
     for (const s of baselineScans ?? []) {
         const set = known.get(`${s.page}\u0000${s.viewport}`) ?? new Set();
@@ -65,7 +66,7 @@ export function buildRows(scans, baselineScans) {
     for (const s of scans) {
         const seen = known.get(`${s.page}\u0000${s.viewport}`);
         for (const f of s.findings) {
-            const status = !baselineScans ? '-' : seen?.has(findingKey(f)) ? 'already on baseline' : 'new';
+            const status = !baselineScans ? '-' : failedBaseline.has(`${s.page}\u0000${s.viewport}`) ? 'baseline not scanned' : seen?.has(findingKey(f)) ? 'already on baseline' : 'new';
             const k = [s.page, s.viewport, f.antipattern, status].join('\u0000');
             const row = rows.get(k) ?? { page: s.page, viewport: s.viewport, rule: f.antipattern, count: 0, status, example: f.snippet ?? '' };
             row.count++;
@@ -86,9 +87,10 @@ export function formatTable(rows) {
 }
 
 export function summary(rows, scanCount, withBaseline) {
+    const count = (status) => rows.filter((r) => r.status === status).reduce((n, r) => n + r.count, 0);
     const total = rows.reduce((n, r) => n + r.count, 0);
-    const fresh = rows.filter((r) => r.status === 'new').reduce((n, r) => n + r.count, 0);
-    return `${scanCount} scans, ${total} findings` + (withBaseline ? `, ${fresh} new, ${total - fresh} already on baseline` : ' (no baseline given)');
+    const unknown = count('baseline not scanned');
+    return `${scanCount} scans, ${total} findings` + (withBaseline ? `, ${count('new')} new, ${count('already on baseline')} already on baseline` + (unknown ? `, ${unknown} baseline not scanned` : '') : ' (no baseline given)');
 }
 
 export function findChrome(env = process.env, home = homedir()) {
@@ -106,12 +108,24 @@ export function findChrome(env = process.env, home = homedir()) {
     throw new Error('No Chromium found. Set CHROME_PATH to a Chrome or Chromium executable.');
 }
 
-function makeWrapper(chrome) {
+// POSIX single-quote: safe for ", $, backticks and spaces; a single quote becomes '\''.
+export const shQuote = (t) => `'${String(t).replace(/'/g, `'\\''`)}'`;
+
+export function wrapperScript(chrome) {
+    return `#!/bin/sh\nexec ${shQuote(chrome)} --no-sandbox --disable-gpu "$@"\n`;
+}
+
+// Runs fn(wrapperFile) and always removes the temp dir, also when fn throws.
+export async function withWrapper(chrome, fn) {
     const dir = mkdtempSync(path.join(tmpdir(), 'impeccable-browser-'));
-    const file = path.join(dir, 'chrome.sh');
-    writeFileSync(file, `#!/bin/sh\nexec "${chrome}" --no-sandbox --disable-gpu "$@"\n`);
-    chmodSync(file, 0o755);
-    return file;
+    try {
+        const file = path.join(dir, 'chrome.sh');
+        writeFileSync(file, wrapperScript(chrome));
+        chmodSync(file, 0o755);
+        return await fn(file);
+    } finally {
+        rmSync(dir, { recursive: true, force: true });
+    }
 }
 
 function scan(url, viewport, env) {
@@ -130,12 +144,12 @@ async function reachable(base) {
     try { await fetch(base, { method: 'GET', signal: AbortSignal.timeout(20000) }); return true; } catch { return false; }
 }
 
-function runAll(origin, pages, viewports, env, errors) {
+function runAll(origin, pages, viewports, env, errors, failed = new Set()) {
     const scans = [];
     for (const page of pages) {
         for (const viewport of viewports) {
             const res = scan(joinUrl(origin, page.path), viewport, env);
-            if (res.error) errors.push(`${origin}${page.path} ${viewport}: ${res.error}`);
+            if (res.error) { errors.push(`${origin}${page.path} ${viewport}: ${res.error}`); failed.add(`${page.path}\u0000${viewport}`); }
             else scans.push({ page: page.path, viewport, findings: res.findings });
         }
     }
@@ -150,11 +164,15 @@ export async function main(argv) {
     for (const origin of [opts.base, opts.baseline].filter(Boolean)) {
         if (!(await reachable(origin))) throw new Error(`Cannot reach ${origin}. This script does not start a server.`);
     }
-    const env = { ...process.env, IMPECCABLE_BROWSER: makeWrapper(chrome) };
+    return withWrapper(chrome, (file) => scanAndPrint(opts, pages, { ...process.env, IMPECCABLE_BROWSER: file }));
+}
+
+function scanAndPrint(opts, pages, env) {
     const errors = [];
-    const baselineScans = opts.baseline ? runAll(opts.baseline, pages, opts.viewports, env, errors) : null;
+    const failedBaseline = new Set();
+    const baselineScans = opts.baseline ? runAll(opts.baseline, pages, opts.viewports, env, errors, failedBaseline) : null;
     const scans = runAll(opts.base, pages, opts.viewports, env, errors);
-    const rows = buildRows(scans, baselineScans);
+    const rows = buildRows(scans, baselineScans, failedBaseline);
     const line = summary(rows, scans.length, Boolean(opts.baseline));
     if (opts.json) console.log(JSON.stringify({ base: opts.base, baseline: opts.baseline, rows, errors, summary: line }, null, 2));
     else {

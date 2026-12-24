@@ -37,7 +37,7 @@ Implementation follows after the owner answers the open questions of `design.md`
 - [x] 3.1 Rewrite the render part of `ListDevices.tsx`, and remove the existing `<h2 className="sr-only">{t('all-devices')}</h2>` (line 146) so the outline has only the four state `h2`: `section` per state with `h2`, count and description; `ul` of rows; row link with state, name, brand, type; separate buy link when `affiliate` exists for the language; photo box with `alt=""`; empty state and `role="status"` count. Keep `parseFilters`, `serializeFilters`, `updateFilters` and the 300 ms debounce unchanged.
 - [x] 3.2 Move the notice below the list (Q6). Use `Button` with `href` and `Callout` if #238's tasks 3 and 4 have landed; otherwise keep the markup and leave the migration to them. Done: `Button` is used; `components/ui/Callout.tsx` does not exist on `latest`, so the notice keeps its markup.
 - [x] 3.3 Add the new keys in `en`, `fr` and `de`.
-- Check: first screen shows at least 5 rows at 390x844 and 5 at 1280x800; page height at 390 px at most 8,000 px; Lighthouse CLS at most 0.01; `?state=`, `?type=`, `?manufacturer=`, `?model=` links still work; the heading outline is `h1` then `h2`; targets at least 44 px with touch emulation (`pointer: coarse`) at 390 px.
+- Check (estimate on a mobile row of about 92 px: about 4 rows at 390x844, see `design.md`; 5 is the target, not met by the estimate): first screen shows at least 5 rows at 390x844 and 5 at 1280x800; page height at 390 px at most 8,000 px; Lighthouse CLS at most 0.01; `?state=`, `?type=`, `?manufacturer=`, `?model=` links still work; the heading outline is `h1` then `h2`; targets at least 44 px with touch emulation (`pointer: coarse`) at 390 px.
 
 ## 4. Filters
 
@@ -49,5 +49,5 @@ Implementation follows after the owner answers the open questions of `design.md`
 ## 5. Close-out
 
 - [ ] 5.1 Re-run the verification plan of `design.md` on `latest` and compare with the "before" set of 0.2; attach to the last PR. That PR closes the issue by its own body; earlier PRs only refer to it. Open: the "before" values are in 0.2, but this branch has not been rendered (no build and no preview of it is allowed here), so the "after" values and the checks of steps 3 and 4 are not measured.
-- [x] 5.2 Tell #238 and #241 that `ListDevices.tsx` and the state colors are done, so that they drop the `ListDevices.tsx` rows from their lists. Done as a note in the PR body, without a comment on those pull requests (#238 is merged; #241 is open and its palette work continues in #267).
+- [ ] 5.2 Tell #238 and #241 that `ListDevices.tsx` and the state colors are done, so that they drop the `ListDevices.tsx` rows from their lists. Open: only a note in the body of this pull request was written, nobody was told on #238 (merged) or #241 (open; its palette work continues in #267). Tell #267 when it continues.
 - [ ] 5.3 Archive this change with `openspec archive` once the code tasks are merged. Open: the code is not merged yet.

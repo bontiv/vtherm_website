@@ -1,3 +1,7 @@
+## Purpose
+
+Defines the devices page as a list of rows grouped by support state: the state comes first in each row and never by color alone, the state toggles, brand chips and mobile disclosure, the status messages (count and empty result), and the rule that one shared component (`SupportState`) owns the state icon, word and color. It is the testable form of issue #216.
+
 ## ADDED Requirements
 
 ### Requirement: The support state leads each device

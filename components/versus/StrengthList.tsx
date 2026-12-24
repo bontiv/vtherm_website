@@ -17,7 +17,7 @@ export const StrengthList: React.FC<{ items: Strength[], moreLabel?: string }> =
             <div>
                 <h3 className="py-0 mb-1 heading-sm">{item.title}</h3>
                 <p className="leading-relaxed dark:text-vtherm-light/70">{item.description}</p>
-                {item.href && moreLabel && <LinkLocale href={item.href} className="inline-flex items-center gap-1 mt-2 text-cyan-600 hover:text-cyan-400 transition-colors">
+                {item.href && moreLabel && <LinkLocale href={item.href} className="inline-flex items-center gap-1 mt-2 text-link hover:text-foreground transition-colors">
                     {moreLabel}
                     <ArrowRightIcon className="w-4 h-4" />
                 </LinkLocale>}

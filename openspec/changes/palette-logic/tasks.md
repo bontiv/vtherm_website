@@ -62,7 +62,7 @@ git grep -nEi "800000|vtherm-primary" -- app components lib | wc -l
 
 - [ ] 6.1 Quick-start pages and `components/quickstart/*` (54 non-slate classes), versus pages and components (13), devices (49), plugins (11), 404 and press cards (17): move remaining non-slate classes to roles (heat for heating accents, chrome for navigation, status for states).
 - [ ] 6.2 Home page `app/[lng]/page.tsx` (14 non-slate classes, 12 hex literals): after #213 and #215 are merged.
-- [ ] 6.3 `components/navigation/NavAccordion.tsx`: tokens, and delete the commented line with 5 hex literals.
+- [x] 6.3 `components/navigation/NavAccordion.tsx`: tokens, and delete the commented line with 5 hex literals.
 - [ ] 6.4 Split into one pull request per area if a diff passes 400 lines.
 - [ ] 6.5 Verify: counter N for these folders is 0; screenshots of one page per area at both sizes and modes.
 - Depends on: tasks 1 to 5; #213 and #215 for 6.2.

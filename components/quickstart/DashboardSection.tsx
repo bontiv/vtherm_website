@@ -21,7 +21,7 @@ export async function DashboardSection({ lng }: { lng: string }) {
                 {step.action && <div className="mt-3">{step.action}</div>}
             </li>)}
         </ol>
-        <LinkLocale href="/plugins/#bontiv/vtherm_dashboard" className="inline-flex items-center gap-2 text-cyan-700 hover:text-cyan-500 transition-colors">
+        <LinkLocale href="/plugins/#bontiv/vtherm_dashboard" className="inline-flex items-center gap-2 text-link hover:text-foreground transition-colors">
             {t('more')}
             <ArrowRightIcon className="w-4 h-4" />
         </LinkLocale>

@@ -37,7 +37,7 @@ export async function MandatoryNote({ lng }: { lng: string }) {
         <ExclamationTriangleIcon className="w-7 h-7 shrink-0 text-warning" aria-hidden="true" />
         <div className="space-y-2">
             <p className="leading-relaxed">{t('note')}</p>
-            <LinkLocale href="/quick-start/#mandatory-sections" className="inline-flex items-center gap-2 text-cyan-700 hover:text-cyan-500 transition-colors">
+            <LinkLocale href="/quick-start/#mandatory-sections" className="inline-flex items-center gap-2 text-link hover:text-foreground transition-colors">
                 {t('note_link')}
                 <ArrowRightIcon className="w-4 h-4" />
             </LinkLocale>

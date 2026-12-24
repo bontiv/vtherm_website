@@ -22,8 +22,8 @@ export function PluginCard({ plugin }: PluginCardProps) {
     return (
         <div
             className="group h-full flex flex-col gap-3 p-4 rounded-xl
-            bg-white dark:bg-gray-800
-            border border-slate-200 dark:border-slate-700
+            bg-surface
+            border border-border
             shadow-sm hover:shadow-md hover:border-(--card-color)/50
             transition-all duration-200"
             style={{

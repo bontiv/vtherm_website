@@ -52,7 +52,7 @@ export const NotFoundContent: React.FC = () => {
     const t = TRANSLATIONS[lng] ?? en;
 
     return (
-        <main className="min-h-screen flex flex-col items-center justify-center px-6 py-12 bg-linear-to-b from-blue-50 to-white dark:from-sky-950 dark:to-[#0d1117]">
+        <main className="min-h-screen flex flex-col items-center justify-center px-6 py-12 bg-linear-to-b from-chrome-50 to-background dark:from-surface dark:to-background">
             <div className="w-full max-w-4xl space-y-12">
                 <section className="text-center space-y-6">
                     <a href={`/${lng}/`} className="inline-block">
@@ -78,7 +78,7 @@ export const NotFoundContent: React.FC = () => {
                         {LINKS.map(link => <a
                             key={link.key}
                             href={`/${lng}${link.href}`}
-                            className="group flex flex-col items-center text-center gap-3 p-6 rounded-xl bg-white dark:bg-vtherm-dark/60 border border-blue-200 dark:border-vtherm-tertiary/60 hover:border-vtherm-secondary/60 hover:shadow-lg transition-all duration-300"
+                            className="group flex flex-col items-center text-center gap-3 p-6 rounded-xl bg-surface border border-border hover:border-heat-700 dark:hover:border-heat-500 hover:shadow-lg transition-all duration-300"
                         >
                             <link.icon className="w-10 h-10 text-vtherm-secondary group-hover:scale-110 transition-transform" />
                             <span className="text-lg font-medium text-foreground">{t.links[link.key]}</span>

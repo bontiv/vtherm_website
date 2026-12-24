@@ -70,3 +70,10 @@ describe('hero image markup in app/[lng]/page.tsx (task 4.2)', () => {
         expect(page).toContain('grid grid-cols-1 lg:grid-cols-2 gap-8');
     });
 });
+
+describe('install action (task 4.2, gap from the action on mobile)', () => {
+    it('is a block-level box on mobile (no inline line strut below the badge) and inline-block from lg', () => {
+        const page = fs.readFileSync(path.join(root, 'app/[lng]/page.tsx'), 'utf8');
+        expect(page).toMatch(/<HacsInstallBadge className="flex w-fit mx-auto lg:inline-block lg:mx-0" \/>/);
+    });
+});

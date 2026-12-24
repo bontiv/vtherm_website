@@ -5,6 +5,7 @@ import { ApexOptions } from "apexcharts";
 import Chart from 'react-apexcharts';
 import { useAnalyzerT } from "./useAnalyzerT";
 import { useDarkMode } from "./useDarkMode";
+import { CHART_AXIS_DARK, CHART_AXIS_LIGHT, PERCENT_COLORS_DARK, PERCENT_COLORS_LIGHT } from "@/lib/chart-colors";
 import { LogParser, ZoomType } from "../log_parser";
 import { formatTime, TimeZoneMode } from "../time";
 
@@ -51,7 +52,7 @@ const PercentGraph: React.FC<PercentGraphProps> = ({ parser, thermostat, domain,
     if (series.length === 0) return null;
 
     const fmt = (value: number) => formatTime(value, { tz: displayTz, lng: i18n.language, withDate: true });
-    const markerColor = isDark ? '#60a5fa' : '#2563eb';
+    const markerColor = (isDark ? CHART_AXIS_DARK : CHART_AXIS_LIGHT).marker;
 
     const options: ApexOptions = {
         chart: {
@@ -71,7 +72,7 @@ const PercentGraph: React.FC<PercentGraphProps> = ({ parser, thermostat, domain,
         fill: { opacity: 0.25 },
         stroke: { curve: 'stepline', width: 2 },
         theme: { mode: isDark ? 'dark' : 'light' },
-        colors: isDark ? ['#F59E0B', '#4DBAFA', '#9B86E0'] : ['#D97706', '#008FFB', '#775DD0'],
+        colors: [...(isDark ? PERCENT_COLORS_DARK : PERCENT_COLORS_LIGHT)],
         tooltip: {
             shared: true,
             intersect: false,

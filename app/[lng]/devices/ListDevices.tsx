@@ -162,7 +162,7 @@ const ListDevices: React.FC<{ devices: DeviceSpec[] }> = ({ devices }) => {
                         </Button>;
                     })}
                 </div>
-                <form className="bg-slate-200 dark:bg-vtherm-primary px-2 py-2 rounded text-foreground flex gap-2 flex-wrap" onSubmit={(evt) => evt.preventDefault()}>
+                <form className="bg-slate-200 dark:bg-chrome-900 px-2 py-2 rounded text-foreground flex gap-2 flex-wrap" onSubmit={(evt) => evt.preventDefault()}>
                     <input name="manufacturer" value={text.manufacturer} onChange={(evt) => setText({ ...text, manufacturer: evt.target.value })} type="text" aria-label={t('manufacturer')} className="bg-slate-50 dark:bg-surface flex-1 px-2 py-1 placeholder:text-foreground-muted" placeholder={t('manufacturer')} />
                     <input name="model" value={text.model} onChange={(evt) => setText({ ...text, model: evt.target.value })} type="text" aria-label={t('model')} className="bg-slate-50 dark:bg-surface flex-1 px-2 py-1 placeholder:text-foreground-muted" placeholder={t('model')} />
                     <select name="type" aria-label={t('type_label')} value={filters.type} onChange={(evt) => updateFilters({ type: evt.target.value })} className="bg-slate-50 dark:bg-surface flex-1 px-2 py-1">
@@ -187,7 +187,7 @@ const ListDevices: React.FC<{ devices: DeviceSpec[] }> = ({ devices }) => {
                 {group.devices.map(x => <DeviceRow key={deviceKey(x)} device={x} />)}
             </ul>
         </section>)}
-        <div className="bg-sky-100 dark:bg-vtherm-tertiary dark:text-vtherm-light dark:[--focus-ring:var(--color-white)] my-6 rounded-2xl text-blue-900 px-6 py-3 flex flex-col gap-6 md:flex-row items-center">
+        <div className="bg-info-bg text-info my-6 rounded-2xl px-6 py-3 flex flex-col gap-6 md:flex-row items-center">
             <div className="flex items-center py-3 gap-6">
                 <InformationCircleIcon className="h-8 min-w-8" aria-hidden="true" />
                 <p>{t('notice')}</p>

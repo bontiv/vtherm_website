@@ -2,27 +2,17 @@
 
 .pagefind-container {
     --pagefind-ui-scale: 0.9;
-    --pagefind-ui-primary: #0ea5e9;
-    --pagefind-ui-text: #1e293b;
-    --pagefind-ui-background: #ffffff;
-    --pagefind-ui-border: #e2e8f0;
-    --pagefind-ui-tag: #f1f5f9;
+    --pagefind-ui-primary: var(--color-link);
+    --pagefind-ui-text: var(--color-foreground);
+    --pagefind-ui-background: var(--color-surface);
+    --pagefind-ui-border: var(--color-border);
+    --pagefind-ui-tag: var(--color-border);
     --pagefind-ui-font: --theme(--font-sans);
     max-width: 500px;
     @apply has-focus:fixed has-focus:left-16 has-focus:right-2 md:has-focus:relative md:has-focus:left-auto md:has-focus:right-auto;
     ;
 
     @apply relative;
-}
-
-@media (prefers-color-scheme: dark) {
-    .pagefind-container {
-        --pagefind-ui-primary: #38bdf8;
-        --pagefind-ui-text: #f8fafc;
-        --pagefind-ui-background: #1e293b;
-        --pagefind-ui-border: #334155;
-        --pagefind-ui-tag: #334155;
-    }
 }
 
 /* Forcer le positionnement statique du champ de saisie */
@@ -74,8 +64,15 @@
     z-index: 50;
 }
 
+/* Dark: chrome-400 is 5.39:1 on the header (chrome-800) and 7.23:1 on the field fill (surface); `border` would be 1.3:1. */
+.pagefind-container {
+    @variant dark {
+        --pagefind-ui-border: var(--color-chrome-400);
+    }
+}
+
 .pagefind-container .pagefind-ui__drawer {
-    @apply bg-neutral-100 rounded px-4 dark:bg-neutral-800 pb-3 fixed left-0 md:relative;
+    @apply bg-chrome-100 rounded px-4 dark:bg-surface pb-3 fixed left-0 md:relative;
 }
 
 /* Pagefind dims the placeholder to 20% opacity (1.5:1 on white). Use AA colors, 4.77:1 on white and 5.57:1 on the dark background. */

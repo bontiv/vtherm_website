@@ -22,7 +22,7 @@ interface ComparisonTableProps {
 
 const SupportCell: React.FC<{ support: Support, label: string }> = ({ support, label }) => {
     const Icon = support === 'yes' ? CheckCircleIcon : support === 'partial' ? MinusCircleIcon : XCircleIcon;
-    const color = support === 'yes' ? 'text-green-600' : support === 'partial' ? 'text-amber-500' : 'text-red-500';
+    const color = support === 'yes' ? 'text-success' : support === 'partial' ? 'text-warning' : 'text-danger';
     return <td className="relative px-4 py-3 text-center">
         <Icon className={`w-6 h-6 inline-block ${color}`} aria-hidden="true" />
         <span className="sr-only">{label}</span>
@@ -31,9 +31,9 @@ const SupportCell: React.FC<{ support: Support, label: string }> = ({ support, l
 
 /** Feature comparison between Versatile Thermostat and a competitor */
 export const ComparisonTable: React.FC<ComparisonTableProps> = ({ rows, featureLabel, competitorLabel, supportLabels }) => (
-    <div className="overflow-x-auto rounded-xl border border-blue-200 dark:border-vtherm-tertiary">
+    <div className="overflow-x-auto rounded-xl border border-border">
         <table className="w-full min-w-[480px] text-left">
-            <thead className="bg-vtherm-quaternary/40 dark:bg-vtherm-tertiary/40">
+            <thead className="bg-chrome-100 dark:bg-chrome-800">
                 <tr>
                     <th scope="col" className="px-4 py-3 font-medium">{featureLabel}</th>
                     <th scope="col" className="px-4 py-3 font-medium text-center">Versatile Thermostat</th>
@@ -41,7 +41,7 @@ export const ComparisonTable: React.FC<ComparisonTableProps> = ({ rows, featureL
                 </tr>
             </thead>
             <tbody>
-                {rows.map((row, i) => <tr key={i} className="border-t border-blue-100 dark:border-vtherm-tertiary/50">
+                {rows.map((row, i) => <tr key={i} className="border-t border-border">
                     <th scope="row" className="px-4 py-3 font-normal">
                         {row.feature}
                         {row.note && <span className="block text-sm opacity-70">{row.note}</span>}

@@ -11,7 +11,7 @@ export interface TutorialStep {
 export const TutorialSteps: React.FC<{ steps: TutorialStep[] }> = ({ steps }) => (
     <ol className="space-y-6">
         {steps.map((step, i) => <li key={i} className="flex gap-4">
-            <span className="flex items-center justify-center w-9 h-9 shrink-0 rounded-full bg-vtherm-secondary text-white font-medium" aria-hidden="true">
+            <span className="flex items-center justify-center w-9 h-9 shrink-0 rounded-full bg-heat-700 text-white dark:bg-heat-500 dark:text-ink font-medium" aria-hidden="true">
                 {i + 1}
             </span>
             <div>
@@ -19,7 +19,7 @@ export const TutorialSteps: React.FC<{ steps: TutorialStep[] }> = ({ steps }) =>
                 <div className="flex items-center min-h-9">
                     <h3 className="py-0 heading-sm">{step.title}</h3>
                 </div>
-                <p className="leading-relaxed whitespace-pre-line dark:text-vtherm-light/80">{step.text}</p>
+                <p className="leading-relaxed whitespace-pre-line text-foreground-muted">{step.text}</p>
                 {step.action && <div className="mt-3">{step.action}</div>}
             </div>
         </li>)}

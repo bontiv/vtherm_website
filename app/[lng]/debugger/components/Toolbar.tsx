@@ -36,7 +36,7 @@ const Toolbar: React.FC<ToolbarProps> = ({ file, parser, thermostat, onThermosta
                         {t('toolbar.file_meta', { size: formatFileSize(file.size, i18n.language), lines: parser.index.length.toLocaleString(i18n.language) })}
                     </div>
                 </div>
-                {header && <span className="shrink-0 px-2 py-0.5 rounded-md text-xs font-semibold bg-blue-50 text-blue-800 dark:bg-blue-950 dark:text-blue-200">{t('toolbar.export_badge')}</span>}
+                {header && <span className="shrink-0 px-2 py-0.5 rounded-md text-xs font-semibold bg-info-bg text-info">{t('toolbar.export_badge')}</span>}
             </div>
 
             <div className="flex items-center gap-2">
@@ -64,7 +64,7 @@ const Toolbar: React.FC<ToolbarProps> = ({ file, parser, thermostat, onThermosta
                 </span>}
                 {zoom.enabled && zoom.mindate && zoom.maxdate && (
                     <button type="button" onClick={onZoomReset} title={t('toolbar.zoom_reset')}
-                        className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-blue-300 dark:border-blue-700 text-sm font-semibold text-blue-700 dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-950 cursor-pointer">
+                        className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-link text-sm font-semibold text-link hover:bg-info-bg cursor-pointer">
                         {t('toolbar.zoom', { start: fmt(zoom.mindate), end: fmt(zoom.maxdate) })}
                         <XMarkIcon className="size-3.5" aria-label={t('toolbar.zoom_reset')} />
                     </button>
@@ -77,7 +77,7 @@ const Toolbar: React.FC<ToolbarProps> = ({ file, parser, thermostat, onThermosta
                     <div className="inline-flex rounded-lg border border-slate-300 dark:border-slate-600 overflow-hidden" role="group" aria-label={t('toolbar.tz')}>
                         {(['UTC', 'local'] as TimeZoneMode[]).map(tz => (
                             <button key={tz} type="button" aria-pressed={displayTz === tz} onClick={() => onDisplayTz(tz)}
-                                className={`min-h-8 pointer-coarse:min-h-11 px-3 text-sm font-medium cursor-pointer ${displayTz === tz ? 'bg-blue-600 text-white dark:bg-blue-500 dark:text-slate-950' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`}>
+                                className={`min-h-8 pointer-coarse:min-h-11 px-3 text-sm font-medium cursor-pointer ${displayTz === tz ? 'bg-chrome-600 text-white dark:bg-chrome-400 dark:text-ink' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`}>
                                 {tz === 'UTC' ? 'UTC' : t('toolbar.tz_local')}
                             </button>
                         ))}

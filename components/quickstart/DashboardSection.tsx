@@ -12,7 +12,7 @@ export async function DashboardSection({ lng }: { lng: string }) {
         action: i === 0 ? <HacsInstallBadge className="inline-block" owner="bontiv" repository="vtherm_dashboard" /> : undefined,
     }));
 
-    return <section id="dashboard" className="space-y-6 rounded-2xl p-6 md:p-8 bg-blue-50 dark:bg-sky-950/60 border border-blue-200 dark:border-vtherm-tertiary/60">
+    return <section id="dashboard" className="space-y-6 rounded-2xl p-6 md:p-8 bg-info-bg border border-info/30">
         <h2 className="py-0">{t('title')}</h2>
         <p className="text-lg leading-relaxed">{t('desc')}</p>
         <ol className="space-y-4 list-decimal pl-6">
@@ -21,7 +21,7 @@ export async function DashboardSection({ lng }: { lng: string }) {
                 {step.action && <div className="mt-3">{step.action}</div>}
             </li>)}
         </ol>
-        <LinkLocale href="/plugins/#bontiv/vtherm_dashboard" className="inline-flex items-center gap-2 pointer-coarse:min-h-11 text-cyan-700 hover:text-cyan-500 transition-colors">
+        <LinkLocale href="/plugins/#bontiv/vtherm_dashboard" className="inline-flex items-center gap-2 pointer-coarse:min-h-11 text-link hover:text-foreground transition-colors">
             {t('more')}
             <ArrowRightIcon className="w-4 h-4" />
         </LinkLocale>

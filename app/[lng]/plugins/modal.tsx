@@ -1,5 +1,5 @@
 import { useT } from "@/app/i18n/client";
-import { certConfig, typeConfig, VTPlugin } from "@/lib/plugindb";
+import { BADGE_TEXT_CLASS, badgeTextVars, certConfig, typeConfig, VTPlugin } from "@/lib/plugindb";
 import { CloseButton, Description, Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 import { HeartIcon, XMarkIcon } from "@heroicons/react/24/solid";
 import { WrenchScrewdriverIcon } from "@heroicons/react/24/outline";
@@ -84,7 +84,7 @@ const GithubLogo: React.FC<HTMLProps<SVGSVGElement>> = (props) => <svg {...props
 
 const FundingBadge: React.FC<{ funding: FundingInfo }> = ({ funding }) => {
     return (
-        <div className="flex border align-middle items-center gap-2 px-2 py-1 rounded-2xl border-fuchsia-400 bg-fuchsia-100 text-red-500">
+        <div className="flex border align-middle items-center gap-2 px-2 py-1 rounded-2xl border-danger bg-danger-bg text-danger">
             <HeartIcon className="h-6 w-6" />
             {funding.github && (
                 <a href={typeof funding.github === 'string' ? funding.github : funding.github[0]} target="_blank" rel="noreferrer noopener">
@@ -92,7 +92,7 @@ const FundingBadge: React.FC<{ funding: FundingInfo }> = ({ funding }) => {
                 </a>
             )}
             {funding.buy_me_a_coffee && (
-                <a href={'https://buymeacoffee.com/' + funding.buy_me_a_coffee} title="Buy Me a Coffee" className="bg-white border-stone-400 p-1 rounded-full shadow-xl hover:-translate-y-1 inset-shadow-2xs duration-100" target="_blank" rel="noreferrer noopener">
+                <a href={'https://buymeacoffee.com/' + funding.buy_me_a_coffee} title="Buy Me a Coffee" className="bg-white border-chrome-400 p-1 rounded-full shadow-xl hover:-translate-y-1 inset-shadow-2xs duration-100" target="_blank" rel="noreferrer noopener">
                     <Image height="32" width="32" src="https://cdn.simpleicons.org/buymeacoffee" alt={"Buy me a Coffee"} />
                 </a>
             )}
@@ -185,11 +185,11 @@ const PluginModal: React.FC<PluginModalProps> = ({ plugin, onClose }) => {
                     open={!!plugin}
                     onClose={onClose}
                     static
-                    className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-600/70 duration-300 transition-all motion-reduce:transition-none"
+                    className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/70 duration-300 transition-all motion-reduce:transition-none"
                 >
                     <div className="fixed w-screen items-center justify-center p-4">
                         <DialogPanel
-                            className="container mx-auto max-h-lvh flex flex-col rounded-xl bg-white dark:bg-gray-800 border border-slate-300 dark:border-slate-600 shadow-2xl overflow-hidden"
+                            className="container mx-auto max-h-lvh flex flex-col rounded-xl bg-surface border border-slate-300 dark:border-slate-600 shadow-2xl overflow-hidden"
                             style={{ '--card-color': typeStyle.color } as React.CSSProperties & { '--card-color': string }}
                         >
                             {/* Header — accent bar matching card type color */}
@@ -208,10 +208,10 @@ const PluginModal: React.FC<PluginModalProps> = ({ plugin, onClose }) => {
 
                                     {/* Type badge */}
                                     <div
-                                        className="px-2.5 py-1 rounded-md font-mono text-xs font-medium uppercase shrink-0"
+                                        className={`px-2.5 py-1 rounded-md font-mono text-xs font-medium uppercase shrink-0 ${BADGE_TEXT_CLASS}`}
                                         style={{
                                             background: typeStyle.bgColor,
-                                            color: typeStyle.color,
+                                            ...(plugin ? badgeTextVars(plugin.type) : {}),
                                             border: `1px solid ${typeStyle.color}20`,
                                         }}
                                     >
@@ -247,7 +247,7 @@ const PluginModal: React.FC<PluginModalProps> = ({ plugin, onClose }) => {
                                         href={"https://github.com/" + plugin.slug}
                                         target="_blank"
                                         rel="noreferrer noopener"
-                                        className="text-blue-500 hover:underline shrink-0"
+                                        className="text-link hover:underline shrink-0"
                                     >
                                         <GithubLogo className="h-8" alt="Github Repository" />
                                     </a>
@@ -257,7 +257,7 @@ const PluginModal: React.FC<PluginModalProps> = ({ plugin, onClose }) => {
                                         href={"https://github.com/" + plugin.slug}
                                         target="_blank"
                                         rel="noreferrer noopener"
-                                        className="text-blue-500 hover:underline"
+                                        className="text-link hover:underline"
                                     >
                                         <Image
                                             width={80} height={20}
@@ -313,7 +313,7 @@ const PluginModal: React.FC<PluginModalProps> = ({ plugin, onClose }) => {
                                     <span className="text-xs leading-none" style={{ color: certStyle.color }}>
                                         {certStyle.icon}
                                     </span>
-                                    <span className="text-xs font-semibold" style={{ color: certStyle.color }}>
+                                    <span className={`text-xs font-semibold ${BADGE_TEXT_CLASS}`} style={plugin ? badgeTextVars(plugin.certification) : undefined}>
                                         {plugin && t(`certification.${plugin.certification}`)}
                                     </span>
                                 </div>

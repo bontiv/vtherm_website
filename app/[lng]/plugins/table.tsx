@@ -215,7 +215,7 @@ const PluginTable: React.FC<{ plugins: VTPlugin[] }> = ({ plugins }) => {
                             onChange={e => setQuery(e.target.value)}
                             placeholder={t('search_placeholder')}
                             aria-label={t('search_label')}
-                            className="w-full pl-9 pr-9 pointer-coarse:pr-11 py-2 pointer-coarse:min-h-11 rounded-lg text-sm border border-slate-300 bg-white dark:bg-slate-800 dark:border-slate-600 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 hover:border-slate-400 dark:hover:border-slate-500 focus:outline-none focus:ring-2 focus:ring-(--color-primary) [&::-webkit-search-cancel-button]:hidden"
+                            className="w-full pl-9 pr-9 pointer-coarse:pr-11 py-2 pointer-coarse:min-h-11 rounded-lg text-sm border border-slate-300 bg-white dark:bg-slate-800 dark:border-slate-600 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 hover:border-slate-400 dark:hover:border-slate-500 focus:outline-none focus:ring-2 focus:ring-link [&::-webkit-search-cancel-button]:hidden"
                         />
                         {query && (
                             <button
@@ -313,7 +313,7 @@ const PluginTable: React.FC<{ plugins: VTPlugin[] }> = ({ plugins }) => {
                 <div className="flex items-center justify-between gap-4 mb-4 text-sm text-slate-600 dark:text-slate-400">
                     <span aria-live="polite">{t('results', { count: filteredPlugins.length })}</span>
                     {hasActiveFilters && (
-                        <button type="button" onClick={resetFilters} className="pointer-coarse:min-h-11 text-(--color-primary) hover:underline cursor-pointer">
+                        <button type="button" onClick={resetFilters} className="pointer-coarse:min-h-11 text-link hover:underline cursor-pointer">
                             {t('reset_filters')}
                         </button>
                     )}
@@ -328,7 +328,7 @@ const PluginTable: React.FC<{ plugins: VTPlugin[] }> = ({ plugins }) => {
                                 <button
                                     key={pluginAnchor(plugin)}
                                     onClick={() => openPlugin(plugin)}
-                                    className='h-full cursor-pointer text-left rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-(--color-primary) focus-visible:ring-offset-2'
+                                    className='h-full cursor-pointer text-left rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-link focus-visible:ring-offset-2'
                                 >
                                     <PluginCard plugin={plugin} />
                                 </button>
@@ -338,7 +338,7 @@ const PluginTable: React.FC<{ plugins: VTPlugin[] }> = ({ plugins }) => {
                 ) : (
                     <div className="py-16 text-center text-slate-600 dark:text-slate-400">
                         <p className="m-0 mb-3">{t('no_results')}</p>
-                        <button type="button" onClick={resetFilters} className="text-sm text-(--color-primary) hover:underline cursor-pointer">
+                        <button type="button" onClick={resetFilters} className="text-sm text-link hover:underline cursor-pointer">
                             {t('reset_filters')}
                         </button>
                     </div>
@@ -398,7 +398,7 @@ function FilterSelect<T extends string>({
         <div className="relative">
             <Listbox value={value} onChange={onChange}>
                 <ListboxButton
-                    className="flex items-center gap-2 px-3 py-2 pointer-coarse:min-h-11 rounded-lg text-sm font-medium cursor-pointer transition-colors duration-200 border border-slate-300 bg-white dark:bg-slate-800 dark:border-slate-600 dark:text-white hover:border-slate-400 dark:hover:border-slate-500 focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-(--color-primary) min-w-[9rem]"
+                    className="flex items-center gap-2 px-3 py-2 pointer-coarse:min-h-11 rounded-lg text-sm font-medium cursor-pointer transition-colors duration-200 border border-slate-300 bg-white dark:bg-slate-800 dark:border-slate-600 dark:text-white hover:border-slate-400 dark:hover:border-slate-500 focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-link min-w-[9rem]"
                 >
                     <span
                         className="flex-1 text-left truncate"
@@ -430,7 +430,7 @@ function FilterSelect<T extends string>({
                                         {option.label}
                                     </span>
                                     {isSelected && (
-                                        <svg className="w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" style={{ color: option.color ?? 'var(--color-primary)' }} aria-hidden="true">
+                                        <svg className="w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" style={{ color: option.color ?? 'var(--color-link)' }} aria-hidden="true">
                                             <path fillRule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clipRule="evenodd" />
                                         </svg>
                                     )}

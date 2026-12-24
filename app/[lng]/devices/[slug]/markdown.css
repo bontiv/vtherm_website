@@ -3,7 +3,7 @@
 
 .device-doc pre {
     overflow-x: auto;
-    @apply border border-neutral-700 rounded-lg p-4 bg-neutral-100 dark:bg-neutral-800;
+    @apply border border-border rounded-lg p-4 bg-chrome-50 dark:bg-surface;
 }
 
 .device-doc code {

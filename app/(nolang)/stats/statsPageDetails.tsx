@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Chart from "react-apexcharts";
 import useSWR from 'swr';
+import { CHART_COLORS_DARK, CHART_COLORS_LIGHT, CHART_LABEL } from '@/lib/chart-colors';
 
 export type ReleaseInfos = {
     tag_name: string,
@@ -31,6 +32,8 @@ const StatsPageDetails: React.FC<{ pluginStats: PluginStat[], vthermTotal: numbe
         const mq = window.matchMedia('(prefers-color-scheme: dark)')
         return document.documentElement.classList.contains('dark') || mq.matches
     })
+
+    const palette = isDark ? CHART_COLORS_DARK : CHART_COLORS_LIGHT
 
     const releases = useSWR('https://api.github.com/repos/jmcollin78/versatile_thermostat/releases', {
         fetcher: (url) => fetch(url).then(res => res.json()).then(releases => releases.filter((x: ReleaseInfos) => x.prerelease == false)),
@@ -124,7 +127,7 @@ const StatsPageDetails: React.FC<{ pluginStats: PluginStat[], vthermTotal: numbe
     return <div className="container mx-auto" ref={chartRef}>
         <h1>Statistiques Versatile Thermostat</h1>
         {ha_stats.error && (
-            <p className="text-red-600">Impossible de charger les dernières statistiques ; valeurs issues du dernier build affichées.</p>
+            <p className="text-danger">Impossible de charger les dernières statistiques ; valeurs issues du dernier build affichées.</p>
         )}
         <Chart
             series={series}
@@ -150,10 +153,13 @@ const StatsPageDetails: React.FC<{ pluginStats: PluginStat[], vthermTotal: numbe
                     enabled: true,
                     background: {
                         enabled: true,
+                        foreColor: CHART_LABEL.text,
+                        borderColor: CHART_LABEL.fill,
                         borderRadius: 5,
                     },
                     style: {
-                        colors: [isDark ? 'darkskyblue' : 'darkblue', 'green'],
+                        // With background enabled, style.colors is the pill fill: one dark fill per series keeps the white text readable
+                        colors: [CHART_LABEL.fill, CHART_LABEL.fill],
                     }
                 },
                 tooltip: {
@@ -169,7 +175,7 @@ const StatsPageDetails: React.FC<{ pluginStats: PluginStat[], vthermTotal: numbe
                         seriesName: 'Downloads',
                         labels: {
                             style: {
-                                colors: 'lightblue'
+                                colors: palette[1]
                             }
                         }
                     },
@@ -178,7 +184,7 @@ const StatsPageDetails: React.FC<{ pluginStats: PluginStat[], vthermTotal: numbe
                         opposite: true,
                         labels: {
                             style: {
-                                colors: 'green'
+                                colors: palette[2]
                             }
                         }
                     }
@@ -262,7 +268,7 @@ const StatsPageDetails: React.FC<{ pluginStats: PluginStat[], vthermTotal: numbe
                         horizontal: true,
                     }
                 },
-                colors: ['#059669', '#9CA3AF'],
+                colors: [palette[2], palette[7]],
                 xaxis: {
                     categories: live_plugin_stats.map((plugin) => plugin.name),
                     max: 100,
@@ -277,12 +283,12 @@ const StatsPageDetails: React.FC<{ pluginStats: PluginStat[], vthermTotal: numbe
                         fontSize: '13px',
                         fontWeight: 700,
                         // With background enabled, ApexCharts uses style.colors as the badge fill and background.foreColor as the text color
-                        colors: ['#1F2937'],
+                        colors: [CHART_LABEL.fill],
                     },
                     background: {
                         enabled: true,
-                        foreColor: '#FFFFFF',
-                        borderColor: '#1F2937',
+                        foreColor: CHART_LABEL.text,
+                        borderColor: CHART_LABEL.fill,
                         borderRadius: 5,
                         opacity: 0.9,
                         dropShadow: { enabled: false },

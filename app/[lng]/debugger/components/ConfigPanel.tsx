@@ -17,7 +17,7 @@ type ConfigPanelProps = {
 }
 
 const Value: React.FC<{ value: unknown, yes: string, no: string }> = ({ value, yes, no }) => {
-    if (value === true) return <span className="inline-block px-2 rounded-full text-xs font-semibold bg-blue-50 text-blue-800 dark:bg-blue-950 dark:text-blue-200">{yes}</span>;
+    if (value === true) return <span className="inline-block px-2 rounded-full text-xs font-semibold bg-info-bg text-info">{yes}</span>;
     if (value === false) return <span className="inline-block px-2 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">{no}</span>;
     const mono = typeof value === 'string' || Array.isArray(value) || isEntityId(value);
     return <span className={`text-sm break-all ${mono ? 'font-mono text-xs' : ''} text-slate-900 dark:text-slate-100`}>{formatConfigValue(value)}</span>;
@@ -99,8 +99,8 @@ const ConfigPanel: React.FC<ConfigPanelProps> = ({ parser, thermostat, displayTz
                     <div className="flex flex-wrap items-center gap-2.5">
                         <h2 className="m-0 p-0 heading-sm">{t('config.title', { name: thermostat })}</h2>
                         <span className={`px-2 py-0.5 rounded-md text-xs font-semibold ${fromHeader
-                            ? 'bg-blue-50 text-blue-800 dark:bg-blue-950 dark:text-blue-200'
-                            : 'bg-orange-50 text-orange-900 dark:bg-orange-950 dark:text-orange-200'}`}>
+                            ? 'bg-info-bg text-info'
+                            : 'bg-warning-bg text-warning'}`}>
                             {fromHeader ? t('config.source_header') : t('config.source_setup')}
                         </span>
                     </div>
@@ -123,14 +123,14 @@ const ConfigPanel: React.FC<ConfigPanelProps> = ({ parser, thermostat, displayTz
                     ))}
                 </dl>
                 {fromHeader ? (
-                    <div className="flex gap-2.5 items-start p-3 rounded-lg border text-sm border-blue-200 bg-blue-50 text-blue-900 dark:border-blue-900 dark:bg-blue-950/40 dark:text-blue-100">
+                    <div className="flex gap-2.5 items-start p-3 rounded-lg border text-sm border-info bg-info-bg text-info">
                         <InformationCircleIcon className="size-5 shrink-0" aria-hidden="true" />
                         <div>{diff.size > 0 && startup
                             ? t('config.header_diff', { line: startup.line, date: fmt(startup.timestamp) })
                             : t('config.header_info')}</div>
                     </div>
                 ) : (
-                    <div className="flex gap-2.5 items-start p-3 rounded-lg border text-sm border-orange-300 bg-orange-50 text-orange-900 dark:border-orange-800 dark:bg-orange-950/40 dark:text-orange-200">
+                    <div className="flex gap-2.5 items-start p-3 rounded-lg border text-sm border-warning bg-warning-bg text-warning">
                         <ExclamationTriangleIcon className="size-5 shrink-0" aria-hidden="true" />
                         <div>{t('config.setup_warning', { date: fmt(config.timestamp) })}</div>
                     </div>
@@ -166,7 +166,7 @@ const ConfigPanel: React.FC<ConfigPanelProps> = ({ parser, thermostat, displayTz
                             <div className="flex items-center gap-2 mb-1.5">
                                 <h3 className="m-0 p-0 heading-sm">{t(`config.groups.${group.id}`)}</h3>
                                 {disabled && <span className="px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">{t('config.disabled')}</span>}
-                                {enabled && <span className="px-2 py-0.5 rounded-md text-xs font-semibold bg-blue-50 text-blue-800 dark:bg-blue-950 dark:text-blue-200">{t('config.enabled')}</span>}
+                                {enabled && <span className="px-2 py-0.5 rounded-md text-xs font-semibold bg-info-bg text-info">{t('config.enabled')}</span>}
                                 <span className="ml-auto text-xs text-slate-500 dark:text-slate-400">{rows.length} / {total}</span>
                             </div>
                             <dl className={`m-0 ${disabled ? 'opacity-60' : ''}`}>
@@ -174,11 +174,11 @@ const ConfigPanel: React.FC<ConfigPanelProps> = ({ parser, thermostat, displayTz
                                     const changed = diff.get(key);
                                     return (
                                         <div key={key} className={`grid grid-cols-[minmax(0,1fr)_auto] gap-3 items-center py-2 border-t
-                                            ${changed ? '-mx-3 px-3 rounded-md border-transparent bg-orange-50 dark:bg-orange-950/40' : 'border-slate-100 dark:border-slate-800'}`}>
+                                            ${changed ? '-mx-3 px-3 rounded-md border-transparent bg-warning-bg' : 'border-slate-100 dark:border-slate-800'}`}>
                                             <dt className="flex flex-col min-w-0">
                                                 <span className="text-sm text-slate-800 dark:text-slate-100">{label(key)}</span>
                                                 <span className="truncate font-mono text-xs text-slate-500 dark:text-slate-400">{key}</span>
-                                                {changed && <span className="text-sm font-medium text-orange-800 dark:text-orange-300">{t('config.at_startup', { value: formatConfigValue(changed.startup) })}</span>}
+                                                {changed && <span className="text-sm font-medium text-warning">{t('config.at_startup', { value: formatConfigValue(changed.startup) })}</span>}
                                             </dt>
                                             <dd className="m-0 text-right max-w-56 min-w-0">
                                                 <Value value={config.values[key]} yes={t('config.yes')} no={t('config.no')} />

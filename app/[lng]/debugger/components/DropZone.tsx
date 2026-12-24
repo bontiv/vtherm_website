@@ -36,9 +36,9 @@ const DropZone: React.FC<{ onFile: (file: File) => void }> = ({ onFile }) => {
                 onDragLeave={() => setDragging(false)}
                 onDrop={onDrop}
                 className={`flex flex-col items-center gap-3 px-6 py-12 text-center rounded-2xl border-2 border-dashed transition-colors
-                    ${dragging ? 'border-blue-500 bg-blue-50 dark:bg-blue-950/40' : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900'}`}
+                    ${dragging ? 'border-link bg-info-bg' : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900'}`}
             >
-                <ArrowUpTrayIcon className="size-10 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+                <ArrowUpTrayIcon className="size-10 text-link" aria-hidden="true" />
                 <p className="m-0 text-lg font-semibold text-slate-900 dark:text-white">{t('empty.drop')}</p>
                 <p className="m-0 text-sm text-slate-600 dark:text-slate-300">{t('empty.formats')}</p>
                 <input
@@ -64,7 +64,7 @@ const DropZone: React.FC<{ onFile: (file: File) => void }> = ({ onFile }) => {
 
             <div className="grid gap-4 grid-cols-[repeat(auto-fit,minmax(280px,1fr))]">
                 <div className="flex flex-col gap-2 p-5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
-                    <span className="self-start px-2 py-0.5 rounded-md text-xs font-semibold bg-blue-50 text-blue-800 dark:bg-blue-950 dark:text-blue-200">{t('empty.guide.recommended')}</span>
+                    <span className="self-start px-2 py-0.5 rounded-md text-xs font-semibold bg-info-bg text-info">{t('empty.guide.recommended')}</span>
                     <h3 className="m-0 p-0 heading-sm">{t('empty.guide.export_title')}</h3>
                     <p className="m-0 text-sm text-slate-600 dark:text-slate-300">{t('empty.guide.export_text')}</p>
                 </div>

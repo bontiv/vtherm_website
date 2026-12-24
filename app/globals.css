@@ -6,16 +6,6 @@
   --color-background: var(--color-white);
   --color-foreground: var(--color-slate-800);
 
-  --color-vtherm-primary: #800000;
-  /* Assombri en clair pour un contraste AA (≥ 4.5:1 sur blanc et blue-50) ; #E67249 conservé en sombre */
-  --color-vtherm-secondary: #B9471E;
-  --color-vtherm-tertiary: #306BE5;
-  --color-vtherm-quaternary: #3EB0F2;
-  --color-vtherm-light: #E7EFF9;
-  --color-vtherm-dark: #121214;
-  --color-primary: var(--color-vtherm-tertiary);
-  --color-secondary: var(--color-vtherm-secondary);
-
   /* Semantic tokens of the visual system (#212). Unused until the later steps
      migrate headings, callouts and buttons; each value is what the site uses today. */
   --color-heading: var(--color-foreground);
@@ -23,18 +13,18 @@
   --color-callout-info-bg: var(--color-blue-50);
   --color-callout-info-border: var(--color-blue-200);
   --color-callout-info-text: var(--color-foreground);
-  --color-callout-info-icon: var(--color-vtherm-tertiary);
+  --color-callout-info-icon: var(--color-chrome-600);
   --color-callout-warning-bg: var(--color-amber-50);
   --color-callout-warning-border: var(--color-amber-200);
   --color-callout-warning-text: var(--color-foreground);
   --color-callout-warning-icon: var(--color-amber-500);
 
-  /* Flat primary (O3 default): the gradient is not carried over. */
-  --color-button-primary-bg: var(--color-vtherm-tertiary);
-  --color-button-primary-text: var(--color-white);
-  --color-button-secondary-border: var(--color-vtherm-tertiary);
-  --color-button-secondary-text: var(--color-vtherm-tertiary);
-  --color-button-secondary-hover: color-mix(in oklab, var(--color-vtherm-quaternary) 20%, transparent);
+  /* Flat primary (O3 default): the gradient is not carried over. Action role (#214 step 4). */
+  --color-button-primary-bg: var(--color-action);
+  --color-button-primary-text: var(--color-on-action);
+  --color-button-secondary-border: var(--color-chrome-700);
+  --color-button-secondary-text: var(--color-chrome-700);
+  --color-button-secondary-hover: color-mix(in oklab, var(--color-chrome-400) 20%, transparent);
 
   /* Palette tokens (#214 step 1). Unused until the later steps migrate components;
      no rendered color changes. Values: openspec/changes/palette-logic/design.md. */
@@ -59,8 +49,9 @@
   --color-header: var(--color-chrome-400);
   --color-on-header: var(--color-ink);
   --color-sidebar: var(--color-chrome-900);
-  --color-action: var(--color-heat-500);
-  --color-on-action: var(--color-ink);
+  /* Owner decision 2026-12-24 (task 4.3): the primary button is brand blue with white text (4.82:1), like the debugger buttons. */
+  --color-action: var(--color-chrome-600);
+  --color-on-action: var(--color-white);
 
   --color-success: #166534;
   --color-success-bg: #F0FDF4;
@@ -82,18 +73,15 @@
   --sidebar-width: 247px;
 
   @variant dark {
-    --color-vtherm-secondary: #E67249;
-    --color-primary: var(--color-vtherm-primary);
-    --color-secondary: var(--color-sky-500);
     --color-background: #0d1117;
     --color-foreground: #f0f6fc;
     --color-callout-info-bg: color-mix(in oklab, var(--color-sky-950) 60%, transparent);
-    --color-callout-info-border: color-mix(in oklab, var(--color-vtherm-tertiary) 60%, transparent);
+    --color-callout-info-border: color-mix(in oklab, var(--color-chrome-600) 60%, transparent);
     --color-callout-warning-bg: color-mix(in oklab, var(--color-amber-950) 40%, transparent);
     --color-callout-warning-border: var(--color-amber-800);
-    --color-button-secondary-border: var(--color-vtherm-primary);
-    --color-button-secondary-text: var(--color-vtherm-secondary);
-    --color-button-secondary-hover: color-mix(in oklab, var(--color-vtherm-primary) 20%, transparent);
+    --color-button-secondary-border: var(--color-chrome-400);
+    --color-button-secondary-text: var(--color-chrome-400);
+    --color-button-secondary-hover: color-mix(in oklab, var(--color-chrome-400) 15%, transparent);
 
     /* Dark values of the palette tokens. */
     --color-surface: #131A26;
@@ -129,13 +117,13 @@ nav.vtherm-navigation {
 /* Styles pour les focus accessibles */
 /* In @layer base so Tailwind utilities (e.g. focus:outline-none) still win.
    --focus-ring is the ring color. Surfaces where the default is under 3:1
-   (WCAG 1.4.11) set their own value with a utility class, e.g. [--focus-ring:var(--color-vtherm-dark)]. */
+   (WCAG 1.4.11) set their own value with a utility class, e.g. [--focus-ring:var(--color-ink)]. */
 @layer base {
   :root {
-    --focus-ring: var(--color-vtherm-tertiary);
+    --focus-ring: var(--color-chrome-600);
 
     @variant dark {
-      --focus-ring: var(--color-vtherm-quaternary);
+      --focus-ring: var(--color-chrome-400);
     }
   }
 
@@ -148,7 +136,7 @@ nav.vtherm-navigation {
 /* Styles pour les sélections de texte */
 ::selection {
   /* White on #306BE5: 4.8:1. #121214 on #3EB0F2: 7.8:1 (AA needs 4.5:1) */
-  @apply bg-vtherm-tertiary text-white dark:bg-vtherm-quaternary dark:text-vtherm-dark;
+  @apply bg-chrome-600 text-white dark:bg-chrome-400 dark:text-ink;
 }
 
 /* Animation pour les accordéons */
@@ -233,7 +221,7 @@ nav.vtherm-navigation {
   }
 
   .main-content a {
-    @apply underline text-vtherm-tertiary dark:text-vtherm-quaternary hover:text-vtherm-primary transition duration-300;
+    @apply underline text-link hover:text-foreground hover:decoration-2 transition duration-300;
   }
 }
 

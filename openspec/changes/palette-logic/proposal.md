@@ -13,7 +13,7 @@ Issue: #214 (P2). This change is the specification. No code is written here.
 
 ## What Changes
 
-- Define color **roles** as `@theme` tokens, derived from the logo: cool blue for chrome (header, footer, sidebar, links, focus), warm orange for actions and heat, four status colors, and the neutral text and surface roles. Light and dark values are defined together, with a computed contrast ratio for every text and background pair. The choices (four status colors, navy sidebar, orange primary button, dark surface and others) are defaults that the owner can change through the open questions in `design.md`.
+- Define color **roles** as `@theme` tokens, derived from the logo: cool blue for chrome (header, footer, sidebar, links, focus), brand blue for actions, warm orange for heat, four status colors, and the neutral text and surface roles. Light and dark values are defined together, with a computed contrast ratio for every text and background pair. The choices (four status colors, navy sidebar, blue primary button, dark surface and others) are defaults that the owner can change through the open questions in `design.md`.
 - Fix the dark-mode header: same blue family as the light header, not maroon (recommended: deep blue `#17305C`, white text 11.96:1; alternatives in `design.md`).
 - Remove `#800000` and the unused `--color-primary` and `--color-secondary` aliases. Their only users are six lines in `app/[lng]/plugins/table.tsx`. Two of them (the "reset filters" buttons, l.316 and l.341) are maroon text on the dark page today (1.73:1).
 - Migrate palette classes and hex literals to the tokens in small ordered pull requests, and guard the result with a test that fails on new off-token colors.

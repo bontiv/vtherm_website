@@ -99,7 +99,7 @@ Every figure in the proof line SHALL be read at build time from its source (acti
 - **THEN** its label does not present the figure as the number of all installations, and says it counts instances that report to Home Assistant analytics (exact wording: Open Question 2)
 
 ### Requirement: One primary action in the hero
-The hero SHALL offer one primary action and no more than one secondary action, each with a target of at least 44 px in height on mobile. Which action is primary is Open Question 7; the form of the install action is Open Question 4.
+The hero SHALL offer one primary action and no more than one secondary action, each with a target of at least 44 px in height on coarse pointers. Which action is primary is Open Question 7; the form of the install action is Open Question 4.
 
 #### Scenario: Install action stays reachable
 - **WHEN** the page is loaded at 1280x800 and at 390x844

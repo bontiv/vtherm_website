@@ -17,7 +17,7 @@ Each task is one reviewable PR-sized step, in order. Do not start task group 2 o
 
 - [ ] 3.1 In `app/[lng]/page.tsx`, replace the five shields.io badges by the proof line, remove the `preconnect` to `img.shields.io` and the unused `stable_release` constant. Verify: no request to `img.shields.io` on the page (browser network log), `npm run lint` and `npm test` pass.
 - [ ] 3.2 Remove the empty band: reduce the hero bottom spacing and the gap above the heating section on this page only. Verify: with the task 1.1 script, the gap is at most 32 px at both sizes, the heating title is inside the viewport at both sizes, and the top edge of each first-row card is above y=800 at 1280x800. This check passes with the single-column hero of this step; task 4.2 repeats it with the two-column hero, where the visible card height shrinks (see Open Question 10).
-- [ ] 3.3 No-regression check on the Home Assistant install action: the badge measures 297x47 px at both sizes today (the image markup says height 40, the clickable `<a>` box is 47), already above 44 px. Keep that height (use the `pointer-coarse:min-h-11` rule only if the markup changes). Verify: the script reports an action height of at least 44 px at 390x844, same as the baseline.
+- [ ] 3.3 No-regression check on the Home Assistant install action: the badge measures 297x47 px at both sizes today (the image markup says height 40, the clickable `<a>` box is 47), already above 44 px. Keep that height (use the `pointer-coarse:min-h-11` rule only if the markup changes). Verify: the script reports an action height of at least 44 px at 390x844 with touch emulation (`pointer: coarse`), same as the baseline.
 
 ## 4. Hero image (after Open Questions 1, 5, 6, 10, 11 and 12)
 

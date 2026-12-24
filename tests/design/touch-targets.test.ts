@@ -24,15 +24,16 @@ const files = SCANNED_DIRS.flatMap(d => listFiles(path.join(ROOT, d)));
 const WIDTH_OVERRIDE = /(?<![\w-])(?:(?:sm|md|lg|xl|2xl):)+(?:\[[^\]\s]+\]:)*min-[hw]-0(?![\w-])/;
 
 // Files that carry the 44 px rule, from PR #229.
-const POINTER_COARSE_FILES = [
-    'app/[lng]/devices/ListDevices.tsx',
-    'app/[lng]/plugins/table.tsx',
-    'components/ui/Breadcrumbs.tsx',
-    'components/ui/Button.tsx',
-    'components/layout/Header.tsx',
-    'components/layout/Sidebar.tsx',
-    'components/layout/Footer.tsx',
-    'components/layout/LanguageLinks.tsx',
+// Exact number of `pointer-coarse:min-h-11` per file: removing one fails the test.
+const POINTER_COARSE_FILES: [string, number][] = [
+    ['app/[lng]/devices/ListDevices.tsx', 3],
+    ['app/[lng]/plugins/table.tsx', 4],
+    ['components/ui/Breadcrumbs.tsx', 1],
+    ['components/ui/Button.tsx', 1],
+    ['components/layout/Header.tsx', 2],
+    ['components/layout/Sidebar.tsx', 2],
+    ['components/layout/Footer.tsx', 2],
+    ['components/layout/LanguageLinks.tsx', 1],
 ];
 
 describe('touch targets use the input type', () => {
@@ -49,8 +50,9 @@ describe('touch targets use the input type', () => {
         expect(WIDTH_OVERRIDE.test('pointer-coarse:min-h-11')).toBe(false);
     });
 
-    it.each(POINTER_COARSE_FILES)('%s uses pointer-coarse:min-h-11', file => {
+    it.each(POINTER_COARSE_FILES)('%s has %i pointer-coarse:min-h-11', (file, expected) => {
         expect(existsSync(path.join(ROOT, file))).toBe(true);
-        expect(readFileSync(path.join(ROOT, file), 'utf8')).toMatch(/pointer-coarse:(?:\[[^\]\s]+\]:)?min-h-11/);
+        const matches = readFileSync(path.join(ROOT, file), 'utf8').match(/pointer-coarse:(?:\[[^\]\s]+\]:)?min-h-11/g);
+        expect(matches?.length ?? 0).toBe(expected);
     });
 });

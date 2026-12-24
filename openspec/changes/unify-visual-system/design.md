@@ -54,7 +54,7 @@ Implementation shape: element selectors `h1`..`h3` and one class `.heading-sm` i
 
 | Option | Description | Trade-off |
 |---|---|---|
-| **A (recommended)** | Repair `components/ui/Button.tsx`: polymorphic. With `href`, it renders the locale-aware link (`LinkLocale`) styled as a button; without it, a `<button type="button">`. Variants `primary` and `secondary` only (remove `outline`, no caller, hex colors). Sizes `sm`, `md`, `lg`. Colors from tokens. Visible focus ring, 44 px minimum height below `md` (same rule as #229). | Keeps the 15 existing call sites with small edits (drop the wrapping link). One place to restyle. Breaks the current `<Button><a>` and `<a><Button>` nesting, which is the intent. |
+| **A (recommended)** | Repair `components/ui/Button.tsx`: polymorphic. With `href`, it renders the locale-aware link (`LinkLocale`) styled as a button; without it, a `<button type="button">`. Variants `primary` and `secondary` only (remove `outline`, no caller, hex colors). Sizes `sm`, `md`, `lg`. Colors from tokens. Visible focus ring, 44 px minimum height on coarse pointers (`pointer-coarse:`, same rule as #229 and #250). | Keeps the 15 existing call sites with small edits (drop the wrapping link). One place to restyle. Breaks the current `<Button><a>` and `<a><Button>` nesting, which is the intent. |
 | B | CSS classes `.btn`, `.btn-primary` in `globals.css`, no component. | Works for `<a>` and `<button>` without a component, but loses typed props and locale-aware links; the repo already has a component. |
 | C | A UI library (Headless UI is already a dependency, but ships no styled button). | No gain for one style; adds API surface. |
 
@@ -153,7 +153,7 @@ Related issues:
 | #217 tokens, focus, `--color-foreground` | closed | Merged through PR #234 (15:58 UTC). `--color-foreground` and `--focus-ring` exist on `latest`: the heading rules can use them now. |
 | #233 brand font | open | Only changes the family; the scale works with any family. Its `Construction.tsx` finding is handled here (dead file, task 2.2). If a font is chosen after the scale, re-check line wrapping in German. |
 | #235 hard-coded colors and 12 px text | open | Overlaps "tokens only" (task 1, the hex colors in `Button.tsx`, `ui/*`, `layout/*`) and the `text-xs` allow-list of the typography spec (44 matches in 13 files; 37 of them in the debugger). Land it first, or do the Button hex part here and the rest there; the allow-list is then reviewed against #235's decisions on which 12 px text is body text. |
-| #204-#211 accessibility | open: #207 (PR #229) | Merged except #207. The new Button keeps their targets (44 px below `md`). |
+| #204-#211 accessibility | open: #207 (PR #229) | Merged except #207. The new Button keeps their targets (44 px on coarse pointers). |
 
 Open pull requests and the files they touch:
 
@@ -190,7 +190,7 @@ Order of the work (each step is independent of the open questions listed after i
 | Text-scan guard gives false positives or negatives. | The test reads whole files (tags span lines); the `grep` examples of the verification plan were run on `c2e2962` and return the numbers stated there. Keep the allow-list in the test file with a reason per entry; computed-style check stays manual. |
 | The small-heading role and the compact callout are decisions not in O1 to O11. | They are open questions O12 and O13 with a default; without an answer the tasks 2 and 4 use the defaults. |
 | White-on-gradient buttons fail AA today (D2). | The Button task (3.1) measures the contrast on the CTA background; the CTA background itself is decided in #214/#215. |
-| The assumed items in `PRODUCT.md` (users, accessibility target WCAG 2.1 AA) are not confirmed. | Acceptance uses WCAG 2.1 AA as the working assumption for contrast; target size is a project rule (44 px below `md`, from #229) plus WCAG 2.2 SC 2.5.8 (24 px, AA); O9. |
+| The assumed items in `PRODUCT.md` (users, accessibility target WCAG 2.1 AA) are not confirmed. | Acceptance uses WCAG 2.1 AA as the working assumption for contrast; target size is a project rule (44 px on coarse pointers, from #229 and #250) plus WCAG 2.2 SC 2.5.8 (24 px, AA); O9. |
 
 ## Verification plan (applies to every code PR)
 
@@ -222,7 +222,7 @@ Decisions for the owner. Each has a proposed default so work can start; none is 
 - **O6. /stats/ URL.** Move to `/[lng]/stats/` with a redirect from `/stats/` (default, option A), or keep `/stats/` canonical (option B, changes `useT`). Is the URL used outside the site?
 - **O7. Docs markdown.** Leave `.markdown-body` headings (GitHub style from a CDN) as they are (default), or restyle them to the site scale in a later change?
 - **O8. Ordering.** #234 and #236 are merged; #229 is the only open code PR. Default: start now in the order tokens, `Button`, `/stats/`, headings, then callouts after #215 (see Dependencies); rebase the two files #229 touches (`ListDevices.tsx`, `plugins/table.tsx`) when it merges. Alternative: wait for #214, #215, #216 and #235 before any code PR (slower, and tasks 1, 2, 3 and 5 do not conflict with them).
-- **O9. Accessibility target.** Confirm WCAG 2.1 AA as the bar for contrast (`PRODUCT.md` marks it as assumed). Target size is not a WCAG 2.1 AA rule: 44 px below `md` is the project rule from #229 (it is also WCAG 2.5.5, level AAA), and 24 px from `md` up is WCAG 2.2 SC 2.5.8 (AA). Default: keep both; say if the owner wants 2.2 AA as the stated target.
+- **O9. Accessibility target.** Confirm WCAG 2.1 AA as the bar for contrast (`PRODUCT.md` marks it as assumed). Target size is not a WCAG 2.1 AA rule: 44 px on coarse pointers is the project rule from #229 and #250 (it is also WCAG 2.5.5, level AAA), and 24 px otherwise is WCAG 2.2 SC 2.5.8 (AA). Default: keep both; say if the owner wants 2.2 AA as the stated target.
 - **O10. Stats translation.** Translate `/stats/` into English and German (task 7), or keep French only. Product principle 3 says the three languages are equals.
 - **O11. Browser tests.** Computed styles are checked by hand. Adding a browser test runner (for example Playwright) would automate them but is a new dev dependency; `CONTRIBUTING.md` requires a justification. Default: no.
 - **O12. Small headings and the h3 / lead gap.** 20 headings (11 `h2`, 9 `h3`) are 14 to 18 px by design (card, panel and note titles). Default: one role `heading-sm` (16 px, semibold) used by all 20; no `h4`; lead fixed at 18 px so it no longer equals `h3` (20 px). Alternatives: let them grow to the h3/h2 sizes (20-24 px, bigger debugger and plugin cards), or two small roles (14 and 18 px). Also: is 18 / 20 px (lead / h3) far enough apart, or should `h3` be 22 px with a custom token?

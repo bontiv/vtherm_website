@@ -88,7 +88,7 @@
     --color-callout-warning-border: var(--color-amber-800);
     --color-button-secondary-border: var(--color-chrome-400);
     --color-button-secondary-text: var(--color-chrome-400);
-    --color-button-secondary-hover: color-mix(in oklab, var(--color-chrome-400) 20%, transparent);
+    --color-button-secondary-hover: color-mix(in oklab, var(--color-chrome-400) 15%, transparent);
 
     /* Dark values of the palette tokens. */
     --color-surface: #131A26;

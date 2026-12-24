@@ -94,5 +94,15 @@
   {"name": "Status icon danger on page", "mode": "dark", "kind": "nontext", "fg": "danger", "bg": "background", "mustFail": false},
   {"name": "Foreground on warning callout", "mode": "dark", "kind": "text", "fg": "foreground", "bg": "warning-bg", "mustFail": false},
   {"name": "Foreground on info callout", "mode": "dark", "kind": "text", "fg": "foreground", "bg": "info-bg", "mustFail": false},
-  {"name": "Link on info callout", "mode": "dark", "kind": "text", "fg": "link", "bg": "info-bg", "mustFail": false}
+  {"name": "Link on info callout", "mode": "dark", "kind": "text", "fg": "link", "bg": "info-bg", "mustFail": false},
+  {"name": "Secondary button hover on info banner (fill #CCE8FC)", "mode": "light", "kind": "text", "fg": "chrome-700", "bg": "#CCE8FC", "mustFail": false},
+  {"name": "Secondary button hover on info banner (fill #1D3A6C, 15%)", "mode": "dark", "kind": "text", "fg": "chrome-400", "bg": "#1D3A6C", "mustFail": false},
+  {"name": "Secondary button hover on CTA block (fill #C5E2F8)", "mode": "light", "kind": "text", "fg": "chrome-700", "bg": "#C5E2F8", "mustFail": false},
+  {"name": "Secondary button hover on CTA block (fill #193045, 15%)", "mode": "dark", "kind": "text", "fg": "chrome-400", "bg": "#193045", "mustFail": false},
+  {"name": "(rejected) secondary hover fill at 20% on info banner", "mode": "dark", "kind": "text", "fg": "chrome-400", "bg": "#1F4174", "mustFail": true},
+  {"name": "Pagefind border against the header", "mode": "dark", "kind": "nontext", "fg": "chrome-400", "bg": "header", "mustFail": false},
+  {"name": "Pagefind border against the field fill", "mode": "dark", "kind": "nontext", "fg": "chrome-400", "bg": "surface", "mustFail": false},
+  {"name": "(today) Pagefind border = border token against the header", "mode": "dark", "kind": "nontext", "fg": "border", "bg": "header", "mustFail": true},
+  {"name": "Body text on CTA block", "mode": "light", "kind": "text", "fg": "foreground", "bg": "chrome-100", "mustFail": false},
+  {"name": "Muted text on 404 page tint", "mode": "light", "kind": "text", "fg": "foreground-muted", "bg": "chrome-50", "mustFail": false}
 ]

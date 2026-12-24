@@ -35,6 +35,41 @@
   --color-button-secondary-border: var(--color-vtherm-tertiary);
   --color-button-secondary-text: var(--color-vtherm-tertiary);
   --color-button-secondary-hover: color-mix(in oklab, var(--color-vtherm-quaternary) 20%, transparent);
+
+  /* Palette tokens (#214 step 1). Unused until the later steps migrate components;
+     no rendered color changes. Values: openspec/changes/palette-logic/design.md. */
+  --color-chrome-50: #F3F7FC;
+  --color-chrome-100: #E7EFF9;
+  --color-chrome-200: #CFDDF0;
+  --color-chrome-400: #3EB0F2;
+  --color-chrome-600: #306BE5;
+  --color-chrome-700: #2757C7;
+  --color-chrome-800: #17305C;
+  --color-chrome-900: #0F1E3D;
+  --color-heat-400: #FF9918;
+  --color-heat-500: #FF7C14;
+  --color-heat-600: #FD5314;
+  --color-heat-700: #AD4C0B;
+  --color-ink: #121214;
+
+  --color-surface: var(--color-white);
+  --color-foreground-muted: #475569;
+  --color-border: var(--color-chrome-200);
+  --color-link: var(--color-chrome-700);
+  --color-header: var(--color-chrome-400);
+  --color-on-header: var(--color-ink);
+  --color-sidebar: var(--color-chrome-900);
+  --color-action: var(--color-heat-500);
+  --color-on-action: var(--color-ink);
+
+  --color-success: #166534;
+  --color-success-bg: #F0FDF4;
+  --color-warning: #92400E;
+  --color-warning-bg: #FFFBEB;
+  --color-danger: #B91C1C;
+  --color-danger-bg: #FEF2F2;
+  --color-info: #1E40AF;
+  --color-info-bg: #EFF6FF;
 }
 
 /* Variables CSS globales */
@@ -54,6 +89,22 @@
     --color-button-secondary-border: var(--color-vtherm-primary);
     --color-button-secondary-text: var(--color-vtherm-secondary);
     --color-button-secondary-hover: color-mix(in oklab, var(--color-vtherm-primary) 20%, transparent);
+
+    /* Dark values of the palette tokens. */
+    --color-surface: #131A26;
+    --color-foreground-muted: #9FB0C6;
+    --color-border: var(--color-chrome-800);
+    --color-link: var(--color-chrome-400);
+    --color-header: var(--color-chrome-800);
+    --color-on-header: #F0F6FC;
+    --color-success: #86EFAC;
+    --color-success-bg: #052E16;
+    --color-warning: #FCD34D;
+    --color-warning-bg: #451A03;
+    --color-danger: #FCA5A5;
+    --color-danger-bg: #450A0A;
+    --color-info: #93C5FD;
+    --color-info-bg: #172554;
   }
 }
 

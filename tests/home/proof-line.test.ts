@@ -11,7 +11,7 @@ const stars = (count: number) => new Response(JSON.stringify({ stargazers_count:
 
 /** Routes the two sources of the proof line; a handler can return a Response or throw (network error, timeout) */
 function mockSources(ha: () => Response, gh: () => Response) {
-    const fetchMock = vi.fn(async (input: RequestInfo | URL) => String(input).includes('analytics.home-assistant.io') ? ha() : gh());
+    const fetchMock = vi.fn(async (input: RequestInfo | URL) => new URL(String(input)).hostname === 'analytics.home-assistant.io' ? ha() : gh());
     vi.stubGlobal('fetch', fetchMock);
     vi.spyOn(console, 'warn').mockImplementation(() => undefined);
     return fetchMock;

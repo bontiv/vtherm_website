@@ -47,7 +47,8 @@ const HVAC_ACTION_COLORS: Record<string, string> = {
     off: 'bg-slate-500 text-white',
 };
 const PRESET_COLORS = [
-    'bg-chrome-100 text-ink', 'bg-chrome-200 text-ink', 'bg-chrome-400 text-ink',
+    // chrome-200 is muted to slate-600 in dark: the pale fill was brighter than the status bars (R6 nit)
+    'bg-chrome-100 text-ink', 'bg-chrome-200 text-ink dark:bg-slate-600 dark:text-white', 'bg-chrome-400 text-ink',
     'bg-success text-success-bg', 'bg-warning text-warning-bg', 'bg-info text-info-bg',
 ];
 

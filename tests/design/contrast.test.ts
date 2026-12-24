@@ -98,6 +98,7 @@ const TABLE: [string, string, Rgb, number, number][] = [
     // FeatureTimeline segments
     ['segment heat', 'slate-950', tw('orange-500'), 4.5, 6.98],
     ['segment auto', 'white', tw('teal-700'), 4.5, 5.39],
+    ['segment preset chrome-200, dark', 'white', tw('slate-600'), 4.5, 7.58],
     // BackToTop in dark mode (page color of app/globals.css)
     ['back to top, dark', 'slate-400', tw('#0d1117'), 4.5, 7.2],
 ];

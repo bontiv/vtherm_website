@@ -38,7 +38,7 @@ git grep -nEi "800000|vtherm-primary" -- app components lib | wc -l
 
 - [x] 3.1 `app/globals.css`: heading and link rules read tokens (h1 to h3 `foreground`, links `link`, hover underline). Coordinate with #212's typography task, which owns sizes and weights; this task only moves colors.
 - [x] 3.2a Replace the 18 `vtherm-primary` uses outside `app/globals.css` (23 with `globals.css`; counter M counts 22 lines for `800000|vtherm-primary`) and remove the token (maroon gone, counter M is 0).
-- [ ] 3.2b Replace `vtherm-secondary` (13 uses at the time of writing, plus 2 in `globals.css`) by `heat-700` (light) and `heat-500` (dark) where it is accent text, by a neutral where it is a heading, then remove the alias with step 9.2. `ListDevices.tsx` and the home page are owned by #266 and #269.
+- [ ] 3.2b Replace `vtherm-secondary` (23 uses outside `globals.css` at the time of writing, 12 of them outside `ListDevices.tsx` (4) and the home page (7); plus 2 in `globals.css`) by `heat-700` (light) and `heat-500` (dark) where it is accent text, by a neutral where it is a heading, then remove the alias with step 9.2. `ListDevices.tsx` and the home page are owned by #266 and #269.
 - [x] 3.3 Remove `--color-primary` and `--color-secondary`; in `app/[lng]/plugins/table.tsx` (l.218, 316, 331, 341, 402, 434) use `link` or `chrome-600`. The "reset filters" buttons must reach 4.5:1 in dark.
 - [x] 3.4 Verify: counter M is 0; `git grep -n "color-primary\|color-secondary" -- app components lib` returns nothing; links on `chrome-100` use chrome-700 (5.53:1).
 - [ ] 3.5 Screenshots of `/fr/plugins/` filters in dark (blocked: no browser here; done with 9.3).
@@ -54,7 +54,7 @@ git grep -nEi "800000|vtherm-primary" -- app components lib | wc -l
 
 ## 5. Status roles
 
-- [ ] 5.1 Replace `amber-*` (39 uses outside the debugger; 45 with it), `red-*` (10; 19 with the debugger), `green-*` (5; 12 with the debugger) and the info blue panels (`bg-blue-50 dark:bg-sky-950/60`, 7 uses; the amber panel `bg-amber-50 dark:bg-amber-950/40`, 8 uses; the 9 of #212's design counts differently) in callouts, badges and alerts by status tokens: `HacsDownloadAlert`, `NotFoundContent`, versus `StrengthList` and tables, quick-start callouts, device state badges. Use #212's `Callout` when it exists; otherwise add the token classes in place.
+- [ ] 5.1 (devices part blocked by #266) Replace `amber-*` (39 uses outside the debugger; 45 with it), `red-*` (10; 19 with the debugger), `green-*` (5; 12 with the debugger) and the info blue panels (`bg-blue-50 dark:bg-sky-950/60`, 7 uses; the amber panel `bg-amber-50 dark:bg-amber-950/40`, 8 uses; the 9 of #212's design counts differently) in callouts, badges and alerts by status tokens: `HacsDownloadAlert`, `NotFoundContent`, versus `StrengthList` and tables, quick-start callouts, device state badges. Use #212's `Callout` when it exists; otherwise add the token classes in place.
 - [ ] 5.2 (blocked by #266, which rewrites `ListDevices.tsx`; the filter bar there uses `text-gray-500` on `bg-slate-200`, 3.92:1, and must become `text-foreground-muted`, about 6.1:1, in that PR, with a pair row) Device support states (`supported`, `community`, `partially`, `unsupported`) map to status tokens as decided with #216 (question 3). Each state keeps its text label.
 - [x] 5.3 Plugin modal README background uses the `surface` token (addresses #239 if not already fixed).
 - [ ] 5.4 Verify: every status badge shows text or an icon (grayscale screenshot check); status pairs in the test; counter N decreases by the number of uses moved.
@@ -62,8 +62,8 @@ git grep -nEi "800000|vtherm-primary" -- app components lib | wc -l
 
 ## 6. Pages
 
-- [ ] 6.1 Quick-start pages and `components/quickstart/*` (54 non-slate classes), versus pages and components (13), devices (49), plugins (11), 404 and press cards (17): move remaining non-slate classes to roles (heat for heating accents, chrome for navigation, status for states).
-- [ ] 6.2 Home page `app/[lng]/page.tsx` (14 non-slate classes, 12 hex literals): after #213 and #215 are merged.
+- [ ] 6.1 (devices part blocked by #266) Quick-start pages and `components/quickstart/*` (54 non-slate classes), versus pages and components (13), devices (49), plugins (11), 404 and press cards (17): move remaining non-slate classes to roles (heat for heating accents, chrome for navigation, status for states).
+- [ ] 6.2 Home page `app/[lng]/page.tsx` (14 non-slate classes, 12 hex literals): blocked by #269 (the #215 work); #265 (#213) is merged.
 - [x] 6.3 `components/navigation/NavAccordion.tsx`: tokens, and delete the commented line with 5 hex literals.
 - [ ] 6.4 Split into one pull request per area if a diff passes 400 lines.
 - [ ] 6.5 Verify: counter N for these folders is 0; screenshots of one page per area at both sizes and modes.

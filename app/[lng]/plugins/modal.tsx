@@ -92,7 +92,7 @@ const FundingBadge: React.FC<{ funding: FundingInfo }> = ({ funding }) => {
                 </a>
             )}
             {funding.buy_me_a_coffee && (
-                <a href={'https://buymeacoffee.com/' + funding.buy_me_a_coffee} title="Buy Me a Coffee" className="bg-white border-stone-400 p-1 rounded-full shadow-xl hover:-translate-y-1 inset-shadow-2xs duration-100" target="_blank" rel="noreferrer noopener">
+                <a href={'https://buymeacoffee.com/' + funding.buy_me_a_coffee} title="Buy Me a Coffee" className="bg-white border-chrome-400 p-1 rounded-full shadow-xl hover:-translate-y-1 inset-shadow-2xs duration-100" target="_blank" rel="noreferrer noopener">
                     <Image height="32" width="32" src="https://cdn.simpleicons.org/buymeacoffee" alt={"Buy me a Coffee"} />
                 </a>
             )}

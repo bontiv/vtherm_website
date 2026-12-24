@@ -1,6 +1,8 @@
 import type { ComponentType, SVGProps } from 'react';
 import { AdjustmentsHorizontalIcon, CheckBadgeIcon, ClipboardDocumentListIcon, ComputerDesktopIcon, CubeIcon, HandThumbUpIcon, PuzzlePieceIcon, SparklesIcon, Squares2X2Icon, UserGroupIcon, WrenchScrewdriverIcon } from '@heroicons/react/24/outline';
 
+import { CATEGORY_COLORS } from '@/lib/chart-colors';
+
 type HeroIcon = ComponentType<SVGProps<SVGSVGElement>>;
 
 export type VTPluginType = 'integration' | 'interface' | 'blueprint' | 'addon';
@@ -77,44 +79,50 @@ export interface VTPlugin {
 }
 
 
+/** 12% tint of a #RRGGBB color, for the background of a type or family badge. */
+const tint = (hex: string): string => {
+    const n = parseInt(hex.slice(1), 16);
+    return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, 0.12)`;
+};
+
 export const typeConfig: Record<VTPluginType, { color: string, bgColor: string, icon: HeroIcon }> = {
     blueprint: {
-        color: '#306BE5',
-        bgColor: 'rgba(48, 107, 229, 0.12)',
+        color: CATEGORY_COLORS.blueprint,
+        bgColor: tint(CATEGORY_COLORS.blueprint),
         icon: ClipboardDocumentListIcon,
     },
     integration: {
-        color: '#E67249',
-        bgColor: 'rgba(230, 114, 73, 0.12)',
+        color: CATEGORY_COLORS.integration,
+        bgColor: tint(CATEGORY_COLORS.integration),
         icon: PuzzlePieceIcon,
     },
     interface: {
-        color: '#0EA5E9',
-        bgColor: 'rgba(14, 165, 233, 0.12)',
+        color: CATEGORY_COLORS.interface,
+        bgColor: tint(CATEGORY_COLORS.interface),
         icon: Squares2X2Icon,
     },
     addon: {
-        color: '#9F7EEA',
-        bgColor: 'rgba(159, 126, 234, 0.12)',
+        color: CATEGORY_COLORS.addon,
+        bgColor: tint(CATEGORY_COLORS.addon),
         icon: CubeIcon,
     }
 };
 
 export const certConfig: Record<VTCertificationLevel, { color: string, icon: string, Icon: HeroIcon, rank: number }> = {
     official: {
-        color: '#059669',
+        color: CATEGORY_COLORS.official,
         icon: '★',
         Icon: CheckBadgeIcon,
         rank: 0,
     },
     recommended: {
-        color: '#306BE5',
+        color: CATEGORY_COLORS.recommended,
         icon: '◆',
         Icon: HandThumbUpIcon,
         rank: 1,
     },
     community: {
-        color: '#64748B',
+        color: CATEGORY_COLORS.community,
         icon: '●',
         Icon: UserGroupIcon,
         rank: 2,
@@ -123,23 +131,23 @@ export const certConfig: Record<VTCertificationLevel, { color: string, icon: str
 
 export const familyConfig: Record<VTPluginFamily, { color: string, bgColor: string, icon: HeroIcon }> = {
     algorithm: {
-        color: '#306BE5',
-        bgColor: 'rgba(48, 107, 229, 0.12)',
+        color: CATEGORY_COLORS.blueprint,
+        bgColor: tint(CATEGORY_COLORS.blueprint),
         icon: AdjustmentsHorizontalIcon,
     },
     interface: {
-        color: '#3EB0F2',
-        bgColor: 'rgba(62, 176, 242, 0.12)',
+        color: CATEGORY_COLORS.interface,
+        bgColor: tint(CATEGORY_COLORS.interface),
         icon: ComputerDesktopIcon,
     },
     'device-helper': {
-        color: '#E67249',
-        bgColor: 'rgba(230, 114, 73, 0.12)',
+        color: CATEGORY_COLORS.integration,
+        bgColor: tint(CATEGORY_COLORS.integration),
         icon: WrenchScrewdriverIcon,
     },
     feature: {
-        color: '#9F7EEA',
-        bgColor: 'rgba(159, 126, 234, 0.12)',
+        color: CATEGORY_COLORS.addon,
+        bgColor: tint(CATEGORY_COLORS.addon),
         icon: SparklesIcon,
     }
 };

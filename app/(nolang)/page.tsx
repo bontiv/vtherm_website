@@ -30,17 +30,17 @@ export default function Home() {
       <p>You will be redirected to the version of the site in your language.</p>
       <ul>
         <li>
-          <Link href="/en/" hrefLang="en" lang="en" className="text-blue-500 hover:underline">
+          <Link href="/en/" hrefLang="en" lang="en" className="text-link hover:underline">
             Go to the English version of the site.
           </Link>
         </li>
         <li>
-          <Link href="/fr/" hrefLang="fr" lang="fr" className="text-blue-500 hover:underline">
+          <Link href="/fr/" hrefLang="fr" lang="fr" className="text-link hover:underline">
             Aller sur la version française du site.
           </Link>
         </li>
         <li>
-          <Link href="/de/" hrefLang="de" lang="de" className="text-blue-500 hover:underline">
+          <Link href="/de/" hrefLang="de" lang="de" className="text-link hover:underline">
             Zur deutschen Version der Website.
           </Link>
         </li>

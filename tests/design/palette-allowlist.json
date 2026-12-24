@@ -1,7 +1,5 @@
 {
   "classes": {
-    "app/(nolang)/page.tsx": 3,
-    "app/(nolang)/stats/statsPageDetails.tsx": 1,
     "app/[lng]/debugger/components/ConfigPanel.tsx": 32,
     "app/[lng]/debugger/components/DropZone.tsx": 9,
     "app/[lng]/debugger/components/FeatureTimeline.tsx": 27,
@@ -13,16 +11,12 @@
     "app/[lng]/debugger/components/Toolbar.tsx": 12,
     "app/[lng]/debugger/debugger.tsx": 6,
     "app/[lng]/page.tsx": 11,
-    "app/[lng]/plugins/modal.tsx": 1,
     "app/globals.css": 8,
     "components/search/pagefind.css": 2
   },
   "hex": {
-    "app/(nolang)/stats/statsPageDetails.tsx": 5,
-    "app/[lng]/debugger/components/LogGraph.tsx": 28,
-    "app/[lng]/debugger/components/PercentGraph.tsx": 8,
     "app/[lng]/page.tsx": 12,
     "components/CoffeeWidget.tsx": 1,
-    "lib/plugindb.ts": 11
+    "lib/chart-colors.ts": 48
   }
 }

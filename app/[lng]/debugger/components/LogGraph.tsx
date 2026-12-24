@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useDarkMode } from "./useDarkMode";
+import { CHART_AXIS_DARK, CHART_AXIS_LIGHT, CHART_COLORS_DARK, CHART_COLORS_LIGHT } from "@/lib/chart-colors";
 import { ApexOptions } from "apexcharts";
 import Chart from 'react-apexcharts';
 import { useAnalyzerT } from "./useAnalyzerT";
@@ -31,8 +32,6 @@ type LogGraphProps = {
     bounds?: { min?: number, max?: number },
 }
 
-const LIGHT_COLORS = ['#FEB019', '#008FFB', '#00E396', '#8D5B4C', '#775DD0', '#3f51b5', '#33b2df', '#546E7A', '#d4526e', '#A5978B', '#4ecdc4'];
-const DARK_COLORS = ['#FFC107', '#4DBAFA', '#26E7A6', '#C49384', '#9B86E0', '#7986CB', '#5EC5ED', '#90A4AE', '#EC6B87', '#C9BCB1', '#76D7D0'];
 
 const LogGraph: React.FC<LogGraphProps> = ({ parser, thermostat, domain, zoom, onZoomChange, onZoomReset, displayTz, noDataEnd, marker, bounds }) => {
     const { t, i18n } = useAnalyzerT();
@@ -76,9 +75,10 @@ const LogGraph: React.FC<LogGraphProps> = ({ parser, thermostat, domain, zoom, o
     };
 
     const fmt = (value: number, withDate = false) => formatTime(value, { tz: displayTz, lng: i18n.language, withDate });
-    const colors = isDark ? DARK_COLORS : LIGHT_COLORS;
-    const boundColor = isDark ? '#94a3b8' : '#64748b';
-    const markerColor = isDark ? '#60a5fa' : '#2563eb';
+    const colors = isDark ? CHART_COLORS_DARK : CHART_COLORS_LIGHT;
+    const axis = isDark ? CHART_AXIS_DARK : CHART_AXIS_LIGHT;
+    const boundColor = axis.bound;
+    const markerColor = axis.marker;
     const roomScale = yScale === 'room' && roomRange !== undefined;
 
     const yAnnotations: YAxisAnnotation[] = [];
@@ -110,7 +110,7 @@ const LogGraph: React.FC<LogGraphProps> = ({ parser, thermostat, domain, zoom, o
             x: marker.ts,
             borderColor: markerColor,
             strokeDashArray: 0,
-            label: { text: t('graph.line', { line: marker.lineNo }), orientation: 'horizontal', borderColor: markerColor, style: { background: markerColor, color: isDark ? '#0f172a' : '#fff' } },
+            label: { text: t('graph.line', { line: marker.lineNo }), orientation: 'horizontal', borderColor: markerColor, style: { background: markerColor, color: axis.onMarker } },
         });
     }
 
@@ -160,7 +160,7 @@ const LogGraph: React.FC<LogGraphProps> = ({ parser, thermostat, domain, zoom, o
             labels: { formatter: (val: number) => val ? val.toFixed(1) : '' },
         },
         stroke: { curve: 'stepline', width: [2, 2, 1, 1, 1.5, 1.5] },
-        colors,
+        colors: [...colors],
     };
 
     return (

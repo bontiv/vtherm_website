@@ -32,7 +32,8 @@ describe('skip to results link', () => {
 
     it('clears the sticky header (64 px + 1 px border) when it takes focus', () => {
         const tag = LIST.match(/<p id="devices-results"[^>]*>/)![0];
-        expect(hasClass(tag, 'scroll-mt-20')).toBe(true);    });
+        expect(hasClass(tag, 'scroll-mt-20')).toBe(true);
+    });
 
     it.each(['en', 'fr', 'de'])('has the skip_results text in %s', (lng) => {
         const json = JSON.parse(read(`public/locales/${lng}/devices.json`));

@@ -1,5 +1,5 @@
 {
-  "$comment": "Original URL and host of each device photo copied into public/img/devices (owner decision 2026-12-24). Kept for origin and rights checks. A photo used by two devices appears once.",
+  "$comment": "Original URL and host of each device photo copied into public/img/devices (owner decision 2026-12-24). Kept for origin and rights checks. A photo used by two devices appears once. `bytes` is the size of the original download. `resized` appears when the copy was shrunk to at most 512 px on the long side (scripts/resize-device-photos.mjs); its `bytes` is the size of the file now in public/.",
   "images": {
     "/img/devices/aqara-w100.png": {
       "url": "https://www.zigbee2mqtt.io/images/devices/TH-S04D.png",
@@ -13,7 +13,11 @@
       "host": "www.robot-advance.com",
       "type": "image/jpeg",
       "bytes": 8295,
-      "httpStatus": 200
+      "httpStatus": 200,
+      "resized": {
+        "maxLongSidePx": 512,
+        "bytes": 7354
+      }
     },
     "/img/devices/bosch-bth-ra.png": {
       "url": "https://www.zigbee2mqtt.io/images/devices/BTH-RA.png",
@@ -55,7 +59,11 @@
       "host": "images.squarespace-cdn.com",
       "type": "image/webp",
       "bytes": 23582,
-      "httpStatus": 200
+      "httpStatus": 200,
+      "resized": {
+        "maxLongSidePx": 512,
+        "bytes": 3102
+      }
     },
     "/img/devices/incompatible-701721.png": {
       "url": "https://www.zigbee2mqtt.io/images/devices/701721.png",
@@ -111,7 +119,11 @@
       "host": "www.domadoo.fr",
       "type": "image/jpeg",
       "bytes": 44459,
-      "httpStatus": 200
+      "httpStatus": 200,
+      "resized": {
+        "maxLongSidePx": 512,
+        "bytes": 15713
+      }
     },
     "/img/devices/over-switch-aqara.png": {
       "url": "https://www.zigbee2mqtt.io/images/devices/SSM-U02.png",
@@ -139,7 +151,11 @@
       "host": "www.domadoo.fr",
       "type": "image/jpeg",
       "bytes": 61867,
-      "httpStatus": 200
+      "httpStatus": 200,
+      "resized": {
+        "maxLongSidePx": 512,
+        "bytes": 21902
+      }
     },
     "/img/devices/over-switch-sin-4-1-20.png": {
       "url": "https://www.zigbee2mqtt.io/images/devices/SIN-4-1-20.png",
@@ -167,7 +183,11 @@
       "host": "www.domadoo.fr",
       "type": "image/png",
       "bytes": 97176,
-      "httpStatus": 200
+      "httpStatus": 200,
+      "resized": {
+        "maxLongSidePx": 512,
+        "bytes": 49386
+      }
     },
     "/img/devices/pilot-wire-module-064879-064882.png": {
       "url": "https://www.zigbee2mqtt.io/images/devices/064882.png",
@@ -195,7 +215,11 @@
       "host": "sonoff.tech",
       "type": "image/jpeg",
       "bytes": 25897,
-      "httpStatus": 200
+      "httpStatus": 200,
+      "resized": {
+        "maxLongSidePx": 512,
+        "bytes": 11294
+      }
     },
     "/img/devices/sonoff-trvzb.png": {
       "url": "https://www.zigbee2mqtt.io/images/devices/TRVZB.png",
@@ -237,7 +261,11 @@
       "host": "www.domadoo.fr",
       "type": "image/png",
       "bytes": 102940,
-      "httpStatus": 200
+      "httpStatus": 200,
+      "resized": {
+        "maxLongSidePx": 512,
+        "bytes": 68553
+      }
     },
     "/img/devices/trv-no-valve-cctfr6100z3.png": {
       "url": "https://www.zigbee2mqtt.io/images/devices/CCTFR6100Z3.png",

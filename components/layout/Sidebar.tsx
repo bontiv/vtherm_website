@@ -37,13 +37,12 @@ export const Sidebar: React.FC<{ docfiles?: (string | undefined)[] }> = ({ docfi
     const sidebarContent = (
         <>
             {/* Logo / Branding */}
-            <div className="flex flex-col items-center gap-3 px-4 py-6 border-b border-[#3a3a3a]">
+            <div className="flex flex-col items-center gap-3 px-4 py-6 border-b border-chrome-800">
                 <div className="flex items-center justify-center">
                     <Image loading='eager' src={logo} alt="Logo" width={256} height={256} style={{ width: '100%', height: 'auto' }} />
                 </div>
                 <div>
-                    <p className="text-lg font-semibold text-[#ffffff]">Versatile Thermostat</p>
-                    {/* <p className="text-xs text-[#71717a]">Smart Climate Control</p> */}
+                    <p className="text-lg font-semibold text-white">Versatile Thermostat</p>
                 </div>
             </div>
 
@@ -81,7 +80,7 @@ export const Sidebar: React.FC<{ docfiles?: (string | undefined)[] }> = ({ docfi
                 />
 
                 {/* Separator */}
-                <div className="my-4 border-t border-[#3a3a3a]" />
+                <div className="my-4 border-t border-chrome-800" />
 
                 {/* External Links */}
                 <NavItem
@@ -92,8 +91,8 @@ export const Sidebar: React.FC<{ docfiles?: (string | undefined)[] }> = ({ docfi
             </nav>
 
             {/* Sidebar Footer */}
-            <div className="px-4 py-4 border-t border-[#3a3a3a]">
-                <p className="text-xs text-[#71717a] leading-relaxed">
+            <div className="px-4 py-4 border-t border-chrome-800">
+                <p className="text-xs text-slate-400 leading-relaxed">
                     { /* TOTO Slider footer content */}
                 </p>
             </div>
@@ -105,7 +104,7 @@ export const Sidebar: React.FC<{ docfiles?: (string | undefined)[] }> = ({ docfi
             {/* Mobile Menu Button */}
             <button
                 onClick={toggleMobileMenu}
-                className="fixed top-4 left-4 z-50 p-2.5 rounded-lg bg-blue-300 dark:bg-[#2b2b2b] border border-blue-400 text-blue-600 dark:border-[#3a3a3a] dark:text-white md:hidden dark:hover:bg-[#3a3a3a] transition-colors [--focus-ring:var(--color-vtherm-dark)] dark:[--focus-ring:var(--color-vtherm-quaternary)]"
+                className="fixed top-4 left-4 z-50 p-2.5 rounded-lg bg-header text-on-header border border-chrome-800 dark:border-chrome-400 md:hidden hover:bg-chrome-200 dark:hover:bg-chrome-700 transition-colors [--focus-ring:var(--color-ink)] dark:[--focus-ring:var(--color-chrome-400)]"
                 aria-label="Toggle menu"
             >
                 {isMobileMenuOpen ? <XMarkIcon className="w-6 h-6" /> : <Bars3Icon className="w-6 h-6" />}
@@ -125,12 +124,10 @@ export const Sidebar: React.FC<{ docfiles?: (string | undefined)[] }> = ({ docfi
                 className={`
           fixed top-16 md:top-0 left-0 z-40 h-screen
           w-[247px]
-          bg-vtherm-dark/90
-          dark:bg-sky-950
-          dark:text-slate-400
-          text-gray-200
+          bg-sidebar
+          text-slate-200
           [--focus-ring:var(--color-white)]
-          border-r border-[#3a3a3a]
+          border-r border-transparent dark:border-chrome-600
           flex flex-col
           transition-transform duration-300 ease-in-out motion-reduce:transition-none
           ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full'}

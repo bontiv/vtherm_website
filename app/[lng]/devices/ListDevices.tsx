@@ -139,7 +139,7 @@ const ListDevices: React.FC<{ devices: DeviceSpec[] }> = ({ devices }) => {
                 </button> */}
             </form>
         </div>
-        <div className="bg-sky-100 dark:bg-vtherm-tertiary dark:text-vtherm-light dark:[--focus-ring:var(--color-white)] mt-4 rounded-2xl text-blue-900 px-6 py-3 flex flex-col gap-6 md:flex-row items-center">
+        <div className="bg-info-bg text-info mt-4 rounded-2xl px-6 py-3 flex flex-col gap-6 md:flex-row items-center">
             <div className="flex items-center py-3 gap-6">
                 <InformationCircleIcon className="h-8 min-w-8" />
                 <p>{t('notice')}</p>

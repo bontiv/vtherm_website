@@ -26,12 +26,12 @@
   --color-callout-warning-text: var(--color-foreground);
   --color-callout-warning-icon: var(--color-amber-500);
 
-  /* Flat primary (O3 default): the gradient is not carried over. */
-  --color-button-primary-bg: var(--color-vtherm-tertiary);
-  --color-button-primary-text: var(--color-white);
-  --color-button-secondary-border: var(--color-vtherm-tertiary);
-  --color-button-secondary-text: var(--color-vtherm-tertiary);
-  --color-button-secondary-hover: color-mix(in oklab, var(--color-vtherm-quaternary) 20%, transparent);
+  /* Flat primary (O3 default): the gradient is not carried over. Action role (#214 step 4). */
+  --color-button-primary-bg: var(--color-action);
+  --color-button-primary-text: var(--color-on-action);
+  --color-button-secondary-border: var(--color-chrome-700);
+  --color-button-secondary-text: var(--color-chrome-700);
+  --color-button-secondary-hover: color-mix(in oklab, var(--color-chrome-400) 20%, transparent);
 
   /* Palette tokens (#214 step 1). Unused until the later steps migrate components;
      no rendered color changes. Values: openspec/changes/palette-logic/design.md. */

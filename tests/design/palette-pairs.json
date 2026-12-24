@@ -76,5 +76,11 @@
   {"name": "Language button border against the surface", "mode": "light", "kind": "nontext", "fg": "chrome-800", "bg": "surface", "mustFail": false},
   {"name": "Language option focus", "mode": "dark", "kind": "text", "fg": "foreground", "bg": "chrome-800", "mustFail": false},
   {"name": "Language option focus", "mode": "light", "kind": "text", "fg": "link", "bg": "chrome-100", "mustFail": false},
-  {"name": "Secondary button border and label", "mode": "dark", "kind": "text", "fg": "chrome-400", "bg": "background", "mustFail": false}
+  {"name": "Secondary button border and label", "mode": "dark", "kind": "text", "fg": "chrome-400", "bg": "background", "mustFail": false},
+  {"name": "Secondary button on info banner", "mode": "light", "kind": "text", "fg": "chrome-700", "bg": "info-bg", "mustFail": false},
+  {"name": "Secondary button on info banner", "mode": "dark", "kind": "text", "fg": "chrome-400", "bg": "info-bg", "mustFail": false},
+  {"name": "Primary button hover", "mode": "dark", "kind": "text", "fg": "ink", "bg": "heat-400", "mustFail": false},
+  {"name": "Primary button pressed", "mode": "dark", "kind": "text", "fg": "ink", "bg": "heat-600", "mustFail": false},
+  {"name": "Card hover border on surface", "mode": "dark", "kind": "nontext", "fg": "heat-500", "bg": "surface", "mustFail": false},
+  {"name": "Muted text on surface card", "mode": "light", "kind": "text", "fg": "foreground-muted", "bg": "surface", "mustFail": false}
 ]

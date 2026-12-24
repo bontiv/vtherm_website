@@ -117,7 +117,7 @@ const ConfigPanel: React.FC<ConfigPanelProps> = ({ parser, thermostat, displayTz
                 <dl className="m-0 grid gap-x-5 gap-y-2.5 grid-cols-[repeat(auto-fit,minmax(200px,1fr))]">
                     {meta.map(m => (
                         <div key={m.label} className="flex flex-col">
-                            <dt className="text-xs text-slate-500 dark:text-slate-400">{m.label}</dt>
+                            <dt className="text-sm text-slate-500 dark:text-slate-400">{m.label}</dt>
                             <dd className="m-0 text-sm font-medium text-slate-900 dark:text-white break-words">{m.value}</dd>
                         </div>
                     ))}
@@ -177,8 +177,8 @@ const ConfigPanel: React.FC<ConfigPanelProps> = ({ parser, thermostat, displayTz
                                             ${changed ? '-mx-3 px-3 rounded-md border-transparent bg-orange-50 dark:bg-orange-950/40' : 'border-slate-100 dark:border-slate-800'}`}>
                                             <dt className="flex flex-col min-w-0">
                                                 <span className="text-sm text-slate-800 dark:text-slate-100">{label(key)}</span>
-                                                <span className="truncate font-mono text-[11px] text-slate-500 dark:text-slate-400">{key}</span>
-                                                {changed && <span className="text-xs font-medium text-orange-800 dark:text-orange-300">{t('config.at_startup', { value: formatConfigValue(changed.startup) })}</span>}
+                                                <span className="truncate font-mono text-xs text-slate-500 dark:text-slate-400">{key}</span>
+                                                {changed && <span className="text-sm font-medium text-orange-800 dark:text-orange-300">{t('config.at_startup', { value: formatConfigValue(changed.startup) })}</span>}
                                             </dt>
                                             <dd className="m-0 text-right max-w-56 min-w-0">
                                                 <Value value={config.values[key]} yes={t('config.yes')} no={t('config.no')} />

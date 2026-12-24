@@ -32,7 +32,7 @@ const Toolbar: React.FC<ToolbarProps> = ({ file, parser, thermostat, onThermosta
                 <DocumentTextIcon className="size-5 shrink-0 text-slate-500" aria-hidden="true" />
                 <div className="min-w-0">
                     <div className="truncate font-mono text-sm font-medium text-slate-900 dark:text-white" title={file.name}>{file.name}</div>
-                    <div className="text-xs text-slate-500 dark:text-slate-400">
+                    <div className="text-sm text-slate-500 dark:text-slate-400">
                         {t('toolbar.file_meta', { size: formatFileSize(file.size, i18n.language), lines: parser.index.length.toLocaleString(i18n.language) })}
                     </div>
                 </div>
@@ -64,7 +64,7 @@ const Toolbar: React.FC<ToolbarProps> = ({ file, parser, thermostat, onThermosta
                 </span>}
                 {zoom.enabled && zoom.mindate && zoom.maxdate && (
                     <button type="button" onClick={onZoomReset} title={t('toolbar.zoom_reset')}
-                        className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-blue-300 dark:border-blue-700 text-xs font-semibold text-blue-700 dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-950 cursor-pointer">
+                        className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border border-blue-300 dark:border-blue-700 text-sm font-semibold text-blue-700 dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-950 cursor-pointer">
                         {t('toolbar.zoom', { start: fmt(zoom.mindate), end: fmt(zoom.maxdate) })}
                         <XMarkIcon className="size-3.5" aria-label={t('toolbar.zoom_reset')} />
                     </button>

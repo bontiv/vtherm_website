@@ -81,3 +81,12 @@
 .pagefind-container .pagefind-ui__form .pagefind-ui__search-input {
     @apply placeholder:text-slate-500 placeholder:opacity-100 dark:placeholder:text-slate-400;
 }
+
+/*
+ * Pagefind sets the clear button to `calc(14px * var(--pagefind-ui-scale))`, 12.6 px at scale 0.9.
+ * Fixed at 14 px. Three classes beat Pagefind's two (`.pagefind-ui__search-clear.svelte-*`), so no `!important`.
+ * Height and padding stay scaled by Pagefind, so the touch target does not shrink (the label is wider).
+ */
+.pagefind-container .pagefind-ui__form .pagefind-ui__search-clear {
+    font-size: 0.875rem;
+}

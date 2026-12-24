@@ -69,9 +69,9 @@ const KpiStrip: React.FC<{ parser: LogParser, thermostat: string }> = ({ parser,
         <div className="grid gap-3 grid-cols-[repeat(auto-fit,minmax(160px,1fr))]">
             {kpis.map(k => (
                 <div key={k.id} className="flex flex-col gap-0.5 px-3.5 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
-                    <span className="text-xs text-slate-500 dark:text-slate-400">{t(`kpi.${k.id}`)}</span>
+                    <span className="text-sm text-slate-500 dark:text-slate-400">{t(`kpi.${k.id}`)}</span>
                     <span className={`text-lg font-semibold ${k.alert ? 'text-red-700 dark:text-red-400' : 'text-slate-900 dark:text-white'}`}>{k.value}</span>
-                    <span className="text-xs text-slate-500 dark:text-slate-400">{k.sub}</span>
+                    <span className="text-sm text-slate-500 dark:text-slate-400">{k.sub}</span>
                 </div>
             ))}
         </div>

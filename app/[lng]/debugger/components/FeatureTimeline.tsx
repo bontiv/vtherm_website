@@ -29,16 +29,16 @@ type Row = {
 }
 
 const HVAC_COLORS: Record<string, string> = {
-    heat: 'bg-orange-500 text-white',
+    heat: 'bg-orange-500 text-slate-950',
     cool: 'bg-blue-600 text-white',
     off: 'bg-slate-500 text-white',
-    auto: 'bg-teal-600 text-white',
-    heat_cool: 'bg-teal-600 text-white',
+    auto: 'bg-teal-700 text-white',
+    heat_cool: 'bg-teal-700 text-white',
     dry: 'bg-amber-300 text-slate-900',
     fan_only: 'bg-cyan-300 text-slate-900',
 };
 const HVAC_ACTION_COLORS: Record<string, string> = {
-    heating: 'bg-orange-500 text-white',
+    heating: 'bg-orange-500 text-slate-950',
     preheating: 'bg-orange-300 text-slate-950',
     cooling: 'bg-blue-600 text-white',
     drying: 'bg-amber-300 text-slate-900',
@@ -119,8 +119,8 @@ const FeatureTimeline: React.FC<TimelineProps> = ({ parser, thermostat, range, d
                     <div key={row.id} className="grid grid-cols-[110px_minmax(0,1fr)] sm:grid-cols-[150px_minmax(0,1fr)] gap-1.5 items-center">
                         <div className="flex flex-col leading-tight">
                             <span className="text-sm font-medium text-slate-800 dark:text-slate-100">{t(`graph.${row.kind}`)}</span>
-                            {row.sub && <span className="truncate font-mono text-[11px] text-slate-500 dark:text-slate-400" title={row.sub}>{row.sub}</span>}
-                            {row.disabled && <span className="text-xs text-slate-500 dark:text-slate-400">{t('timeline.disabled_short')}</span>}
+                            {row.sub && <span className="truncate font-mono text-xs text-slate-500 dark:text-slate-400" title={row.sub}>{row.sub}</span>}
+                            {row.disabled && <span className="text-sm text-slate-500 dark:text-slate-400">{t('timeline.disabled_short')}</span>}
                         </div>
                         <div className="relative h-7 rounded-md bg-slate-100 dark:bg-slate-800 overflow-hidden">
                             {showNoData && <div className="absolute inset-y-0 vt-hatch" style={{ left: `${pct(noDataStart)}%`, width: `${pct(noDataEnd!) - pct(noDataStart)}%` }} title={t('graph.no_data', { time: fmt(noDataEnd!) })} />}
@@ -129,7 +129,7 @@ const FeatureTimeline: React.FC<TimelineProps> = ({ parser, thermostat, range, d
                                     {t('timeline.disabled')}
                                 </div>
                             ) : visible.length === 0 ? (
-                                <span className="absolute inset-y-0 flex items-center pl-2 text-xs whitespace-nowrap text-slate-500 dark:text-slate-400" style={{ left: showNoData ? `${pct(noDataEnd!)}%` : 0 }}>{t('timeline.no_event')}</span>
+                                <span className="absolute inset-y-0 flex items-center pl-2 text-xs whitespace-nowrap text-slate-600 dark:text-slate-400" style={{ left: showNoData ? `${pct(noDataEnd!)}%` : 0 }}>{t('timeline.no_event')}</span>
                             ) : visible.map(s => {
                                 const left = Math.max(0, pct(s.start));
                                 const right = Math.min(100, pct(s.end));

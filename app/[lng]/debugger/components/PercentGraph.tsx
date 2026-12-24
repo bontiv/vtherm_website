@@ -99,7 +99,7 @@ const PercentGraph: React.FC<PercentGraphProps> = ({ parser, thermostat, domain,
                 <h2 className="m-0 p-0 text-base font-semibold text-slate-900 dark:text-white">
                     {valve ? t('graph.title_valve') : t('graph.title_power')}
                 </h2>
-                <span className="text-xs text-slate-500 dark:text-slate-400">{t('graph.percent_hint')}</span>
+                <span className="text-sm text-slate-500 dark:text-slate-400">{t('graph.percent_hint')}</span>
             </div>
             <Chart options={options} series={series} type="area" height={220} />
         </div>

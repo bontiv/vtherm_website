@@ -160,7 +160,7 @@ const Debugger: React.FC = () => {
                             </button>
                             <button type="button" role="tab" aria-selected={tab === 'config'} className={tabClass('config')} onClick={() => setTab('config')}>
                                 {t('tabs.config')}
-                                <span className={`px-2 py-0.5 rounded-md text-xs font-semibold ${configCount !== undefined ? 'bg-blue-50 text-blue-800 dark:bg-blue-950 dark:text-blue-200' : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'}`}>
+                                <span className={`px-2 py-0.5 rounded-md text-xs font-semibold ${configCount !== undefined ? 'bg-blue-50 text-blue-800 dark:bg-blue-950 dark:text-blue-200' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'}`}>
                                     {configCount ?? '—'}
                                 </span>
                             </button>

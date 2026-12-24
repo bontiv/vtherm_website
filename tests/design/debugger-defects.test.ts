@@ -31,3 +31,24 @@ describe('debugger: chart text size (#275, defect 2)', () => {
         expect(sizes(`${D}PercentGraph.tsx`).length).toBeGreaterThanOrEqual(1);
     });
 });
+
+describe('debugger: level chip count contrast (#275, defect 3)', () => {
+    const lum = (hex: string) => {
+        const n = parseInt(hex.slice(1), 16);
+        const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => { const c = v / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const ratio = (a: string, b: string) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05); };
+    const muted = [...read('app/globals.css').matchAll(/--color-foreground-muted:\s*(#[0-9A-Fa-f]{6})/g)].map((m) => m[1]);
+
+    it('uses the muted role token for the count, no raw slate-500', () => {
+        const line = read(`${D}LogViewer.tsx`).split('\n').find((l) => l.includes('counts[i].toLocaleString'));
+        expect(line).toContain('text-foreground-muted');
+        expect(line).not.toMatch(/slate-\d/);
+    });
+    it('reaches 4.5:1 on the active chip (slate-100 light, slate-800 dark)', () => {
+        expect(muted).toHaveLength(2);
+        expect(ratio(muted[0], '#F1F5F9')).toBeGreaterThanOrEqual(4.5);
+        expect(ratio(muted[1], '#1E293B')).toBeGreaterThanOrEqual(4.5);
+    });
+});

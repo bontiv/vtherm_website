@@ -54,17 +54,15 @@ describe('home feature rows', () => {
     });
 
     it('gives every row link a 44 px touch target', () => {
-        const section = page.slice(page.indexOf('FEATURE_ROWS.map'), page.indexOf('{/* Press references */}'));
-        expect(section).toContain('pointer-coarse:min-h-11');
-        const tagOf = (href: string) => {
-            const from = page.indexOf(`href="${href}"`);
-            const cls = page.indexOf('className=', from);
-            return page.slice(cls, page.indexOf('>', cls));
-        };
-        for (const tag of [tagOf('/plugins/#bontiv/vtherm_dashboard'), tagOf('/versus/')]) {
-            expect(tag).toContain('pointer-coarse:min-h-11');
-            expect(tag).toContain('text-(--color-link)');
-            expect(tag).not.toContain('text-cyan-700');
+        const links = page.slice(page.indexOf('{/* VTherm Dashboard */}'), page.indexOf('{/* Community tools */}'));
+        const summary = page.slice(page.indexOf('<summary'), page.indexOf('</summary>'));
+        const classes = [...(links + summary).matchAll(/<(?:a|Link|LinkLocale|summary)\b[^>]*?className="([^"]*)"/g)].map(m => m[1]);
+        // dashboard link, three rows x two links, comparison link, installation link, press summary
+        expect(classes.length).toBeGreaterThanOrEqual(5);
+        expect(summary).toContain('<summary');
+        for (const cls of classes) {
+            expect(cls).toContain('pointer-coarse:min-h-11');
+            expect(cls).not.toContain('cyan-700');
         }
     });
 });

@@ -80,7 +80,7 @@ function resolve(ref: string, mode: Mode): string {
     if (ref.startsWith('#')) return ref;
     let value: string | undefined = (mode === 'dark' && darkVars[ref]) || lightVars[ref] || TAILWIND[ref];
     for (let hops = 0; value && !value.startsWith('#') && hops < 10; hops++) {
-        const m = value.match(/^var\(--color-([a-z0-9-]+)\)$/);
+        const m: RegExpMatchArray | null = value.match(/^var\(--color-([a-z0-9-]+)\)$/);
         if (!m) throw new Error(`token ${ref} is not a hex or a var(): ${value}`);
         value = (mode === 'dark' && darkVars[m[1]]) || lightVars[m[1]] || TAILWIND[m[1]];
     }

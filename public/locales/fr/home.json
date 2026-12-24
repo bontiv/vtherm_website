@@ -95,6 +95,7 @@
         "alt": "Capture d'écran de VTherm Dashboard montrant le mode central, l'état des thermostats et la chaudière centrale"
     },
     "hero": {
+        "alt": "Capture d'écran de VTherm Dashboard montrant l'état des thermostats et la chaudière centrale",
         "proof": {
             "instances": "{{count}} instances déclarées aux analytics HA",
             "stars": "{{count}} étoiles GitHub"

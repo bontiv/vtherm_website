@@ -125,6 +125,10 @@ describe('quirk steps', () => {
 });
 
 describe('deviceStateLabel', () => {
+    it('adds "via a quirk" to the community state of a device with a quirk', () => {
+        expect(deviceStateLabel('community', t, 'eurotronic_spzb0001')).toBe('states_quirk.community');
+    });
+
     it('adds "via a quirk" to the supported and partial states of a device with a quirk', () => {
         expect(deviceStateLabel('supported', t, 'sonoff_trvzb')).toBe('states_quirk.supported');
         expect(deviceStateLabel('partially', t, 'sonoff_trvzb')).toBe('states_quirk.partially');
@@ -132,7 +136,7 @@ describe('deviceStateLabel', () => {
 
     it('keeps the plain title without quirk, and for the other states', () => {
         expect(deviceStateLabel('supported', t)).toBe('states.supported');
-        expect(deviceStateLabel('community', t, 'sonoff_trvzb')).toBe('states.community');
+        expect(deviceStateLabel('community', t)).toBe('states.community');
         expect(deviceStateLabel('unsupported', t, 'sonoff_trvzb')).toBe('states.unsupported');
     });
 });

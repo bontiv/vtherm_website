@@ -1,6 +1,7 @@
 {
     "title": "Gerätekompotibilität",
     "description": "Liste der mit Versatile Thermostat kompatiblen Geräte: Thermostatköpfe, Steuerleitungsmodule, Wärmepumpen, Schalter und Sensoren mit Anleitungen.",
+    "skip_results": "Zu den Ergebnissen",
     "title_details": "Kompatibilität von {{device}}",
     "description_details": "So wird {{device}} mit Versatile Thermostat konfiguriert. Anleitung und Erläuterung",
     "manufacturer": "Marke",

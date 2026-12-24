@@ -15,7 +15,7 @@ Implementation follows after the owner answers the open questions of `design.md`
     | 1280x800 | 3 of 68 | 345 / 357 px | 8,409 px | 0 | 408 ms (an `img`) |
 
     The 390 px load transferred 76,681 bytes counted by the page (`transferSize`; the lazy images and the cross-origin hosts report 0, so this is not the page weight). Lighthouse is not available: no Lighthouse score and no total weight are recorded.
-  - Not measured (needs Chrome or a build, not run here): Lighthouse score and total weight of `/fr/devices/`, weight of the 42 remote photos. (Cards in the first screen, page height, CLS and LCP of `latest` are in the staging table of the PR body.) The values in the task text above come from the design and were not re-measured. They stay to be recorded in the first PR that has a build.
+  - Not measured (needs Chrome or a build, not run here): Lighthouse score and total weight of `/fr/devices/`, weight of the 42 remote photos (now local: 2,493,649 bytes for 40 files, see 4c). (Cards in the first screen, page height, CLS and LCP of `latest` are in the staging table of the PR body.) The values in the task text above come from the design and were not re-measured. They stay to be recorded in the first PR that has a build.
 - [x] 0.3 Owner answers Q1 to Q12 (defaults in `design.md`). Q1, Q2, Q6, Q7, Q9 and Q12 gate step 3. Q3, Q4, Q5 and Q11 gate step 4. Q8 gates step 2. Done: the owner put the `ready` label on #216 and chose the defaults of Q1 to Q12.
 
 ## 1. Tests first (no UI)
@@ -52,6 +52,11 @@ Implementation follows after the owner answers the open questions of `design.md`
 - [x] 4b.2 Implement one markup: rows below `md`, a 2, 3, 4, 5 column grid of tiles from `md`; 4:3 photo box, `object-contain`, `alt=""`, `width`, `height`, `sizes`; subgrid rows (photo, title, brand and type, buy); state icon mark on the photo from `md`, word `sr-only` after the name. Verify: `tests/devices/list-markup.test.ts` guards each rule; each guard was mutated and failed, then restored.
 - [x] 4b.3 Measure with `next dev` on port 3100 and the Kiro browser: photo and title offsets of all grid rows at 1280 and 1920 px (aligned), tiles visible at 1280x800 (4; 5 at 1920x1080), rows at 390x844 (3), page height (8,418 px at 390 with a 15 px classic scrollbar, 8,638 px under touch emulation; 6,495 at 1280; 6,842 at 1390; 6,187 at 1920), tile 231x307 and photo 205x153 at 1280, tile 285x324 and photo 259x194 at 1920, mobile rows 97 to 141 px, no misaligned grid row at 1280 and 1920 (checked by script). CLS 0 and LCP 232 ms were measured on the first version (not re-measured). Verify: numbers in the spec scenarios.
 - [x] 4b.4 Touch emulation at 390 px (tile links, buy links, buttons at least 44 px, the icon buy link 44x44) and dark mode (contrast of the state mark from rendered colours, with a `slate-900` backing from md) measured. Not measured: Lighthouse of the page, production build, en and de visual pass, CLS and LCP after the rework. Check: needs a build and Chrome.
+
+## 4c. Remote photos copied locally (owner decision 2026-12-24)
+
+- [x] 4c.1 Copy the 42 remote photos (40 distinct URLs, 5 hosts) unchanged to `public/img/devices/`, point their `img` field at them, run `npm run sort-devices`, and keep the original URL and host in `devicesdb/image-sources.json`. Check: `tests/devices/device-images.test.ts` (no `http` `img`, every file exists, every copy has a source; fails when one remote URL is put back).
+- [x] 4c.2 In the browser at 390x844, all 68 list images load (`naturalWidth` above 0) and no request goes to the five photo hosts.
 
 ## 5. Close-out
 

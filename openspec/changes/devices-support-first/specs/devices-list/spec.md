@@ -75,9 +75,13 @@ From `md` the tiles of one grid row SHALL share four rows through CSS subgrid: p
 - **WHEN** the page loads with a cold cache
 - **THEN** CLS is at most 0.01 and no tile or row changes height when its image loads (measured with `next dev`: CLS 0, LCP 232 ms at 390 px; Lighthouse not run)
 
-#### Scenario: Failing image
-- **WHEN** an image URL returns an error
-- **THEN** the tile keeps its height and its slot, and the name and the state stay readable
+#### Scenario: Photos are local
+- **WHEN** `devicesdb/devices.json` is read
+- **THEN** every `img` is a local path to a file under `public/`, none is an `http` URL, and `devicesdb/image-sources.json` gives the original URL and host of each copied photo (`tests/devices/device-images.test.ts`; owner decision 2026-12-24)
+
+#### Scenario: Slot kept
+- **WHEN** an image file cannot be decoded
+- **THEN** the tile keeps its height and its slot, and the name and the state stay readable (the slot has a fixed size; not tested with a broken file)
 
 #### Scenario: No double reading
 - **WHEN** a screen reader reads a tile

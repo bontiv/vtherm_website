@@ -1,7 +1,7 @@
-import type { ComponentType, SVGProps } from 'react';
+import type { ComponentType, CSSProperties, SVGProps } from 'react';
 import { AdjustmentsHorizontalIcon, CheckBadgeIcon, ClipboardDocumentListIcon, ComputerDesktopIcon, CubeIcon, HandThumbUpIcon, PuzzlePieceIcon, SparklesIcon, Squares2X2Icon, UserGroupIcon, WrenchScrewdriverIcon } from '@heroicons/react/24/outline';
 
-import { CATEGORY_COLORS } from '@/lib/chart-colors';
+import { CATEGORY_COLORS, CATEGORY_TEXT } from '@/lib/chart-colors';
 
 type HeroIcon = ComponentType<SVGProps<SVGSVGElement>>;
 
@@ -78,6 +78,13 @@ export interface VTPlugin {
     stars?: number;
 }
 
+
+/** Class and inline variables for badge text: the per-mode shade of a category (see CATEGORY_TEXT). */
+export const BADGE_TEXT_CLASS = 'text-(--badge-text-light) dark:text-(--badge-text-dark)';
+export const badgeTextVars = (key: keyof typeof CATEGORY_TEXT) => ({
+    '--badge-text-light': CATEGORY_TEXT[key].light,
+    '--badge-text-dark': CATEGORY_TEXT[key].dark,
+}) as CSSProperties;
 
 /** 12% tint of a #RRGGBB color, for the background of a type or family badge. */
 const tint = (hex: string): string => {

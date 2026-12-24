@@ -7,6 +7,6 @@
   "hex": {
     "app/[lng]/page.tsx": 12,
     "components/CoffeeWidget.tsx": 1,
-    "lib/chart-colors.ts": 48
+    "lib/chart-colors.ts": 62
   }
 }

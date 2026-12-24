@@ -1,5 +1,5 @@
 import { useT } from "@/app/i18n/client";
-import { certConfig, typeConfig, VTPlugin } from "@/lib/plugindb";
+import { BADGE_TEXT_CLASS, badgeTextVars, certConfig, typeConfig, VTPlugin } from "@/lib/plugindb";
 import { CloseButton, Description, Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 import { HeartIcon, XMarkIcon } from "@heroicons/react/24/solid";
 import { WrenchScrewdriverIcon } from "@heroicons/react/24/outline";
@@ -208,10 +208,10 @@ const PluginModal: React.FC<PluginModalProps> = ({ plugin, onClose }) => {
 
                                     {/* Type badge */}
                                     <div
-                                        className="px-2.5 py-1 rounded-md font-mono text-xs font-medium uppercase shrink-0"
+                                        className={`px-2.5 py-1 rounded-md font-mono text-xs font-medium uppercase shrink-0 ${BADGE_TEXT_CLASS}`}
                                         style={{
                                             background: typeStyle.bgColor,
-                                            color: typeStyle.color,
+                                            ...(plugin ? badgeTextVars(plugin.type) : {}),
                                             border: `1px solid ${typeStyle.color}20`,
                                         }}
                                     >
@@ -313,7 +313,7 @@ const PluginModal: React.FC<PluginModalProps> = ({ plugin, onClose }) => {
                                     <span className="text-xs leading-none" style={{ color: certStyle.color }}>
                                         {certStyle.icon}
                                     </span>
-                                    <span className="text-xs font-semibold" style={{ color: certStyle.color }}>
+                                    <span className={`text-xs font-semibold ${BADGE_TEXT_CLASS}`} style={plugin ? badgeTextVars(plugin.certification) : undefined}>
                                         {plugin && t(`certification.${plugin.certification}`)}
                                     </span>
                                 </div>

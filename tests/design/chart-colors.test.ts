@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-    CATEGORY_COLORS, CHART_AXIS_DARK, CHART_AXIS_LIGHT, CHART_COLORS_DARK, CHART_COLORS_LIGHT, CHART_LABEL, PERCENT_COLORS_DARK, PERCENT_COLORS_LIGHT,
+    CATEGORY_COLORS, CATEGORY_TEXT, CHART_AXIS_DARK, CHART_AXIS_LIGHT, CHART_COLORS_DARK, CHART_COLORS_LIGHT, CHART_LABEL, PERCENT_COLORS_DARK, PERCENT_COLORS_LIGHT,
 } from '@/lib/chart-colors';
 
 // Task 7.3 of palette-logic: every chart and category color reaches 3:1 on its surfaces (WCAG 1.4.11).
@@ -47,5 +47,21 @@ describe('stats data labels', () => {
         const src = readFileSync('app/(nolang)/stats/statsPageDetails.tsx', 'utf8');
         expect(src).not.toMatch(/colors:\s*\[palette\[1\]/);
         expect(src.match(/colors:\s*\[CHART_LABEL\.fill/g)?.length).toBeGreaterThanOrEqual(2);
+    });
+});
+
+describe('plugin badge text', () => {
+    // Badge fill is a 12% tint of the category color over the surface.
+    const tintOver = (hex: string, surface: string) => {
+        const c = [hex, surface].map((h) => { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; });
+        return '#' + c[0].map((v, i) => Math.round(v * 0.12 + c[1][i] * 0.88).toString(16).padStart(2, '0')).join('');
+    };
+    it('has a text color for every category, 4.5:1 on its tint in light and dark', () => {
+        expect(Object.keys(CATEGORY_TEXT).sort()).toEqual(Object.keys(CATEGORY_COLORS).sort());
+        for (const [key, hue] of Object.entries(CATEGORY_COLORS)) {
+            const text = CATEGORY_TEXT[key as keyof typeof CATEGORY_TEXT];
+            for (const s of LIGHT) expect(ratio(text.light, tintOver(hue, s)), `${key} light on ${s}`).toBeGreaterThanOrEqual(4.5);
+            for (const s of DARK) expect(ratio(text.dark, tintOver(hue, s)), `${key} dark on ${s}`).toBeGreaterThanOrEqual(4.5);
+        }
     });
 });

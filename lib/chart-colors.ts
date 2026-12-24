@@ -19,6 +19,20 @@ export const CATEGORY_COLORS = {
     community: '#64748B',
 } as const;
 
+/**
+ * Text colors of the badges tinted with the category color (12% tint over the surface): 4.5:1 on that tint, per mode.
+ * CATEGORY_COLORS stays the hue for fills, borders and icons (3:1); text needs the darker (light) or lighter (dark) shade.
+ */
+export const CATEGORY_TEXT = {
+    blueprint: { light: '#2B5FCC', dark: '#5B8AEA' },
+    integration: { light: '#A74A24', dark: '#DC6D40' },
+    interface: { light: '#096D9D', dark: '#2398CE' },
+    addon: { light: '#7154B8', dark: '#9A7BE4' },
+    official: { light: '#047552', dark: '#1EA078' },
+    recommended: { light: '#2B5FCC', dark: '#5B8AEA' },
+    community: { light: '#59677C', dark: '#818EA1' },
+} as const;
+
 /** Series colors of the log graph, 11 each (index-aligned). The light set fills the gaps of the old set (5 colors failed 3:1). */
 export const CHART_COLORS_LIGHT = ['#B77B00', '#008FFB', '#00875A', '#8D5B4C', '#775DD0', '#3f51b5', '#0E86B8', '#546E7A', '#d4526e', '#857668', '#1F8F88'] as const;
 export const CHART_COLORS_DARK = ['#FFC107', '#4DBAFA', '#26E7A6', '#C49384', '#9B86E0', '#7986CB', '#5EC5ED', '#90A4AE', '#EC6B87', '#C9BCB1', '#76D7D0'] as const;

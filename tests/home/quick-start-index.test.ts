@@ -19,6 +19,20 @@ describe('quick-start index', () => {
         expect(index).toContain("t('common.dashboard.more')");
     });
 
+    it('has the link text in the three locales', () => {
+        for (const lng of ['en', 'fr', 'de']) {
+            const json = JSON.parse(readFileSync(path.join(ROOT, `public/locales/${lng}/quickstart.json`), 'utf8'));
+            const more = json.common?.dashboard?.more;
+            expect(typeof more, lng).toBe('string');
+            expect(more.trim().length, lng).toBeGreaterThan(0);
+        }
+    });
+
+    it('uses the link colour token, not the primary colour', () => {
+        expect(index).toMatch(/<LinkLocale[^>]*plugins\/#bontiv\/vtherm_dashboard[^>]*text-\(--color-link\)/);
+        expect(index).not.toMatch(/text-\(--color-primary\)/);
+    });
+
     it('keeps the Dashboard block on the four tutorials', () => {
         for (const slug of ['trv', 'pilot-wire', 'heat-pump', 'pellet-stove']) {
             const src = readFileSync(path.join(ROOT, `app/[lng]/quick-start/${slug}/page.tsx`), 'utf8');

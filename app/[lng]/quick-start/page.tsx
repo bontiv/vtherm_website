@@ -68,7 +68,7 @@ export default async function QuickStartIndexPage({ params }: { params: Promise<
             </section>
 
             <p id="dashboard" className="text-center">
-                <LinkLocale href="/plugins/#bontiv/vtherm_dashboard" className="inline-flex items-center gap-2 pointer-coarse:min-h-11 text-(--color-primary) hover:underline transition-colors">
+                <LinkLocale href="/plugins/#bontiv/vtherm_dashboard" className="inline-flex items-center gap-2 pointer-coarse:min-h-11 text-(--color-link) hover:underline transition-colors">
                     {t('common.dashboard.more')}
                     <ArrowRightIcon className="w-4 h-4" />
                 </LinkLocale>

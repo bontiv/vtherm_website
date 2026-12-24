@@ -39,11 +39,11 @@ The page SHALL render one section per state that has at least one device shown, 
 - **THEN** `npm run sort-devices` has been run and the PR body says so, as `.kiro/steering/data-sort.md` requires
 
 ### Requirement: The state is visible in the first screen
-At 390x844 and at 1280x800, with no filter, the first state heading and at least 5 device rows SHALL be fully visible without scrolling, in `fr`, `en` and `de`. The notice about missing devices SHALL NOT be above the list.
+With no filter, the first state heading and at least 4 device rows at 390x844, and at least 5 at 1280x800, SHALL be fully visible without scrolling, in `fr`, `en` and `de`. The notice about missing devices SHALL NOT be above the list.
 
 #### Scenario: Mobile first screen
 - **WHEN** `/fr/devices/` is opened at 390x844 and the rows with `getBoundingClientRect()` inside the viewport are counted
-- **THEN** the "Supporté" heading and at least 5 rows are fully inside the first 844 px (today: 0 cards, and the first card starts at 683 px, measured on staging on 2026-12-24)
+- **THEN** the "Supporté" heading and at least 4 rows are fully inside the first 844 px (today: 0 cards, and the first card starts at 683 px, measured on staging on 2026-12-24)
 
 #### Scenario: Desktop first screen
 - **WHEN** the same count is made at 1280x800

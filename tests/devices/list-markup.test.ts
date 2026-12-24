@@ -86,6 +86,13 @@ describe('ListDevices.tsx markup', () => {
         const state = readFileSync(path.resolve(__dirname, '../../components/devices/SupportState.tsx'), 'utf8');
         expect(state).toContain("<span className='md:sr-only'>{label}</span>");
         expect(state).toContain("aria-hidden='true'");
+        // Below md the state stays on top visually (it is after the name in the DOM); from md it sits on the photo.
+        expect(SRC).toContain('order-first flex md:absolute');
+    });
+
+    it('gives the state mark an opaque dark-mode backing so it reads over the light photo box (3:1 for non-text)', () => {
+        const state = readFileSync(path.resolve(__dirname, '../../components/devices/SupportState.tsx'), 'utf8');
+        expect(state).toContain('md:dark:bg-slate-900');
     });
 
     it('keeps the two-line clamp of the state description from leaking a third line (margin, not padding)', () => {

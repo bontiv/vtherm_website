@@ -29,12 +29,12 @@ Each task is one reviewable PR-sized step, in order. Do not start a group before
 
 - [ ] 6.1 Write the English text of the three rows (title, paragraph merged from the two descriptions, two link labels), reusing the existing sentences and adding no claim. Verify: the owner approves the text in the PR; a table in the PR body maps every baseline sentence to the row that carries it.
 - [ ] 6.2 Add the three rows to `en`, `fr` and `de` `home.json`. Verify: the key-parity test passes.
-- [ ] 6.3 In `app/[lng]/page.tsx`, replace `FEATURES` and `FeatureCard` by the three rows (no box, no icon chip, one `h3`, one paragraph, two links), keep the "See the comparisons" link, remove the unused icon imports. Verify: six docs links and `/versus/` present, three `h3`, the six docs links and the `/versus/` link with a 44 px target at 390x844, the section is at most 65% of its baseline height (1,570 / 1,444 / 1,563 px in `fr` / `en` / `de`; Question 8).
+- [ ] 6.3 In `app/[lng]/page.tsx`, replace `FEATURES` and `FeatureCard` by the three rows (no box, no icon chip, one `h3`, one paragraph, two links), keep the "See the comparisons" link, remove the unused icon imports. Verify: six docs links and `/versus/` present, three `h3`, the six docs links and the `/versus/` link with a 44 px target at 390x844 with touch emulation (`pointer: coarse`), the section is at most 65% of its baseline height (1,570 / 1,444 / 1,563 px in `fr` / `en` / `de`; Question 8).
 - [ ] 6.4 Remove `cards.*` and `learn-more` from the three `home.json` if the owner agreed (Open Question 10). Verify: the key-parity test and the `t()` key test of task 1.2 pass.
 
 ## 7. Tools and press as plain rows (after Open Question 6)
 
-- [ ] 7.1 Make the two tool links plain rows (no tint) in `app/[lng]/page.tsx`. Verify: no content box in the section, link affordance and focus indicator visible, 44 px target at 390x844.
+- [ ] 7.1 Make the two tool links plain rows (no tint) in `app/[lng]/page.tsx`. Verify: no content box in the section, link affordance and focus indicator visible, 44 px target at 390x844 with touch emulation (`pointer: coarse`).
 - [ ] 7.2 Make `PressReferenceCard` a plain row (no border, no fill, same props and content). Verify: with `FEATURE_PRESS_REFERENCES=true` the section has no content box, the `details` for other languages opens by keyboard, the logo `alt` stays empty as before. Production has the flag off (Question 6): this step is the last of group 7, a PR of its own, checked on a staging build with the flag on, and the height limits are measured with the flag off and on.
 
 ## 8. Flat heating tiles in the one panel (after Open Question 1 and after #213 moved the section)

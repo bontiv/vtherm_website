@@ -21,7 +21,7 @@ export default function Home() {
   return (
     <main className="max-w-2xl mx-auto p-6 space-y-4">
       <Semantic id="noland" />
-      <h1 className="text-3xl">Versatile Thermostat</h1>
+      <h1>Versatile Thermostat</h1>
       <p>
         Versatile Thermostat is an advanced thermostat integration for Home Assistant.
         It works with any existing climate, switch or valve entity and offers smart calibration,

@@ -4,7 +4,7 @@ Stack: statically exported Next.js (App Router), Tailwind CSS v4 with the `@them
 
 Cascade fact that drives the design: Tailwind v4 puts utilities in a later layer than `@layer components`. The `h1`, `h2`, `h3` rules in `globals.css` therefore lose to any `text-*`, `font-*` or color class on the element, which is why per-page overrides win today.
 
-Mode (Impeccable): the site is mostly **Read** (docs, quick-start, comparisons) and **Operate** (device list, plugins, log analyzer, stats). Only the home page and the end-of-page call to action are **Persuade**. For Read and Operate the skill asks for stability, scanability and a fixed role scale ("a single well-tuned family and fixed role scale are often right", `reference/typeset.md`), and for color that encodes action, status and wayfinding, not decoration (`reference/colorize.md`). That supports one scale with no per-page tiers.
+Mode (Impeccable): the site is mostly **Read** (docs, quick-start, comparisons) and **Operate** (device list, plugins, log analyzer). Only the home page and the end-of-page call to action are **Persuade**. For Read and Operate the skill asks for stability, scanability and a fixed role scale ("a single well-tuned family and fixed role scale are often right", `reference/typeset.md`), and for color that encodes action, status and wayfinding, not decoration (`reference/colorize.md`). That supports one scale with no per-page tiers.
 
 ## Goals / Non-Goals
 
@@ -13,7 +13,7 @@ Mode (Impeccable): the site is mostly **Read** (docs, quick-start, comparisons) 
 - G1. `h1`, `h2`, `h3` look the same on every page in the site shell, defined once.
 - G2. One primary and one secondary button style, in one component, correct HTML (a real `<button>` or a real link).
 - G3. One callout component with two tones and a fixed set of sizes.
-- G4. `/stats/` is reachable through, and rendered in, the site shell, with tables styled like the rest.
+- G4. (Dropped by the owner decision of 2026-12-24, see D5: `/stats/` is not moved into the site shell.)
 - G5. The rules are checked by a test that fails when a page re-introduces an override.
 - G6. Every step is a small pull request that can be reviewed and reverted alone.
 
@@ -24,7 +24,7 @@ Mode (Impeccable): the site is mostly **Read** (docs, quick-start, comparisons) 
 - N3. No layout or content change of the home page, quick-start or devices page (#215, #216).
 - N4. No restyle of third-party markdown (`.markdown-body` from github-markdown-css in docs, device README and plugin modal). Question O7.
 - N5. No restyle of small controls that are not calls to action: segmented toggles, filter chips, menu items, icon buttons, the search field, badges.
-- N6. No new dependency, no browser test runner, no change of the translations beyond `/stats/` (task 7).
+- N6. No new dependency, no browser test runner, no change of the translations.
 - N7. No implementation in this pull request.
 
 ## Options and Decisions
@@ -54,7 +54,7 @@ Implementation shape: element selectors `h1`..`h3` and one class `.heading-sm` i
 
 | Option | Description | Trade-off |
 |---|---|---|
-| **A (recommended)** | Repair `components/ui/Button.tsx`: polymorphic. With `href`, it renders the locale-aware link (`LinkLocale`) styled as a button; without it, a `<button type="button">`. Variants `primary` and `secondary` only (remove `outline`, no caller, hex colors). Sizes `sm`, `md`, `lg`. Colors from tokens. Visible focus ring, 44 px minimum height below `md` (same rule as #229). | Keeps the 15 existing call sites with small edits (drop the wrapping link). One place to restyle. Breaks the current `<Button><a>` and `<a><Button>` nesting, which is the intent. |
+| **A (recommended)** | Repair `components/ui/Button.tsx`: polymorphic. With `href`, it renders the locale-aware link (`LinkLocale`) styled as a button; without it, a `<button type="button">`. Variants `primary` and `secondary` only (remove `outline`, no caller, hex colors). Sizes `sm`, `md`, `lg`. Colors from tokens. Visible focus ring, 44 px minimum height on coarse pointers (`pointer-coarse:`, same rule as #229 and #250). | Keeps the 15 existing call sites with small edits (drop the wrapping link). One place to restyle. Breaks the current `<Button><a>` and `<a><Button>` nesting, which is the intent. |
 | B | CSS classes `.btn`, `.btn-primary` in `globals.css`, no component. | Works for `<a>` and `<button>` without a component, but loses typed props and locale-aware links; the repo already has a component. |
 | C | A UI library (Headless UI is already a dependency, but ships no styled button). | No gain for one style; adds API surface. |
 
@@ -105,21 +105,15 @@ Decision: A. Open question O5: should "info" keep a blue tint, or become neutral
 
 `CtaSection` (gradient blue-300 to sky-200) is used on home, quick-start and versus pages. It is a Persuade-mode element, not a callout. Proposed: keep the component, move its colors to tokens, let its buttons use `Button`, and drop the size, weight and color classes of its `h2` (`text-3xl md:text-4xl font-normal text-blue-700`, task 2.2), so the title follows the h2 scale (24/30 px, semibold, `foreground`; it is 30/36 px today). That makes the title one step smaller on the closing block; whether the CTA title keeps a larger size is part of O2. Contrast of the new title on the gradient: `foreground` is 8.1:1 on `blue-300` and 11.0:1 on `sky-200` in light, 4.4:1 and 3.2:1 at the two ends in dark (large text, 3:1 needed). Its buttons fail AA today (D2), so the restyle of the block, not only of the buttons, belongs to #214/#215: #240 removes the home CTA, and the 7 quick-start and versus CTAs stay.
 
-### D5. /stats/ inside the site shell
+### D5. /stats/ stays a non-localized maintenance page
 
-Finding that changes the plan: `Header` and `Sidebar` call `useT()`, which throws `useT is only available inside /app/[lng]` when the route has no `lng` param (`app/i18n/client.ts:13`). `app/(nolang)/stats` has none, so the shell cannot simply be reused there. `LanguageLinks` and the Header language switch also read the `/<lng>` path prefix, and `PagefindSearch` reads `params.lng`.
+Owner decision (2026-12-24, issue #212; PR #253 was closed for the same reason): `/stats/` is a maintenance and system page for the maintainer, not for users. It is not translated and not moved into a language path. Decisions:
 
-| Option | Description | Trade-off |
-|---|---|---|
-| **A (recommended)** | Move the page to `app/[lng]/stats/`, so `/fr/stats/`, `/en/stats/`, `/de/stats/` use `app/[lng]/layout.tsx` unchanged. Keep `/stats/` as a page that redirects to the detected language. It is a server `page.tsx` that exports the `noindex` metadata and renders a small client child for the redirect (a `'use client'` page cannot export `metadata`; `app/(nolang)/page.tsx` has no `noindex` today). Like the root page, it also shows visible links to `/fr/stats/`, `/en/stats/` and `/de/stats/`, so crawlers and visitors without JavaScript get a working page: `public/llms.txt:75` links `/stats/`, and a client-only redirect does nothing for them. | No change to shared i18n code, sidebar, header and footer work as is, sitemap and language links behave. URL changes; the old URL still works. The page text is French only today: ship it first under the three prefixes with the French text in a `lang="fr"` block, translate later (task 7). |
-| B | Keep `/stats/`, change `useT` to accept an explicit `lng` (context provider), extract the shell to a shared component used by both layouts. | URL kept. Touches the hook used by every page, the highest-risk shared change in this spec; language switch and search still need special cases. |
-| C | Keep `/stats/` standalone; copy header and footer style only. | Does not meet "rendered inside the site shell". |
-
-Decision: A. Open question O6: is `/stats/` linked from outside the site (README of the integration, forum posts)? The redirect covers it either way; if the owner wants the URL to stay the canonical one, B is needed.
-
-The page also keeps the paths that other things depend on: the client fetches `/stats/ha_stats.json` (200 on staging and production, 781 KB; no file, script or workflow in this repository produces it, so it is served by the host) and the SWR fallback uses the same key. The `/stats/` directory therefore stays, and the key is not renamed.
-
-Stats content changes (all options): replace `<table border={1} className="border">` with the table style already used by `components/versus/ComparisonTable.tsx` (rounded border, header tint, `px-4 py-3`, `scope="col"`), numbers right-aligned; the two ApexCharts keep their options but use tokens/colors consistent with the palette (they now pass hard-coded colors: `lightblue`, `green`, `#059669`, `#9CA3AF`). The error message uses a `Callout` (`warning`) instead of `text-red-600`.
+- It stays at `app/(nolang)/stats/`, in French, `noindex`, with no redirect and no `app/[lng]/stats/`.
+- It is not in the site shell. It may reuse the theme, tokens and structure, but it is valid for it not to have the same layout or menus.
+- `Header` and `Sidebar` call `useT()`, which throws outside `/app/[lng]` (`app/i18n/client.ts:13`). `useT` is not touched: nothing in this change needs the shell on a route without `lng`.
+- `public/llms.txt:75` keeps linking `/stats/`. The `/stats/ha_stats.json` path and its SWR key are not renamed.
+- The home page does not link to it (see `home-first-viewport`).
 
 ### D6. Guard
 
@@ -135,7 +129,7 @@ Line numbers refer to `latest` at `c2e2962` (after #227, #228, #230, #234 and #2
 | Heading overrides | h1: `components/ui/PageHeader.tsx:16`, `components/NotFoundContent.tsx:64`, `app/[lng]/page.tsx:111`, `app/[lng]/plugins/table.tsx:198`, `app/[lng]/debugger/debugger.tsx:132`, `app/(nolang)/page.tsx:24` (`text-3xl`), `app/[lng]/devices/Construction.tsx:39` (`text-7xl font-black`, gradient text; the file is imported nowhere, #233: delete it); the stats h1 (`statsPageDetails.tsx:125`) has no class. h2: `components/ui/CtaSection.tsx:7` and the rest of the 51 overrides. In all 74 headings (7 h1, 51 h2, 16 h3) in 30 files: list them with the command of verification step 2 |
 | Button | `components/ui/Button.tsx`; callers: `app/[lng]/page.tsx`, `app/[lng]/quick-start/{heat-pump,trv,pellet-stove,pilot-wire}/page.tsx`, `app/[lng]/versus/{better-thermostat,generic-thermostat,smart-autotune-thermostat}/page.tsx`, `app/[lng]/devices/ListDevices.tsx:144`, `components/NotFoundContent.tsx:68,71`, `app/[lng]/debugger/components/DropZone.tsx:58` |
 | Callout | new `components/ui/Callout.tsx`; the 21 variants of the inventory in D3: `components/HacsDownloadAlert.tsx`, `components/quickstart/{MandatorySections,DashboardSection}.tsx`, quick-start pages (`aside` at line 89, notes at 112/127), `app/[lng]/quick-start/trv/page.tsx:105`, `app/[lng]/page.tsx:133`, `components/NotFoundContent.tsx:79`, `app/[lng]/debugger/components/{ConfigPanel,ParsingProgress,ThermostatSummary}.tsx`, `app/[lng]/devices/ListDevices.tsx:139` |
-| Stats | `app/(nolang)/stats/{page,statsPageDetails}.tsx` moved to `app/[lng]/stats/`; new `app/(nolang)/stats/page.tsx` (server page, `noindex`, visible links, client redirect child); `public/llms.txt:75` keeps linking `/stats/`; `app/sitemap.ts` unchanged (the page is `noindex`); translations only in task 7 |
+| Stats | No change: `app/(nolang)/stats/*` stays where it is (D5); `public/llms.txt:75` keeps linking `/stats/` |
 | Guard and docs | new `tests/design/visual-system.test.ts`; `CONTRIBUTING.md` (short "Visual system" section) |
 
 ## Dependencies and conflicts
@@ -146,14 +140,14 @@ Related issues:
 
 | Issue | State | Relation |
 |---|---|---|
-| #213 home first viewport (spec PR #237, open draft) | open | Same files as the home h1 and the home buttons (`app/[lng]/page.tsx`). Its own spec asks to coordinate with this one: the home h1 size is O2 here, and the hero uses the shared `Button`. Its proof line may link to `/stats/`; that link needs task 5 (the page inside the shell), and until then `/stats/` is French only and outside the shell. Whoever lands second rebases. |
+| #213 home first viewport (spec PR #237, open draft) | open | Same files as the home h1 and the home buttons (`app/[lng]/page.tsx`). Its own spec asks to coordinate with this one: the home h1 size is O2 here, and the hero uses the shared `Button`. Its proof line does not link to `/stats/` (a maintenance page, D5). Whoever lands second rebases. |
 | #214 palette, dark-mode header (spec PR #241, open draft) | open | Owns color values. This change adds token names and uses them; it must not choose new hues. Land task 1 (tokens, current values) first, then #214 changes values in one place. #214 also touches the `primary`/`secondary` swap in `globals.css` that heading and button colors read: do not merge both without a rebase. The CTA background and the secondary button contrast (D2) depend on it. |
 | #215 home and quick-start panels (spec PR #240, open draft) | open | Decides how many tinted panels a page has and removes the home CTA. The callout migration (task 4) edits the same blocks in `app/[lng]/page.tsx` and quick-start pages. Run #215 first, or migrate only what remains. Tasks 1, 2, 3 and 5 do not touch what #215 removes, except the 2 home buttons of task 3.2 (page.tsx:263,269), which sit in the home CTA: skip them if #215 has removed it. |
 | #216 devices page | open | Rewrites `ListDevices.tsx`. The Button migration there is one line (`:144`) and the sky banner (`:139`) is a callout candidate: do both after #216, or in the same PR. |
 | #217 tokens, focus, `--color-foreground` | closed | Merged through PR #234 (15:58 UTC). `--color-foreground` and `--focus-ring` exist on `latest`: the heading rules can use them now. |
 | #233 brand font | open | Only changes the family; the scale works with any family. Its `Construction.tsx` finding is handled here (dead file, task 2.2). If a font is chosen after the scale, re-check line wrapping in German. |
 | #235 hard-coded colors and 12 px text | open | Overlaps "tokens only" (task 1, the hex colors in `Button.tsx`, `ui/*`, `layout/*`) and the `text-xs` allow-list of the typography spec (44 matches in 13 files; 37 of them in the debugger). Land it first, or do the Button hex part here and the rest there; the allow-list is then reviewed against #235's decisions on which 12 px text is body text. |
-| #204-#211 accessibility | open: #207 (PR #229) | Merged except #207. The new Button keeps their targets (44 px below `md`). |
+| #204-#211 accessibility | open: #207 (PR #229) | Merged except #207. The new Button keeps their targets (44 px on coarse pointers). |
 
 Open pull requests and the files they touch:
 
@@ -170,9 +164,8 @@ Merged into `latest` since the first version of this spec (so they are the base,
 Order of the work (each step is independent of the open questions listed after it, so none waits for #214, #215 or #216 unless named):
 
 1. Tokens (task 1), then the Button (task 3). No block that #215 removes, except the 2 home CTA buttons of task 3.2 (skipped if #215 already removed them), and no file that #216 rewrites, except one line in `ListDevices.tsx`.
-2. `/stats/` in the shell (task 5). New files; no overlap with an open code PR.
-3. Headings (task 2), in the order shared components, pages, then plugins after #229.
-4. Callouts (task 4), after #215 (and #216 for the sky banner).
+2. Headings (task 2), in the order shared components, pages, then plugins after #229.
+3. Callouts (task 4), after #215 (and #216 for the sky banner).
 
 ## Risks and mitigations
 
@@ -182,15 +175,12 @@ Order of the work (each step is independent of the open questions listed after i
 | German strings are longer; larger or heavier headings may wrap. | Check `/de/` pages in the screenshots; the scale keeps `md:` steps. |
 | Merge conflicts with #229 (the only open code PR) and, later, with #213, #214, #215, #216 and #235. | Order above: tasks that touch no overlapping file go first; rebase on #229 for `ListDevices.tsx` and `plugins/table.tsx` (O8). |
 | `Button` rendering `<button>` or link changes keyboard behavior and nested markup. | Callers drop the wrapping link in the same PR; guard test (c); keyboard check in the PR. |
-| `/stats/` moved: existing links break, and crawlers do not run the client redirect. | `/stats/` stays as a server page with `noindex` and visible links to the three language versions (D5), so `public/llms.txt:75` and other links still land on a usable page; O6. |
-| `/[lng]/stats/` triples the build-time work: the page fetches the Home Assistant analytics (2 files) and the GitHub releases, assets, stars and downloads once per language instead of once. The build is slower and may meet GitHub API rate limits. | Fetch once in a shared module with a cache for the build (the repo already has `lib/github.ts`), or render the data once and pass it to the three pages. Measure the build time before and after in task 5.4. |
-| `/stats/ha_stats.json` is fetched in the browser and nothing in this repository produces it (it is served by the host: 200 on staging and production). Moving the page must not break it. | Keep the `/stats/` directory and the SWR key; do not rename the path. Check that the file still loads from `/fr/stats/` (task 5.4). If the host serves it from a rule tied to `/stats/`, ask the owner (O6). |
-| Header and Sidebar behavior on a new route (language switch, search, `usePathname`). | `/[lng]/stats/` is a normal `[lng]` route; check language switch and search on it. |
+| `/stats/` is not moved (owner decision, D5): no redirect, no new route. | None needed. |
 | Contrast regressions when colors move to `foreground`. | `foreground` (slate-800, 14.6:1 on white; `#f0f6fc` on `#0d1117` in dark, 17.4:1) passes AA for every heading; it is lower than the home h1 today (18.7:1) but higher than plugins orange (2.8:1). Measure in the browser in the PR. |
 | Text-scan guard gives false positives or negatives. | The test reads whole files (tags span lines); the `grep` examples of the verification plan were run on `c2e2962` and return the numbers stated there. Keep the allow-list in the test file with a reason per entry; computed-style check stays manual. |
 | The small-heading role and the compact callout are decisions not in O1 to O11. | They are open questions O12 and O13 with a default; without an answer the tasks 2 and 4 use the defaults. |
 | White-on-gradient buttons fail AA today (D2). | The Button task (3.1) measures the contrast on the CTA background; the CTA background itself is decided in #214/#215. |
-| The assumed items in `PRODUCT.md` (users, accessibility target WCAG 2.1 AA) are not confirmed. | Acceptance uses WCAG 2.1 AA as the working assumption for contrast; target size is a project rule (44 px below `md`, from #229) plus WCAG 2.2 SC 2.5.8 (24 px, AA); O9. |
+| The assumed items in `PRODUCT.md` (users, accessibility target WCAG 2.1 AA) are not confirmed. | Acceptance uses WCAG 2.1 AA as the working assumption for contrast; target size is a project rule (44 px on coarse pointers, from #229 and #250) plus WCAG 2.2 SC 2.5.8 (24 px, AA); O9. |
 
 ## Verification plan (applies to every code PR)
 
@@ -206,7 +196,7 @@ Order of the work (each step is independent of the open questions listed after i
      `git ls-files -z -- app components | xargs -0 grep -Pzo '<Button\b[^>]*>\s*<a\b|<a\b[^>]*>\s*<Button\b|<(?:Link|LinkLocale)\b[^>]*>\s*<Button\b'`
      The first version of this check (`git grep -E`, one line at a time) returned 1 match, so it passed by accident.
 3. Computed styles, by hand in a browser (devtools or the Impeccable `shot` tool), recorded in the PR:
-   - `/en/`, `/fr/quick-start/`, `/fr/versus/`, `/fr/plugins/`, `/fr/debugger/`, `/fr/devices/`, `/fr/stats/`, the 404 page, light and dark: `getComputedStyle(h1)` font-size, font-weight, color equal across pages; same for the first h2 and h3.
+   - `/en/`, `/fr/quick-start/`, `/fr/versus/`, `/fr/plugins/`, `/fr/debugger/`, `/fr/devices/`, the 404 page, light and dark: `getComputedStyle(h1)` font-size, font-weight, color equal across pages; same for the first h2 and h3.
    - Screenshots at 390 px and 1280 px width, light and dark, before and after.
 4. Keyboard: Tab reaches every `Button` and `Callout` link, focus ring visible, Enter on a link-button navigates.
 
@@ -219,11 +209,11 @@ Decisions for the owner. Each has a proposed default so work can start; none is 
 - **O3. Primary button color.** Blue (`vtherm-tertiary`), orange (`vtherm-secondary`, matches #214's "warm orange for actions") or the current blue-to-orange gradient. Default: a flat color, no gradient and no hover scale; the hue follows the answer to #214.
 - **O4. Button shape.** Pill (current `Button`) or `rounded-lg` (debugger, device filters, search). Default: keep the pill for calls to action.
 - **O5. Callout colors.** Keep a blue "info" tint and an amber "warning" tint (default), or neutral info and amber warning only. Related to #214 and #215.
-- **O6. /stats/ URL.** Move to `/[lng]/stats/` with a redirect from `/stats/` (default, option A), or keep `/stats/` canonical (option B, changes `useT`). Is the URL used outside the site?
+- **O6. /stats/ URL.** Answered by the owner (2026-12-24): `/stats/` stays at its URL, not localized, no redirect (D5).
 - **O7. Docs markdown.** Leave `.markdown-body` headings (GitHub style from a CDN) as they are (default), or restyle them to the site scale in a later change?
-- **O8. Ordering.** #234 and #236 are merged; #229 is the only open code PR. Default: start now in the order tokens, `Button`, `/stats/`, headings, then callouts after #215 (see Dependencies); rebase the two files #229 touches (`ListDevices.tsx`, `plugins/table.tsx`) when it merges. Alternative: wait for #214, #215, #216 and #235 before any code PR (slower, and tasks 1, 2, 3 and 5 do not conflict with them).
-- **O9. Accessibility target.** Confirm WCAG 2.1 AA as the bar for contrast (`PRODUCT.md` marks it as assumed). Target size is not a WCAG 2.1 AA rule: 44 px below `md` is the project rule from #229 (it is also WCAG 2.5.5, level AAA), and 24 px from `md` up is WCAG 2.2 SC 2.5.8 (AA). Default: keep both; say if the owner wants 2.2 AA as the stated target.
-- **O10. Stats translation.** Translate `/stats/` into English and German (task 7), or keep French only. Product principle 3 says the three languages are equals.
+- **O8. Ordering.** #234 and #236 are merged; #229 is the only open code PR. Default: start now in the order tokens, `Button`, headings, then callouts after #215 (see Dependencies); rebase the two files #229 touches (`ListDevices.tsx`, `plugins/table.tsx`) when it merges. Alternative: wait for #214, #215, #216 and #235 before any code PR (slower, and tasks 1, 2 and 3 do not conflict with them).
+- **O9. Accessibility target.** Confirm WCAG 2.1 AA as the bar for contrast (`PRODUCT.md` marks it as assumed). Target size is not a WCAG 2.1 AA rule: 44 px on coarse pointers is the project rule from #229 and #250 (it is also WCAG 2.5.5, level AAA), and 24 px otherwise is WCAG 2.2 SC 2.5.8 (AA). Default: keep both; say if the owner wants 2.2 AA as the stated target.
+- **O10. Stats translation.** Answered by the owner (2026-12-24): `/stats/` is not translated; it is a maintenance page for the maintainer.
 - **O11. Browser tests.** Computed styles are checked by hand. Adding a browser test runner (for example Playwright) would automate them but is a new dev dependency; `CONTRIBUTING.md` requires a justification. Default: no.
 - **O12. Small headings and the h3 / lead gap.** 20 headings (11 `h2`, 9 `h3`) are 14 to 18 px by design (card, panel and note titles). Default: one role `heading-sm` (16 px, semibold) used by all 20; no `h4`; lead fixed at 18 px so it no longer equals `h3` (20 px). Alternatives: let them grow to the h3/h2 sizes (20-24 px, bigger debugger and plugin cards), or two small roles (14 and 18 px). Also: is 18 / 20 px (lead / h3) far enough apart, or should `h3` be 22 px with a custom token?
 - **O13. Compact callout.** The 5 debugger notes are `rounded-lg p-3 text-sm`, which fits neither `note` nor `section`. Default: a third size `compact` in `Callout`. Alternative: leave the debugger notes outside the component, with an allow-list entry and a reason in the guard test (it is an Operate tool with its own density). Also: do the amber and orange warnings merge into one `warning` tone (default) or stay two?

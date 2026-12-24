@@ -25,7 +25,7 @@ type ActionProps = CommonProps
 
 export type ButtonProps = LinkProps | ActionProps;
 
-const baseStyles = 'inline-flex items-center justify-center min-h-11 md:min-h-0 font-medium text-center rounded-full cursor-pointer transition-colors duration-200 motion-reduce:transition-none disabled:opacity-50 disabled:cursor-not-allowed';
+const baseStyles = 'inline-flex items-center justify-center pointer-coarse:min-h-11 font-medium text-center rounded-full cursor-pointer transition-colors duration-200 motion-reduce:transition-none disabled:opacity-50 disabled:cursor-not-allowed';
 
 const variantStyles: Record<Variant, string> = {
     primary: 'bg-button-primary-bg text-button-primary-text border-2 border-transparent hover:brightness-90',

@@ -166,7 +166,7 @@ const LogGraph: React.FC<LogGraphProps> = ({ parser, thermostat, domain, zoom, o
     return (
         <div className="flex flex-col gap-2">
             <div className="flex flex-wrap justify-between items-center gap-3">
-                <h2 className="m-0 p-0 text-base font-semibold text-slate-900 dark:text-white">{t('graph.title_logs')}</h2>
+                <h2 className="m-0 p-0 heading-sm">{t('graph.title_logs')}</h2>
                 <div className="flex items-center gap-2">
                     <span className="text-sm text-slate-500 dark:text-slate-400">{t('graph.scale')}</span>
                     <div className="inline-flex rounded-lg border border-slate-300 dark:border-slate-600 overflow-hidden" role="group" aria-label={t('graph.scale')}>

@@ -42,7 +42,7 @@ The primary button of the home page, quick-start pages, versus pages, 404 page, 
 - **THEN** their computed styles listed above are equal
 
 ### Requirement: Focus, target size and reduced motion
-Every `Button` SHALL show a visible focus ring (the `--focus-ring` color introduced by #234, at least 3:1 against the surrounding color), SHALL be at least 44 px high below the `md` breakpoint (the project rule of #229; it is also WCAG 2.5.5, level AAA) and at least 24 px high from `md` up (WCAG 2.2 SC 2.5.8, level AA; WCAG 2.1 AA has no target-size rule), and SHALL NOT animate when `prefers-reduced-motion: reduce` is set.
+Every `Button` SHALL show a visible focus ring (the `--focus-ring` color introduced by #234, at least 3:1 against the surrounding color), SHALL be at least 44 px high on coarse pointers (`pointer-coarse:`, the project rule of #229 and #250; it is also WCAG 2.5.5, level AAA) and at least 24 px high otherwise (WCAG 2.2 SC 2.5.8, level AA; WCAG 2.1 AA has no target-size rule), and SHALL NOT animate when `prefers-reduced-motion: reduce` is set.
 
 #### Scenario: Touch target
 - **WHEN** a `Button` of size `md` is measured at a 390 px viewport

@@ -3,6 +3,10 @@
  *
  * Not shipped: nothing imports this file. It is one async function that returns a plain object.
  *
+ * Touch targets (44 px) apply to `pointer: coarse` only (#250). To measure them at 390x844, enable touch emulation first
+ * (DevTools device toolbar, or CDP `Emulation.setEmitTouchEventsForMouse` and `Emulation.setTouchEmulationEnabled`);
+ * with a mouse the same controls measure 24 to 32 px. This script does not set it.
+ *
  * How to run it:
  *   1. Open https://staging.versatile-thermostat.org/<lng>/ (en, fr or de) in a browser.
  *   2. Set the window to 1280x800 or 390x844 (DevTools device toolbar, or any automation `resize`).

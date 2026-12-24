@@ -34,13 +34,16 @@ const DeviceCard: React.FC<{ device: DeviceSpec }> = ({ device }) => {
 
     return <div className="bg-white rounded border-2 border-solid border-slate-300 text-gray-700 w-3xs flex flex-col">
         <LinkLocale href={`/devices/${device.slug}/`} className="grow flex flex-col">
-            <h3 className="text-center text-lg font-bold py-2 bg-slate-100">{device.title ? device.title : `${device.manufacturer} - ${device.model}`}</h3>
+            {/* The background sits on the wrapper: the heading color is a token that flips in dark mode. */}
+            <div className="bg-slate-100 dark:bg-slate-800">
+                <h3 className="text-center py-2 heading-sm">{device.title ? device.title : `${device.manufacturer} - ${device.model}`}</h3>
+            </div>
             <div className="p-1 relative grow">
                 <Image className="mx-auto" src={device.img} alt={`${device.manufacturer} ${device.model}`} width={256} height={256} />
                 <p className={`px-4 py-1 text-sm font-bold badge ${device.state} absolute bottom-0 left-0 rounded-tr-lg`}>{t('states.' + device.state)}</p>
             </div>
         </LinkLocale>
-        {affiliateUrl && <a href={affiliateUrl} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 py-2 min-h-11 md:min-h-0 border-t border-solid border-slate-300 text-gray-700 hover:bg-slate-100 transition-colors rounded-b">
+        {affiliateUrl && <a href={affiliateUrl} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 py-2 pointer-coarse:min-h-11 border-t border-solid border-slate-300 text-gray-700 hover:bg-slate-100 transition-colors rounded-b">
             <ShoppingCartIcon className="w-5 h-5" />
             <span className="text-sm font-semibold">{t('buy')}</span>
         </a>}
@@ -113,7 +116,7 @@ const ListDevices: React.FC<{ devices: DeviceSpec[] }> = ({ devices }) => {
     const { t } = useT('devices')
 
     return <div>
-        <div className="bg-slate-200 dark:bg-vtherm-primary px-2 py-2 rounded text-gray-500 dark:text-vtherm-light [&_input]:min-h-11 [&_select]:min-h-11 md:[&_input]:min-h-0 md:[&_select]:min-h-0">
+        <div className="bg-slate-200 dark:bg-vtherm-primary px-2 py-2 rounded text-gray-500 dark:text-vtherm-light pointer-coarse:[&_input]:min-h-11 pointer-coarse:[&_select]:min-h-11">
             <form className="flex gap-2 flex-wrap" onSubmit={(evt) => evt.preventDefault()}>
                 <input name="manufacturer" value={text.manufacturer} onChange={(evt) => setText({ ...text, manufacturer: evt.target.value })} type="text" aria-label={t('manufacturer')} className="bg-slate-50 dark:bg-vtherm-secondary/60 flex-1 px-2 py-1 placeholder:text-slate-500 dark:placeholder:text-slate-300" placeholder={t('manufacturer')} />
                 <input name="model" value={text.model} onChange={(evt) => setText({ ...text, model: evt.target.value })} type="text" aria-label={t('model')} className="bg-slate-50 dark:bg-vtherm-secondary/60 flex-1 px-2 py-1 placeholder:text-slate-500 dark:placeholder:text-slate-300" placeholder={t('model')} />

@@ -69,7 +69,7 @@ export default async function BetterThermostatVersusPage({ params }: { params: P
             />
 
             <section className="space-y-4">
-                <h2 className="text-3xl font-normal">{vs_t('common.about', competitor)}</h2>
+                <h2>{vs_t('common.about', competitor)}</h2>
                 <p className="text-lg leading-relaxed">{t('about')}</p>
                 <a href={PAGE.competitorUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-cyan-600 hover:text-cyan-400 transition-colors">
                     {vs_t('common.official', competitor)}
@@ -78,7 +78,7 @@ export default async function BetterThermostatVersusPage({ params }: { params: P
             </section>
 
             <section className="space-y-4">
-                <h2 className="text-3xl font-normal">{vs_t('common.table_title')}</h2>
+                <h2>{vs_t('common.table_title')}</h2>
                 <ComparisonTable
                     featureLabel={vs_t('common.feature')}
                     competitorLabel={PAGE.competitor}
@@ -94,7 +94,7 @@ export default async function BetterThermostatVersusPage({ params }: { params: P
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-3xl font-normal">{vs_t('common.strengths_title')}</h2>
+                <h2>{vs_t('common.strengths_title')}</h2>
                 <StrengthList moreLabel={vs_t('common.strengths.learn_more')} items={[
                     ...PAGE.strengths.map(key => ({
                         title: t(`strengths.${key}.title`),
@@ -109,14 +109,14 @@ export default async function BetterThermostatVersusPage({ params }: { params: P
             </section>
 
             <section className="space-y-4">
-                <h2 className="text-3xl font-normal">{vs_t('common.when_competitor', competitor)}</h2>
+                <h2>{vs_t('common.when_competitor', competitor)}</h2>
                 <ul className="list-disc pl-6 space-y-2 text-lg leading-relaxed">
                     {PAGE.whenCompetitor.map(key => <li key={key}>{t(`when_competitor.${key}`)}</li>)}
                 </ul>
             </section>
 
             <section className="space-y-4">
-                <h2 className="text-3xl font-normal">{vs_t('common.migration_title', competitor)}</h2>
+                <h2>{vs_t('common.migration_title', competitor)}</h2>
                 <p className="text-lg leading-relaxed whitespace-pre-line">{t('migration')}</p>
             </section>
 

@@ -47,29 +47,29 @@ With no filter, the first state heading and at least 3 device rows at 390x844, a
 
 #### Scenario: Desktop first screen
 - **WHEN** the same count is made at 1280x800
-- **THEN** at least 4 tiles (the first grid row) are fully inside the first 800 px (measured: 4, tiles 334 px high starting at y 441, so the row ends at 775; en and de not measured)
+- **THEN** at least 4 tiles (the first grid row) are fully inside the first 800 px (measured: 4, tiles 307 px high starting at y 441, so the row ends at 748; 1920x1080 shows 5 tiles, 324 px high; en and de not measured)
 
 #### Scenario: Page length
 - **WHEN** the page height is measured at 390 px wide with no filter
-- **THEN** it is at most 9,000 px (today on `latest` 23,169 px; this branch measured 8,418 px with `next dev`; at 1280 px wide 7,402 px and at 1920 px 7,018 px)
+- **THEN** it is at most 9,000 px (today on `latest` 23,169 px; this branch measured 8,350 px with `next dev`; at 1280 px wide 6,495 px, at 1390 px 6,842 px and at 1920 px 6,187 px)
 
 ### Requirement: Photos are featured, aligned and never leave a blank card
-Each device SHALL show its photo in a slot of fixed size set before the image loads: 72 px square below `md`, and from `md` the full tile width by 128 px. The image SHALL fit inside the slot without cropping (`object-contain`, white background) and SHALL have an empty `alt`, `width`, `height` and `sizes`. The slot SHALL keep its size while the image loads or fails.
+Each device SHALL show its photo in a slot of fixed size set before the image loads: 72 px square below `md`, and from `md` the full tile width at a 4:3 ratio (aspect box, no fixed height). The image SHALL fit inside the slot without cropping (`object-contain`, white box in light mode, an off-white box in dark mode) and SHALL have an empty `alt`, `width`, `height` and `sizes`. The slot SHALL keep its size while the image loads or fails.
 
 #### Scenario: Photo fits
 - **WHEN** a photo is not square or fails to load
 - **THEN** it is shown whole in its slot and the slot keeps its size
 
 ### Requirement: Tiles share grid lines
-From `md` every tile SHALL reserve the same slots whether or not the device has a buy link: photo, state, two lines for the title, brand line and a buy slot of at least 44 px (empty without a buy link).
+From `md` the tiles of one grid row SHALL share four rows through CSS subgrid: photo, title, brand and type line, buy link. Each row is as high as the tallest tile needs, so a row that no tile of the grid row fills (no buy link, one-line titles) has no height. The state is a round icon mark on the photo (its word is `sr-only`, after the name, because the group heading says it); below `md` the full badge stays.
 
 #### Scenario: Photo alignment
 - **WHEN** the tiles of one grid row are measured at 1280 px and 1920 px wide, with and without a buy link
-- **THEN** every photo slot and every title starts at the same x offset in its tile and at the same y within the grid row, and all slots have the same size (measured on all 18 grid rows at 1280 px and all rows at 1920 px: aligned; the tile is 334 px high, the brand and type line reserving two lines, the slot 205x128)
+- **THEN** every photo slot and every title starts at the same x offset in its tile and at the same y within the grid row, and all slots have the same size (measured on the grid rows at 1280 px (18 rows) and 1920 px (15 rows): photo, title, brand line and buy slot start at the same y in every tile of a row; tiles are 247 to 307 px high at 1280 px, the slot 205x153; at 1920 px the slot is 259x194)
 
 #### Scenario: Wide screens use the width
 - **WHEN** the page is shown at 1280 px and at 1920 px wide
-- **THEN** the list has 2 columns from 768 px, 3 from 1024 px and 4 from 1280 px, and the tiles fill the content width (measured at 1280 px: content from x 271 to 1242, 39 px right margin; four tiles of 231 px; at 1920 px: four tiles of 360 px, content from x 332, 100 px right margin)
+- **THEN** the list has 2 columns from 768 px, 3 from 1024 px, 4 from 1280 px and 5 from 1536 px, and the tiles fill the content width (measured at 1280 px: four tiles of 231 px; at 1920 px: five tiles of 285 px, more than the 220 px floor; four columns there would give 360 px tiles, a 334x251 photo and a page of 8,035 px against 6,187 px)
 
 #### Scenario: No layout shift
 - **WHEN** the page loads with a cold cache

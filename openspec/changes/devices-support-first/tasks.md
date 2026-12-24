@@ -1,6 +1,6 @@
 # Tasks
 
-Implementation follows after the owner answers the open questions of `design.md` (each has a default). Each step is one pull request. The last implementation PR closes the issue by its own body; the earlier ones only refer to it. Every PR that edits a `.tsx` file runs the Impeccable review of `.kiro/steering/design-review.md`. A PR that edits `devicesdb/devices.json` runs `npm run sort-devices` first.
+Implementation follows after the owner answers the open questions of `design.md` (each has a default). The change is one pull request (owner rule): one branch, one commit per group. The PR body links the issue with `Fixes #216`, or `Refs #216` while the PR is a draft that must not close it. Every PR that edits a `.tsx` file runs the Impeccable review of `.kiro/steering/design-review.md`. A PR that edits `devicesdb/devices.json` runs `npm run sort-devices` first.
 
 ## 0. Before any code
 
@@ -37,7 +37,7 @@ Implementation follows after the owner answers the open questions of `design.md`
 - [x] 3.1 Rewrite the render part of `ListDevices.tsx`, and remove the existing `<h2 className="sr-only">{t('all-devices')}</h2>` (line 146) so the outline has only the four state `h2`: `section` per state with `h2`, count and description; `ul` of rows; row link with state, name, brand, type; separate buy link when `affiliate` exists for the language; photo box with `alt=""`; empty state and `role="status"` count. Keep `parseFilters`, `serializeFilters`, `updateFilters` and the 300 ms debounce unchanged.
 - [x] 3.2 Move the notice below the list (Q6). Use `Button` with `href` and `Callout` if #238's tasks 3 and 4 have landed; otherwise keep the markup and leave the migration to them. Done: `Button` is used; `components/ui/Callout.tsx` does not exist on `latest`, so the notice keeps its markup.
 - [x] 3.3 Add the new keys in `en`, `fr` and `de`.
-- Check (superseded by 4b: measured 3 rows at 390x844 and 4 tiles at 1280x800; page height 8,418 px at 390 px, cap 9,000 px): Lighthouse CLS at most 0.01; `?state=`, `?type=`, `?manufacturer=`, `?model=` links still work; the heading outline is `h1` then `h2`; targets at least 44 px with touch emulation (`pointer: coarse`) at 390 px.
+- Check (superseded by 4b: measured 3 rows at 390x844 and 4 tiles at 1280x800; page height 8,350 px at 390 px, cap 9,000 px): Lighthouse CLS at most 0.01; `?state=`, `?type=`, `?manufacturer=`, `?model=` links still work; the heading outline is `h1` then `h2`; targets at least 44 px with touch emulation (`pointer: coarse`) at 390 px.
 
 ## 4. Filters
 
@@ -48,13 +48,13 @@ Implementation follows after the owner answers the open questions of `design.md`
 
 ## 4b. Layout after owner feedback on #266 (2026-12-24)
 
-- [x] 4b.1 Critique of the list at wide and narrow widths, written from the source and from measures (Impeccable `critique` and `audit` need Chrome and could not render); decision in `design.md` D6. Verify: PR body section "Layout decision".
-- [x] 4b.2 Implement one markup: rows below `md`, a 2, 3, 4 column grid of tiles from `md`; fixed photo slot, `object-contain`, `alt=""`, `width`, `height`, `sizes`; title slot of two lines; buy slot in every tile. Verify: `tests/devices/list-markup.test.ts` guards each rule; each guard was mutated and failed, then restored.
-- [x] 4b.3 Measure with `next dev` on port 3100 and the Kiro browser: photo and title offsets of all grid rows at 1280 and 1920 px (aligned), tiles visible at 1280x800 (4), rows at 390x844 (3), page height (8,418 px at 390; 7,402 at 1280), CLS 0 and LCP 232 ms (dev server). Verify: numbers in the spec scenarios.
-- [ ] 4b.4 Not measured: Lighthouse, production build, en and de, dark mode, touch emulation (44 px targets), tiles with a failing remote image. Check: needs a build and Chrome with emulation.
+- [x] 4b.1 Critique of the list at wide and narrow widths: Impeccable `critique` and `audit` were run with a real browser (the `browser` tool on `next dev` at localhost:3100, headless Chromium, single context) at head `c518b91`: design health 28/40 (estimate); critique 0 P0, 0 P1, 3 P2, 3 P3; audit 0, 0, 4, 3. Decision in `design.md` D6; the findings fixed by this step and those left are listed in the PR body section "Impeccable review". Verify: that section.
+- [x] 4b.2 Implement one markup: rows below `md`, a 2, 3, 4, 5 column grid of tiles from `md`; 4:3 photo box, `object-contain`, `alt=""`, `width`, `height`, `sizes`; subgrid rows (photo, title, brand and type, buy); state icon mark on the photo from `md`, word `sr-only` after the name. Verify: `tests/devices/list-markup.test.ts` guards each rule; each guard was mutated and failed, then restored.
+- [x] 4b.3 Measure with `next dev` on port 3100 and the Kiro browser: photo and title offsets of all grid rows at 1280 and 1920 px (aligned), tiles visible at 1280x800 (4; 5 at 1920x1080), rows at 390x844 (3), page height (8,350 px at 390; 6,495 at 1280; 6,842 at 1390; 6,187 at 1920), tile 231x307 and photo 205x153 at 1280, tile 285x324 and photo 259x194 at 1920, mobile rows 97 to 141 px, no misaligned grid row at 1280 and 1920 (checked by script). CLS 0 and LCP 232 ms were measured on the first version (not re-measured). Verify: numbers in the spec scenarios.
+- [ ] 4b.4 Not measured: Lighthouse, production build, en and de, touch emulation (44 px targets), tiles with a failing remote image, CLS and LCP after the rework. Dark mode was looked at once (screenshot), not measured. Check: needs a build and Chrome with emulation.
 
 ## 5. Close-out
 
-- [ ] 5.1 Re-run the verification plan of `design.md` on `latest` and compare with the "before" set of 0.2; attach to the last PR. That PR closes the issue by its own body; earlier PRs only refer to it. Open: the "before" values are in 0.2, but this branch has not been rendered (no build and no preview of it is allowed here), so the "after" values and the checks of steps 3 and 4 are not measured.
+- [ ] 5.1 Re-run the verification plan of `design.md` on `latest` and compare with the "before" set of 0.2; attach to this PR. Open: the "before" values are in 0.2; the "after" values of the first screen and the page height are measured with `next dev` (4b.3), the Lighthouse values and the checks of steps 3 and 4 that need a build or touch emulation are not.
 - [ ] 5.2 Tell #238 and #241 that `ListDevices.tsx` and the state colors are done, so that they drop the `ListDevices.tsx` rows from their lists. Open: only a note in the body of this pull request was written, nobody was told on #238 (merged) or #241 (open; its palette work continues in #267). Tell #267 when it continues.
 - [ ] 5.3 Archive this change with `openspec archive` once the code tasks are merged. Open: the code is not merged yet.

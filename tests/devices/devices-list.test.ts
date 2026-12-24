@@ -8,7 +8,7 @@ const devices = JSON.parse(fs.readFileSync(path.join(path.resolve(__dirname, '..
 describe('devices-list helper', () => {
     it('gives every device of the real file its own React key', () => {
         expect(new Set(devices.map(deviceKey)).size).toBe(devices.length);
-        // The old key (slug-model) was shared by 3 pairs of devices.
+        // The old key (slug-model) was shared by 2 groups of devices (2 and 3 devices): 5 devices, 3 lost keys.
         expect(new Set(devices.map((d: { slug: string, model: string }) => `${d.slug}-${d.model}`)).size).toBeLessThan(devices.length);
     });
 

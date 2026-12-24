@@ -20,8 +20,8 @@ Implementation follows after the owner answers the open questions of `design.md`
 
 ## 2. State component
 
-- [ ] 2.1 Add `components/devices/SupportState.tsx` (icon from Heroicons, word from `states.<state>`, color from `state-color.css` classes or, after #241, status tokens). Props: `state`, optional `quirk` label for the detail page (it uses `deviceStateLabel`).
-- [ ] 2.2 Use it in `app/[lng]/devices/[slug]/page.tsx` (lines 102 to 107) with no visual change other than the icon.
+- [x] 2.1 Add `components/devices/SupportState.tsx` (icon from Heroicons, word from `states.<state>`, color from `state-color.css` classes or, after #241, status tokens). Props: `state`, optional `quirk` label for the detail page (it uses `deviceStateLabel`).
+- [x] 2.2 Use it in `app/[lng]/devices/[slug]/page.tsx` (lines 102 to 107) with no visual change other than the icon.
 - Check: contrast of the four states measured in light and dark mode (4.5:1 text, 3:1 icon); grayscale screenshot shows four distinct states.
 
 ## 3. List, groups, photo box

@@ -162,10 +162,10 @@ const ListDevices: React.FC<{ devices: DeviceSpec[] }> = ({ devices }) => {
                         </Button>;
                     })}
                 </div>
-                <form className="bg-slate-200 dark:bg-vtherm-primary px-2 py-2 rounded text-gray-500 dark:text-vtherm-light flex gap-2 flex-wrap" onSubmit={(evt) => evt.preventDefault()}>
-                    <input name="manufacturer" value={text.manufacturer} onChange={(evt) => setText({ ...text, manufacturer: evt.target.value })} type="text" aria-label={t('manufacturer')} className="bg-slate-50 dark:bg-vtherm-secondary/60 flex-1 px-2 py-1 placeholder:text-slate-500 dark:placeholder:text-slate-300" placeholder={t('manufacturer')} />
-                    <input name="model" value={text.model} onChange={(evt) => setText({ ...text, model: evt.target.value })} type="text" aria-label={t('model')} className="bg-slate-50 dark:bg-vtherm-secondary/60 flex-1 px-2 py-1 placeholder:text-slate-500 dark:placeholder:text-slate-300" placeholder={t('model')} />
-                    <select name="type" aria-label={t('type_label')} value={filters.type} onChange={(evt) => updateFilters({ type: evt.target.value })} className="bg-slate-50 dark:bg-vtherm-secondary/60 flex-1 px-2 py-1">
+                <form className="bg-slate-200 dark:bg-vtherm-primary px-2 py-2 rounded text-foreground flex gap-2 flex-wrap" onSubmit={(evt) => evt.preventDefault()}>
+                    <input name="manufacturer" value={text.manufacturer} onChange={(evt) => setText({ ...text, manufacturer: evt.target.value })} type="text" aria-label={t('manufacturer')} className="bg-slate-50 dark:bg-surface flex-1 px-2 py-1 placeholder:text-foreground-muted" placeholder={t('manufacturer')} />
+                    <input name="model" value={text.model} onChange={(evt) => setText({ ...text, model: evt.target.value })} type="text" aria-label={t('model')} className="bg-slate-50 dark:bg-surface flex-1 px-2 py-1 placeholder:text-foreground-muted" placeholder={t('model')} />
+                    <select name="type" aria-label={t('type_label')} value={filters.type} onChange={(evt) => updateFilters({ type: evt.target.value })} className="bg-slate-50 dark:bg-surface flex-1 px-2 py-1">
                         <option value=''>{t('all-types')}</option>
                         <option value='trv'>{t('types.trv')}</option>
                         <option value='climate'>{t('types.climate')}</option>
@@ -176,7 +176,7 @@ const ListDevices: React.FC<{ devices: DeviceSpec[] }> = ({ devices }) => {
             </div>
         </div>
         {/* One live region: it says the count, or that nothing matches. */}
-        <p role="status" className="mt-4 text-foreground-muted">{shown.length === 0 ? t('list.empty') : t('list.results', { count: shown.length })}</p>
+        <p id="devices-results" tabIndex={-1} role="status" className="mt-4 scroll-mt-20 text-foreground-muted">{shown.length === 0 ? t('list.empty') : t('list.results', { count: shown.length })}</p>
         {shown.length === 0 && <div className="my-6 flex flex-col items-start gap-3">
             <Button variant="secondary" onClick={() => { setText({ manufacturer: '', model: '' }); updateFilters({ manufacturer: '', model: '', state: '', type: '' }); }}>{t('list.reset')}</Button>
         </div>}

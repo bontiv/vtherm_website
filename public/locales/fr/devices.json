@@ -1,6 +1,7 @@
 {
     "title": "Appareils compatibles",
     "description": "Liste des appareils compatibles avec Versatile Thermostat : têtes thermostatiques, modules fil pilote, PAC, interrupteurs et sondes, avec guides.",
+    "skip_results": "Aller aux résultats",
     "title_details": "Configuration de {{device}}",
     "description_details": "Comment configurer {{device}} avec Versatile Thermostat. Manuel et explications.",
     "manufacturer": "Marque",

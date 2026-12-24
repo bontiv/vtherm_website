@@ -101,37 +101,52 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
                 url: `${process.env.NEXT_PUBLIC_SITE_URL}/${lng}/`,
                 breadcrumb: breadcrumb(lng, common_t('menu.home'), []),
             }} />
-            {/* Hero Section */}
-            {/* pb-0 and mb-8!: the gap above the heating section is 32 px, not the 48 px padding plus the 64 px of the page wrapper. The important flag beats the wrapper rule `space-y-16`. */}
-            <section className="pt-8 pb-0 mb-8! text-center">
-                <div className="max-w-4xl mx-auto space-y-6">
-                    <h1 className="mb-0">
-                        Versatile Thermostat
-                    </h1>
-                    <HeroProofLine lng={lng} />
-                    <p className="text-xl md:text-2xl text-[#52525b] dark:text-[#a1a1aa] leading-relaxed py-5">
-                        {t('subtitle')}
-                    </p>
-                    <HacsInstallBadge className="inline-block mx-auto" />
-                </div>
-            </section>
+            {/* Hero and heating types in one grid. Desktop: text and product image side by side, heating types below.
+                Mobile: one column in DOM order (text, heating types, image), so the image never pushes the heating title down. */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                {/* Hero Section: no bottom padding, the grid gap (32 px) is the only space above the heating section */}
+                <section className="pt-8 pb-0 text-center lg:text-left lg:self-center lg:col-start-1 lg:row-start-1">
+                    <div className="max-w-4xl mx-auto lg:mx-0 space-y-6">
+                        <h1 className="mb-0">
+                            Versatile Thermostat
+                        </h1>
+                        <HeroProofLine lng={lng} />
+                        <p className="text-xl md:text-2xl text-[#52525b] dark:text-[#a1a1aa] leading-relaxed py-5">
+                            {t('subtitle')}
+                        </p>
+                        <HacsInstallBadge className="inline-block mx-auto lg:mx-0" />
+                    </div>
+                </section>
 
-            {/* Heating types */}
-            <section className="space-y-6 rounded-2xl p-6 md:p-10 bg-blue-50 dark:bg-sky-950/60 border border-blue-200 dark:border-vtherm-tertiary/60">
-                <div className="text-center space-y-2">
-                    <h2 className="py-0">{t('heating.title')}</h2>
-                    <p className="text-lg text-[#52525b] dark:text-[#a1a1aa]">{t('heating.desc')}</p>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                    {QUICKSTART_PAGES.map(page => <HeatingTypeCard
-                        key={page.slug}
-                        href={`/quick-start/${page.slug}/`}
-                        icon={<HeatingIcon type={page.slug} className="w-12 h-12" />}
-                        title={t(`heating.${page.key}.title`)}
-                        description={t(`heating.${page.key}.desc`)}
-                    />)}
-                </div>
-            </section>
+                {/* Heating types */}
+                <section className="space-y-6 rounded-2xl p-6 md:p-10 bg-blue-50 dark:bg-sky-950/60 border border-blue-200 dark:border-vtherm-tertiary/60 lg:col-span-2 lg:row-start-2">
+                    <div className="text-center space-y-2">
+                        <h2 className="py-0">{t('heating.title')}</h2>
+                        <p className="text-lg text-[#52525b] dark:text-[#a1a1aa]">{t('heating.desc')}</p>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        {QUICKSTART_PAGES.map(page => <HeatingTypeCard
+                            key={page.slug}
+                            href={`/quick-start/${page.slug}/`}
+                            icon={<HeatingIcon type={page.slug} className="w-12 h-12" />}
+                            title={t(`heating.${page.key}.title`)}
+                            description={t(`heating.${page.key}.desc`)}
+                        />)}
+                    </div>
+                </section>
+
+                {/* Hero image: a real capture of the product, 780 px wide for a drawn width of at most 520 px (1.5x). Eager and high priority, no preload. */}
+                <Image
+                    src={`/img/vtherm-hero-${lng}.png`}
+                    width={780}
+                    height={310}
+                    sizes="(min-width: 1024px) 520px, 100vw"
+                    loading="eager"
+                    fetchPriority="high"
+                    alt={t('hero.alt')}
+                    className="w-full max-w-[520px] h-auto mx-auto rounded-xl border border-vtherm-secondary/40 shadow-lg lg:col-start-2 lg:row-start-1 lg:self-center"
+                />
+            </div>
 
             {/* VTherm Dashboard */}
             <section className="grid grid-cols-1 lg:grid-cols-2 items-center gap-8 rounded-2xl p-6 md:p-10 bg-vtherm-quaternary/30 dark:bg-vtherm-tertiary/30 border border-vtherm-secondary/40">

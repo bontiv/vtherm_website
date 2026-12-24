@@ -34,7 +34,10 @@ const DeviceCard: React.FC<{ device: DeviceSpec }> = ({ device }) => {
 
     return <div className="bg-white rounded border-2 border-solid border-slate-300 text-gray-700 w-3xs flex flex-col">
         <LinkLocale href={`/devices/${device.slug}/`} className="grow flex flex-col">
-            <h3 className="text-center py-2 bg-slate-100 heading-sm">{device.title ? device.title : `${device.manufacturer} - ${device.model}`}</h3>
+            {/* The background sits on the wrapper: the heading color is a token that flips in dark mode. */}
+            <div className="bg-slate-100 dark:bg-slate-800">
+                <h3 className="text-center py-2 heading-sm">{device.title ? device.title : `${device.manufacturer} - ${device.model}`}</h3>
+            </div>
             <div className="p-1 relative grow">
                 <Image className="mx-auto" src={device.img} alt={`${device.manufacturer} ${device.model}`} width={256} height={256} />
                 <p className={`px-4 py-1 text-sm font-bold badge ${device.state} absolute bottom-0 left-0 rounded-tr-lg`}>{t('states.' + device.state)}</p>

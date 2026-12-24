@@ -210,6 +210,7 @@ nav.vtherm-navigation {
     @apply text-xl text-heading font-semibold py-4;
   }
 
+  /* heading-sm sets the size only: an h3 keeps its `py-4` unless the element adds `py-0` or `p-0`. */
   .heading-sm {
     @apply text-base;
   }

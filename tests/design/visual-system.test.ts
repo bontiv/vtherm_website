@@ -11,6 +11,9 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const SCANNED_DIRS = ['app', 'components'];
 
 // Same pattern as the heading check of the verification plan in design.md.
+// shortcut: only literal <h1>-<h4> tags are checked, and only for `text-*`, `font-*` and `leading-*` classes
+// (multi-line tags are covered). Headings built from variables, components that render a heading, and
+// other classes (`bg-*`, `tracking-*`) are not checked; upgrade to an AST or lint rule if that matters.
 const HEADING_OVERRIDE = /<h[1-4]\b[^>]*?(?<![\w-])(?:[a-z-]+:)*(?:text-(?:xs|sm|base|lg|xl|\dxl|white|black|transparent|\[[^\]]+\]|[a-z]+-[a-z0-9/]+)|font-(?:thin|light|normal|medium|semibold|bold|black)|leading-[\w.\[\]-]+)(?![\w-])/g;
 
 // Step 2 of the change emptied the allow-list: no heading carries an override any more.

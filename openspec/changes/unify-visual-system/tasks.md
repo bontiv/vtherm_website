@@ -13,6 +13,8 @@ Order of the pull requests: 1, 3, then 2, then 4, then 6 and 8 (design.md, Depen
 
 ## 2. Headings
 
+> Note: the "before" evidence of task 0.2 (computed styles and screenshots) was not captured, so tasks 2.x are ticked on code and tests only; no Chrome on the machine.
+
 - [x] 2.1 Define `h1`..`h3` and `.heading-sm` once in `app/globals.css` with the scale decided in O1, O2 and O12; keep the vertical spacing rule. The change is visible only on headings that have no override today (stats h1, `devices/[slug]` h1). No `h4`.
 - [x] 2.2 Shared components (one PR): remove size, weight and color utilities from headings in `PageHeader`, `CtaSection` (h2, see O2), `MandatorySections`, `DashboardSection`, `TutorialSteps`, `NotFoundContent`, `HeatingTypeCard`, `PressReferenceCard`, `components/versus/*`; add `heading-sm` where the role applies. Delete `app/[lng]/devices/Construction.tsx` (imported nowhere) or allow-list it with a reason. Remove the files from the guard allow-list.
 - [x] 2.3 Pages (one PR per area, in this order): home (`app/[lng]/page.tsx`, keep the hero exception only if O2 says so, as one named class) and `app/(nolang)/page.tsx` (h1 `text-3xl`); quick-start and versus pages; devices (`ListDevices.tsx:37`). Remove each file from the allow-list.

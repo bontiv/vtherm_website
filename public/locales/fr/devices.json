@@ -107,5 +107,12 @@
         "results_other": "{{count}} appareils affichés",
         "empty": "Aucun appareil ne correspond à ces filtres.",
         "reset": "Effacer les filtres"
+    },
+    "filters": {
+        "states": "État de support",
+        "brands": "Marques",
+        "toggle": "Filtres",
+        "active_one": "{{count}} actif",
+        "active_other": "{{count}} actifs"
     }
 }

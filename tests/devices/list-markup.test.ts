@@ -20,4 +20,19 @@ describe('ListDevices.tsx markup', () => {
     it('announces the count in a status region', () => {
         expect(SRC).toContain('role="status"');
     });
+
+    it('replaces the state select by four toggles that follow the URL (aria-pressed)', () => {
+        expect(SRC).not.toContain('name="support"');
+        expect(SRC).toContain('aria-pressed={filters.state === state}');
+        expect(SRC).toContain('DEVICE_STATES.map');
+    });
+
+    it('sets the manufacturer parameter from a brand chip and clears it when pressed again', () => {
+        expect(SRC).toContain("updateFilters({ manufacturer: pressed ? '' : brand })");
+    });
+
+    it('hides the secondary filters below md only, with aria-expanded on the disclosure', () => {
+        expect(SRC).toContain("showMore ? 'flex' : 'hidden'} md:flex");
+        expect(SRC).toContain('aria-expanded={showMore}');
+    });
 });

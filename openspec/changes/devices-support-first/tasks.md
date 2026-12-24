@@ -33,9 +33,9 @@ Implementation follows after the owner answers the open questions of `design.md`
 
 ## 4. Filters
 
-- [ ] 4.1 Four state toggles with counts replace the state select (Q3). Same `?state=` parameter.
-- [ ] 4.2 Brand chips from the helper of 1.4 (Q4, Q5); the chip sets `manufacturer`.
-- [ ] 4.3 Mobile disclosure for the secondary filters (Q11), with the count of active filters.
+- [x] 4.1 Four state toggles with counts replace the state select (Q3). Same `?state=` parameter.
+- [x] 4.2 Brand chips from the helper of 1.4 (Q4, Q5); the chip sets `manufacturer`.
+- [x] 4.3 Mobile disclosure for the secondary filters (Q11), with the count of active filters.
 - Check: Tab and Space walk; `aria-pressed` follows the URL; fr, en and de labels at 390 px stay on at most 2 lines; the first-screen counts of step 3 still hold.
 
 ## 5. Close-out

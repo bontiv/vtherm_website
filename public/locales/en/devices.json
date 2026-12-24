@@ -107,5 +107,12 @@
         "results_other": "{{count}} devices shown",
         "empty": "No device matches these filters.",
         "reset": "Clear the filters"
+    },
+    "filters": {
+        "states": "Support state",
+        "brands": "Brands",
+        "toggle": "Filters",
+        "active_one": "{{count}} active",
+        "active_other": "{{count}} active"
     }
 }

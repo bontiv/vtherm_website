@@ -9,7 +9,7 @@ import { useT } from "@/app/i18n/client";
 import { Button } from "@/components/ui/Button";
 import { replaceUrl, subscribeToLocation } from "@/lib/location";
 import { SupportState } from "@/components/devices/SupportState";
-import { groupByState, type DeviceState } from "@/lib/devices-list";
+import { brandChips, countByState, DEVICE_STATES, groupByState, type DeviceState } from "@/lib/devices-list";
 
 type AffiliateLinks = {
     fr?: string,
@@ -56,7 +56,7 @@ const DeviceRow: React.FC<{ device: DeviceSpec }> = ({ device }) => {
     </li>
 }
 
-const deviceStates = ['supported', 'community', 'partially', 'unsupported'];
+const deviceStates: string[] = [...DEVICE_STATES];
 const deviceTypes = ['trv', 'climate', 'electric', 'sensor'];
 
 interface Filters {
@@ -126,31 +126,46 @@ const ListDevices: React.FC<{ devices: DeviceSpec[] }> = ({ devices }) => {
         && (user_filter.type.length == 0 || x.type == user_filter.type)
     )
 
+    const [showMore, setShowMore] = useState(false);
+    // Counts and chips come from the whole list, not from the filtered one, so a toggle shows what it would give.
+    const stateCounts = useMemo(() => countByState(devices), [devices]);
+    const chips = useMemo(() => brandChips(devices), [devices]);
+    // The state toggles are always visible; the badge of the disclosure counts the filters it hides.
+    const activeCount = [user_filter.manufacturer, user_filter.model, user_filter.type].filter(v => v !== '').length;
+
     const { t } = useT('devices')
 
     return <div>
-        <div className="bg-slate-200 dark:bg-vtherm-primary px-2 py-2 rounded text-gray-500 dark:text-vtherm-light pointer-coarse:[&_input]:min-h-11 pointer-coarse:[&_select]:min-h-11">
-            <form className="flex gap-2 flex-wrap" onSubmit={(evt) => evt.preventDefault()}>
-                <input name="manufacturer" value={text.manufacturer} onChange={(evt) => setText({ ...text, manufacturer: evt.target.value })} type="text" aria-label={t('manufacturer')} className="bg-slate-50 dark:bg-vtherm-secondary/60 flex-1 px-2 py-1 placeholder:text-slate-500 dark:placeholder:text-slate-300" placeholder={t('manufacturer')} />
-                <input name="model" value={text.model} onChange={(evt) => setText({ ...text, model: evt.target.value })} type="text" aria-label={t('model')} className="bg-slate-50 dark:bg-vtherm-secondary/60 flex-1 px-2 py-1 placeholder:text-slate-500 dark:placeholder:text-slate-300" placeholder={t('model')} />
-                <select name="support" aria-label={t('status.title')} value={filters.state} onChange={(evt) => updateFilters({ state: evt.target.value })} className="bg-slate-50 dark:bg-vtherm-secondary/60 flex-1 px-2 py-1">
-                    <option value=''>{t('all-devices')}</option>
-                    <option className="text-green-500" value='supported'>{t('states.supported')}</option>
-                    <option className="text-blue-500" value='community'>{t('states.community')}</option>
-                    <option className="text-yellow-500" value='partially'>{t('states.partially')}</option>
-                    <option className="text-red-500" value='unsupported'>{t('states.unsupported')}</option>
-                </select>
-                <select name="type" aria-label={t('type_label')} value={filters.type} onChange={(evt) => updateFilters({ type: evt.target.value })} className="bg-slate-50 dark:bg-vtherm-secondary/60 flex-1 px-2 py-1">
-                    <option value=''>{t('all-types')}</option>
-                    <option value='trv'>{t('types.trv')}</option>
-                    <option value='climate'>{t('types.climate')}</option>
-                    <option value='electric'>{t('types.electric')}</option>
-                    <option value='sensor'>{t('types.sensor')}</option>
-                </select>
-                {/* <button type="submit" className="text-blue-900 duration-300 transition-all hover:text-blue-600 cursor-pointer">
-                    <MagnifyingGlassCircleIcon className="w-7.5 " />
-                </button> */}
-            </form>
+        <div className="pointer-coarse:[&_input]:min-h-11 pointer-coarse:[&_select]:min-h-11 flex flex-col gap-2">
+            <div role="group" aria-label={t('filters.states')} className="grid grid-cols-2 gap-2 md:flex md:flex-wrap">
+                {DEVICE_STATES.map(state => <Button key={state} size="sm" variant={filters.state === state ? 'primary' : 'secondary'} aria-pressed={filters.state === state} onClick={() => updateFilters({ state: filters.state === state ? '' : state })}>
+                    {t('states.' + state)}&nbsp;{stateCounts[state]}
+                </Button>)}
+            </div>
+            <Button size="sm" variant="secondary" className="md:hidden self-start" aria-expanded={showMore} aria-controls="devices-more-filters" onClick={() => setShowMore(!showMore)}>
+                {t('filters.toggle')}{activeCount > 0 && <>&nbsp;({t('filters.active', { count: activeCount })})</>}
+            </Button>
+            <div id="devices-more-filters" className={`${showMore ? 'flex' : 'hidden'} md:flex flex-col gap-2`}>
+                <div role="group" aria-label={t('filters.brands')} className="flex flex-wrap gap-2">
+                    {chips.map(({ brand, count }) => {
+                        const pressed = user_filter.manufacturer.toLowerCase() === brand.toLowerCase();
+                        return <Button key={brand} size="sm" variant={pressed ? 'primary' : 'secondary'} aria-pressed={pressed} onClick={() => updateFilters({ manufacturer: pressed ? '' : brand })}>
+                            {brand}&nbsp;{count}
+                        </Button>;
+                    })}
+                </div>
+                <form className="bg-slate-200 dark:bg-vtherm-primary px-2 py-2 rounded text-gray-500 dark:text-vtherm-light flex gap-2 flex-wrap" onSubmit={(evt) => evt.preventDefault()}>
+                    <input name="manufacturer" value={text.manufacturer} onChange={(evt) => setText({ ...text, manufacturer: evt.target.value })} type="text" aria-label={t('manufacturer')} className="bg-slate-50 dark:bg-vtherm-secondary/60 flex-1 px-2 py-1 placeholder:text-slate-500 dark:placeholder:text-slate-300" placeholder={t('manufacturer')} />
+                    <input name="model" value={text.model} onChange={(evt) => setText({ ...text, model: evt.target.value })} type="text" aria-label={t('model')} className="bg-slate-50 dark:bg-vtherm-secondary/60 flex-1 px-2 py-1 placeholder:text-slate-500 dark:placeholder:text-slate-300" placeholder={t('model')} />
+                    <select name="type" aria-label={t('type_label')} value={filters.type} onChange={(evt) => updateFilters({ type: evt.target.value })} className="bg-slate-50 dark:bg-vtherm-secondary/60 flex-1 px-2 py-1">
+                        <option value=''>{t('all-types')}</option>
+                        <option value='trv'>{t('types.trv')}</option>
+                        <option value='climate'>{t('types.climate')}</option>
+                        <option value='electric'>{t('types.electric')}</option>
+                        <option value='sensor'>{t('types.sensor')}</option>
+                    </select>
+                </form>
+            </div>
         </div>
         <p role="status" className="mt-4 text-foreground-muted">{t('list.results', { count: shown.length })}</p>
         {shown.length === 0 && <div className="my-6 flex flex-col items-start gap-3">

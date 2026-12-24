@@ -2,6 +2,10 @@
  * Measures the boxed content of the home page and of the quick-start index (issue #215, design.md "Measuring script").
  * Not shipped: nothing imports it. It has no dependency and does not change the page.
  *
+ * Touch targets (44 px) apply to `pointer: coarse` only (#250). To measure them at 390x844, enable touch emulation first
+ * (DevTools device toolbar, or CDP `Emulation.setEmitTouchEventsForMouse` and `Emulation.setTouchEmulationEnabled`);
+ * with a mouse the same controls measure 24 to 32 px. This script does not set it.
+ *
  * Run (one cell = one page at one window size):
  *   1. Open https://staging.versatile-thermostat.org/en/ (or /fr/, /de/, /<lng>/quick-start/) at 1280x800 or 390x844.
  *   2. Paste this whole file in the browser console. The result is also the value of the file, so a scripted

@@ -48,7 +48,7 @@ export const Sidebar: React.FC<{ docfiles?: (string | undefined)[] }> = ({ docfi
             </div>
 
             {/* Navigation Menu */}
-            <nav className="vtherm-navigation flex-1 px-3 py-6 space-y-1 overflow-y-auto [&_a]:min-h-11 [&_button]:min-h-11 md:[&_a]:min-h-0 md:[&_button]:min-h-0" aria-label="Main navigation">
+            <nav className="vtherm-navigation flex-1 px-3 py-6 space-y-1 overflow-y-auto pointer-coarse:[&_a]:min-h-11 pointer-coarse:[&_button]:min-h-11" aria-label="Main navigation">
                 <NavItem
                     href="/"
                     label={t('menu.home')}

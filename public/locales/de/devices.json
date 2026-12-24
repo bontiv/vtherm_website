@@ -99,5 +99,13 @@
             "valve_regulation": "„Konfiguration Ventilsteuerung“",
             "outro": "Solange einer dieser Abschnitte fehlt, zeigt das Menü „Konfiguration unvollständig“ statt „Alles erledigt“ an, und der Thermostat kann nicht gespeichert werden. Nichts zeigt dir, welcher Abschnitt fehlt."
         }
+    },
+    "list": {
+        "group_count_one": "{{count}} Gerät",
+        "group_count_other": "{{count}} Geräte",
+        "results_one": "{{count}} Gerät angezeigt",
+        "results_other": "{{count}} Geräte angezeigt",
+        "empty": "Kein Gerät passt zu diesen Filtern.",
+        "reset": "Filter zurücksetzen"
     }
 }

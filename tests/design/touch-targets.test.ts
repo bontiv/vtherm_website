@@ -26,7 +26,7 @@ const WIDTH_OVERRIDE = /(?<![\w-])(?:(?:sm|md|lg|xl|2xl):)+(?:\[[^\]\s]+\]:)*min
 // Files that carry the 44 px rule, from PR #229.
 // Exact number of `pointer-coarse:min-h-11` per file: removing one fails the test.
 const POINTER_COARSE_FILES: [string, number][] = [
-    ['app/[lng]/devices/ListDevices.tsx', 3],
+    ['app/[lng]/devices/ListDevices.tsx', 4],
     ['app/[lng]/plugins/table.tsx', 4],
     ['components/ui/Breadcrumbs.tsx', 1],
     ['components/ui/Button.tsx', 1],

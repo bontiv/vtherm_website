@@ -99,5 +99,13 @@
             "valve_regulation": "« Configuration de la régulation par vanne »",
             "outro": "Tant qu'une de ces sections manque, le menu affiche « Configuration incomplète » au lieu de « Finaliser la création » et le thermostat ne peut pas être enregistré. Rien n'indique quelle section manque."
         }
+    },
+    "list": {
+        "group_count_one": "{{count}} appareil",
+        "group_count_other": "{{count}} appareils",
+        "results_one": "{{count}} appareil affiché",
+        "results_other": "{{count}} appareils affichés",
+        "empty": "Aucun appareil ne correspond à ces filtres.",
+        "reset": "Effacer les filtres"
     }
 }

@@ -99,5 +99,13 @@
             "valve_regulation": "\"Valve regulation configuration\"",
             "outro": "As long as one of them is missing, the menu shows \"Configuration not complete\" instead of \"All done\" and the thermostat cannot be saved. Nothing tells you which section is missing."
         }
+    },
+    "list": {
+        "group_count_one": "{{count}} device",
+        "group_count_other": "{{count}} devices",
+        "results_one": "{{count}} device shown",
+        "results_other": "{{count}} devices shown",
+        "empty": "No device matches these filters.",
+        "reset": "Clear the filters"
     }
 }

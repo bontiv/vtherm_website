@@ -26,9 +26,9 @@ Implementation follows after the owner answers the open questions of `design.md`
 
 ## 3. List, groups, photo box
 
-- [ ] 3.1 Rewrite the render part of `ListDevices.tsx`, and remove the existing `<h2 className="sr-only">{t('all-devices')}</h2>` (line 146) so the outline has only the four state `h2`: `section` per state with `h2`, count and description; `ul` of rows; row link with state, name, brand, type; separate buy link when `affiliate` exists for the language; photo box with `alt=""`; empty state and `role="status"` count. Keep `parseFilters`, `serializeFilters`, `updateFilters` and the 300 ms debounce unchanged.
-- [ ] 3.2 Move the notice below the list (Q6). Use `Button` with `href` and `Callout` if #238's tasks 3 and 4 have landed; otherwise keep the markup and leave the migration to them.
-- [ ] 3.3 Add the new keys in `en`, `fr` and `de`.
+- [x] 3.1 Rewrite the render part of `ListDevices.tsx`, and remove the existing `<h2 className="sr-only">{t('all-devices')}</h2>` (line 146) so the outline has only the four state `h2`: `section` per state with `h2`, count and description; `ul` of rows; row link with state, name, brand, type; separate buy link when `affiliate` exists for the language; photo box with `alt=""`; empty state and `role="status"` count. Keep `parseFilters`, `serializeFilters`, `updateFilters` and the 300 ms debounce unchanged.
+- [x] 3.2 Move the notice below the list (Q6). Use `Button` with `href` and `Callout` if #238's tasks 3 and 4 have landed; otherwise keep the markup and leave the migration to them. Done: `Button` is used; `components/ui/Callout.tsx` does not exist on `latest`, so the notice keeps its markup.
+- [x] 3.3 Add the new keys in `en`, `fr` and `de`.
 - Check: first screen shows at least 5 rows at 390x844 and 5 at 1280x800; page height at 390 px at most 8,000 px; Lighthouse CLS at most 0.01; `?state=`, `?type=`, `?manufacturer=`, `?model=` links still work; the heading outline is `h1` then `h2`; targets at least 44 px with touch emulation (`pointer: coarse`) at 390 px.
 
 ## 4. Filters

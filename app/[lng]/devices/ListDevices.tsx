@@ -2,13 +2,14 @@
 
 import { InformationCircleIcon, ShoppingCartIcon } from "@heroicons/react/24/outline";
 import Image from "next/image";
-import './state-color.css';
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { useParams } from "next/navigation";
 import { LinkLocale } from "@/components/LinkLocale";
 import { useT } from "@/app/i18n/client";
 import { Button } from "@/components/ui/Button";
 import { replaceUrl, subscribeToLocation } from "@/lib/location";
+import { SupportState } from "@/components/devices/SupportState";
+import { groupByState, type DeviceState } from "@/lib/devices-list";
 
 type AffiliateLinks = {
     fr?: string,
@@ -27,27 +28,32 @@ type DeviceSpec = {
     affiliate?: AffiliateLinks
 }
 
-const DeviceCard: React.FC<{ device: DeviceSpec }> = ({ device }) => {
+const DeviceRow: React.FC<{ device: DeviceSpec }> = ({ device }) => {
     const { t } = useT('devices')
     const lng = useParams()?.lng
     const affiliateUrl = typeof lng === 'string' ? device.affiliate?.[lng as keyof AffiliateLinks] : undefined
+    const state = device.state as DeviceState
 
-    return <div className="bg-white rounded border-2 border-solid border-slate-300 text-gray-700 w-3xs flex flex-col">
-        <LinkLocale href={`/devices/${device.slug}/`} className="grow flex flex-col">
-            {/* The background sits on the wrapper: the heading color is a token that flips in dark mode. */}
-            <div className="bg-slate-100 dark:bg-slate-800">
-                <h3 className="text-center py-2 heading-sm">{device.title ? device.title : `${device.manufacturer} - ${device.model}`}</h3>
-            </div>
-            <div className="p-1 relative grow">
-                <Image className="mx-auto" src={device.img} alt={`${device.manufacturer} ${device.model}`} width={256} height={256} />
-                <p className={`px-4 py-1 text-sm font-bold badge ${device.state} absolute bottom-0 left-0 rounded-tr-lg`}>{t('states.' + device.state)}</p>
-            </div>
+    // One main link named "state, name, brand, type". The photo is decorative (alt=""): the name is in the same row.
+    // The buy link is a separate target because an `a` cannot contain an `a`.
+    return <li className="flex items-center gap-2 border-b border-border">
+        <LinkLocale href={`/devices/${device.slug}/`} className="grow min-w-0 flex items-center gap-3 py-2 pointer-coarse:min-h-11 hover:bg-chrome-50 dark:hover:bg-chrome-900">
+            <span className="grow min-w-0 flex flex-col gap-1 md:flex-row md:items-center md:gap-4">
+                <span className="md:w-44 md:shrink-0 flex"><SupportState state={state} t={t} /></span>
+                <span className="min-w-0">
+                    <span className="block font-semibold text-foreground">{device.title ? device.title : `${device.manufacturer} - ${device.model}`}</span>
+                    <span className="block text-sm text-foreground-muted">{device.manufacturer} &middot; {t('types.' + device.type)}</span>
+                </span>
+            </span>
+            <span className="h-12 w-12 md:h-14 md:w-14 shrink-0 rounded bg-white border border-border">
+                <Image className="h-full w-full object-contain" src={device.img} alt="" width={48} height={48} />
+            </span>
         </LinkLocale>
-        {affiliateUrl && <a href={affiliateUrl} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 py-2 pointer-coarse:min-h-11 border-t border-solid border-slate-300 text-gray-700 hover:bg-slate-100 transition-colors rounded-b">
-            <ShoppingCartIcon className="w-5 h-5" />
-            <span className="text-sm font-semibold">{t('buy')}</span>
+        {affiliateUrl && <a href={affiliateUrl} target="_blank" rel="noopener noreferrer" className="shrink-0 flex items-center justify-center gap-1.5 px-2 py-2 min-h-6 pointer-coarse:min-h-11 text-sm font-semibold text-link hover:underline">
+            <ShoppingCartIcon className="w-5 h-5" aria-hidden="true" />
+            {t('buy')}
         </a>}
-    </div>
+    </li>
 }
 
 const deviceStates = ['supported', 'community', 'partially', 'unsupported'];
@@ -113,6 +119,13 @@ const ListDevices: React.FC<{ devices: DeviceSpec[] }> = ({ devices }) => {
 
     const user_filter = { ...filters, ...text };
 
+    const shown = devices.filter(x =>
+        (user_filter.manufacturer.length == 0 || x.manufacturer.toLowerCase().includes(user_filter.manufacturer.toLowerCase()))
+        && (user_filter.model.length == 0 || x.model.toLowerCase().includes(user_filter.model.toLowerCase()))
+        && (user_filter.state.length == 0 || x.state == user_filter.state)
+        && (user_filter.type.length == 0 || x.type == user_filter.type)
+    )
+
     const { t } = useT('devices')
 
     return <div>
@@ -139,21 +152,24 @@ const ListDevices: React.FC<{ devices: DeviceSpec[] }> = ({ devices }) => {
                 </button> */}
             </form>
         </div>
-        <div className="bg-sky-100 dark:bg-vtherm-tertiary dark:text-vtherm-light dark:[--focus-ring:var(--color-white)] mt-4 rounded-2xl text-blue-900 px-6 py-3 flex flex-col gap-6 md:flex-row items-center">
+        <p role="status" className="mt-4 text-foreground-muted">{t('list.results', { count: shown.length })}</p>
+        {shown.length === 0 && <div className="my-6 flex flex-col items-start gap-3">
+            <p>{t('list.empty')}</p>
+            <Button variant="secondary" onClick={() => { setText({ manufacturer: '', model: '' }); updateFilters({ manufacturer: '', model: '', state: '', type: '' }); }}>{t('list.reset')}</Button>
+        </div>}
+        {groupByState(shown).filter(group => group.devices.length > 0).map(group => <section key={group.state} aria-labelledby={`state-${group.state}`} className="mt-4">
+            <h2 id={`state-${group.state}`}>{t('states.' + group.state)} <span className="font-normal text-foreground-muted">&middot; {t('list.group_count', { count: group.devices.length })}</span></h2>
+            <p className="text-foreground-muted pb-2">{t('status.descriptions.' + group.state)}</p>
+            <ul className="border-t border-border">
+                {group.devices.map(x => <DeviceRow key={`${x.slug}-${x.model}`} device={x} />)}
+            </ul>
+        </section>)}
+        <div className="bg-sky-100 dark:bg-vtherm-tertiary dark:text-vtherm-light dark:[--focus-ring:var(--color-white)] my-6 rounded-2xl text-blue-900 px-6 py-3 flex flex-col gap-6 md:flex-row items-center">
             <div className="flex items-center py-3 gap-6">
-                <InformationCircleIcon className="h-8 min-w-8" />
+                <InformationCircleIcon className="h-8 min-w-8" aria-hidden="true" />
                 <p>{t('notice')}</p>
             </div>
             <Button variant="secondary" className="text-nowrap" href="https://github.com/bontiv/vtherm-website/issues/new?template=new_device.yml" localized={false} target="_blank">{t('contributing')}</Button>
-        </div>
-        <h2 className="sr-only">{t('all-devices')}</h2>
-        <div className="flex flex-wrap gap-3 justify-center my-5">
-            {devices.filter(x =>
-                (user_filter.manufacturer.length == 0 || x.manufacturer.toLowerCase().includes(user_filter.manufacturer.toLowerCase()))
-                && (user_filter.model.length == 0 || x.model.toLowerCase().includes(user_filter.model.toLowerCase()))
-                && (user_filter.state.length == 0 || x.state == user_filter.state)
-                && (user_filter.type.length == 0 || x.type == user_filter.type)
-            ).map((x, i) => <DeviceCard key={i} device={x} />)}
         </div>
     </div>
 }

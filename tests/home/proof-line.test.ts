@@ -55,6 +55,20 @@ describe('proof figures', () => {
         expect(await getHaInstances()).toBeUndefined();
     });
 
+    it('returns undefined for a non-OK HTTP answer from the analytics file', async () => {
+        mockSources(() => new Response(JSON.stringify({ versatile_thermostat: { total: 4844 } }), { status: 503 }), () => stars(1));
+        expect(await getHaInstances()).toBeUndefined();
+    });
+
+    it('passes a 10 s timeout signal to the analytics request', async () => {
+        const timeoutSpy = vi.spyOn(AbortSignal, 'timeout');
+        const fetchMock = mockSources(() => analytics(4844), () => stars(1));
+        await getHaInstances();
+        expect(timeoutSpy).toHaveBeenCalledWith(10000);
+        const [, init] = fetchMock.mock.calls[0] as unknown as [unknown, RequestInit];
+        expect(init.signal).toBeInstanceOf(AbortSignal);
+    });
+
     it('does not turn a failing stars source into 0', async () => {
         mockSources(() => analytics(1), timeout);
         expect(await getRepoStars('jmcollin78/versatile_thermostat')).toBeUndefined();
@@ -90,5 +104,19 @@ describe('hero keys', () => {
                 expect(value, `${lng}: ${key}`).toContain('{{count}}');
             }
         }
+    });
+});
+
+describe('home page', () => {
+    const source = fs.readFileSync(path.join(root, 'app/[lng]/page.tsx'), 'utf8');
+
+    it('mounts the proof line and no longer loads shields.io', () => {
+        expect(source).toContain('<HeroProofLine lng={lng} />');
+        expect(source).not.toContain('shields.io');
+        expect(source).not.toContain('stable_release');
+    });
+
+    it('does not link the home page to /stats/', () => {
+        expect(source).not.toContain('/stats');
     });
 });

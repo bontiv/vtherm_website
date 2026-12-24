@@ -95,6 +95,7 @@
         "alt": "Screenshot des VTherm Dashboard mit zentralem Modus, Status der Thermostate und zentralem Heizkessel"
     },
     "hero": {
+        "alt": "Screenshot des VTherm Dashboard mit Status der Thermostate und zentralem Heizkessel",
         "proof": {
             "instances": "{{count}} an HA-Analytics gemeldete Instanzen",
             "stars": "{{count}} GitHub-Sterne"

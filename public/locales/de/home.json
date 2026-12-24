@@ -92,10 +92,10 @@
         "title": "Versatile Thermostat einfach konfigurieren",
         "desc": "VTherm Dashboard ist ein eigenes Home-Assistant-Dashboard zur Überwachung und Konfiguration Ihrer Thermostate. Es ist der einfachste Weg, Versatile Thermostat zu konfigurieren: Übersicht des Zuhauses, Live-Status und geführte Konfigurationsseiten.",
         "cta": "VTherm Dashboard entdecken",
-        "alt": "Screenshot des VTherm Dashboard mit zentralem Modus, Status der Thermostate und zentralem Heizkessel"
+        "alt": "Screenshot einer Thermostat-Konfigurationskarte im VTherm Dashboard mit Temperatur, Warnungen, Ventilöffnung und Presets"
     },
     "hero": {
-        "alt": "Screenshot des VTherm Dashboard mit Status der Thermostate und zentralem Heizkessel",
+        "alt": "Screenshot der Übersicht des VTherm Dashboard mit zentralem Modus, Status der Thermostate, zentralem Heizkessel und angeforderter Leistung",
         "proof": {
             "instances": "{{count}} an HA-Analytics gemeldete Instanzen",
             "stars": "{{count}} GitHub-Sterne"

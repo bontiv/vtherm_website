@@ -135,16 +135,16 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
                     </div>
                 </section>
 
-                {/* Hero image: a 372x136 crop of the Thermostats card of the real capture, drawn at most 372 px wide (1:1, so the 11 px source text stays about 11 px). Eager and high priority, no preload. */}
+                {/* Hero image: the full 1440x900 Dashboard capture, fluid in its column (width and height reserve the space, no layout shift). Eager and high priority, no preload. */}
                 <Image
                     src={`/img/vtherm-hero-${lng}.png`}
-                    width={372}
-                    height={136}
-                    sizes="372px"
+                    width={1440}
+                    height={900}
+                    sizes="(min-width: 1024px) 50vw, 100vw"
                     loading="eager"
                     fetchPriority="high"
                     alt={t('hero.alt')}
-                    className="w-full max-w-[372px] h-auto mx-auto rounded-xl border border-vtherm-secondary/40 shadow-lg lg:col-start-2 lg:row-start-1 lg:self-center"
+                    className="w-full h-auto mx-auto rounded-xl border border-vtherm-secondary/40 shadow-lg lg:col-start-2 lg:row-start-1 lg:self-center"
                 />
             </div>
 

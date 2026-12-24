@@ -29,26 +29,26 @@ type Row = {
 }
 
 const HVAC_COLORS: Record<string, string> = {
-    heat: 'bg-orange-500 text-slate-950',
-    cool: 'bg-blue-600 text-white',
+    heat: 'bg-heat-500 text-ink',
+    cool: 'bg-chrome-600 text-white',
     off: 'bg-slate-500 text-white',
-    auto: 'bg-teal-700 text-white',
-    heat_cool: 'bg-teal-700 text-white',
-    dry: 'bg-amber-300 text-slate-900',
-    fan_only: 'bg-cyan-300 text-slate-900',
+    auto: 'bg-chrome-800 text-white dark:bg-chrome-200 dark:text-ink',
+    heat_cool: 'bg-chrome-800 text-white dark:bg-chrome-200 dark:text-ink',
+    dry: 'bg-warning text-warning-bg',
+    fan_only: 'bg-info text-info-bg',
 };
 const HVAC_ACTION_COLORS: Record<string, string> = {
-    heating: 'bg-orange-500 text-slate-950',
-    preheating: 'bg-orange-300 text-slate-950',
-    cooling: 'bg-blue-600 text-white',
-    drying: 'bg-amber-300 text-slate-900',
-    fan: 'bg-cyan-300 text-slate-900',
+    heating: 'bg-heat-500 text-ink',
+    preheating: 'bg-heat-400 text-ink',
+    cooling: 'bg-chrome-600 text-white',
+    drying: 'bg-warning text-warning-bg',
+    fan: 'bg-info text-info-bg',
     idle: 'bg-slate-300 text-slate-900 dark:bg-slate-600 dark:text-white',
     off: 'bg-slate-500 text-white',
 };
 const PRESET_COLORS = [
-    'bg-indigo-300 text-indigo-950', 'bg-emerald-300 text-emerald-950', 'bg-sky-300 text-sky-950',
-    'bg-pink-300 text-pink-950', 'bg-lime-300 text-lime-950', 'bg-violet-300 text-violet-950',
+    'bg-chrome-100 text-ink', 'bg-chrome-200 text-ink', 'bg-chrome-400 text-ink',
+    'bg-success text-success-bg', 'bg-warning text-warning-bg', 'bg-info text-info-bg',
 ];
 
 function presetColor(value: string): string {
@@ -97,7 +97,7 @@ const FeatureTimeline: React.FC<TimelineProps> = ({ parser, thermostat, range, d
         if (row.kind === 'hvac_mode') return HVAC_COLORS[String(value)] ?? 'bg-slate-300 text-slate-900';
         if (row.kind === 'hvac_action') return HVAC_ACTION_COLORS[String(value)] ?? 'bg-slate-300 text-slate-900';
         if (row.kind === 'preset') return presetColor(String(value));
-        return value === FeatureState.BYPASS ? 'bg-amber-400 text-slate-950' : 'bg-red-600 text-white';
+        return value === FeatureState.BYPASS ? 'bg-warning text-warning-bg' : 'bg-danger text-danger-bg';
     };
 
     const segmentLabel = (row: Row, value: string | FeatureState): string => {
@@ -143,7 +143,7 @@ const FeatureTimeline: React.FC<TimelineProps> = ({ parser, thermostat, range, d
                                     </div>
                                 );
                             })}
-                            {markerVisible && <div className="absolute -inset-y-px border-l-2 border-blue-600 dark:border-blue-400" style={{ left: `${pct(marker!)}%` }} />}
+                            {markerVisible && <div className="absolute -inset-y-px border-l-2 border-link" style={{ left: `${pct(marker!)}%` }} />}
                         </div>
                     </div>
                 );

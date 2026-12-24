@@ -124,7 +124,7 @@ const Debugger: React.FC = () => {
         || (vtherm?.valve_open_percents.length ?? 0) > 0;
 
     const tabClass = (value: Tab) => `inline-flex items-center gap-2 min-h-11 mr-5 px-1 border-0 border-b-2 bg-transparent text-[15px] font-semibold cursor-pointer
-        ${tab === value ? 'border-blue-600 dark:border-blue-400 text-slate-900 dark:text-white' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'}`;
+        ${tab === value ? 'border-link text-slate-900 dark:text-white' : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'}`;
 
     return (
         <div className="flex flex-col gap-6 w-full max-w-7xl mx-auto px-4 sm:px-6 py-6">
@@ -160,7 +160,7 @@ const Debugger: React.FC = () => {
                             </button>
                             <button type="button" role="tab" aria-selected={tab === 'config'} className={tabClass('config')} onClick={() => setTab('config')}>
                                 {t('tabs.config')}
-                                <span className={`px-2 py-0.5 rounded-md text-xs font-semibold ${configCount !== undefined ? 'bg-blue-50 text-blue-800 dark:bg-blue-950 dark:text-blue-200' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'}`}>
+                                <span className={`px-2 py-0.5 rounded-md text-xs font-semibold ${configCount !== undefined ? 'bg-info-bg text-info' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'}`}>
                                     {configCount ?? '—'}
                                 </span>
                             </button>

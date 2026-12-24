@@ -1,15 +1,5 @@
 {
   "classes": {
-    "app/[lng]/debugger/components/ConfigPanel.tsx": 32,
-    "app/[lng]/debugger/components/DropZone.tsx": 9,
-    "app/[lng]/debugger/components/FeatureTimeline.tsx": 27,
-    "app/[lng]/debugger/components/KpiStrip.tsx": 2,
-    "app/[lng]/debugger/components/LogGraph.tsx": 2,
-    "app/[lng]/debugger/components/LogViewer.tsx": 17,
-    "app/[lng]/debugger/components/ParsingProgress.tsx": 10,
-    "app/[lng]/debugger/components/ThermostatSummary.tsx": 14,
-    "app/[lng]/debugger/components/Toolbar.tsx": 12,
-    "app/[lng]/debugger/debugger.tsx": 6,
     "app/[lng]/page.tsx": 11,
     "app/globals.css": 8,
     "components/search/pagefind.css": 2

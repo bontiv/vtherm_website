@@ -71,7 +71,7 @@ export default async function SmartAutotuneThermostatVersusPage({ params }: { pa
             <section className="space-y-4">
                 <h2>{vs_t('common.about', competitor)}</h2>
                 <p className="text-lg leading-relaxed">{t('about')}</p>
-                <a href={PAGE.competitorUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-cyan-600 hover:text-cyan-400 transition-colors">
+                <a href={PAGE.competitorUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 pointer-coarse:min-h-11 text-cyan-600 hover:text-cyan-400 transition-colors">
                     {vs_t('common.official', competitor)}
                     <ArrowTopRightOnSquareIcon className="w-4 h-4" />
                 </a>

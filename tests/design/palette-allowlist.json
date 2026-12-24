@@ -12,7 +12,7 @@
     "app/[lng]/debugger/components/ThermostatSummary.tsx": 14,
     "app/[lng]/debugger/components/Toolbar.tsx": 12,
     "app/[lng]/debugger/debugger.tsx": 6,
-    "app/[lng]/devices/ListDevices.tsx": 11,
+    "app/[lng]/devices/ListDevices.tsx": 3,
     "app/[lng]/devices/[slug]/markdown.css": 3,
     "app/[lng]/devices/state-color.css": 12,
     "app/[lng]/page.tsx": 9,

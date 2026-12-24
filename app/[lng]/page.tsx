@@ -112,7 +112,7 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
                         <p className="text-xl md:text-2xl text-[#52525b] dark:text-[#a1a1aa] leading-relaxed py-5">
                             {t('subtitle')}
                         </p>
-                        <HacsInstallBadge className="inline-block mx-auto lg:mx-0" />
+                        <HacsInstallBadge className="flex w-fit mx-auto lg:inline-block lg:mx-0" />
                     </div>
                 </section>
 

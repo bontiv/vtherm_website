@@ -63,7 +63,7 @@ const ThermostatSummary: React.FC<SummaryProps> = ({ parser, thermostat, display
                     </div>
                 </div>
                 <button type="button" onClick={onShowConfig}
-                    className="min-h-10 px-4 rounded-lg border border-slate-300 dark:border-slate-600 text-sm font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+                    className="min-h-10 pointer-coarse:min-h-11 px-4 rounded-lg border border-slate-300 dark:border-slate-600 text-sm font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
                     {t('summary.show_config')}
                 </button>
             </div>

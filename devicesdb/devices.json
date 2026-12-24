@@ -1,6 +1,6 @@
 [
     {
-        "img": "https://www.zigbee2mqtt.io/images/devices/TH-S04D.png",
+        "img": "/img/devices/aqara-w100.png",
         "manufacturer": "Aqara",
         "model": "TH-S04D",
         "slug": "aqara-w100",
@@ -14,30 +14,7 @@
         }
     },
     {
-        "img": "https://www.zigbee2mqtt.io/images/devices/BTH-RA.png",
-        "manufacturer": "Bosch",
-        "model": "BTH-RA",
-        "slug": "bosch-bth-ra",
-        "state": "supported",
-        "title": "Bosch Radiator Thermostat II [+M]",
-        "type": "trv",
-        "affiliate": {
-            "fr": "https://www.domadoo.fr/fr/compatible-amazon-echo/7687-bosch-smart-home-tete-thermostatique-connectee-ii-compatible-matter-et-zigbee-bht-rad-4062321894702.html?domid=97",
-            "en": "https://www.domadoo.fr/en/compatible-amazon-echo/7687-bosch-smart-home-tete-thermostatique-connectee-ii-compatible-matter-et-zigbee-bht-rad-4062321894702.html?domid=97",
-            "de": "https://www.domadoo.fr/de/compatible-amazon-echo/7687-bosch-smart-home-tete-thermostatique-connectee-ii-compatible-matter-et-zigbee-bht-rad-4062321894702.html?domid=97"
-        }
-    },
-    {
-        "img": "https://www.zigbee2mqtt.io/images/devices/SPZB0001.png",
-        "manufacturer": "Eurotronic",
-        "model": "SPZB0001",
-        "slug": "eurotronic-comet",
-        "state": "supported",
-        "title": "Eurotronic Spirit Zigbee",
-        "type": "trv"
-    },
-    {
-        "img": "https://images.squarespace-cdn.com/content/v1/57d112cb9f7456d72f62cd0f/1937c67e-c931-40b9-a66c-ae0fea0a4d43/heatzy-pilote-co%CC%82te%CC%81.jpg",
+        "img": "/img/devices/heatzy.webp",
         "manufacturer": "heatzy",
         "model": "pilote",
         "state": "supported",
@@ -54,7 +31,7 @@
         "type": "climate"
     },
     {
-        "img": "https://www.zigbee2mqtt.io/images/devices/SIN-4-1-20.png",
+        "img": "/img/devices/over-switch-sin-4-1-20.png",
         "manufacturer": "NodOn",
         "model": "SIN-4-1-20",
         "slug": "over-switch",
@@ -67,7 +44,7 @@
         }
     },
     {
-        "img": "https://www.zigbee2mqtt.io/images/devices/SIN-4-FP-21.png",
+        "img": "/img/devices/pilot-wire-module-sin-4-fp-21-equ.png",
         "manufacturer": "NodOn",
         "model": "SIN-4-FP-20 / SIN-4-FP-21",
         "slug": "pilot-wire-module",
@@ -80,7 +57,7 @@
         }
     },
     {
-        "img": "https://www.domadoo.fr/18819-large_default/sonoff-high-power-wifi-smart-switch-25a.jpg",
+        "img": "/img/devices/over-switch-powr3.jpg",
         "manufacturer": "Sonoff",
         "model": "POWR3",
         "slug": "over-switch",
@@ -93,7 +70,7 @@
         }
     },
     {
-        "img": "https://www.zigbee2mqtt.io/images/devices/SNZB-02D.png",
+        "img": "/img/devices/thermometer-snzb-02d.png",
         "manufacturer": "Sonoff",
         "model": "SNZB-02D",
         "slug": "thermometer",
@@ -106,7 +83,7 @@
         }
     },
     {
-        "img": "https://www.zigbee2mqtt.io/images/devices/SNZB-02P.png",
+        "img": "/img/devices/thermometer-snzb-02p.png",
         "manufacturer": "Sonoff",
         "model": "SNZB-02P",
         "slug": "thermometer",
@@ -119,7 +96,7 @@
         }
     },
     {
-        "img": "https://sonoff.tech/cdn/shop/files/TRV-ZBT-1.avif?v=1787121997&width=800",
+        "img": "/img/devices/sonoff-trv-zbt.jpg",
         "manufacturer": "Sonoff",
         "model": "TRV-ZBT",
         "slug": "sonoff-trv-zbt",
@@ -132,7 +109,7 @@
         }
     },
     {
-        "img": "https://www.zigbee2mqtt.io/images/devices/TRVZB.png",
+        "img": "/img/devices/sonoff-trvzb.png",
         "manufacturer": "Sonoff",
         "model": "TRVZB",
         "slug": "sonoff-trvzb",
@@ -154,7 +131,7 @@
         "type": "climate"
     },
     {
-        "img": "https://www.zigbee2mqtt.io/images/devices/SSM-U02.png",
+        "img": "/img/devices/over-switch-aqara.png",
         "manufacturer": "Aqara",
         "model": "",
         "title": "Aqara T1",
@@ -163,7 +140,7 @@
         "type": "electric"
     },
     {
-        "img": "https://www.zigbee2mqtt.io/images/devices/WSDCGQ12LM.png",
+        "img": "/img/devices/thermometer-wsdcgq12lm.png",
         "manufacturer": "Aqara",
         "model": "WSDCGQ12LM",
         "slug": "thermometer",
@@ -177,7 +154,7 @@
         }
     },
     {
-        "img": "https://www.zigbee2mqtt.io/images/devices/LLKZMK12LM.png",
+        "img": "/img/devices/over-switch-llkzmk12lm-dcm-k01.png",
         "manufacturer": "Aqara",
         "model": "LLKZMK12LM / DCM-K01",
         "slug": "over-switch",
@@ -191,7 +168,21 @@
         }
     },
     {
-        "img": "https://www.zigbee2mqtt.io/images/devices/SIN-4-FP-21.png",
+        "img": "/img/devices/bosch-bth-ra.png",
+        "manufacturer": "Bosch",
+        "model": "BTH-RA",
+        "slug": "bosch-bth-ra",
+        "state": "community",
+        "title": "Bosch Radiator Thermostat II [+M]",
+        "type": "trv",
+        "affiliate": {
+            "fr": "https://www.domadoo.fr/fr/compatible-amazon-echo/7687-bosch-smart-home-tete-thermostatique-connectee-ii-compatible-matter-et-zigbee-bht-rad-4062321894702.html?domid=97",
+            "en": "https://www.domadoo.fr/en/compatible-amazon-echo/7687-bosch-smart-home-tete-thermostatique-connectee-ii-compatible-matter-et-zigbee-bht-rad-4062321894702.html?domid=97",
+            "de": "https://www.domadoo.fr/de/compatible-amazon-echo/7687-bosch-smart-home-tete-thermostatique-connectee-ii-compatible-matter-et-zigbee-bht-rad-4062321894702.html?domid=97"
+        }
+    },
+    {
+        "img": "/img/devices/pilot-wire-module-sin-4-fp-21-equ.png",
         "manufacturer": "Equation",
         "model": "SIN-4-FP-21_EQU",
         "slug": "pilot-wire-module",
@@ -200,7 +191,7 @@
         "type": "electric"
     },
     {
-        "img": "https://www.zigbee2mqtt.io/images/devices/COZB0001.png",
+        "img": "/img/devices/eurotronic-comet-cozb0001.png",
         "manufacturer": "Eurotronic",
         "model": "COZB0001",
         "slug": "eurotronic-comet",
@@ -208,7 +199,7 @@
         "type": "trv"
     },
     {
-        "img": "https://www.zigbee2mqtt.io/images/devices/CoZB_dha.png",
+        "img": "/img/devices/eurotronic-comet-cozb-dha.png",
         "manufacturer": "Eurotronic",
         "model": "CoZB_dha",
         "slug": "eurotronic-comet",
@@ -217,7 +208,16 @@
         "type": "trv"
     },
     {
-        "img": "https://www.zigbee2mqtt.io/images/devices/064882.png",
+        "img": "/img/devices/eurotronic-comet-spzb0001.png",
+        "manufacturer": "Eurotronic",
+        "model": "SPZB0001",
+        "slug": "eurotronic-comet",
+        "state": "community",
+        "title": "Eurotronic Spirit Zigbee",
+        "type": "trv"
+    },
+    {
+        "img": "/img/devices/pilot-wire-module-064879-064882.png",
         "manufacturer": "Legrand",
         "model": "064879 / 064882",
         "slug": "pilot-wire-module",
@@ -226,7 +226,7 @@
         "type": "electric"
     },
     {
-        "img": "https://www.zigbee2mqtt.io/images/devices/BHT-002.png",
+        "img": "/img/devices/incompatible-bht-002.png",
         "manufacturer": "Moes",
         "model": "BHT-006",
         "slug": "over-climate",
@@ -236,7 +236,7 @@
     {
         "manufacturer": "MOES",
         "model": "UFO-R11",
-        "img": "https://www.zigbee2mqtt.io/images/devices/UFO-R11.png",
+        "img": "/img/devices/smartir.png",
         "state": "community",
         "type": "climate",
         "slug": "smartir",
@@ -247,7 +247,7 @@
         }
     },
     {
-        "img": "https://www.domadoo.fr/25997-large_default/moes-temperature-and-humidity-sensor-with-zigbee-display-tuya.jpg",
+        "img": "/img/devices/thermometer-zss-kb-th-lf-c.png",
         "manufacturer": "Moes",
         "model": "ZSS-KB-TH-LF-C",
         "slug": "thermometer",
@@ -260,7 +260,7 @@
         }
     },
     {
-        "img": "https://www.zigbee2mqtt.io/images/devices/NAS-TH07B2.png",
+        "img": "/img/devices/thermometer-nas-th07b3.png",
         "manufacturer": "Neo",
         "model": "NAS-TH07B3",
         "slug": "thermometer",
@@ -282,7 +282,7 @@
         "type": "sensor"
     },
     {
-        "img": "https://www.zigbee2mqtt.io/images/devices/B2Z.png",
+        "img": "/img/devices/over-switch-b2z.png",
         "manufacturer": "Nous",
         "model": "B2Z",
         "slug": "over-switch",
@@ -342,7 +342,7 @@
         }
     },
     {
-        "img": "https://www.domadoo.fr/15174-large_default/sonoff-wifi-and-433-mhz-onoff-smart-switch-4-channels.jpg",
+        "img": "/img/devices/over-switch-4chpror3.jpg",
         "manufacturer": "Sonoff",
         "model": "4CHPROR3",
         "slug": "over-switch",
@@ -355,7 +355,7 @@
         }
     },
     {
-        "img": "https://www.zigbee2mqtt.io/images/devices/ZBMINI.png",
+        "img": "/img/devices/over-switch-zbmini.png",
         "manufacturer": "Sonoff",
         "model": "ZBMINI",
         "slug": "over-switch",
@@ -363,7 +363,7 @@
         "type": "electric"
     },
     {
-        "img": "https://www.zigbee2mqtt.io/images/devices/ZBMINIL2.png",
+        "img": "/img/devices/over-switch-zbminil2.png",
         "manufacturer": "Sonoff",
         "model": "ZBMINIL2",
         "slug": "over-switch",
@@ -394,7 +394,7 @@
         "type": "climate"
     },
     {
-        "img": "https://www.zigbee2mqtt.io/images/devices/SRTS-A01.png",
+        "img": "/img/devices/trv-no-valve-srts-a01.png",
         "manufacturer": "Aqara",
         "model": "SRTS-A01",
         "slug": "trv-no-valve",
@@ -408,7 +408,7 @@
         }
     },
     {
-        "img": "https://www.robot-advance.com/ori-thermostat-de-radiateur-w600-aqara-6436.jpg",
+        "img": "/img/devices/aqara-w600.jpg",
         "manufacturer": "Aqara",
         "model": "W600",
         "slug": "aqara-w600",
@@ -422,7 +422,7 @@
         }
     },
     {
-        "img": "https://www.zigbee2mqtt.io/images/devices/GW003-AS-IN-TE-FC.png",
+        "img": "/img/devices/known-limitations.png",
         "manufacturer": "Atlantic",
         "model": "GW003-AS-IN-TE-FC",
         "slug": "known-limitations",
@@ -431,7 +431,7 @@
         "type": "climate"
     },
     {
-        "img": "https://www.zigbee2mqtt.io/images/devices/TRV06.png",
+        "img": "/img/devices/trv-no-valve-trv06.png",
         "manufacturer": "Avatto",
         "model": "TRV06",
         "slug": "trv-no-valve",
@@ -448,7 +448,7 @@
         "type": "climate"
     },
     {
-        "img": "https://www.zigbee2mqtt.io/images/devices/014G2461.png",
+        "img": "/img/devices/danfoss-ally.png",
         "manufacturer": "Danfoss",
         "model": "014G2420 / 014G2461",
         "slug": "danfoss-ally",
@@ -546,7 +546,7 @@
         "img": "/img/MELCloud.jpg"
     },
     {
-        "img": "https://www.zigbee2mqtt.io/images/devices/BRT-100-TRV.png",
+        "img": "/img/devices/moes-brt100.png",
         "manufacturer": "Moes",
         "model": "BRT-100-TRV",
         "slug": "moes-brt100",
@@ -559,7 +559,7 @@
         }
     },
     {
-        "img": "https://www.zigbee2mqtt.io/images/devices/TRV801_1.png",
+        "img": "/img/devices/moes-trv601-trv801.png",
         "manufacturer": "Moes",
         "model": "TRV801",
         "slug": "moes-trv601",
@@ -567,7 +567,7 @@
         "type": "trv"
     },
     {
-        "img": "https://www.zigbee2mqtt.io/images/devices/TV01-ZB.png",
+        "img": "/img/devices/tuya-tv02-tv01-zb.png",
         "manufacturer": "MOES",
         "model": "TV01-ZB",
         "slug": "tuya-tv02",
@@ -575,7 +575,7 @@
         "type": "trv"
     },
     {
-        "img": "https://www.zigbee2mqtt.io/images/devices/ZHT-PT01-M-MS.png",
+        "img": "/img/devices/moes-rp5z.png",
         "manufacturer": "Moes",
         "model": "RP5Z-PM-MS / ZHT-PT01",
         "slug": "moes-rp5z",
@@ -616,7 +616,7 @@
         "type": "climate"
     },
     {
-        "img": "https://www.zigbee2mqtt.io/images/devices/CCTFR6100Z3.png",
+        "img": "/img/devices/trv-no-valve-cctfr6100z3.png",
         "manufacturer": "Schneider Electric",
         "model": "CCTFR6100Z3",
         "slug": "trv-no-valve",
@@ -639,7 +639,7 @@
         "type": "climate"
     },
     {
-        "img": "https://www.domadoo.fr/31597-large_default/shelly-bluetooth-thermostatic-radiator-valve-shelly-blu-trv.jpg",
+        "img": "/img/devices/over-valve.png",
         "manufacturer": "Shelly",
         "model": "BLU TRV",
         "slug": "over-valve",
@@ -666,7 +666,7 @@
         }
     },
     {
-        "img": "https://www.zigbee2mqtt.io/images/devices/TRV601.png",
+        "img": "/img/devices/moes-trv601-trv601.png",
         "manufacturer": "Tuya",
         "model": "TRV601",
         "slug": "moes-trv601",
@@ -679,10 +679,10 @@
         "state": "partially",
         "type": "trv",
         "slug": "tuya-trv602",
-        "img": "https://www.zigbee2mqtt.io/images/devices/TRV602.png"
+        "img": "/img/devices/tuya-trv602.png"
     },
     {
-        "img": "https://www.zigbee2mqtt.io/images/devices/TV02-Zigbee.png",
+        "img": "/img/devices/tuya-tv02-tv02-zigbee.png",
         "manufacturer": "Tuya",
         "model": "TV02-Zigbee",
         "slug": "tuya-tv02",
@@ -690,7 +690,7 @@
         "type": "trv"
     },
     {
-        "img": "https://www.zigbee2mqtt.io/images/devices/701721.png",
+        "img": "/img/devices/incompatible-701721.png",
         "manufacturer": "Danfoss",
         "model": "701721",
         "title": "Danfoss POPP",
@@ -699,7 +699,7 @@
         "type": "trv"
     },
     {
-        "img": "https://www.zigbee2mqtt.io/images/devices/BHT-002.png",
+        "img": "/img/devices/incompatible-bht-002.png",
         "manufacturer": "Moes",
         "model": "BHT-002",
         "slug": "incompatible",

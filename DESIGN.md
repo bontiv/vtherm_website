@@ -73,7 +73,7 @@ Headings are styled once in `app/globals.css`: `h1` 36 px (48 px from `md`), `h2
 ## Components
 
 - **Button** (`components/ui/Button.tsx`): variants `primary` (flat brand blue, white text) and `secondary` (outline); sizes `sm`, `md`, `lg`; pill shape for calls to action; no gradient and no hover scale; 44 px minimum height on coarse pointers; with `href` it renders a link, without it a `<button type="button">`. Never put a `Button` inside a link.
-- **Callout** (`components/ui/Callout.tsx`): `tone` is `info` or `warning`; `size` is `note` (`rounded-xl`, `p-5`, icon and short text), `section` (`rounded-2xl`, `p-6 md:p-8`, titled block with lists) or `compact` (`rounded-lg`, `p-3`, `text-sm`, the debugger notes). It takes no color prop. A warning always has an icon with `aria-hidden` and text that says what it is. `role="alert"` is only for content that appears after load (`HacsDownloadAlert`). The two warm tints (amber and orange) are one `warning` tone.
+- **Callout** (`components/ui/Callout.tsx`): `tone` is `info` or `warning`; `size` is `note` (`rounded-xl`, `p-5`, icon and short text), `section` (`rounded-2xl`, `p-6 md:p-8`, titled block with lists) or `compact` (`rounded-lg`, `p-3`, `text-sm`, the debugger notes). It takes no color prop. A `note` or `compact` callout has an icon with `aria-hidden`; a `section` callout has none, its heading says what it is. `role="alert"` is only for content that appears after load (`HacsDownloadAlert`). The two warm tints (amber and orange) are one `warning` tone.
 - **CtaSection** is a call-to-action block, not a callout.
 
 ## Do's and Don'ts

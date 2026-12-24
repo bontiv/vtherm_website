@@ -18,7 +18,7 @@ Keep /stats/ a non-localized maintenance page outside the site shell.
 - **THEN** it contains the `noindex` robots meta
 
 #### Scenario: Shared code untouched
-- **WHEN** this change is applied
+- **WHEN** `/stats/` needs a translation hook
 - **THEN** `useT` (`app/i18n/client.ts`) is not modified to make `/stats/` work
 
 ### Requirement: Stats data path is unchanged

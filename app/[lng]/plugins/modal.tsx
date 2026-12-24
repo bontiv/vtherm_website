@@ -200,7 +200,7 @@ const PluginModal: React.FC<PluginModalProps> = ({ plugin, onClose }) => {
                                 {/* Name and type badge */}
                                 <div className="flex items-center justify-between gap-3">
                                     <div className="flex-1 min-w-0">
-                                        <h2 className="m-0 p-1 truncate text-lg font-semibold text-gray-900 dark:text-white">
+                                        <h2 className="m-0 p-1 truncate heading-sm">
                                             {plugin?.name}
                                         </h2>
 
@@ -285,7 +285,7 @@ const PluginModal: React.FC<PluginModalProps> = ({ plugin, onClose }) => {
                                         : <div dangerouslySetInnerHTML={{ __html: plugin?.description ?? '' }} />}
                                     {plugin && installSteps.length > 0 && (
                                         <div className="mt-6 pt-4 border-t border-slate-200 dark:border-slate-700">
-                                            <h3 className="flex items-center gap-2 m-0 text-base font-semibold text-slate-900 dark:text-white">
+                                            <h3 className="flex items-center gap-2 m-0 heading-sm">
                                                 <WrenchScrewdriverIcon className="size-5 shrink-0" style={{ color: typeStyle.color }} aria-hidden="true" />
                                                 {t('manual_install.title')}
                                             </h3>

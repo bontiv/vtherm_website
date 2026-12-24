@@ -1,6 +1,6 @@
 ## Why
 
-The site shows several unrelated visual treatments for the same elements. Issue [#212](https://github.com/bontiv/vtherm_website/issues/212) (P1, "Consistency and Standards scored 1/4" in the Impeccable critique of staging) asks for one type scale, one primary button, one set of callouts and `/stats/` inside the site shell.
+The site shows several unrelated visual treatments for the same elements. Issue [#212](https://github.com/bontiv/vtherm_website/issues/212) (P1, "Consistency and Standards scored 1/4" in the Impeccable critique of staging) asks for one type scale, one primary button and one set of callouts. The same issue asked for `/stats/` inside the site shell; the owner dropped that part (see design.md D5).
 
 Read from the source on `latest` at `c2e2962` (nothing was rendered; computed styles still to be captured, see design.md):
 
@@ -28,7 +28,7 @@ Read from the source on `latest` at `c2e2962` (nothing was rendered; computed st
 
 **Callouts.** Counted with `git grep` on `c2e2962`: 8 amber panels in 6 files (`bg-amber-50 dark:bg-amber-950/40 border-amber-200`: 4 quick-start pages, `HacsDownloadAlert`, 2 in `MandatorySections`; the 9th match of the old pattern, `bg-amber-500` at `LogViewer.tsx:21`, is a log-level dot), 7 large blue panels (`bg-blue-50 dark:bg-sky-950/60`: 4 quick-start `aside`, home, 404, `DashboardSection`), 2 blue notes in the debugger (`ConfigPanel:126`, `ThermostatSummary:25`: `bg-blue-50 dark:bg-blue-950/40`), 3 orange warning notes in the debugger (`ConfigPanel:133`, `ParsingProgress:60`, `ThermostatSummary:95`: `bg-orange-50 dark:bg-orange-950/40`) and 1 sky banner (`ListDevices.tsx:139`, `bg-sky-100`). That is 21 variants in 3 hand-written sizes: `note` (`rounded-xl p-5`), `section` (`rounded-2xl p-6 md:p-8`, `md:p-10` on home and 404) and the debugger notes (`rounded-lg p-3 text-sm`), which fit neither. The blue-to-sky gradient of `CtaSection` and the yellow/blue state colors in `app/[lng]/devices/state-color.css` are not callouts (D4). Question O13 decides whether the debugger notes get a compact size or stay outside.
 
-**/stats/.** `app/(nolang)/stats/page.tsx` renders its own French-only header, `main` and footer inside the `(nolang)` root layout. There is no sidebar, no header, no footer, no search, no language links and no dark theme for the page chrome. The two tables are `<table border={1} className="border">` with default browser styling. No page of the site links to it, but `public/llms.txt:75` does (crawlers and language models read that file) and the home spec of #213 (PR #237) may link to it. It is `noindex`.
+**/stats/.** `app/(nolang)/stats/page.tsx` renders its own French-only header, `main` and footer inside the `(nolang)` root layout, with no sidebar, header, search or language links. Owner decision (2026-12-24): it is a non-localized maintenance and system page for the maintainer, not for users. It stays at `app/(nolang)/stats/`, in French, `noindex`, outside the site shell, with no redirect and no translation. `public/llms.txt:75` keeps linking it. This change does not move or restyle it.
 
 ## What Changes
 
@@ -37,7 +37,7 @@ This change is a **specification only**. It adds no code. It defines the target 
 - One type scale: `h1`, `h2`, `h3`, one small-heading role for the 20 deliberately small headings (11 `h2`, 9 `h3`), and body, lead and small text, defined once in `app/globals.css`; per-page size, weight and color overrides removed and guarded by a test. There is no `h4` (no use today).
 - One `Button` component, repaired (real `<button>` or link element, one primary and one secondary style, tokens instead of hex) and used for every call to action. Native controls that are not calls to action (toggles, chips, menu items) are out of scope.
 - One `Callout` component with two tones (information, warning) and sizes `note`, `section` and (default) `compact`, replacing the hand-written amber, blue, orange and sky panels (21 variants, see Why). The `compact` size, or an exemption, covers the debugger notes (question O13).
-- `/stats/` rendered inside the same shell as the other pages (sidebar, header, footer), with the same table style. `/stats/` stays as a server page with `noindex` and visible links to the language versions, so it works without JavaScript (`public/llms.txt` links it).
+- `/stats/` is out of scope: it stays a non-localized, French-only, `noindex` maintenance page outside the site shell (owner decision, design.md D5). It may reuse the theme and tokens, but is not required to share the layout or menus.
 - Visual decisions that belong to the owner are listed as open questions in design.md. The spec states a proposed default for each so that the work can start once they are answered.
 
 ## Capabilities
@@ -47,7 +47,7 @@ This change is a **specification only**. It adds no code. It defines the target 
 - `typography`: heading, lead and body styles defined once; no per-page overrides.
 - `buttons`: one `Button` component and one primary style for calls to action.
 - `callouts`: one `Callout` component with a fixed set of tones and sizes.
-- `stats-page-shell`: `/stats/` uses the shared site shell and shared table styling.
+- `stats-maintenance-page`: `/stats/` stays a non-localized maintenance page outside the site shell.
 
 ### Modified Capabilities
 
@@ -55,8 +55,8 @@ None. `openspec/specs/` exists on `latest` (#243) and is empty.
 
 ## Impact
 
-- Files: `app/globals.css`, `components/ui/{Button,PageHeader,CtaSection}.tsx`, a new `components/ui/Callout.tsx`, `components/quickstart/*`, `components/{HacsDownloadAlert,NotFoundContent}.tsx`, quick-start, versus, home, plugins, debugger and devices pages, `app/(nolang)/page.tsx` (h1), `app/[lng]/devices/Construction.tsx` (dead file, deleted), `app/(nolang)/stats/*`, a new `app/[lng]/stats/`, `public/llms.txt` (link kept). The full list with line numbers is in design.md.
-- Visible change on almost every page (heading color and weight, button look). Text, links, routes and translations do not change, except `/stats/` (see design.md, option A).
+- Files: `app/globals.css`, `components/ui/{Button,PageHeader,CtaSection}.tsx`, a new `components/ui/Callout.tsx`, `components/quickstart/*`, `components/{HacsDownloadAlert,NotFoundContent}.tsx`, quick-start, versus, home, plugins, debugger and devices pages, `app/(nolang)/page.tsx` (h1), `app/[lng]/devices/Construction.tsx` (dead file, deleted), `public/llms.txt` (link kept, unchanged). The full list with line numbers is in design.md.
+- Visible change on almost every page (heading color and weight, button look). Text, links, routes and translations do not change.
 - No new dependency.
 - Overlaps and ordering with issues #213, #214, #215, #216, #233, #235 and open pull requests #229 (code), #237, #240 and #241 (specs) are in design.md. Pull requests #227, #228, #230, #234 and #236 are already merged into `latest`.
 - Every code pull request that follows touches `*.tsx` files, so the repository rule `.kiro/steering/design-review.md` (Impeccable `critique`, `audit`, `detect`) applies to each one.

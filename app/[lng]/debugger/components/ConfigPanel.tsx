@@ -54,7 +54,7 @@ const ConfigPanel: React.FC<ConfigPanelProps> = ({ parser, thermostat, displayTz
         return (
             <div className="flex flex-col items-center gap-3 px-6 py-10 text-center rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
                 <WrenchScrewdriverIcon className="size-10 text-slate-400" aria-hidden="true" />
-                <h2 className="m-0 p-0 text-lg font-semibold text-slate-900 dark:text-white">{t('config.empty_title')}</h2>
+                <h2 className="m-0 p-0 heading-sm">{t('config.empty_title')}</h2>
                 <p className="m-0 max-w-xl text-sm text-slate-600 dark:text-slate-300">{t('config.empty_text')}</p>
                 <p className="m-0 max-w-xl text-sm text-slate-600 dark:text-slate-300">{t('config.empty_hint')}</p>
                 <button type="button" onClick={onBack} className="min-h-10 px-4 rounded-lg border border-slate-300 dark:border-slate-600 text-sm font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
@@ -97,7 +97,7 @@ const ConfigPanel: React.FC<ConfigPanelProps> = ({ parser, thermostat, displayTz
             <div className="flex flex-col gap-3.5 p-5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
                 <div className="flex flex-wrap justify-between items-center gap-2.5">
                     <div className="flex flex-wrap items-center gap-2.5">
-                        <h2 className="m-0 p-0 text-lg font-semibold text-slate-900 dark:text-white">{t('config.title', { name: thermostat })}</h2>
+                        <h2 className="m-0 p-0 heading-sm">{t('config.title', { name: thermostat })}</h2>
                         <span className={`px-2 py-0.5 rounded-md text-xs font-semibold ${fromHeader
                             ? 'bg-blue-50 text-blue-800 dark:bg-blue-950 dark:text-blue-200'
                             : 'bg-orange-50 text-orange-900 dark:bg-orange-950 dark:text-orange-200'}`}>
@@ -164,7 +164,7 @@ const ConfigPanel: React.FC<ConfigPanelProps> = ({ parser, thermostat, displayTz
                     {groups.map(({ group, rows, total, disabled, enabled }) => (
                         <section key={group.id} className="px-4 pt-3.5 pb-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
                             <div className="flex items-center gap-2 mb-1.5">
-                                <h3 className="m-0 p-0 text-sm font-semibold text-slate-900 dark:text-white">{t(`config.groups.${group.id}`)}</h3>
+                                <h3 className="m-0 p-0 heading-sm">{t(`config.groups.${group.id}`)}</h3>
                                 {disabled && <span className="px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">{t('config.disabled')}</span>}
                                 {enabled && <span className="px-2 py-0.5 rounded-md text-xs font-semibold bg-blue-50 text-blue-800 dark:bg-blue-950 dark:text-blue-200">{t('config.enabled')}</span>}
                                 <span className="ml-auto text-xs text-slate-500 dark:text-slate-400">{rows.length} / {total}</span>

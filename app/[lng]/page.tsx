@@ -108,7 +108,7 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
             {/* Hero Section */}
             <section className="pt-8 pb-12 text-center">
                 <div className="max-w-4xl mx-auto space-y-6">
-                    <h1 className="text-5xl md:text-6xl font-light text-vtherm-dark dark:text-vtherm-light mb-0">
+                    <h1 className="mb-0">
                         Versatile Thermostat
                     </h1>
                     <div className="flex justify-center items-center gap-x-3 gap-y-2 flex-wrap">
@@ -132,7 +132,7 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
             {/* Heating types */}
             <section className="space-y-6 rounded-2xl p-6 md:p-10 bg-blue-50 dark:bg-sky-950/60 border border-blue-200 dark:border-vtherm-tertiary/60">
                 <div className="text-center space-y-2">
-                    <h2 className="text-3xl md:text-4xl font-normal py-0">{t('heating.title')}</h2>
+                    <h2 className="py-0">{t('heating.title')}</h2>
                     <p className="text-lg text-[#52525b] dark:text-[#a1a1aa]">{t('heating.desc')}</p>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -150,7 +150,7 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
             <section className="grid grid-cols-1 lg:grid-cols-2 items-center gap-8 rounded-2xl p-6 md:p-10 bg-vtherm-quaternary/30 dark:bg-vtherm-tertiary/30 border border-vtherm-secondary/40">
                 <div className="space-y-4 text-center lg:text-left">
                     <Squares2X2Icon className="w-14 h-14 mx-auto lg:mx-0 text-vtherm-secondary" aria-hidden="true" />
-                    <h2 className="text-3xl md:text-4xl font-normal py-0">{t('dashboard.title')}</h2>
+                    <h2 className="py-0">{t('dashboard.title')}</h2>
                     <p className="text-lg leading-relaxed text-[#52525b] dark:text-[#a1a1aa]">{t('dashboard.desc')}</p>
                     <LinkLocale href="/plugins/#bontiv/vtherm_dashboard" className="inline-flex items-center gap-2 text-lg text-cyan-700 hover:text-cyan-500 transition-colors">
                         {t('dashboard.cta')}
@@ -163,7 +163,7 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
             {/* Features Grid */}
             <section className="space-y-8">
                 <div className="text-center space-y-2">
-                    <h2 className="text-3xl md:text-4xl font-normal py-0">{t('main-features')}</h2>
+                    <h2 className="py-0">{t('main-features')}</h2>
                     <p className="text-lg text-[#52525b] dark:text-[#a1a1aa]">{t('main-features-desc')}</p>
                 </div>
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -190,11 +190,11 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
             {/* About Section */}
             <section className="max-w-5xl mx-auto grid md:grid-cols-2 gap-10">
                 <div className="space-y-4">
-                    <h2 className="text-3xl font-normal py-0">{t('why')}</h2>
+                    <h2 className="py-0">{t('why')}</h2>
                     <p className="text-lg leading-relaxed">{t('why-explain')}</p>
                 </div>
                 <div className="space-y-4">
-                    <h2 className="text-3xl font-normal py-0">{t('easy-install')}</h2>
+                    <h2 className="py-0">{t('easy-install')}</h2>
                     <p className="text-lg leading-relaxed">{t('easy-install-explain')}</p>
                     <LinkLocale
                         href="/docs/creation/"
@@ -209,7 +209,7 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
             {/* Community tools */}
             <section className="space-y-6">
                 <div className="text-center space-y-2">
-                    <h2 className="text-3xl md:text-4xl font-normal py-0">{t('tools.title')}</h2>
+                    <h2 className="py-0">{t('tools.title')}</h2>
                     <p className="text-lg text-[#52525b] dark:text-[#a1a1aa]">{t('tools.desc')}</p>
                 </div>
                 <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
@@ -233,7 +233,7 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
             {/* Press references */}
             {process.env.FEATURE_PRESS_REFERENCES === 'true' && <section className="space-y-6">
                 <div className="text-center space-y-2">
-                    <h2 className="text-3xl md:text-4xl font-normal py-0">{t('press.title')}</h2>
+                    <h2 className="py-0">{t('press.title')}</h2>
                     <p className="text-lg text-[#52525b] dark:text-[#a1a1aa]">{t('press.desc')}</p>
                 </div>
                 {press.length > 0 && <div className="grid md:grid-cols-2 gap-4 max-w-5xl mx-auto">
@@ -246,7 +246,7 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
                     </summary>
                     <div className="space-y-6 pt-6">
                         {otherPress.map(group => <div key={group.lang} className="space-y-3">
-                            <h3 className="flex items-center gap-2 py-0 text-xl font-medium">
+                            <h3 className="flex items-center gap-2 py-0">
                                 <span className={`fi fi-${FLAGS[group.lang]}`} aria-hidden="true"></span>
                                 {t(`press.languages.${group.lang}`)}
                             </h3>
@@ -291,7 +291,7 @@ function FeatureCard({ href, icon, title, description, more }: FeatureCardProps)
             className="group flex flex-col gap-3 p-6 rounded-xl bg-white dark:bg-vtherm-dark/40 border border-zinc-200 dark:border-vtherm-tertiary/60 hover:border-vtherm-secondary/60 hover:shadow-lg transition-all duration-300"
         >
             <span className="inline-flex w-11 h-11 items-center justify-center rounded-lg bg-vtherm-secondary/10 text-vtherm-secondary">{icon}</span>
-            <h3 className="py-0 text-xl font-medium text-vtherm-primary dark:text-vtherm-light">{title}</h3>
+            <h3 className="py-0">{title}</h3>
             <p className="leading-relaxed dark:text-vtherm-light/70">{description}</p>
             <span className="mt-auto inline-flex items-center gap-1 text-sm text-cyan-700 group-hover:text-cyan-500 transition-colors">
                 {more}

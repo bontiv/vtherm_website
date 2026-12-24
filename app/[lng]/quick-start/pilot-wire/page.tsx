@@ -88,13 +88,13 @@ export default async function PilotWireQuickStartPage({ params }: { params: Prom
             <aside className="flex gap-4 p-5 rounded-xl border border-vtherm-tertiary/40 bg-blue-50 dark:bg-sky-950/60">
                 <InformationCircleIcon className="w-7 h-7 shrink-0 text-vtherm-tertiary" aria-hidden="true" />
                 <div>
-                    <h2 className="py-0 text-lg leading-7 font-medium mb-1">{qs_t('vtherm_type')}</h2>
+                    <h2 className="py-0 mb-1 heading-sm">{qs_t('vtherm_type')}</h2>
                     <p className="leading-relaxed">{t('vtherm_type')}</p>
                 </div>
             </aside>
 
             <section className="space-y-6">
-                <h2 className="text-3xl font-normal">{qs_t('strengths_title')}</h2>
+                <h2>{qs_t('strengths_title')}</h2>
                 <StrengthList items={STRENGTHS.map(key => ({
                     title: t(`strengths.${key}.title`),
                     description: t(`strengths.${key}.desc`),
@@ -104,7 +104,7 @@ export default async function PilotWireQuickStartPage({ params }: { params: Prom
             <DashboardSection lng={lng} />
 
             <section className="space-y-6">
-                <h2 className="text-3xl font-normal">{t('tutorial.title')}</h2>
+                <h2>{t('tutorial.title')}</h2>
                 <p className="text-lg leading-relaxed">{t('tutorial.example')}</p>
                 <TutorialSteps steps={steps} />
                 <MandatoryNote lng={lng} />
@@ -115,7 +115,7 @@ export default async function PilotWireQuickStartPage({ params }: { params: Prom
             </section>
 
             <section className="space-y-6">
-                <h2 className="text-3xl font-normal">{qs_t('further_title')}</h2>
+                <h2>{qs_t('further_title')}</h2>
                 <RelatedLinks
                     docsTitle={qs_t('docs_title')}
                     docs={docLinks(common_t, DOCS)}

@@ -8,7 +8,7 @@ export interface RelatedLink {
 }
 
 const LinkList: React.FC<{ title: string, links: RelatedLink[] }> = ({ title, links }) => <div className="space-y-3">
-    <h3 className="py-0 text-xl font-medium">{title}</h3>
+    <h3 className="py-0">{title}</h3>
     <ul className="space-y-2">
         {links.map(link => <li key={link.href}>
             <LinkLocale href={link.href} className="inline-flex items-center gap-2 text-cyan-600 hover:text-cyan-400 transition-colors">

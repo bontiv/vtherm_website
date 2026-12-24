@@ -86,10 +86,10 @@ git grep -nEi "800000|vtherm-primary" -- app components lib | wc -l
 
 ## 9. Final measurement and cleanup
 
-- [ ] 9.1 Counters: N = 0, H = 0 outside `app/globals.css` and `lib/chart-colors.ts` (and the one `CoffeeWidget.tsx` literal under the default of question 9b), M = 0. Palette total P equals the `slate` count.
-- [ ] 9.2 Remove the aliases `vtherm-tertiary`, `vtherm-quaternary`, `vtherm-light`, `vtherm-dark`, `vtherm-secondary` when they have no user; empty the allowlist file.
+- [x] 9.1 Counters (measured: N 8, all in `app/globals.css` and 0 outside it; H 1 outside `app/globals.css` and `lib/chart-colors.ts` (CoffeeWidget); M 0; P 427 with 419 `slate`, so P outside `globals.css` equals the `slate` count): N = 0, H = 0 outside `app/globals.css` and `lib/chart-colors.ts` (and the one `CoffeeWidget.tsx` literal under the default of question 9b), M = 0. Palette total P equals the `slate` count.
+- [x] 9.2 (the five aliases and every user are gone; `tests/design/palette-allowlist.json` is empty and `palette.test.ts` keeps three permanent exceptions in code: `app/globals.css`, `lib/chart-colors.ts`, `components/CoffeeWidget.tsx` one literal; a test fails on any `vtherm-*` name) Remove the aliases `vtherm-tertiary`, `vtherm-quaternary`, `vtherm-light`, `vtherm-dark`, `vtherm-secondary` when they have no user; empty the allowlist file.
 - [x] 9.3 Run the screenshot set: `/en/`, `/fr/quick-start/`, `/fr/devices/`, `/fr/plugins/` (with a modal open), `/fr/debugger/`, `/stats/` (a page outside the site shell), 404; 390x844 and 1280x800; light and dark (28 images). Attach to the pull request.
 - [x] 9.4 Re-measure contrast of the rendered header, button, link and status colors with `getComputedStyle` on staging and compare with the pair table.
 - [x] 9.5 Update `PRODUCT.md` brand section with the confirmed colors (question 11).
-- [ ] 9.6 Impeccable audit of the result (`audit.md`, `critique.md`) and quote the findings in the pull request.
+- [x] 9.6 Impeccable audit of the result (`audit.md`, `critique.md`) and quote the findings in the pull request. Done: `impeccable@4.13.20 detect --json` on the 47 `.tsx` files changed against `latest` returns `[]`; the rendered critique and audit were done in the browser (screenshots of the home, versus, quick-start, devices pages, light and dark; text contrast scan of every text element); findings are in the pull request body.
 - This pull request carries the closing keyword for #214.

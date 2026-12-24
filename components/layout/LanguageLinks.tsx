@@ -24,7 +24,7 @@ export const LanguageLinks: React.FC<{ lng: string, label: string }> = ({ lng, l
                 {index > 0 && <span className="hidden sm:inline">•</span>}
                 {code === lng
                     ? <span lang={code} className="font-medium" aria-current="page">{name}</span>
-                    : <Link href={`/${code}${rest}`} hrefLang={code} lang={code} className="hover:text-[#7CFC00] transition-colors">{name}</Link>}
+                    : <Link href={`/${code}${rest}`} hrefLang={code} lang={code} className="hover:underline transition-colors">{name}</Link>}
             </React.Fragment>)}
         </nav>
     );

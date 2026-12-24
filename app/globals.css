@@ -117,12 +117,8 @@ main {
 }
 
 nav.vtherm-navigation {
-  scrollbar-color: var(--color-vtherm-quaternary) var(--color-neutral-900);
+  scrollbar-color: var(--color-chrome-400) var(--color-chrome-900);
   scrollbar-width: auto;
-
-  @variant dark {
-    scrollbar-color: var(--color-vtherm-primary) var(--color-blue-900);
-  }
 }
 
 /* Styles pour les focus accessibles */

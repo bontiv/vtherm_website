@@ -14,7 +14,7 @@ const PagefindSearch = dynamic(
     () => import('@/components/search/PagefindSearch').then(mod => ({ default: mod.PagefindSearch })),
     {
         ssr: false,
-        loading: () => <div className="h-10 animate-pulse motion-reduce:animate-none bg-gray-200 dark:bg-gray-700 rounded w-full max-w-md" />
+        loading: () => <div className="h-10 animate-pulse motion-reduce:animate-none bg-chrome-200 dark:bg-chrome-600 rounded w-full max-w-md" />
     }
 );
 
@@ -42,7 +42,7 @@ export const Header: React.FC = () => {
     const currentLang = LANGUAGES.find(l => l.value === i18n.language) ?? LANGUAGES[0];
 
     return (
-        <header className="sticky top-0 z-40 w-full border-b border-blue-900 dark:border-vtherm-secondary/60 backdrop-blur bg-vtherm-quaternary text-vtherm-dark dark:bg-vtherm-primary dark:text-slate-50 [--focus-ring:var(--color-vtherm-dark)] dark:[--focus-ring:var(--color-vtherm-quaternary)]">
+        <header className="sticky top-0 z-40 w-full border-b border-chrome-800 dark:border-chrome-400 backdrop-blur bg-header text-on-header [--focus-ring:var(--color-ink)] dark:[--focus-ring:var(--color-chrome-400)]">
             <div className="container flex h-16 items-center justify-between px-6 gap-4">
                 {/* Sélecteur de langue */}
                 <div className="pl-12 relative">
@@ -51,25 +51,22 @@ export const Header: React.FC = () => {
                             className="
                                 relative flex items-center gap-1 cursor-pointer rounded-md
                                 pointer-coarse:min-h-11 px-3 py-1.5 text-sm font-semibold
-                                bg-white/80 text-gray-800 border border-gray-300
-                                hover:bg-white hover:border-blue-500
-                                focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500
-                                dark:bg-vtherm-primary/60 dark:text-slate-100 dark:border-vtherm-secondary/50
-                                dark:hover:bg-vtherm-secondary/30 dark:hover:border-vtherm-secondary
+                                bg-surface text-foreground border border-chrome-800 dark:border-chrome-400
+                                hover:bg-chrome-50 dark:hover:bg-chrome-800
+                                focus:outline-none focus-visible:ring-2 focus-visible:ring-(--focus-ring)
                                 transition-colors duration-150
                             "
                             aria-label={t('select_language')}
                         >
                             <span>{currentLang.label}</span>
-                            <ChevronUpDownIcon className="w-4 h-4 text-gray-500 dark:text-slate-400" aria-hidden="true" />
+                            <ChevronUpDownIcon className="w-4 h-4 text-foreground-muted" aria-hidden="true" />
                         </ListboxButton>
 
                         <ListboxOptions
                             anchor="bottom start"
                             className="
                                 z-50 mt-1 min-w-[4rem] overflow-hidden rounded-md shadow-lg
-                                bg-white border border-gray-200
-                                dark:bg-gray-900 dark:border-vtherm-secondary/50
+                                bg-surface border border-chrome-600
                                 focus:outline-none
                                 transition duration-100 ease-in motion-reduce:transition-none
                                 data-leave:opacity-0
@@ -82,15 +79,15 @@ export const Header: React.FC = () => {
                                     className="
                                         group relative flex items-center gap-2 cursor-pointer select-none
                                         pointer-coarse:min-h-11 px-3 py-2 text-sm font-medium
-                                        text-gray-800 data-focus:bg-blue-50 data-focus:text-blue-700
-                                        dark:text-slate-100 dark:data-focus:bg-vtherm-secondary/30 dark:data-focus:text-white
-                                        data-selected:font-bold data-selected:text-blue-700 dark:data-selected:text-vtherm-quaternary
+                                        text-foreground data-focus:bg-chrome-100 data-focus:text-link
+                                        dark:data-focus:bg-chrome-800 dark:data-focus:text-on-header
+                                        data-selected:font-bold data-selected:text-link
                                         transition-colors duration-100
                                     "
                                 >
                                     <span>{lang.label}</span>
                                     <CheckIcon
-                                        className="w-3.5 h-3.5 invisible group-data-selected:visible text-blue-600 dark:text-vtherm-quaternary shrink-0"
+                                        className="w-3.5 h-3.5 invisible group-data-selected:visible text-link shrink-0"
                                         aria-hidden="true"
                                     />
                                 </ListboxOption>
@@ -101,7 +98,7 @@ export const Header: React.FC = () => {
 
                 {/* Barre de recherche Pagefind */}
                 <div className="flex-1 md:pl-0  self-start mt-1">
-                    <Suspense fallback={<div className="h-10 animate-pulse motion-reduce:animate-none bg-gray-200 dark:bg-gray-700 rounded w-full" />}>
+                    <Suspense fallback={<div className="h-10 animate-pulse motion-reduce:animate-none bg-chrome-200 dark:bg-chrome-600 rounded w-full" />}>
                         <PagefindSearch />
                     </Suspense>
                 </div>
@@ -112,7 +109,7 @@ export const Header: React.FC = () => {
                     href="https://github.com/jmcollin78/versatile_thermostat"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="md:flex hidden items-center gap-2 px-4 py-2 text-sm font-medium hover:text-orange-200 dark:hover:text-vtherm-quaternary dark:text-vtherm-light transition-colors"
+                    className="md:flex hidden items-center gap-2 px-4 py-2 text-sm font-medium hover:underline underline-offset-4 transition-colors"
                 >
                     <CodeBracketIcon className="w-[18px] h-[18px]" />
                     <span className="hidden sm:inline">{t('on-github')}</span>

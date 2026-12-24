@@ -5,7 +5,6 @@
     "description_details": "How to configure {{device}} with Versatile Thermostat. Manual and explanation.",
     "manufacturer": "Manufacturer",
     "model": "Model",
-    "all-devices": "All devices",
     "all-types": "All types",
     "type_label": "Device type",
     "notice": "This is a non-exhaustive list of devices supported by Versatile Thermostat. If you don't see your device, it may not been added yet. Consult the documentation for instructions how configure your device.",
@@ -99,5 +98,20 @@
             "valve_regulation": "\"Valve regulation configuration\"",
             "outro": "As long as one of them is missing, the menu shows \"Configuration not complete\" instead of \"All done\" and the thermostat cannot be saved. Nothing tells you which section is missing."
         }
+    },
+    "list": {
+        "group_count_one": "{{count}} device",
+        "group_count_other": "{{count}} devices",
+        "results_one": "{{count}} device shown",
+        "results_other": "{{count}} devices shown",
+        "empty": "No device matches these filters.",
+        "reset": "Clear the filters"
+    },
+    "filters": {
+        "states": "Support state",
+        "brands": "Brands",
+        "toggle": "Filters",
+        "active_one": "{{count}} active",
+        "active_other": "{{count}} active"
     }
 }

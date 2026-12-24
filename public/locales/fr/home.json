@@ -7,35 +7,30 @@
     "why-explain": "Versatile Thermostat a été conçu pour pallier les limitations des thermostats standards dans Home Assistant. Notre objectif est de vous offrir une régulation climatique intelligente et efficace qui s'adapte à vos besoins spécifiques.",
     "config-guide": "Guide de configuration",
     "main-features": "Principales fonctionnalités",
-    "cta": {
-        "title": "Prêt à améliorer votre système de chauffage ?",
-        "desc": "Rejoignez des milliers d'utilisateurs qui ont déjà optimisé leur confort et leur consommation énergétique",
-        "quickstart": "Démarrage rapide"
-    },
-    "cards": {
-        "tpi": {
-            "title": "Régulation TPI auto-apprenante",
-            "desc": "L'algorithme TPI dose la chauffe à chaque cycle selon l'écart à la consigne et la température extérieure. L'Auto-TPI apprend les coefficients de chaque pièce, et les vannes peuvent être pilotées directement en ouverture."
+    "rows": {
+        "regulation": {
+            "title": "Régulation",
+            "desc": "L'algorithme TPI dose la chauffe à chaque cycle selon l'écart à la consigne et la température extérieure. L'Auto-TPI apprend les coefficients de chaque pièce, et les vannes peuvent être pilotées directement en ouverture. Si la sonde ne répond plus, le mode sécurité évite de surchauffer ou de laisser geler la pièce. Une alerte signale un chauffage qui ne chauffe pas.",
+            "links": {
+                "tpi": "Régulation TPI auto-apprenante",
+                "safety": "Sécurité et détection de panne"
+            }
         },
-        "window": {
-            "title": "Fenêtres ouvertes, même sans capteur",
-            "desc": "Le chauffage se coupe quand une fenêtre s'ouvre, détectée par un capteur ou par la chute brutale de la température, puis reprend à la fermeture."
+        "comfort": {
+            "title": "Confort",
+            "desc": "Le chauffage se coupe quand une fenêtre s'ouvre, détectée par un capteur ou par la chute brutale de la température, puis reprend à la fermeture. Passage en mode absence quand la maison est vide, retour au confort dès qu'un mouvement est détecté : sans automatisation à écrire.",
+            "links": {
+                "window": "Fenêtres ouvertes, même sans capteur",
+                "presence": "Présence et mouvement automatiques"
+            }
         },
-        "presence": {
-            "title": "Présence et mouvement automatiques",
-            "desc": "Passage en mode absence quand la maison est vide, retour au confort dès qu'un mouvement est détecté : sans automatisation à écrire."
-        },
-        "power": {
-            "title": "Délestage de puissance",
-            "desc": "Les radiateurs électriques sont coupés par ordre de priorité pour ne jamais dépasser la puissance de votre abonnement."
-        },
-        "central": {
-            "title": "Chaudière centrale et mode central",
-            "desc": "La chaudière s'allume dès qu'une pièce demande de la chaleur et s'éteint quand aucune n'en a besoin. Un seul sélecteur passe tous les thermostats en éco, hors-gel ou arrêt."
-        },
-        "safety": {
-            "title": "Sécurité et détection de panne",
-            "desc": "Si la sonde ne répond plus, le mode sécurité évite de surchauffer ou de laisser geler la pièce. Une alerte signale un chauffage qui ne chauffe pas."
+        "energy": {
+            "title": "Énergie et chaudière",
+            "desc": "Les radiateurs électriques sont coupés par ordre de priorité pour ne jamais dépasser la puissance de votre abonnement. La chaudière s'allume dès qu'une pièce demande de la chaleur et s'éteint quand aucune n'en a besoin. Un seul sélecteur passe tous les thermostats en éco, hors-gel ou arrêt.",
+            "links": {
+                "power": "Délestage de puissance",
+                "central": "Chaudière centrale et mode central"
+            }
         }
     },
     "heating": {
@@ -60,7 +55,6 @@
     },
     "main-features-desc": "Ce qui distingue Versatile Thermostat des autres thermostats de Home Assistant.",
     "versus-link": "Voir les comparatifs",
-    "learn-more": "En savoir plus",
     "tools": {
         "title": "Les outils de la communauté",
         "desc": "Pour diagnostiquer et étendre votre régulation.",
@@ -92,10 +86,10 @@
         "title": "Configurez Versatile Thermostat simplement",
         "desc": "VTherm Dashboard est un tableau de bord Home Assistant dédié pour suivre et configurer vos thermostats. C'est le moyen le plus simple de configurer Versatile Thermostat : vue d'ensemble du logement, état en direct et pages de configuration guidées.",
         "cta": "Découvrir VTherm Dashboard",
-        "alt": "Capture d'écran de VTherm Dashboard montrant le mode central, l'état des thermostats et la chaudière centrale"
+        "alt": "Capture d'écran d'une fiche de configuration de thermostat dans VTherm Dashboard, avec la température, les alertes, l'ouverture de vanne et les presets"
     },
     "hero": {
-        "alt": "Capture d'écran de VTherm Dashboard montrant l'état des thermostats et la chaudière centrale",
+        "alt": "Capture d'écran de la vue d'ensemble de VTherm Dashboard montrant le mode central, l'état des thermostats, la chaudière centrale et la puissance demandée",
         "proof": {
             "instances": "{{count}} instances déclarées aux analytics HA",
             "stars": "{{count}} étoiles GitHub"

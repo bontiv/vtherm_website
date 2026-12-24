@@ -6,35 +6,30 @@
     "why": "Warum Versatile Thermostat verwenden?",
     "why-explain": "Versatile Thermostat wurde entwickelt, um die Einschränkungen von Standard-Thermostaten in Home Assistant zu überwinden. Das Ziel ist es, eine intelligente und effiziente Klimaregelung zu bieten, die sich an persönliche spezifische Bedürfnisse anpasst.",
     "config-guide": "Konfigurationshandbuch",
-    "cta": {
-        "title": "Bereit, Ihr Heizsystem zu verbessern?",
-        "desc": "Schließen Sie sich Tausenden von Nutzern an, die bereits ihren Komfort und Energieverbrauch optimiert haben",
-        "quickstart": "Schnellstart"
-    },
-    "cards": {
-        "tpi": {
-            "title": "Selbstlernende TPI-Regelung",
-            "desc": "Der TPI-Algorithmus dosiert die Heizleistung in jedem Zyklus nach Abweichung vom Sollwert und Außentemperatur. Auto-TPI lernt die Koeffizienten jedes Raums, und Ventile lassen sich direkt über ihre Öffnung steuern."
+    "rows": {
+        "regulation": {
+            "title": "Regelung",
+            "desc": "Der TPI-Algorithmus dosiert die Heizleistung in jedem Zyklus nach Abweichung vom Sollwert und Außentemperatur. Auto-TPI lernt die Koeffizienten jedes Raums, und Ventile lassen sich direkt über ihre Öffnung steuern. Antwortet der Sensor nicht mehr, verhindert der Sicherheitsmodus Überhitzen oder Einfrieren des Raums. Eine Warnung meldet eine Heizung, die nicht heizt.",
+            "links": {
+                "tpi": "Selbstlernende TPI-Regelung",
+                "safety": "Sicherheit und Ausfallerkennung"
+            }
         },
-        "window": {
-            "title": "Offene Fenster, auch ohne Sensor",
-            "desc": "Die Heizung schaltet ab, wenn ein Fenster geöffnet wird, erkannt per Sensor oder an einem plötzlichen Temperaturabfall, und läuft nach dem Schließen weiter."
+        "comfort": {
+            "title": "Komfort",
+            "desc": "Die Heizung schaltet ab, wenn ein Fenster geöffnet wird, erkannt per Sensor oder an einem plötzlichen Temperaturabfall, und läuft nach dem Schließen weiter. Wechsel in den Abwesenheitsmodus, wenn das Haus leer ist, und zurück zu Komfort, sobald Bewegung erkannt wird: ohne eigene Automatisierung.",
+            "links": {
+                "window": "Offene Fenster, auch ohne Sensor",
+                "presence": "Automatische Anwesenheit und Bewegung"
+            }
         },
-        "presence": {
-            "title": "Automatische Anwesenheit und Bewegung",
-            "desc": "Wechsel in den Abwesenheitsmodus, wenn das Haus leer ist, und zurück zu Komfort, sobald Bewegung erkannt wird: ohne eigene Automatisierung."
-        },
-        "power": {
-            "title": "Lastabwurf",
-            "desc": "Elektroheizkörper werden nach Priorität abgeschaltet, damit die vertraglich vereinbarte Leistung nie überschritten wird."
-        },
-        "central": {
-            "title": "Zentralheizkessel und Zentralmodus",
-            "desc": "Der Kessel startet, sobald ein Raum Wärme anfordert, und stoppt, wenn keiner mehr heizt. Ein einziger Wahlschalter setzt alle Thermostate auf Eco, Frostschutz oder Aus."
-        },
-        "safety": {
-            "title": "Sicherheit und Ausfallerkennung",
-            "desc": "Antwortet der Sensor nicht mehr, verhindert der Sicherheitsmodus Überhitzen oder Einfrieren des Raums. Eine Warnung meldet eine Heizung, die nicht heizt."
+        "energy": {
+            "title": "Energie und Heizkessel",
+            "desc": "Elektroheizkörper werden nach Priorität abgeschaltet, damit die vertraglich vereinbarte Leistung nie überschritten wird. Der Kessel startet, sobald ein Raum Wärme anfordert, und stoppt, wenn keiner mehr heizt. Ein einziger Wahlschalter setzt alle Thermostate auf Eco, Frostschutz oder Aus.",
+            "links": {
+                "power": "Lastabwurf",
+                "central": "Zentralheizkessel und Zentralmodus"
+            }
         }
     },
     "main-features": "Hauptfunktionen",
@@ -60,7 +55,6 @@
     },
     "main-features-desc": "Was Versatile Thermostat von anderen Thermostaten in Home Assistant unterscheidet.",
     "versus-link": "Zu den Vergleichen",
-    "learn-more": "Mehr erfahren",
     "tools": {
         "title": "Werkzeuge der Community",
         "desc": "Zum Diagnostizieren und Erweitern Ihrer Regelung.",
@@ -92,10 +86,10 @@
         "title": "Versatile Thermostat einfach konfigurieren",
         "desc": "VTherm Dashboard ist ein eigenes Home-Assistant-Dashboard zur Überwachung und Konfiguration Ihrer Thermostate. Es ist der einfachste Weg, Versatile Thermostat zu konfigurieren: Übersicht des Zuhauses, Live-Status und geführte Konfigurationsseiten.",
         "cta": "VTherm Dashboard entdecken",
-        "alt": "Screenshot des VTherm Dashboard mit zentralem Modus, Status der Thermostate und zentralem Heizkessel"
+        "alt": "Screenshot einer Thermostat-Konfigurationskarte im VTherm Dashboard mit Temperatur, Warnungen, Ventilöffnung und Presets"
     },
     "hero": {
-        "alt": "Screenshot des VTherm Dashboard mit Status der Thermostate und zentralem Heizkessel",
+        "alt": "Screenshot der Übersicht des VTherm Dashboard mit zentralem Modus, Status der Thermostate, zentralem Heizkessel und angeforderter Leistung",
         "proof": {
             "instances": "{{count}} an HA-Analytics gemeldete Instanzen",
             "stars": "{{count}} GitHub-Sterne"

@@ -277,7 +277,7 @@ const LogViewer: React.FC<LogViewerProps> = ({ parser, thermostat, zoom, selecte
                                 ${levels[i] && counts[i] > 0 ? 'border-slate-400 bg-slate-100 text-slate-900 dark:border-slate-500 dark:bg-slate-800 dark:text-white' : 'border-slate-200 text-slate-500 dark:border-slate-700 dark:text-slate-400'}`}>
                             <span className={`size-2 rounded-full ${LEVEL_DOTS[i]}`} aria-hidden="true" />
                             {name}
-                            <span className="font-normal text-slate-500 dark:text-slate-400">{counts[i].toLocaleString(i18n.language)}</span>
+                            <span className="font-normal text-foreground-muted">{counts[i].toLocaleString(i18n.language)}</span>
                         </button>
                     ))}
                 </div>

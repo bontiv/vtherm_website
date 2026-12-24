@@ -123,10 +123,10 @@ const FeatureTimeline: React.FC<TimelineProps> = ({ parser, thermostat, range, d
                             {row.sub && <span className="truncate font-mono text-xs text-slate-500 dark:text-slate-400" title={row.sub}>{row.sub}</span>}
                             {row.disabled && <span className="text-sm text-slate-500 dark:text-slate-400">{t('timeline.disabled_short')}</span>}
                         </div>
-                        <div className="relative h-7 rounded-md bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                        <div className={`relative ${row.disabled ? 'min-h-7' : 'h-7'} rounded-md bg-slate-100 dark:bg-slate-800 overflow-hidden`}>
                             {showNoData && <div className="absolute inset-y-0 vt-hatch" style={{ left: `${pct(noDataStart)}%`, width: `${pct(noDataEnd!) - pct(noDataStart)}%` }} title={t('graph.no_data', { time: fmt(noDataEnd!) })} />}
                             {row.disabled ? (
-                                <div className="absolute inset-0 flex items-center px-2 vt-hatch text-xs whitespace-nowrap overflow-hidden text-slate-600 dark:text-slate-300">
+                                <div className="relative flex items-center min-h-7 px-2 py-0.5 vt-hatch text-xs leading-tight text-slate-600 dark:text-slate-300">
                                     {t('timeline.disabled')}
                                 </div>
                             ) : visible.length === 0 ? (

@@ -89,7 +89,7 @@ const PercentGraph: React.FC<PercentGraphProps> = ({ parser, thermostat, domain,
             min: 0,
             max: 100,
             tickAmount: 4,
-            labels: { formatter: (value: number) => `${Math.round(value)} %` },
+            labels: { style: { fontSize: '12px' }, formatter: (value: number) => `${Math.round(value)} %` },
         },
         legend: { show: true, showForSingleSeries: true },
     };

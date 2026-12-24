@@ -57,9 +57,9 @@ git grep -nE 'text-slate-400 dark:text-slate-500' -- 'app/[lng]/debugger/compone
 
 ## 6. Items handled by other changes
 
-- [ ] 6.1 After `palette-logic` 6.2 (home page), check: `git grep -nE "#(52525b|a1a1aa)" -- 'app/[lng]/page.tsx'` is empty and the five `text-cyan-700` links of `page.tsx` (l.155 Dashboard link, l.182, 201, 243, 296; items 10a and 10a-2) are at least 4.5:1 in both modes (5.57:1 and 9.51:1 with `cyan-800` and `cyan-300` for the Dashboard card, or the `link` role; 3.59:1 on the dark page today for the others).
-- [ ] 6.2 After `palette-logic` 2.3 and 2.4: `git grep -n "7CFC00" -- app components` is empty; the footer hover is no longer 1.98:1.
-- [ ] 6.3 After `palette-logic` 7.4 and 6.1: the hex literals of `Breadcrumbs.tsx`, `PageHeader.tsx`, `BackToTop.tsx`, `NotFoundContent.tsx` and `PressReferenceCard.tsx` are 0 (reading only), and muted text there is at least 4.5:1 in both modes (the muted pairs pass today: 7.73:1, 4.83:1, 7.38:1).
+- [x] 6.1 After `palette-logic` 6.2 (home page), check: `git grep -nE "#(52525b|a1a1aa)" -- 'app/[lng]/page.tsx'` is empty and the five `text-cyan-700` links of `page.tsx` (l.155 Dashboard link, l.182, 201, 243, 296; items 10a and 10a-2) are at least 4.5:1 in both modes (5.57:1 and 9.51:1 with `cyan-800` and `cyan-300` for the Dashboard card, or the `link` role; 3.59:1 on the dark page today for the others). Done 2026-12-24 on `latest` + this branch: the grep is empty and `text-cyan-700` has 0 uses in `app` and `components`; home links measured with `getComputedStyle` at 6.41:1 (light) and 7.84:1 (dark) at the lowest.
+- [x] 6.2 After `palette-logic` 2.3 and 2.4: `git grep -n "7CFC00" -- app components` is empty; the footer hover is no longer 1.98:1. Done 2026-12-24: `git grep -ni 7CFC00 -- app components` is empty; footer hover is an underline with no color change, footer text 7.75:1 (light) and 11.96:1 (dark) at the lowest.
+- [x] 6.3 After `palette-logic` 7.4 and 6.1: the hex literals of `Breadcrumbs.tsx`, `PageHeader.tsx`, `BackToTop.tsx`, `NotFoundContent.tsx` and `PressReferenceCard.tsx` are 0 (reading only), and muted text there is at least 4.5:1 in both modes (the muted pairs pass today: 7.73:1, 4.83:1, 7.38:1). Done 2026-12-24: hex literals are 0 in the five files; muted text measured 6.96:1 (light) and 6.65:1 (dark) on the home, lowest of 92 text nodes 5.22:1.
 - Depends on: `palette-logic` tasks 2, 6, 7 and `home-reduce-panels`.
 
 ## 7. Final measurement

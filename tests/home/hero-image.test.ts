@@ -6,12 +6,12 @@ const root = path.resolve(__dirname, '../..');
 const languages = ['en', 'fr', 'de'];
 
 describe('hero image (task 4.1)', () => {
-    it.each(languages)('the %s file is a 780x310 PNG of at most 100 KB', (lng) => {
+    it.each(languages)('the %s file is a 372x136 PNG of at most 100 KB', (lng) => {
         const file = path.join(root, 'public/img', `vtherm-hero-${lng}.png`);
         const bytes = fs.readFileSync(file);
         expect(bytes.length).toBeLessThanOrEqual(100 * 1024);
         expect(bytes.subarray(1, 4).toString()).toBe('PNG');
-        expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([780, 310]);
+        expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([372, 136]);
     });
 
     it.each(languages)('home.json (%s) has a non-empty hero.alt', (lng) => {
@@ -25,5 +25,48 @@ describe('hero image (task 4.1)', () => {
             const dashboard = fs.readFileSync(path.join(root, 'public/img', `vtherm-dashboard-${lng}.png`));
             expect(hero.equals(dashboard)).toBe(false);
         }
+    });
+
+    it('the three hero files differ from each other', () => {
+        const files = languages.map(lng => fs.readFileSync(path.join(root, 'public/img', `vtherm-hero-${lng}.png`)).toString('base64'));
+        expect(new Set(files).size).toBe(languages.length);
+    });
+});
+
+describe('hero image markup in app/[lng]/page.tsx (task 4.2)', () => {
+    const page = fs.readFileSync(path.join(root, 'app/[lng]/page.tsx'), 'utf8');
+    const image = page.match(/<Image\s[^>]*?src=\{`\/img\/vtherm-hero-[\s\S]*?\/>/)?.[0] ?? '';
+
+    it('renders the localized file at its real size, eager and high priority, with the localized alt', () => {
+        expect(image).toContain('src={`/img/vtherm-hero-${lng}.png`}');
+        expect(image).toContain('width={372}');
+        expect(image).toContain('height={136}');
+        expect(image).toContain('loading="eager"');
+        expect(image).toContain('fetchPriority="high"');
+        expect(image).toContain("alt={t('hero.alt')}");
+        expect(image).toContain('max-w-[372px]');
+    });
+
+    it('the declared size is the size of the files (scale 1:1)', () => {
+        for (const lng of languages) {
+            const bytes = fs.readFileSync(path.join(root, 'public/img', `vtherm-hero-${lng}.png`));
+            expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([372, 136]);
+        }
+    });
+
+    it('keeps the DOM order hero, heating section, image (mobile: the image comes last)', () => {
+        const hero = page.indexOf('{/* Hero Section');
+        const heating = page.indexOf('{/* Heating types */}');
+        const img = page.indexOf('vtherm-hero-${lng}.png');
+        expect(hero).toBeGreaterThan(0);
+        expect(heating).toBeGreaterThan(hero);
+        expect(img).toBeGreaterThan(heating);
+    });
+
+    it('places the image in the second column of the first row and the heating section on row 2', () => {
+        expect(image).toContain('lg:col-start-2 lg:row-start-1');
+        expect(page).toContain('lg:col-span-2 lg:row-start-2');
+        expect(page).toContain('lg:col-start-1 lg:row-start-1');
+        expect(page).toContain('grid grid-cols-1 lg:grid-cols-2 gap-8');
     });
 });

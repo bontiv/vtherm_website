@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/Button";
 import { replaceUrl, subscribeToLocation } from "@/lib/location";
 import { SupportState } from "@/components/devices/SupportState";
 import { brandChips, countByState, DEVICE_STATES, deviceKey, deviceStateLabel, groupByState, type DeviceState } from "@/lib/devices-list";
+import { Callout } from "@/components/ui/Callout";
 
 type AffiliateLinks = {
     fr?: string,
@@ -187,13 +188,12 @@ const ListDevices: React.FC<{ devices: DeviceSpec[] }> = ({ devices }) => {
                 {group.devices.map(x => <DeviceRow key={deviceKey(x)} device={x} />)}
             </ul>
         </section>)}
-        <div className="bg-info-bg text-info my-6 rounded-2xl px-6 py-3 flex flex-col gap-6 md:flex-row items-center">
-            <div className="flex items-center py-3 gap-6">
-                <InformationCircleIcon className="h-8 min-w-8" aria-hidden="true" />
+        <Callout tone="info" size="note" icon={InformationCircleIcon} className="my-6 items-center">
+            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                 <p>{t('notice')}</p>
+                <Button variant="secondary" className="text-nowrap" href="https://github.com/bontiv/vtherm-website/issues/new?template=new_device.yml" localized={false} target="_blank">{t('contributing')}</Button>
             </div>
-            <Button variant="secondary" className="text-nowrap" href="https://github.com/bontiv/vtherm-website/issues/new?template=new_device.yml" localized={false} target="_blank">{t('contributing')}</Button>
-        </div>
+        </Callout>
     </div>
 }
 

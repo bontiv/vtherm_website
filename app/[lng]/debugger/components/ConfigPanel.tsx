@@ -6,6 +6,7 @@ import { useAnalyzerT } from "./useAnalyzerT";
 import { LogParser } from "../log_parser";
 import { formatTime, TimeZoneMode } from "../time";
 import { formatConfigValue, groupConfig, isEntityId } from "../config_schema";
+import { Callout } from "@/components/ui/Callout";
 
 type ConfigPanelProps = {
     parser: LogParser,
@@ -123,17 +124,15 @@ const ConfigPanel: React.FC<ConfigPanelProps> = ({ parser, thermostat, displayTz
                     ))}
                 </dl>
                 {fromHeader ? (
-                    <div className="flex gap-2.5 items-start p-3 rounded-lg border text-sm border-info bg-info-bg text-info">
-                        <InformationCircleIcon className="size-5 shrink-0" aria-hidden="true" />
+                    <Callout tone="info" size="compact" icon={InformationCircleIcon}>
                         <div>{diff.size > 0 && startup
                             ? t('config.header_diff', { line: startup.line, date: fmt(startup.timestamp) })
                             : t('config.header_info')}</div>
-                    </div>
+                    </Callout>
                 ) : (
-                    <div className="flex gap-2.5 items-start p-3 rounded-lg border text-sm border-warning bg-warning-bg text-warning">
-                        <ExclamationTriangleIcon className="size-5 shrink-0" aria-hidden="true" />
+                    <Callout tone="warning" size="compact" icon={ExclamationTriangleIcon}>
                         <div>{t('config.setup_warning', { date: fmt(config.timestamp) })}</div>
-                    </div>
+                    </Callout>
                 )}
             </div>
 

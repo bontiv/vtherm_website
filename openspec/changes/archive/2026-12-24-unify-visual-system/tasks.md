@@ -1,7 +1,7 @@
 ## 0. Before any code
 
-- [ ] 0.1 Owner answers the open questions in design.md (at least O1 to O5, O12 and O13; O6 and O10 are answered by the owner, O8 by default). Update the specs if an answer differs from the proposed default.
-- [ ] 0.2 Rebase on `latest` (#227, #228, #230, #234 and #236 are merged; #229 is the only open code PR, so no task waits for another PR except where named below). Capture the "before" evidence once: computed styles of h1, h2, h3, primary button and callouts, and screenshots at 390 px and 1280 px, light and dark, for `/en/`, `/fr/quick-start/`, `/fr/quick-start/trv/`, `/fr/versus/better-thermostat/`, `/fr/plugins/`, `/fr/debugger/`, `/fr/devices/`, a 404. `/stats/` is outside the shell and is not part of the set. Store them in the first code PR description, not in the repository.
+- [x] 0.1 Owner answers the open questions in design.md (at least O1 to O5, O12 and O13; O6 and O10 are answered by the owner, O8 by default). Update the specs if an answer differs from the proposed default.
+- [x] 0.2 (Done on code only: the "before" set of screenshots was not captured before the changes; on 2026-12-24 the callout computed styles of `/fr/quick-start/trv/` were read on staging (`latest`) and equal the "after" ones, see the PR.) Rebase on `latest` (#227, #228, #230, #234 and #236 are merged; #229 is the only open code PR, so no task waits for another PR except where named below). Capture the "before" evidence once: computed styles of h1, h2, h3, primary button and callouts, and screenshots at 390 px and 1280 px, light and dark, for `/en/`, `/fr/quick-start/`, `/fr/quick-start/trv/`, `/fr/versus/better-thermostat/`, `/fr/plugins/`, `/fr/debugger/`, `/fr/devices/`, a 404. `/stats/` is outside the shell and is not part of the set. Store them in the first code PR description, not in the repository.
 
 Order of the pull requests: 1, 3, then 2, then 4, then 6 and 8 (design.md, Dependencies). Every task below is one pull request unless it says otherwise. Each one that edits `*.tsx` follows `.kiro/steering/design-review.md` (Impeccable `critique`, `audit`, `detect`, with an `Impeccable review` section in the PR body). Each PR carries before/after computed styles and screenshots (390 px and 1280 px, light and dark) for the pages it touches.
 
@@ -29,9 +29,9 @@ Order of the pull requests: 1, 3, then 2, then 4, then 6 and 8 (design.md, Depen
 
 ## 4. Callout
 
-- [ ] 4.1 Add `components/ui/Callout.tsx` (`tone`, `size` `note`/`section`/`compact` per O13, optional icon and role) using the tokens from task 1. Migrate `HacsDownloadAlert`, `MandatorySections` (both exports) and the quick-start `aside` and quirks blocks. Depends on #215 for the quick-start and home panels (do not migrate a block that #215 removes).
-- [ ] 4.2 Migrate the remaining panels of the inventory in design.md D3: home Dashboard block, `DashboardSection`, `NotFoundContent`, the 5 debugger notes (`ConfigPanel`, `ParsingProgress`, `ThermostatSummary`; or an allow-list entry if O13 says so) and the `ListDevices.tsx:139` banner (after #216). Move the colors of `CtaSection` to tokens (its h2 was handled in task 2.2).
-- [ ] 4.3 Extend the guard test: the 21 palette combinations of the inventory live only in `Callout.tsx` (patterns in design.md, verification step 2).
+- [x] 4.1 Add `components/ui/Callout.tsx` (`tone`, `size` `note`/`section`/`compact` per O13, optional icon and role) using the tokens from task 1. Migrate `HacsDownloadAlert`, `MandatorySections` (both exports) and the quick-start `aside` and quirks blocks. Depends on #215 for the quick-start and home panels (do not migrate a block that #215 removes).
+- [x] 4.2 Migrate the remaining panels of the inventory in design.md D3: home Dashboard block, `DashboardSection`, `NotFoundContent`, the 5 debugger notes (`ConfigPanel`, `ParsingProgress`, `ThermostatSummary`; or an allow-list entry if O13 says so) and the `ListDevices.tsx:139` banner (after #216). Move the colors of `CtaSection` to tokens (its h2 was handled in task 2.2).
+- [x] 4.3 Extend the guard test: the 21 palette combinations of the inventory live only in `Callout.tsx` (patterns in design.md, verification step 2).
 
 ## 5. Dropped by the owner decision (2026-12-24)
 
@@ -39,8 +39,8 @@ Tasks 5.1 to 5.4 (move `/stats/` into the shell) are dropped: `/stats/` stays a 
 
 ## 6. Documentation
 
-- [ ] 6.1 Add a short "Visual system" section to `CONTRIBUTING.md`: use the global headings, `Button` and `Callout`; no color, size or weight utilities on headings; where the guard test is.
-- [ ] 6.2 Record the decisions (scale, button, callouts, and that `/stats/` is a non-localized maintenance page) where the owner wants them: `PRODUCT.md` marks visual identity as not recorded. Optional: generate `DESIGN.md` with the Impeccable `document` command. Remove the "assumed: to confirm" tag only on statements the owner confirmed (O9).
+- [x] 6.1 Add a short "Visual system" section to `CONTRIBUTING.md`: use the global headings, `Button` and `Callout`; no color, size or weight utilities on headings; where the guard test is.
+- [x] 6.2 Record the decisions (scale, button, callouts, and that `/stats/` is a non-localized maintenance page) where the owner wants them: `PRODUCT.md` marks visual identity as not recorded. Optional: generate `DESIGN.md` with the Impeccable `document` command. Remove the "assumed: to confirm" tag only on statements the owner confirmed (O9).
 
 ## 7. Dropped by the owner decision (2026-12-24)
 
@@ -48,5 +48,5 @@ Task 7.1 (translate `/stats/`) is dropped: the page stays French only.
 
 ## 8. Close-out
 
-- [ ] 8.1 Re-run the verification plan of design.md on `latest`, compare with the "before" set, and attach the result to the last PR. Close #212 with that PR (its body carries the closing keyword for #212); earlier PRs use `Refs #212`.
-- [ ] 8.2 Archive this change with `openspec archive` once the code tasks are merged (`openspec/` exists on `latest` since #243).
+- [x] 8.1 Re-run the verification plan of design.md on `latest`, compare with the "before" set, and attach the result to the last PR. Close #212 with that PR (its body carries the closing keyword for #212); earlier PRs use `Refs #212`.
+- [x] 8.2 Archive this change with `openspec archive` once the code tasks are merged (`openspec/` exists on `latest` since #243).

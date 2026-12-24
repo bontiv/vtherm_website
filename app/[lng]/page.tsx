@@ -22,6 +22,7 @@ import { getPressReferences, PressReference } from "@/lib/press";
 import { PressReferenceCard } from "@/components/PressReferenceCard";
 import { languages } from "../i18n/settings";
 import "flag-icons/css/flag-icons.min.css";
+import { Callout } from "@/components/ui/Callout";
 
 type Icon = React.ComponentType<React.SVGProps<SVGSVGElement>>;
 
@@ -117,7 +118,7 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
                 </section>
 
                 {/* Heating types */}
-                <section className="space-y-6 rounded-2xl p-6 md:p-10 bg-info-bg border border-info/30 lg:col-span-2 lg:row-start-2">
+                <Callout as="section" tone="info" size="section" className="lg:col-span-2 lg:row-start-2">
                     <div className="text-center space-y-2">
                         <h2 className="py-0">{t('heating.title')}</h2>
                         <p className="text-lg text-foreground-muted">{t('heating.desc')}</p>
@@ -132,7 +133,7 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
                             description={t(`heating.${page.key}.desc`)}
                         />)}
                     </div>
-                </section>
+                </Callout>
 
                 {/* Hero image: the full 1440x900 Dashboard capture, fluid in its column (width and height reserve the space, no layout shift). Eager and high priority, no preload. */}
                 <Image

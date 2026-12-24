@@ -11,6 +11,7 @@ import en from '@/public/locales/en/notfound.json';
 import fr from '@/public/locales/fr/notfound.json';
 import de from '@/public/locales/de/notfound.json';
 import "flag-icons/css/flag-icons.min.css";
+import { Callout } from "@/components/ui/Callout";
 
 // Plain <a> links: the exported 404.html is served under any URL and the Next router can't soft-navigate from it
 // Translations are bundled: the 404 page lives outside /[lng] and is rendered for any unknown URL
@@ -72,7 +73,7 @@ export const NotFoundContent: React.FC = () => {
                     </div>
                 </section>
 
-                <section className="space-y-6 rounded-2xl p-6 md:p-10 bg-info-bg border border-info/30">
+                <Callout as="section" tone="info" size="section">
                     <h2 className="text-center">{t.explore}</h2>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                         {LINKS.map(link => <a
@@ -86,7 +87,7 @@ export const NotFoundContent: React.FC = () => {
                             <ArrowRightIcon className="w-5 h-5 mt-auto text-foreground group-hover:translate-x-1 transition-transform" />
                         </a>)}
                     </div>
-                </section>
+                </Callout>
 
                 <nav aria-label="Languages" className="flex justify-center gap-4">
                     {languages.map(l => <button

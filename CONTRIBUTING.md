@@ -18,6 +18,7 @@ Hi! Welcome on the Vesatile Termostat project. This is your first step before ma
     - [TypeScript Only — No JavaScript](#typescript-only--no-javascript)
     - [Next.js Conventions](#nextjs-conventions)
     - [Component Guidelines](#component-guidelines)
+    - [Visual system](#visual-system)
     - [Dependency Policy](#dependency-policy)
     - [Secrets \& Environment Variables](#secrets--environment-variables)
       - [Rules](#rules)
@@ -242,6 +243,16 @@ const fetchUser = async (id: string): Promise => { ... }
 - Component files must be named in **PascalCase** (e.g., `UserCard.tsx`).
 - Utility/helper functions must be placed in `/lib` and named in **camelCase**.
 - Do not use default exports for utilities — use named exports.
+
+### Visual system
+
+The site has one type scale, one button and one callout. The decisions are in [DESIGN.md](DESIGN.md).
+
+- Headings: use plain `<h1>` to `<h3>`; `app/globals.css` sets their size, weight and color. For a small title (card, panel, note) add `heading-sm`. Do not add `text-*`, `font-*` or `leading-*` utilities to a heading.
+- Buttons: use `components/ui/Button.tsx` (`variant="primary"` or `"secondary"`), with `href` for a link. Do not wrap it in a link or write a filled `<button>`.
+- Callouts: use `components/ui/Callout.tsx` (`tone` `info` or `warning`, `size` `note`, `section` or `compact`). Do not write a tinted box by hand.
+- Colors: use the role tokens of `app/globals.css` (`text-foreground-muted`, `bg-info-bg`, `bg-action`, ...), not hex values or palette classes.
+- Guard tests: `tests/design/visual-system.test.ts` (headings, buttons, callouts, small text) and `tests/design/palette.test.ts` (colors). Run `npm run test` before you push; a failing guard names the file and line.
 
 
 ---

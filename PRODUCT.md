@@ -56,6 +56,7 @@ VTherm works on top of any existing thermostat, valve, switch or climate entity 
 - Existing assets: the project logo (`public/logo.webp`, `public/logo-nav.webp`), the favicon and app icons, and the Open Graph image (`public/opengraph-image.png`).
 - Voice, from the existing copy: direct, practical and technical-but-friendly; it addresses the reader ("you", "vous", "Sie"), explains features by what they do for a room or a bill, and avoids hype (assumed: to confirm).
 - Colors (palette roles of `app/globals.css`; values are the defaults of `openspec/changes/palette-logic/design.md`): chrome blue for navigation, headers and links (`chrome-400` `#3EB0F2`, `chrome-700` `#2757C7`, `chrome-800` `#17305C`); brand blue for the primary action (`chrome-600` `#306BE5` with white text, 4.82:1; hover `chrome-700`, pressed `chrome-800`); heat orange for heating accents only (`heat-500` `#FF7C14`, `heat-700` `#AD4C0B` for orange text on light); neutral slate for text. Dark mode uses `#0D1117` for the page and `#131A26` for panels. No maroon.
+- Visual system (type scale, button, callouts, color roles, the non-localized `/stats/` maintenance page): see `DESIGN.md`.
 
 ## Evidence on Hand
 

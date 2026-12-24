@@ -7,6 +7,14 @@ Implementation follows after the owner answers the open questions of `design.md`
 - [x] 0.1 Merge #229 (touch targets) or agree to rebase on it; it edits `ListDevices.tsx`. Done: #229 is merged (commit `719c8d7`) and this branch is on `latest`.
 - [x] 0.2 Record the "before" values on staging in the first implementation PR: devices fully visible in the first screen at 390x844 and 1280x800 (today 0 cards at 390x844 and 0 at the 657 px tall desktop viewport), page height (23,731 px mobile, 8,649 px desktop at 657 px tall), Lighthouse CLS, LCP and total weight for `/fr/devices/` (no baseline exists), image weight of the 68 photos.
   - Measured offline on `latest` (`b49d529`): 68 devices (13 supported, 20 community, 31 partially, 4 unsupported); 36 brands; 29 devices with a buy link; 26 photos are local files (2,280,505 bytes in total), 42 are remote URLs.
+  - Measured 2026-12-24 with the Kiro headless browser on `https://staging.versatile-thermostat.org/fr/devices/` (baseline of `latest` on staging, not of this change; one load, cache state unknown, `js` with PerformanceObserver `buffered: true`):
+
+    | Viewport | Cards fully visible | First card top / height | Page height | CLS | LCP |
+    | --- | --- | --- | --- | --- | --- |
+    | 390x844 | 0 of 68 | 683 / 333 px | 23,169 px | 0 | 524 ms (a `p`) |
+    | 1280x800 | 3 of 68 | 345 / 357 px | 8,409 px | 0 | 408 ms (an `img`) |
+
+    The 390 px load transferred 76,681 bytes counted by the page (`transferSize`; the lazy images and the cross-origin hosts report 0, so this is not the page weight). Lighthouse is not available: no Lighthouse score and no total weight are recorded.
   - Not measured (needs Chrome or a build, not run here): devices fully visible in the first screen at 390x844 and 1280x800, page height, Lighthouse CLS, LCP and total weight of `/fr/devices/`, weight of the 42 remote photos. The values in the task text above come from the design and were not re-measured. They stay to be recorded in the first PR that has a build.
 - [x] 0.3 Owner answers Q1 to Q12 (defaults in `design.md`). Q1, Q2, Q6, Q7, Q9 and Q12 gate step 3. Q3, Q4, Q5 and Q11 gate step 4. Q8 gates step 2. Done: the owner put the `ready` label on #216 and chose the defaults of Q1 to Q12.
 
@@ -40,6 +48,6 @@ Implementation follows after the owner answers the open questions of `design.md`
 
 ## 5. Close-out
 
-- [ ] 5.1 Re-run the verification plan of `design.md` on `latest` and compare with the "before" set of 0.2; attach to the last PR. That PR closes the issue by its own body; earlier PRs only refer to it.
-- [ ] 5.2 Tell #238 and #241 that `ListDevices.tsx` and the state colors are done, so that they drop the `ListDevices.tsx` rows from their lists.
-- [ ] 5.3 Archive this change with `openspec archive` once the code tasks are merged.
+- [ ] 5.1 Re-run the verification plan of `design.md` on `latest` and compare with the "before" set of 0.2; attach to the last PR. That PR closes the issue by its own body; earlier PRs only refer to it. Open: the "before" values are in 0.2, but this branch has not been rendered (no build and no preview of it is allowed here), so the "after" values and the checks of steps 3 and 4 are not measured.
+- [x] 5.2 Tell #238 and #241 that `ListDevices.tsx` and the state colors are done, so that they drop the `ListDevices.tsx` rows from their lists. Done as a note in the PR body, without a comment on those pull requests (#238 is merged; #241 is open and its palette work continues in #267).
+- [ ] 5.3 Archive this change with `openspec archive` once the code tasks are merged. Open: the code is not merged yet.

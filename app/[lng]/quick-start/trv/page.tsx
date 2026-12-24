@@ -111,7 +111,7 @@ export default async function TrvQuickStartPage({ params }: { params: Promise<{ 
                         {i === 0 && <div className="mt-3"><HacsInstallBadge className="inline-block" owner="bontiv" repository="vtherm_quirks" /></div>}
                     </li>)}
                 </ol>
-                <LinkLocale href="/plugins/#bontiv/vtherm_quirks" className="inline-flex items-center gap-2 text-cyan-700 hover:text-cyan-500 transition-colors">
+                <LinkLocale href="/plugins/#bontiv/vtherm_quirks" className="inline-flex items-center gap-2 pointer-coarse:min-h-11 text-cyan-700 hover:text-cyan-500 transition-colors">
                     {t('quirks.more')}
                     <ArrowRightIcon className="w-4 h-4" />
                 </LinkLocale>

@@ -50,3 +50,23 @@ describe('home feature rows', () => {
         expect(section).toContain('pointer-coarse:min-h-11');
     });
 });
+
+// Guard for #215 group 7: tools and press references are plain rows.
+describe('home tools and press rows', () => {
+    const press = readFileSync(path.join(ROOT, 'components/PressReferenceCard.tsx'), 'utf8');
+    const toolsStart = page.indexOf('TOOLS.map');
+    const tools = page.slice(toolsStart, page.indexOf('{/* Press references */}'));
+
+    it('renders the tool links without tint, border or padding box', () => {
+        expect(toolsStart).toBeGreaterThan(-1);
+        expect(tools).not.toMatch(/\b(bg-|border|rounded-|p-\d|shadow)/);
+        expect(tools).toContain('pointer-coarse:min-h-11');
+    });
+
+    it('renders the press link without tint, border or shadow, and keeps the empty logo alt', () => {
+        const anchor = press.slice(press.indexOf('<a'), press.indexOf('>', press.indexOf('className=')));
+        expect(anchor).not.toMatch(/\b(bg-|border|rounded-|p-\d|shadow)/);
+        expect(anchor).toContain('pointer-coarse:min-h-11');
+        expect(press).toContain('alt=""');
+    });
+});

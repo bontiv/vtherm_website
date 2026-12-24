@@ -19,7 +19,7 @@ interface PressReferenceCardProps {
     lng: string;
 }
 
-/** External link to an article, video or podcast about Versatile Thermostat */
+/** Plain row (no box): external link to an article, video or podcast about Versatile Thermostat */
 export function PressReferenceCard({ reference, typeLabel, lng }: PressReferenceCardProps) {
     const TypeIcon = TYPE_ICONS[reference.type];
     const date = new Intl.DateTimeFormat(lng, { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(reference.date));
@@ -30,7 +30,7 @@ export function PressReferenceCard({ reference, typeLabel, lng }: PressReference
             target="_blank"
             rel="noopener"
             hrefLang={reference.lang}
-            className="group flex gap-4 p-5 rounded-xl bg-white dark:bg-vtherm-dark/40 border border-zinc-200 dark:border-vtherm-tertiary/60 hover:border-vtherm-secondary/60 hover:shadow-lg transition-all duration-300"
+            className="group flex gap-4 py-2 pointer-coarse:min-h-11"
         >
             <span className="relative shrink-0 w-12 h-12">
                 <Image src={reference.logo} alt="" width={48} height={48} className="w-12 h-12 rounded-lg object-cover bg-white border border-zinc-200 dark:border-vtherm-tertiary/60" />

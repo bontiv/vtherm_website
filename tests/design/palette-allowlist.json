@@ -31,7 +31,7 @@
     "components/HacsDownloadAlert.tsx": 5,
     "components/HeatingTypeCard.tsx": 1,
     "components/NotFoundContent.tsx": 6,
-    "components/PressReferenceCard.tsx": 5,
+    "components/PressReferenceCard.tsx": 4,
     "components/navigation/NavAccordion.tsx": 3,
     "components/navigation/NavItem.tsx": 3,
     "components/quickstart/DashboardSection.tsx": 5,

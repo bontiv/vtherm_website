@@ -225,11 +225,11 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
                     {TOOLS.map(tool => <LinkLocale
                         key={tool.key}
                         href={tool.href}
-                        className="group flex gap-4 p-5 rounded-xl bg-vtherm-quaternary/30 dark:bg-vtherm-tertiary/30 hover:shadow-lg transition-all duration-300"
+                        className="group flex gap-4 py-2 pointer-coarse:min-h-11"
                     >
                         <tool.icon className="w-8 h-8 shrink-0 text-vtherm-secondary group-hover:scale-110 transition-transform" aria-hidden="true" />
                         <span className="space-y-1">
-                            <span className="flex items-center gap-2 text-lg font-medium text-vtherm-primary dark:text-vtherm-light">
+                            <span className="flex items-center gap-2 text-lg font-medium text-vtherm-primary dark:text-vtherm-light group-hover:underline">
                                 {t(`tools.${tool.key}.title`)}
                                 <ArrowRightIcon className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                             </span>

@@ -34,8 +34,8 @@ Each task is one reviewable PR-sized step, in order. Do not start a group before
 
 ## 7. Tools and press as plain rows (after Open Question 6)
 
-- [ ] 7.1 Make the two tool links plain rows (no tint) in `app/[lng]/page.tsx`. Verify: no content box in the section, link affordance and focus indicator visible, 44 px target at 390x844 with touch emulation (`pointer: coarse`).
-- [ ] 7.2 Make `PressReferenceCard` a plain row (no border, no fill, same props and content). Verify: with `FEATURE_PRESS_REFERENCES=true` the section has no content box, the `details` for other languages opens by keyboard, the logo `alt` stays empty as before. Production has the flag off (Question 6): this step is the last of group 7, a PR of its own, checked on a staging build with the flag on, and the height limits are measured with the flag off and on.
+- [x] 7.1 Make the two tool links plain rows (no tint) in `app/[lng]/page.tsx`. Verify: no content box in the section, link affordance and focus indicator visible, 44 px target at 390x844 with touch emulation (`pointer: coarse`).
+- [x] 7.2 Make `PressReferenceCard` a plain row (no border, no fill, same props and content). Verify: with `FEATURE_PRESS_REFERENCES=true` the section has no content box, the `details` for other languages opens by keyboard, the logo `alt` stays empty as before. Production has the flag off (Question 6): this step is the last of group 7, a PR of its own, checked on a staging build with the flag on, and the height limits are measured with the flag off and on.
 
 ## 8. Flat heating tiles in the one panel (after Open Question 1 and after #213 moved the section)
 

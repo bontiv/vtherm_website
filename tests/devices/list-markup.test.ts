@@ -13,6 +13,22 @@ describe('ListDevices.tsx markup', () => {
         expect(SRC).not.toContain("t('all-devices')}</h2>");
     });
 
+    it('builds the state word only through deviceStateLabel (one component)', () => {
+        expect(SRC).not.toContain("'states.' +");
+        expect(SRC).not.toContain('states.${');
+        expect(SRC.match(/deviceStateLabel\(/g)?.length).toBeGreaterThanOrEqual(2);
+    });
+
+    it('says an empty result in the one status region, not in a second paragraph', () => {
+        expect(SRC.match(/role="status"/g)).toHaveLength(1);
+        expect(SRC).toMatch(/role="status"[^\n]*list\.empty/);
+        expect(SRC.match(/list\.empty/g)).toHaveLength(1);
+    });
+
+    it('gives the photo a sizes attribute for the 48 and 56 px boxes', () => {
+        expect(SRC).toContain('sizes="(min-width: 768px) 56px, 48px"');
+    });
+
     it('marks the row photo as decorative with a reserved box', () => {
         expect(SRC).toMatch(/<Image[^>]*alt=""[^>]*width=\{48\}[^>]*height=\{48\}/);
     });

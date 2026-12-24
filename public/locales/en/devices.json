@@ -5,7 +5,6 @@
     "description_details": "How to configure {{device}} with Versatile Thermostat. Manual and explanation.",
     "manufacturer": "Manufacturer",
     "model": "Model",
-    "all-devices": "All devices",
     "all-types": "All types",
     "type_label": "Device type",
     "notice": "This is a non-exhaustive list of devices supported by Versatile Thermostat. If you don't see your device, it may not been added yet. Consult the documentation for instructions how configure your device.",

@@ -9,7 +9,7 @@ import { useT } from "@/app/i18n/client";
 import { Button } from "@/components/ui/Button";
 import { replaceUrl, subscribeToLocation } from "@/lib/location";
 import { SupportState } from "@/components/devices/SupportState";
-import { brandChips, countByState, DEVICE_STATES, groupByState, type DeviceState } from "@/lib/devices-list";
+import { brandChips, countByState, DEVICE_STATES, deviceStateLabel, groupByState, type DeviceState } from "@/lib/devices-list";
 
 type AffiliateLinks = {
     fr?: string,
@@ -46,7 +46,7 @@ const DeviceRow: React.FC<{ device: DeviceSpec }> = ({ device }) => {
                 </span>
             </span>
             <span className="h-12 w-12 md:h-14 md:w-14 shrink-0 rounded bg-white border border-border">
-                <Image className="h-full w-full object-contain" src={device.img} alt="" width={48} height={48} />
+                <Image className="h-full w-full object-contain" src={device.img} alt="" width={48} height={48} sizes="(min-width: 768px) 56px, 48px" />
             </span>
         </LinkLocale>
         {affiliateUrl && <a href={affiliateUrl} target="_blank" rel="noopener noreferrer" className="shrink-0 flex items-center justify-center gap-1.5 px-2 py-2 min-h-6 pointer-coarse:min-h-11 text-sm font-semibold text-link hover:underline">
@@ -139,7 +139,7 @@ const ListDevices: React.FC<{ devices: DeviceSpec[] }> = ({ devices }) => {
         <div className="pointer-coarse:[&_input]:min-h-11 pointer-coarse:[&_select]:min-h-11 flex flex-col gap-2">
             <div role="group" aria-label={t('filters.states')} className="grid grid-cols-2 gap-2 md:flex md:flex-wrap">
                 {DEVICE_STATES.map(state => <Button key={state} size="sm" variant={filters.state === state ? 'primary' : 'secondary'} aria-pressed={filters.state === state} onClick={() => updateFilters({ state: filters.state === state ? '' : state })}>
-                    {t('states.' + state)}&nbsp;{stateCounts[state]}
+                    {deviceStateLabel(state, t)}&nbsp;{stateCounts[state]}
                 </Button>)}
             </div>
             <Button size="sm" variant="secondary" className="md:hidden self-start" aria-expanded={showMore} aria-controls="devices-more-filters" onClick={() => setShowMore(!showMore)}>
@@ -167,13 +167,13 @@ const ListDevices: React.FC<{ devices: DeviceSpec[] }> = ({ devices }) => {
                 </form>
             </div>
         </div>
-        <p role="status" className="mt-4 text-foreground-muted">{t('list.results', { count: shown.length })}</p>
+        {/* One live region: it says the count, or that nothing matches. */}
+        <p role="status" className="mt-4 text-foreground-muted">{shown.length === 0 ? t('list.empty') : t('list.results', { count: shown.length })}</p>
         {shown.length === 0 && <div className="my-6 flex flex-col items-start gap-3">
-            <p>{t('list.empty')}</p>
             <Button variant="secondary" onClick={() => { setText({ manufacturer: '', model: '' }); updateFilters({ manufacturer: '', model: '', state: '', type: '' }); }}>{t('list.reset')}</Button>
         </div>}
         {groupByState(shown).filter(group => group.devices.length > 0).map(group => <section key={group.state} aria-labelledby={`state-${group.state}`} className="mt-4">
-            <h2 id={`state-${group.state}`}>{t('states.' + group.state)} <span className="font-normal text-foreground-muted">&middot; {t('list.group_count', { count: group.devices.length })}</span></h2>
+            <h2 id={`state-${group.state}`}>{deviceStateLabel(group.state, t)} <span className="font-normal text-foreground-muted">&middot; {t('list.group_count', { count: group.devices.length })}</span></h2>
             <p className="text-foreground-muted pb-2">{t('status.descriptions.' + group.state)}</p>
             <ul className="border-t border-border">
                 {group.devices.map(x => <DeviceRow key={`${x.slug}-${x.model}`} device={x} />)}

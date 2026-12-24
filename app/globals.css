@@ -72,6 +72,11 @@
   --color-info-bg: #EFF6FF;
 }
 
+/* Brand font (issue 233), loaded in app/fonts.ts. `inline` because --font-brand is set on <html> by next/font. */
+@theme inline {
+  --font-sans: var(--font-brand), ui-sans-serif, system-ui, sans-serif;
+}
+
 /* Variables CSS globales */
 :root {
   --sidebar-width: 247px;

@@ -187,23 +187,28 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
                 </div>
             </section>
 
-            {/* About Section */}
-            <section className="max-w-5xl mx-auto grid md:grid-cols-2 gap-10">
-                <div className="space-y-4">
-                    <h2 className="py-0">{t('why')}</h2>
-                    <p className="text-lg leading-relaxed">{t('why-explain')}</p>
-                </div>
-                <div className="space-y-4">
-                    <h2 className="py-0">{t('easy-install')}</h2>
-                    <p className="text-lg leading-relaxed">{t('easy-install-explain')}</p>
+            {/* Why and installation */}
+            <section className="max-w-3xl mx-auto space-y-4">
+                <h2 className="py-0">{t('why')}</h2>
+                <p className="text-lg leading-relaxed">{t('why-explain')}</p>
+                <h3 className="py-0">{t('easy-install')}</h3>
+                <p className="text-lg leading-relaxed">{t('easy-install-explain')}</p>
+                <p className="flex flex-wrap gap-x-6 gap-y-2">
                     <LinkLocale
                         href="/docs/creation/"
-                        className="inline-flex items-center gap-2 text-cyan-700 hover:text-cyan-500 transition-colors"
+                        className="inline-flex items-center gap-2 pointer-coarse:min-h-11 text-(--color-link) hover:underline transition-colors"
                     >
                         {t('config-guide')}
                         <ArrowRightIcon className="w-4 h-4" />
                     </LinkLocale>
-                </div>
+                    <LinkLocale
+                        href="/docs/installation/"
+                        className="inline-flex items-center gap-2 pointer-coarse:min-h-11 text-(--color-link) hover:underline transition-colors"
+                    >
+                        {t('install-guide')}
+                        <ArrowRightIcon className="w-4 h-4" />
+                    </LinkLocale>
+                </p>
             </section>
 
             {/* Community tools */}

@@ -14,7 +14,7 @@ Each task is one reviewable PR-sized step, in order. Do not start a group before
 
 ## 3. Why and installation in one column (after Open Question 4)
 
-- [ ] 3.1 In `app/[lng]/page.tsx`, merge the two columns into one section: `h2` `why`, its paragraph, `h3` `easy-install`, its paragraph, then the `config-guide` link and the `install-guide` link (`/docs/installation/`). No key change. Verify: the section has one `h2` and one `h3`, both texts present, both links present, no text cut in `de` at 390x844.
+- [x] 3.1 In `app/[lng]/page.tsx`, merge the two columns into one section: `h2` `why`, its paragraph, `h3` `easy-install`, its paragraph, then the `config-guide` link and the `install-guide` link (`/docs/installation/`). No key change. Verify: the section has one `h2` and one `h3`, both texts present, both links present, no text cut in `de` at 390x844.
 
 ## 4. Remove the closing call to action (after Open Questions 3 and 10; needs task 3)
 

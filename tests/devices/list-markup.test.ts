@@ -51,6 +51,22 @@ describe('ListDevices.tsx markup', () => {
         expect(SRC).toContain('md:min-h-12 md:line-clamp-2');
     });
 
+    it('keys the tiles with deviceKey (unique by construction), not slug-model', () => {
+        expect(SRC).toContain('key={deviceKey(x)}');
+        expect(SRC).not.toContain('key={`${x.slug}-${x.model}`}');
+    });
+
+    it('switches the row to a tile from md (item, link, list) and reserves the brand line', () => {
+        expect(SRC).toMatch(/<li className="[^"]*md:flex-col md:items-stretch[^"]*"/);
+        expect(SRC).toMatch(/<LinkLocale [^>]*className="[^"]*md:flex-col md:items-stretch md:gap-2 md:p-3[^"]*"/);
+        expect(SRC).toMatch(/<ul className="[^"]*md:grid /);
+        expect(SRC).toContain('md:min-h-10 md:line-clamp-2');
+    });
+
+    it('names the buy link by the device (sr-only name next to the label)', () => {
+        expect(SRC).toMatch(/<span className="sr-only md:not-sr-only">\{t\('buy'\)\}<\/span>\s*<span className="sr-only">\{deviceName\}<\/span>/);
+    });
+
     it('announces the count in a status region', () => {
         expect(SRC).toContain('role="status"');
     });

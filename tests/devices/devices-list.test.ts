@@ -1,11 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import fs from 'fs';
 import path from 'path';
-import { brandChips, countByState, groupByState } from '@/lib/devices-list';
+import { brandChips, countByState, deviceKey, groupByState } from '@/lib/devices-list';
 
 const devices = JSON.parse(fs.readFileSync(path.join(path.resolve(__dirname, '../..'), 'devicesdb/devices.json'), 'utf8'));
 
 describe('devices-list helper', () => {
+    it('gives every device of the real file its own React key', () => {
+        expect(new Set(devices.map(deviceKey)).size).toBe(devices.length);
+        // The old key (slug-model) was shared by 3 pairs of devices.
+        expect(new Set(devices.map((d: { slug: string, model: string }) => `${d.slug}-${d.model}`)).size).toBeLessThan(devices.length);
+    });
+
     it('counts devices per state from the real file', () => {
         expect(countByState(devices)).toEqual({ supported: 13, community: 20, partially: 31, unsupported: 4 });
     });

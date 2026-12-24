@@ -9,7 +9,7 @@ import { useT } from "@/app/i18n/client";
 import { Button } from "@/components/ui/Button";
 import { replaceUrl, subscribeToLocation } from "@/lib/location";
 import { SupportState } from "@/components/devices/SupportState";
-import { brandChips, countByState, DEVICE_STATES, deviceStateLabel, groupByState, type DeviceState } from "@/lib/devices-list";
+import { brandChips, countByState, DEVICE_STATES, deviceKey, deviceStateLabel, groupByState, type DeviceState } from "@/lib/devices-list";
 
 type AffiliateLinks = {
     fr?: string,
@@ -33,6 +33,7 @@ const DeviceRow: React.FC<{ device: DeviceSpec }> = ({ device }) => {
     const lng = useParams()?.lng
     const affiliateUrl = typeof lng === 'string' ? device.affiliate?.[lng as keyof AffiliateLinks] : undefined
     const state = device.state as DeviceState
+    const deviceName = device.title ? device.title : `${device.manufacturer} - ${device.model}`
 
     // One markup, two layouts. Below md: a compact row (photo left, text right, buy link at the right edge).
     // From md: an image-first tile in a grid. The photo slot has a fixed size, the title reserves two lines and the
@@ -47,14 +48,15 @@ const DeviceRow: React.FC<{ device: DeviceSpec }> = ({ device }) => {
             <span className="grow min-w-0 flex flex-col gap-1 md:grow-0">
                 <span className="flex"><SupportState state={state} t={t} /></span>
                 {/* shortcut: a name longer than two lines is cut in the tile (the detail page has it whole), upgrade if a device needs more. */}
-                <span className="block font-semibold text-foreground md:min-h-12 md:line-clamp-2">{device.title ? device.title : `${device.manufacturer} - ${device.model}`}</span>
-                <span className="block text-sm text-foreground-muted">{device.manufacturer} &middot; {t('types.' + device.type)}</span>
+                <span className="block font-semibold text-foreground md:min-h-12 md:line-clamp-2">{deviceName}</span>
+                <span className="block text-sm text-foreground-muted md:min-h-10 md:line-clamp-2">{device.manufacturer} &middot; {t('types.' + device.type)}</span>
             </span>
         </LinkLocale>
         <div data-slot="buy" className="shrink-0 md:min-h-11 md:px-3 md:pb-2">
             {affiliateUrl && <a href={affiliateUrl} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-1.5 px-2 py-2 min-h-6 min-w-6 pointer-coarse:min-h-11 pointer-coarse:min-w-11 text-sm font-semibold text-link hover:underline">
                 <ShoppingCartIcon className="w-5 h-5" aria-hidden="true" />
                 <span className="sr-only md:not-sr-only">{t('buy')}</span>
+                <span className="sr-only">{deviceName}</span>
             </a>}
         </div>
     </li>
@@ -180,7 +182,7 @@ const ListDevices: React.FC<{ devices: DeviceSpec[] }> = ({ devices }) => {
             <h2 id={`state-${group.state}`}>{deviceStateLabel(group.state, t)} <span className="font-normal text-foreground-muted">&middot; {t('list.group_count', { count: group.devices.length })}</span></h2>
             <p className="text-foreground-muted pb-2 line-clamp-2 md:line-clamp-none">{t('status.descriptions.' + group.state)}</p>
             <ul className="border-t border-border md:border-t-0 md:grid md:grid-cols-2 md:gap-4 lg:grid-cols-3 xl:grid-cols-4">
-                {group.devices.map(x => <DeviceRow key={`${x.slug}-${x.model}`} device={x} />)}
+                {group.devices.map(x => <DeviceRow key={deviceKey(x)} device={x} />)}
             </ul>
         </section>)}
         <div className="bg-sky-100 dark:bg-vtherm-tertiary dark:text-vtherm-light dark:[--focus-ring:var(--color-white)] my-6 rounded-2xl text-blue-900 px-6 py-3 flex flex-col gap-6 md:flex-row items-center">

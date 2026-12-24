@@ -6,6 +6,9 @@ export type DeviceState = typeof DEVICE_STATES[number];
 type WithState = { state: string };
 type WithManufacturer = { manufacturer: string };
 
+/** React key of a device tile. A slug can be shared (several devices point to one page), so the manufacturer and model are part of it. */
+export const deviceKey = (d: { slug: string, manufacturer: string, model: string }): string => `${d.slug}|${d.manufacturer}|${d.model}`;
+
 /** Groups devices by state in the fixed order. Keeps the input order inside each group (no sorting). */
 export function groupByState<T extends WithState>(devices: T[]): { state: DeviceState, devices: T[] }[] {
     return DEVICE_STATES.map(state => ({ state, devices: devices.filter(d => d.state === state) }));

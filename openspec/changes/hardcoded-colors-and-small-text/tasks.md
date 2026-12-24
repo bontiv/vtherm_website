@@ -64,6 +64,6 @@ git grep -nE 'text-slate-400 dark:text-slate-500' -- 'app/[lng]/debugger/compone
 
 ## 7. Final measurement
 
-- [ ] 7.1 Counters: S is 0; X is 35 or fewer (33 after `palette-logic` 2.4 removes the 2 `inert` lines); H equals the `palette-logic` end state (0 outside `lib/chart-colors.ts` and the exceptions of its Q9b).
-- [ ] 7.2 Re-measure the items of `design.md` with `getComputedStyle` on staging and compare with the table. Attach to the last pull request.
-- [ ] 7.3 Archive this change with `openspec archive` once the code steps are merged.
+- [x] 7.1 Counters: S is 0; X is 35 or fewer (33 after `palette-logic` 2.4 removes the 2 `inert` lines); H equals the `palette-logic` end state (0 outside `lib/chart-colors.ts` and the exceptions of its Q9b). Done 2026-12-24: S = 0, X = 34 (guard test passes), H = 63 occurrences, all in `lib/chart-colors.ts` (23 lines) and `components/CoffeeWidget.tsx` (Q9b exception).
+- [x] 7.2 Re-measure the items of `design.md` with `getComputedStyle` on staging and compare with the table. Attach to the last pull request. Done 2026-12-24 on localhost:3100 (same code as `latest` plus this branch): measurements are in the PR body. 0 failures on 7 pages in both modes.
+- [x] 7.3 Archive this change with `openspec archive` once the code steps are merged. Done 2026-12-24 in its own commit.

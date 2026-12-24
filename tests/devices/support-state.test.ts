@@ -51,20 +51,24 @@ const over = (c: Rgb, a: number, base: Rgb): Rgb => c.map((v, i) => v * a + base
 const lum = (rgb: Rgb) => { const [r, g, b] = rgb.map(v => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
 const ratio = (a: Rgb, b: Rgb) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05); };
 
-// state-color.css: badge = <color>-500 at 40% over the alert box = <color>-500 at 10% over the page.
-const COLOR = { supported: 'green-500', community: 'blue-500', partially: 'yellow-500', unsupported: 'red-500' } as const;
+// state-color.css is the source: the badge is `bg-<color>/<opacity>` over the alert box (`bg-<color>/<opacity>`) over the page.
+const CSS = readFileSync(path.resolve(__dirname, '../../app/[lng]/devices/state-color.css'), 'utf8');
+const bg = (state: string, cls: 'badge' | 'alert-box') => {
+    const m = CSS.match(new RegExp(`\\.${state}\\.${cls}\\s*\\{[^}]*?\\bbg-([a-z]+-\\d+)/(\\d+)`));
+    if (!m) throw new Error(`no bg-<color>/<opacity> for .${state}.${cls} in state-color.css`);
+    return { color: tw(m[1]), alpha: Number(m[2]) / 100 };
+};
 const MODES = { light: { page: tw('white'), fg: tw('slate-800') }, dark: { page: tw('#0d1117'), fg: tw('#f0f6fc') } } as const; // --color-foreground of globals.css
 
 describe('computed contrast of the four states (text 4.5:1, icon 3:1)', () => {
     for (const mode of ['light', 'dark'] as const) {
         it.each(states)(`%s, ${mode}`, (state) => {
             const { page, fg } = MODES[mode];
-            const base = tw(COLOR[state]);
-            const badge = over(base, 0.4, over(base, 0.1, page));
+            const box = bg(state, 'alert-box'), pill = bg(state, 'badge');
+            const badge = over(pill.color, pill.alpha, over(box.color, box.alpha, page));
             const value = ratio(fg, badge);
             // The icon uses currentColor, the same color as the word, so one ratio covers both.
             expect(value).toBeGreaterThanOrEqual(4.5);
-            console.info(`contrast ${state} ${mode}: ${value.toFixed(2)}`);
         });
     }
 });

@@ -14,23 +14,23 @@ export const Input: React.FC<InputProps> = ({
     return (
         <div className="w-full">
             {label && (
-                <label className="block text-sm font-medium text-[#a1a1aa] mb-2">
+                <label className="block text-sm font-medium text-foreground-muted mb-2">
                     {label}
                 </label>
             )}
             <input
                 className={`
           w-full px-4 py-3 
-          bg-[#1f1f23] 
-          border border-[#3a3a3a] 
+          bg-surface 
+          border border-foreground-muted 
           rounded-lg 
-          text-[#ffffff] 
-          placeholder:text-[#71717a]
+          text-foreground 
+          placeholder:text-foreground-muted
           transition-all duration-200
           focus:outline-none 
-          focus:border-[#00D9FF] 
+          focus:border-link 
           focus:shadow-[0_0_0_3px_rgba(0,217,255,0.1)]
-          hover:border-[#a1a1aa]
+          hover:border-foreground
           ${error ? 'border-danger focus:border-danger' : ''}
           ${className}
         `}

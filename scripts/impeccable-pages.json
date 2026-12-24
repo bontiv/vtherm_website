@@ -1,0 +1,12 @@
+[
+    { "path": "/fr/", "note": "Home. A page of a PR is added here when the PR touches it." },
+    { "path": "/fr/devices/" },
+    { "path": "/fr/quick-start/trv/" },
+    { "path": "/fr/versus/better-thermostat/" },
+    { "path": "/fr/plugins/" },
+    { "path": "/fr/docs/installation/", "note": "Rendered from the upstream docs, needs network access" },
+    { "path": "/fr/this-page-does-not-exist/", "note": "404: app/not-found.tsx" },
+    { "path": "/fr/debugger/", "note": "Empty state only. The notes need a loaded log and are NOT covered" },
+    { "path": "/en/" },
+    { "path": "/de/" }
+]

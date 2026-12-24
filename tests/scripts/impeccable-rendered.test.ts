@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildRows, formatTable, joinUrl, parseArgs, summary } from '../../scripts/impeccable-rendered.mjs';
+import { buildRows, cell, formatTable, joinUrl, parseArgs, summary } from '../../scripts/impeccable-rendered.mjs';
 
 const f = (rule: string, snippet: string) => ({ antipattern: rule, snippet });
 
@@ -38,5 +38,12 @@ describe('design:detect script', () => {
         expect(rows[0].status).toBe('-');
         expect(formatTable(rows)).toContain('| /a | 1x1 | r | 1 | - | a\\|b |');
         expect(formatTable([])).toBe('No findings.');
+    });
+
+    it('escapes backslashes before pipes in table cells', () => {
+        expect(cell('a\\b')).toBe('a\\\\b');
+        expect(cell('a|b')).toBe('a\\|b');
+        expect(cell('a\\|b')).toBe('a\\\\\\|b');
+        expect(cell('a\nb\t c')).toBe('a b c');
     });
 });

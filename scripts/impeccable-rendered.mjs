@@ -75,7 +75,8 @@ export function buildRows(scans, baselineScans) {
     return [...rows.values()];
 }
 
-const cell = (t) => String(t).replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
+// Backslashes first, then pipes: otherwise the backslash added for a pipe would be doubled, or a snippet's own backslash could undo it.
+export const cell = (t) => String(t).replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim();
 
 export function formatTable(rows) {
     if (!rows.length) return 'No findings.';

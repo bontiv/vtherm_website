@@ -43,7 +43,7 @@ At 390x844 and at 1280x800, with no filter, the first state heading and at least
 
 #### Scenario: Mobile first screen
 - **WHEN** `/fr/devices/` is opened at 390x844 and the rows with `getBoundingClientRect()` inside the viewport are counted
-- **THEN** the "Supporté" heading and at least 5 rows are fully inside the first 844 px (today: 0 cards, and the first card starts at 703 px)
+- **THEN** the "Supporté" heading and at least 5 rows are fully inside the first 844 px (today: 0 cards, and the first card starts at 683 px, measured on staging on 2026-12-24)
 
 #### Scenario: Desktop first screen
 - **WHEN** the same count is made at 1280x800
@@ -51,7 +51,7 @@ At 390x844 and at 1280x800, with no filter, the first state heading and at least
 
 #### Scenario: Page length
 - **WHEN** the page height is measured at 390 px wide with no filter
-- **THEN** it is at most 8,000 px (today 23,731 px; the list alone is about 4,600 px, and with the shell, controls, headings and notice the computed page is about 5,550 px plus the footer, under the cap)
+- **THEN** it is at most 8,000 px (today 23,169 px, measured on staging on 2026-12-24; the list alone is about 4,600 px, and with the shell, controls, headings and notice the computed page is about 5,550 px plus the footer, under the cap)
 
 ### Requirement: Filters keep their URLs and add state toggles and brand chips
 The four URL parameters `manufacturer`, `model`, `state` and `type` SHALL keep their names, their values and their parsing (unknown values ignored). The state filter SHALL be four toggle buttons with `aria-pressed`, each showing the state word and the number of devices of that state. Brand chips SHALL exist for each brand (case-insensitive) that has at least 3 devices, with the count, computed from the data. The free-text brand and model fields and the type select SHALL remain.

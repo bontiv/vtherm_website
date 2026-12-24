@@ -15,7 +15,7 @@ Implementation follows after the owner answers the open questions of `design.md`
     | 1280x800 | 3 of 68 | 345 / 357 px | 8,409 px | 0 | 408 ms (an `img`) |
 
     The 390 px load transferred 76,681 bytes counted by the page (`transferSize`; the lazy images and the cross-origin hosts report 0, so this is not the page weight). Lighthouse is not available: no Lighthouse score and no total weight are recorded.
-  - Not measured (needs Chrome or a build, not run here): devices fully visible in the first screen at 390x844 and 1280x800, page height, Lighthouse CLS, LCP and total weight of `/fr/devices/`, weight of the 42 remote photos. The values in the task text above come from the design and were not re-measured. They stay to be recorded in the first PR that has a build.
+  - Not measured (needs Chrome or a build, not run here): Lighthouse score and total weight of `/fr/devices/`, weight of the 42 remote photos. (Cards in the first screen, page height, CLS and LCP of `latest` are in the staging table of the PR body.) The values in the task text above come from the design and were not re-measured. They stay to be recorded in the first PR that has a build.
 - [x] 0.3 Owner answers Q1 to Q12 (defaults in `design.md`). Q1, Q2, Q6, Q7, Q9 and Q12 gate step 3. Q3, Q4, Q5 and Q11 gate step 4. Q8 gates step 2. Done: the owner put the `ready` label on #216 and chose the defaults of Q1 to Q12.
 
 ## 1. Tests first (no UI)

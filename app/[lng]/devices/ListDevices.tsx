@@ -176,7 +176,7 @@ const ListDevices: React.FC<{ devices: DeviceSpec[] }> = ({ devices }) => {
             </div>
         </div>
         {/* One live region: it says the count, or that nothing matches. */}
-        <p id="devices-results" tabIndex={-1} role="status" className="mt-4 text-foreground-muted">{shown.length === 0 ? t('list.empty') : t('list.results', { count: shown.length })}</p>
+        <p id="devices-results" tabIndex={-1} role="status" className="mt-4 scroll-mt-20 text-foreground-muted">{shown.length === 0 ? t('list.empty') : t('list.results', { count: shown.length })}</p>
         {shown.length === 0 && <div className="my-6 flex flex-col items-start gap-3">
             <Button variant="secondary" onClick={() => { setText({ manufacturer: '', model: '' }); updateFilters({ manufacturer: '', model: '', state: '', type: '' }); }}>{t('list.reset')}</Button>
         </div>}

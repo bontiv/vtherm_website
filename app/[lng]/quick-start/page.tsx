@@ -5,7 +5,6 @@ import Semantic from "@/components/Semantic";
 import { HeatingTypeCard } from "@/components/HeatingTypeCard";
 import { HeatingIcon } from "@/components/icons/HeatingIcon";
 import { LinkLocale } from "@/components/LinkLocale";
-import { DashboardSection } from "@/components/quickstart/DashboardSection";
 import { MandatorySections } from "@/components/quickstart/MandatorySections";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { PageHeader } from "@/components/ui/PageHeader";
@@ -68,7 +67,12 @@ export default async function QuickStartIndexPage({ params }: { params: Promise<
                 />)}
             </section>
 
-            <DashboardSection lng={lng} />
+            <p id="dashboard" className="text-center">
+                <LinkLocale href="/plugins/#bontiv/vtherm_dashboard" className="inline-flex items-center gap-2 pointer-coarse:min-h-11 text-(--color-link) hover:underline transition-colors">
+                    {t('common.dashboard.more')}
+                    <ArrowRightIcon className="w-4 h-4" />
+                </LinkLocale>
+            </p>
 
             <MandatorySections lng={lng} />
 

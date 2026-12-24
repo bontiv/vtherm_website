@@ -92,11 +92,15 @@ Each row SHALL reserve a square box for its photo (48 px, 56 px from `md`) befor
 - **THEN** the device name is read once
 
 ### Requirement: Targets, contrast and order
-Every interactive element of the list (row link, buy link, state toggle, brand chip, filter button, fields, reset button) SHALL be at least 44 px high below `md` and at least 24 px high from `md` up. Text SHALL have a contrast of at least 4.5:1 and icons and control borders at least 3:1, in light and dark mode. The Tab order SHALL equal the visual order. The row link and the buy link SHALL be separate elements (no link inside a link). The focus ring SHALL be the `--focus-ring` color.
+Every interactive element of the list SHALL be at least 44 px high on coarse pointers (`pointer-coarse:` variant) and at least 24 px high otherwise. Text SHALL have a contrast of at least 4.5:1 and icons and control borders at least 3:1, in light and dark mode. The Tab order SHALL equal the visual order, and the focus ring SHALL be the `--focus-ring` color.
 
 #### Scenario: Touch targets
-- **WHEN** the elements listed above are measured at 390 px wide
-- **THEN** each has a height of at least 44 px
+- **WHEN** the row link, buy link, state toggle, brand chip, filter button, fields and reset button are measured at 390 px wide with touch emulation (`pointer: coarse`)
+- **THEN** each has a height of at least 44 px (with a mouse the minimum is 24 px)
+
+#### Scenario: Separate links
+- **WHEN** a row is inspected
+- **THEN** the row link and the buy link are separate elements (no link inside a link)
 
 #### Scenario: State contrast
 - **WHEN** the text and the icon of each of the four states are measured with `getComputedStyle` in light and dark mode
@@ -118,5 +122,5 @@ Every new string SHALL exist in `public/locales/en/devices.json`, `fr/devices.js
 - **THEN** they are equal (`de` first gets `contributing`, task 1.2, so the test passes on day one), and plural keys have the forms each language needs
 
 #### Scenario: Longest labels
-- **WHEN** the state toggles are shown at 390 px wide in fr, en and de
+- **WHEN** the state toggles are shown at 390 px wide in fr, en and de, with touch emulation (`pointer: coarse`)
 - **THEN** each toggle label stays on at most 2 lines and keeps a 44 px target

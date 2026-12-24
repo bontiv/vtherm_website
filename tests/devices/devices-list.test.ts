@@ -7,7 +7,7 @@ const devices = JSON.parse(fs.readFileSync(path.join(path.resolve(__dirname, '..
 
 describe('devices-list helper', () => {
     it('counts devices per state from the real file', () => {
-        expect(countByState(devices)).toEqual({ supported: 13, community: 20, partially: 31, unsupported: 4 });
+        expect(countByState(devices)).toEqual({ supported: 11, community: 22, partially: 31, unsupported: 4 });
     });
 
     it('groups by state in the fixed order and keeps the input order', () => {

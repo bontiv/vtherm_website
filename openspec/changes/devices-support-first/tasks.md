@@ -4,16 +4,18 @@ Implementation follows after the owner answers the open questions of `design.md`
 
 ## 0. Before any code
 
-- [ ] 0.1 Merge #229 (touch targets) or agree to rebase on it; it edits `ListDevices.tsx`.
-- [ ] 0.2 Record the "before" values on staging in the first implementation PR: devices fully visible in the first screen at 390x844 and 1280x800 (today 0 cards at 390x844 and 0 at the 657 px tall desktop viewport), page height (23,731 px mobile, 8,649 px desktop at 657 px tall), Lighthouse CLS, LCP and total weight for `/fr/devices/` (no baseline exists), image weight of the 68 photos.
-- [ ] 0.3 Owner answers Q1 to Q12 (defaults in `design.md`). Q1, Q2, Q6, Q7, Q9 and Q12 gate step 3. Q3, Q4, Q5 and Q11 gate step 4. Q8 gates step 2.
+- [x] 0.1 Merge #229 (touch targets) or agree to rebase on it; it edits `ListDevices.tsx`. Done: #229 is merged (commit `719c8d7`) and this branch is on `latest`.
+- [x] 0.2 Record the "before" values on staging in the first implementation PR: devices fully visible in the first screen at 390x844 and 1280x800 (today 0 cards at 390x844 and 0 at the 657 px tall desktop viewport), page height (23,731 px mobile, 8,649 px desktop at 657 px tall), Lighthouse CLS, LCP and total weight for `/fr/devices/` (no baseline exists), image weight of the 68 photos.
+  - Measured offline on `latest` (`b49d529`): 68 devices (13 supported, 20 community, 31 partially, 4 unsupported); 36 brands; 29 devices with a buy link; 26 photos are local files (2,280,505 bytes in total), 42 are remote URLs.
+  - Not measured (needs Chrome or a build, not run here): devices fully visible in the first screen at 390x844 and 1280x800, page height, Lighthouse CLS, LCP and total weight of `/fr/devices/`, weight of the 42 remote photos. The values in the task text above come from the design and were not re-measured. They stay to be recorded in the first PR that has a build.
+- [x] 0.3 Owner answers Q1 to Q12 (defaults in `design.md`). Q1, Q2, Q6, Q7, Q9 and Q12 gate step 3. Q3, Q4, Q5 and Q11 gate step 4. Q8 gates step 2. Done: the owner put the `ready` label on #216 and chose the defaults of Q1 to Q12.
 
 ## 1. Tests first (no UI)
 
-- [ ] 1.1 `tests/devices/order.test.ts` (vitest, node): `devicesdb/devices.json` is ordered by state (supported, community, partially, unsupported), then a to z by card name with the same comparison as `scripts/sort-devices.mjs` (`localeCompare`, `sensitivity: 'base'`; the script passes `undefined` as the locale, which follows the machine, so the test pins the locale `fr` and the limit is noted in a comment: `shortcut: pinned locale, same result only if the script runs under a French-compatible collation`); every `state` is one of the four.
-- [ ] 1.2 Add the missing German key: `public/locales/de/devices.json` has no `contributing` (checked on `latest` at `0afbbc0`: `en` and `fr` have it, 73 keys each side otherwise equal; `de` has 72). Add `"contributing": "Gerät hinzufügen"` (en: "Add a device", fr: "Ajouter un appareil"). Today the German page falls back to English for the notice button.
-- [ ] 1.3 `tests/devices/i18n.test.ts`: the key sets of `public/locales/{en,fr,de}/devices.json` are equal. It fails on `latest` today (only `contributing` is missing in `de`) and passes after 1.2; it then guards the new keys of step 3.
-- [ ] 1.4 A pure helper (for example `lib/devices-list.ts`) that groups a device array by state in the fixed order without sorting, counts devices per state, and lists the brands with at least 3 devices, case-insensitively. Tests: 13, 20, 31, 4 from the real file; six chips with Moes at 8.
+- [x] 1.1 `tests/devices/order.test.ts` (vitest, node): `devicesdb/devices.json` is ordered by state (supported, community, partially, unsupported), then a to z by card name with the same comparison as `scripts/sort-devices.mjs` (`localeCompare`, `sensitivity: 'base'`; the script passes `undefined` as the locale, which follows the machine, so the test pins the locale `fr` and the limit is noted in a comment: `shortcut: pinned locale, same result only if the script runs under a French-compatible collation`); every `state` is one of the four.
+- [x] 1.2 Add the missing German key: `public/locales/de/devices.json` has no `contributing` (checked on `latest` at `0afbbc0`: `en` and `fr` have it, 73 keys each side otherwise equal; `de` has 72). Add `"contributing": "Gerät hinzufügen"` (en: "Add a device", fr: "Ajouter un appareil"). Today the German page falls back to English for the notice button.
+- [x] 1.3 `tests/devices/i18n.test.ts`: the key sets of `public/locales/{en,fr,de}/devices.json` are equal. It fails on `latest` today (only `contributing` is missing in `de`) and passes after 1.2; it then guards the new keys of step 3.
+- [x] 1.4 A pure helper (for example `lib/devices-list.ts`) that groups a device array by state in the fixed order without sorting, counts devices per state, and lists the brands with at least 3 devices, case-insensitively. Tests: 13, 20, 31, 4 from the real file; six chips with Moes at 8.
 - Check: `npm test` passes.
 
 ## 2. State component

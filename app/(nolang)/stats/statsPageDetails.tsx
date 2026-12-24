@@ -153,10 +153,13 @@ const StatsPageDetails: React.FC<{ pluginStats: PluginStat[], vthermTotal: numbe
                     enabled: true,
                     background: {
                         enabled: true,
+                        foreColor: CHART_LABEL.text,
+                        borderColor: CHART_LABEL.fill,
                         borderRadius: 5,
                     },
                     style: {
-                        colors: [palette[1], palette[2]],
+                        // With background enabled, style.colors is the pill fill: one dark fill per series keeps the white text readable
+                        colors: [CHART_LABEL.fill, CHART_LABEL.fill],
                     }
                 },
                 tooltip: {

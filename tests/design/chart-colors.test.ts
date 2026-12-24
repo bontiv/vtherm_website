@@ -40,3 +40,12 @@ describe('chart colors', () => {
         expect(ratio(CHART_LABEL.text, CHART_LABEL.fill)).toBeGreaterThanOrEqual(4.5);
     });
 });
+
+describe('stats data labels', () => {
+    it('gives every series of the downloads chart the dark label fill, not the series color', async () => {
+        const { readFileSync } = await import('node:fs');
+        const src = readFileSync('app/(nolang)/stats/statsPageDetails.tsx', 'utf8');
+        expect(src).not.toMatch(/colors:\s*\[palette\[1\]/);
+        expect(src.match(/colors:\s*\[CHART_LABEL\.fill/g)?.length).toBeGreaterThanOrEqual(2);
+    });
+});

@@ -116,6 +116,27 @@ describe('palette pairs', () => {
     });
 });
 
+describe('state values are bound to the code', () => {
+    const read = (f: string) => readFileSync(path.join(ROOT, f), 'utf8');
+    const mix = (v: Record<string, string>) => v['button-secondary-hover'];
+
+    it('secondary hover fill is 20% in light and 15% in dark (4.5:1 on the info banner)', () => {
+        expect(mix(lightVars)).toContain('chrome-400) 20%');
+        expect(mix(darkVars)).toContain('chrome-400) 15%');
+    });
+
+    it('Pagefind dark border is chrome-400, not the page border', () => {
+        const css = read('components/search/pagefind.css');
+        expect(css).toMatch(/@variant dark \{\s*--pagefind-ui-border:\s*var\(--color-chrome-400\)/);
+    });
+
+    it('primary button hover and pressed fills are heat-400 and heat-600', () => {
+        const btn = read('components/ui/Button.tsx');
+        expect(btn).toContain('hover:bg-heat-400 active:bg-heat-600');
+        expect(btn).not.toContain('brightness');
+    });
+});
+
 // ---- off-token scan ----
 
 // Same patterns as the counters P, N and H of openspec/changes/palette-logic/tasks.md.

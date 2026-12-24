@@ -19,7 +19,7 @@ describe('SupportState markup', () => {
         const html = renderToStaticMarkup(createElement(SupportState, { state, t }));
         expect(html).toContain(`badge ${state}`);
         expect(html).toMatch(/<svg[^>]*aria-hidden="true"/);
-        expect(html.replace(/<svg.*<\/svg>/, '').replace(/<[^>]+>/g, '')).toBe(en.states[state]);
+        expect(html.split('</svg>')[1]).toBe(`${en.states[state]}</span>`);
     });
 
     it('uses a different icon shape for each state', () => {

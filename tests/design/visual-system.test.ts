@@ -150,3 +150,31 @@ describe('visual system guard: small text', () => {
         expect(stale).toEqual([]);
     });
 });
+
+// Callouts (task 4.3, spec "callouts"): the tinted info and warning panels live only in components/ui/Callout.tsx.
+// A panel is a `bg-info-bg` or `bg-warning-bg` (or the old amber, blue, orange and sky tints) on a rounded box,
+// or a `border-info` or `border-warning`. Badges, diff rows and chips have no border or rounded-lg+ box and pass.
+const CALLOUT_FILE = 'components/ui/Callout.tsx';
+const CALLOUT_PANEL = new RegExp([
+    String.raw`(?<![\w:-])border-(?:info|warning)\b`,
+    String.raw`(?<![\w:-])rounded-(?:lg|xl|2xl)\b[^"'\`>]*(?<![\w:-])bg-(?:info|warning)-bg\b`,
+    String.raw`(?<![\w:-])bg-(?:info|warning)-bg\b[^"'\`>]*(?<![\w:-])rounded-(?:lg|xl|2xl)\b`,
+    String.raw`bg-amber-50\b|bg-blue-50 dark:bg-sky-950|border-blue-200 bg-blue-50|border-orange-300 bg-orange-50|bg-sky-100 dark:bg-vtherm-tertiary`,
+].join('|'), 'g');
+
+describe('visual system guard: callouts', () => {
+    it('has no hand-written callout panel outside Callout.tsx', () => {
+        const hits = files.filter((f) => f !== CALLOUT_FILE).flatMap((f) => {
+            const source = read(f);
+            return [...source.matchAll(CALLOUT_PANEL)].map((m) => `${f}:${lineOf(source, m.index ?? 0)}`);
+        });
+        expect(hits).toEqual([]);
+    });
+
+    it('keeps the panel colors in Callout.tsx, with tone and size props and no color prop', () => {
+        const source = read(CALLOUT_FILE);
+        expect(source.match(CALLOUT_PANEL)?.length ?? 0).toBeGreaterThanOrEqual(4);
+        expect(source).toMatch(/tone: Tone;\s*size: Size;/);
+        expect(source).not.toMatch(/\b(color|bg|background)\??:/);
+    });
+});

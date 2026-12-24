@@ -1,6 +1,7 @@
 import { ArrowRightIcon, ExclamationTriangleIcon } from "@heroicons/react/24/outline";
 import { getT } from "@/app/i18n";
 import { LinkLocale } from "@/components/LinkLocale";
+import { Callout } from "@/components/ui/Callout";
 
 /** Keys of the lists in `quickstart.common.mandatory` */
 const ALWAYS = [0, 1, 2];
@@ -10,7 +11,7 @@ const SOMETIMES = [0, 1, 2, 3, 4, 5];
 export async function MandatorySections({ lng }: { lng: string }) {
     const { t } = await getT('quickstart', { lng, keyPrefix: 'common.mandatory' });
 
-    return <section id="mandatory-sections" className="space-y-6 rounded-2xl p-6 md:p-8 bg-warning-bg border border-warning/30">
+    return <Callout as="section" id="mandatory-sections" tone="warning" size="section">
         <h2 className="py-0">{t('title')}</h2>
         <p className="text-lg leading-relaxed">{t('desc')}</p>
         <p className="leading-relaxed">{t('symptom')}</p>
@@ -26,15 +27,14 @@ export async function MandatorySections({ lng }: { lng: string }) {
         <p className="leading-relaxed">{t('not_required')}</p>
         <h3 className="py-0">{t('central_title')}</h3>
         <p className="leading-relaxed">{t('central')}</p>
-    </section>;
+    </Callout>;
 }
 
 /** Reminder shown on the tutorial pages, linking to the mandatory sections of the quick-start index */
 export async function MandatoryNote({ lng }: { lng: string }) {
     const { t } = await getT('quickstart', { lng, keyPrefix: 'common.mandatory' });
 
-    return <div className="flex gap-4 p-5 rounded-xl bg-warning-bg border border-warning/30">
-        <ExclamationTriangleIcon className="w-7 h-7 shrink-0 text-warning" aria-hidden="true" />
+    return <Callout tone="warning" size="note" icon={ExclamationTriangleIcon}>
         <div className="space-y-2">
             <p className="leading-relaxed">{t('note')}</p>
             <LinkLocale href="/quick-start/#mandatory-sections" className="inline-flex items-center gap-2 pointer-coarse:min-h-11 text-link hover:text-foreground transition-colors">
@@ -42,5 +42,5 @@ export async function MandatoryNote({ lng }: { lng: string }) {
                 <ArrowRightIcon className="w-4 h-4" />
             </LinkLocale>
         </div>
-    </div>;
+    </Callout>;
 }

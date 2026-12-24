@@ -18,6 +18,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { getQuickStartPage } from "@/lib/pages";
 import { deviceLinks, docLinks } from "@/lib/quickstart";
 import { breadcrumb, pageUrl, SITE_ID, SOFTWARE_ID } from "@/lib/semantic";
+import { Callout } from "@/components/ui/Callout";
 
 const PAGE = getQuickStartPage('trv');
 const PATH = `/quick-start/${PAGE.slug}/`;
@@ -86,13 +87,10 @@ export default async function TrvQuickStartPage({ params }: { params: Promise<{ 
                 intro={t('intro')}
             />
 
-            <aside className="flex gap-4 p-5 rounded-xl border border-info/30 bg-info-bg">
-                <InformationCircleIcon className="w-7 h-7 shrink-0 text-info" aria-hidden="true" />
-                <div>
-                    <h2 className="py-0 mb-1 heading-sm">{qs_t('vtherm_type')}</h2>
-                    <p className="leading-relaxed">{t('vtherm_type')}</p>
-                </div>
-            </aside>
+            <Callout as="aside" tone="info" size="note" icon={InformationCircleIcon}>
+                <h2 className="py-0 mb-1 heading-sm">{qs_t('vtherm_type')}</h2>
+                <p className="leading-relaxed">{t('vtherm_type')}</p>
+            </Callout>
 
             <section className="space-y-6">
                 <h2>{qs_t('strengths_title')}</h2>
@@ -102,7 +100,7 @@ export default async function TrvQuickStartPage({ params }: { params: Promise<{ 
                 }))} />
             </section>
 
-            <section id="quirks" className="space-y-6 rounded-2xl p-6 md:p-8 bg-warning-bg border border-warning/30">
+            <Callout as="section" id="quirks" tone="warning" size="section">
                 <h2 className="py-0">{t('quirks.title')}</h2>
                 <p className="text-lg leading-relaxed">{t('quirks.desc')}</p>
                 <ol className="space-y-4 list-decimal pl-6">
@@ -115,7 +113,7 @@ export default async function TrvQuickStartPage({ params }: { params: Promise<{ 
                     {t('quirks.more')}
                     <ArrowRightIcon className="w-4 h-4" />
                 </LinkLocale>
-            </section>
+            </Callout>
 
             <DashboardSection lng={lng} />
 
@@ -124,10 +122,9 @@ export default async function TrvQuickStartPage({ params }: { params: Promise<{ 
                 <p className="text-lg leading-relaxed">{t('tutorial.example')}</p>
                 <TutorialSteps steps={steps} />
                 <MandatoryNote lng={lng} />
-                <div className="flex gap-4 p-5 rounded-xl bg-warning-bg border border-warning/30">
-                    <LightBulbIcon className="w-7 h-7 shrink-0 text-warning" aria-hidden="true" />
+                <Callout tone="warning" size="note" icon={LightBulbIcon}>
                     <p className="leading-relaxed">{t('tutorial.tip')}</p>
-                </div>
+                </Callout>
             </section>
 
             <section className="space-y-6">

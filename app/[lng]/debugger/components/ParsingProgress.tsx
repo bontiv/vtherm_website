@@ -5,6 +5,7 @@ import { useAnalyzerT } from "./useAnalyzerT";
 import { LogHeader } from "../header_parser";
 import { formatTime } from "../time";
 import { formatFileSize } from "./format";
+import { Callout } from "@/components/ui/Callout";
 
 export const BIG_FILE_SIZE = 150 * 1024 * 1024;
 
@@ -57,10 +58,9 @@ const ParsingProgress: React.FC<{ file: File, state: ParsingState, onCancel: () 
             </div>
 
             {file.size > BIG_FILE_SIZE && (
-                <div className="flex gap-2.5 items-start p-3 rounded-lg border text-sm border-warning bg-warning-bg text-warning">
-                    <ExclamationTriangleIcon className="size-5 shrink-0" aria-hidden="true" />
+                <Callout tone="warning" size="compact" icon={ExclamationTriangleIcon}>
                     {t('parsing.big_file')}
-                </div>
+                </Callout>
             )}
 
             <ul className="m-0 p-0 list-none flex flex-col gap-2">

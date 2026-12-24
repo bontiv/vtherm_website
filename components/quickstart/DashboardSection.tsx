@@ -2,6 +2,7 @@ import { ArrowRightIcon } from "@heroicons/react/24/outline";
 import { getT } from "@/app/i18n";
 import { HacsInstallBadge } from "@/components/HacsInstallBadge";
 import { LinkLocale } from "@/components/LinkLocale";
+import { Callout } from "@/components/ui/Callout";
 
 /** Quick-start section explaining how to install the VTherm Dashboard plugin (`quickstart.common.dashboard`) */
 export async function DashboardSection({ lng }: { lng: string }) {
@@ -12,7 +13,7 @@ export async function DashboardSection({ lng }: { lng: string }) {
         action: i === 0 ? <HacsInstallBadge className="inline-block" owner="bontiv" repository="vtherm_dashboard" /> : undefined,
     }));
 
-    return <section id="dashboard" className="space-y-6 rounded-2xl p-6 md:p-8 bg-info-bg border border-info/30">
+    return <Callout as="section" id="dashboard" tone="info" size="section">
         <h2 className="py-0">{t('title')}</h2>
         <p className="text-lg leading-relaxed">{t('desc')}</p>
         <ol className="space-y-4 list-decimal pl-6">
@@ -25,5 +26,5 @@ export async function DashboardSection({ lng }: { lng: string }) {
             {t('more')}
             <ArrowRightIcon className="w-4 h-4" />
         </LinkLocale>
-    </section>;
+    </Callout>;
 }

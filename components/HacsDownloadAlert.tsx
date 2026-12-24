@@ -4,6 +4,7 @@ import React from 'react';
 import { Trans } from 'react-i18next';
 import { ExclamationTriangleIcon } from '@heroicons/react/24/outline';
 import { useT } from '@/app/i18n/client';
+import { Callout } from '@/components/ui/Callout';
 
 const ISSUE_URL = 'https://github.com/hacs/integration/issues/5643';
 
@@ -12,8 +13,7 @@ export const HacsDownloadAlert: React.FC<{ className?: string }> = ({ className 
     const { t } = useT('common');
 
     return (
-        <div role="alert" className={`flex gap-4 p-5 rounded-xl text-left bg-warning-bg border border-warning/30 ${className ?? ''}`}>
-            <ExclamationTriangleIcon className="w-7 h-7 shrink-0 text-warning" aria-hidden="true" />
+        <Callout role="alert" tone="warning" size="note" icon={ExclamationTriangleIcon} className={`text-left ${className ?? ''}`}>
             <div className="space-y-2">
                 <p className="m-0 font-semibold">{t('hacs_alert.title')}</p>
                 <p className="m-0 leading-relaxed">
@@ -22,6 +22,6 @@ export const HacsDownloadAlert: React.FC<{ className?: string }> = ({ className 
                     ]} />
                 </p>
             </div>
-        </div>
+        </Callout>
     );
 };

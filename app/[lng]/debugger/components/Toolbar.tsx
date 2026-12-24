@@ -51,7 +51,7 @@ const Toolbar: React.FC<ToolbarProps> = ({ file, parser, thermostat, onThermosta
                         aria-label={t('toolbar.thermostat')}
                         value={thermostat ?? ''}
                         onChange={(e) => onThermostat(e.target.value)}
-                        className="min-h-10 px-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm text-slate-900 dark:text-white"
+                        className="min-h-10 pointer-coarse:min-h-11 px-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm text-slate-900 dark:text-white"
                     >
                         {thermostats.map(name => <option key={name} value={name}>{name}</option>)}
                     </select>
@@ -77,7 +77,7 @@ const Toolbar: React.FC<ToolbarProps> = ({ file, parser, thermostat, onThermosta
                     <div className="inline-flex rounded-lg border border-slate-300 dark:border-slate-600 overflow-hidden" role="group" aria-label={t('toolbar.tz')}>
                         {(['UTC', 'local'] as TimeZoneMode[]).map(tz => (
                             <button key={tz} type="button" aria-pressed={displayTz === tz} onClick={() => onDisplayTz(tz)}
-                                className={`min-h-8 px-3 text-sm font-medium cursor-pointer ${displayTz === tz ? 'bg-blue-600 text-white dark:bg-blue-500 dark:text-slate-950' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`}>
+                                className={`min-h-8 pointer-coarse:min-h-11 px-3 text-sm font-medium cursor-pointer ${displayTz === tz ? 'bg-blue-600 text-white dark:bg-blue-500 dark:text-slate-950' : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}`}>
                                 {tz === 'UTC' ? 'UTC' : t('toolbar.tz_local')}
                             </button>
                         ))}
@@ -86,7 +86,7 @@ const Toolbar: React.FC<ToolbarProps> = ({ file, parser, thermostat, onThermosta
             )}
 
             <button type="button" onClick={onChangeFile}
-                className="min-h-10 px-4 rounded-lg border border-slate-300 dark:border-slate-600 text-sm font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
+                className="min-h-10 pointer-coarse:min-h-11 px-4 rounded-lg border border-slate-300 dark:border-slate-600 text-sm font-medium text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer">
                 {t('toolbar.change_file')}
             </button>
         </div>

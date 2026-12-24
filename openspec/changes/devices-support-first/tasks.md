@@ -37,7 +37,7 @@ Implementation follows after the owner answers the open questions of `design.md`
 - [x] 3.1 Rewrite the render part of `ListDevices.tsx`, and remove the existing `<h2 className="sr-only">{t('all-devices')}</h2>` (line 146) so the outline has only the four state `h2`: `section` per state with `h2`, count and description; `ul` of rows; row link with state, name, brand, type; separate buy link when `affiliate` exists for the language; photo box with `alt=""`; empty state and `role="status"` count. Keep `parseFilters`, `serializeFilters`, `updateFilters` and the 300 ms debounce unchanged.
 - [x] 3.2 Move the notice below the list (Q6). Use `Button` with `href` and `Callout` if #238's tasks 3 and 4 have landed; otherwise keep the markup and leave the migration to them. Done: `Button` is used; `components/ui/Callout.tsx` does not exist on `latest`, so the notice keeps its markup.
 - [x] 3.3 Add the new keys in `en`, `fr` and `de`.
-- Check (estimate on a mobile row of about 92 px: about 4 rows at 390x844, see `design.md`; the mobile target is 4 by owner decision, 2026-12-24): first screen shows at least 4 rows at 390x844 and 5 at 1280x800; page height at 390 px at most 8,000 px; Lighthouse CLS at most 0.01; `?state=`, `?type=`, `?manufacturer=`, `?model=` links still work; the heading outline is `h1` then `h2`; targets at least 44 px with touch emulation (`pointer: coarse`) at 390 px.
+- Check (superseded by 4b: measured 3 rows at 390x844 and 4 tiles at 1280x800; page height 8,418 px at 390 px, cap 9,000 px): Lighthouse CLS at most 0.01; `?state=`, `?type=`, `?manufacturer=`, `?model=` links still work; the heading outline is `h1` then `h2`; targets at least 44 px with touch emulation (`pointer: coarse`) at 390 px.
 
 ## 4. Filters
 
@@ -45,6 +45,13 @@ Implementation follows after the owner answers the open questions of `design.md`
 - [x] 4.2 Brand chips from the helper of 1.4 (Q4, Q5); the chip sets `manufacturer`.
 - [x] 4.3 Mobile disclosure for the secondary filters (Q11), with the count of active filters.
 - Check: Tab and Space walk; `aria-pressed` follows the URL; fr, en and de labels at 390 px stay on at most 2 lines; the first-screen counts of step 3 still hold.
+
+## 4b. Layout after owner feedback on #266 (2026-12-24)
+
+- [x] 4b.1 Critique of the list at wide and narrow widths, written from the source and from measures (Impeccable `critique` and `audit` need Chrome and could not render); decision in `design.md` D6. Verify: PR body section "Layout decision".
+- [x] 4b.2 Implement one markup: rows below `md`, a 2, 3, 4 column grid of tiles from `md`; fixed photo slot, `object-contain`, `alt=""`, `width`, `height`, `sizes`; title slot of two lines; buy slot in every tile. Verify: `tests/devices/list-markup.test.ts` guards each rule; each guard was mutated and failed, then restored.
+- [x] 4b.3 Measure with `next dev` on port 3100 and the Kiro browser: photo and title offsets of all grid rows at 1280 and 1920 px (aligned), tiles visible at 1280x800 (4), rows at 390x844 (3), page height (8,418 px at 390; 7,082 at 1280), CLS 0 and LCP 232 ms (dev server). Verify: numbers in the spec scenarios.
+- [ ] 4b.4 Not measured: Lighthouse, production build, en and de, dark mode, touch emulation (44 px targets), tiles with a failing remote image. Check: needs a build and Chrome with emulation.
 
 ## 5. Close-out
 

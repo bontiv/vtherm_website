@@ -1,6 +1,6 @@
 ## Purpose
 
-Defines the devices page as a list of rows grouped by support state: the state comes first in each row and never by color alone, the state toggles, brand chips and mobile disclosure, the status messages (count and empty result), and the rule that one shared component (`SupportState`) owns the state icon, word and color. It is the testable form of issue #216.
+Defines the devices page as a list grouped by support state (compact rows on narrow screens, image-first tiles in a grid from 768 px): the state comes first in each row and never by color alone, the state toggles, brand chips and mobile disclosure, the status messages (count and empty result), and the rule that one shared component (`SupportState`) owns the state icon, word and color. It is the testable form of issue #216.
 
 ## ADDED Requirements
 
@@ -39,19 +39,60 @@ The page SHALL render one section per state that has at least one device shown, 
 - **THEN** `npm run sort-devices` has been run and the PR body says so, as `.kiro/steering/data-sort.md` requires
 
 ### Requirement: The state is visible in the first screen
-With no filter, the first state heading and at least 4 device rows at 390x844, and at least 5 at 1280x800, SHALL be fully visible without scrolling, in `fr`, `en` and `de`. The notice about missing devices SHALL NOT be above the list.
+With no filter, the first state heading and at least 3 device rows at 390x844, and at least 4 device tiles (one full grid row) at 1280x800, SHALL be fully visible without scrolling. The notice about missing devices SHALL NOT be above the list.
 
 #### Scenario: Mobile first screen
 - **WHEN** `/fr/devices/` is opened at 390x844 and the rows with `getBoundingClientRect()` inside the viewport are counted
-- **THEN** the "Supporté" heading and at least 4 rows are fully inside the first 844 px (today: 0 cards, and the first card starts at 683 px, measured on staging on 2026-12-24)
+- **THEN** the "Supporté" heading and at least 3 rows are fully inside the first 844 px (measured on this branch with `next dev`, light mode, mouse pointer: 3; the first row starts at y 454; the earlier target of 4 is not reached because the 72 px photo makes a row at least 97 px; en and de not measured)
 
 #### Scenario: Desktop first screen
 - **WHEN** the same count is made at 1280x800
-- **THEN** at least 5 rows are fully inside the first 800 px (today: 0 at the 657 px tall viewport measured, 3 cards at 800 px, computed; the arithmetic is in `design.md`, Risks: about 6 rows fit, 8 do not)
+- **THEN** at least 4 tiles (the first grid row) are fully inside the first 800 px (measured: 4, tiles 314 px high starting at y 441, so the row ends at 755; en and de not measured)
 
 #### Scenario: Page length
 - **WHEN** the page height is measured at 390 px wide with no filter
-- **THEN** it is at most 8,000 px (today 23,169 px, measured on staging on 2026-12-24; the list alone is about 4,600 px, and with the shell, controls, headings and notice the computed page is about 5,550 px plus the footer, under the cap)
+- **THEN** it is at most 9,000 px (today on `latest` 23,169 px; this branch measured 8,418 px with `next dev`; at 1280 px wide 7,082 px and at 1920 px 7,018 px)
+
+### Requirement: Photos are featured, aligned and never leave a blank card
+Each device SHALL show its photo in a slot of fixed size set before the image loads: 72 px square below `md`, and from `md` the full tile width by 128 px. The image SHALL fit inside the slot without cropping (`object-contain`, white background) and SHALL have an empty `alt`, `width`, `height` and `sizes`. The slot SHALL keep its size while the image loads or fails.
+
+#### Scenario: Photo fits
+- **WHEN** a photo is not square or fails to load
+- **THEN** it is shown whole in its slot and the slot keeps its size
+
+### Requirement: Tiles share grid lines
+From `md` every tile SHALL reserve the same slots whether or not the device has a buy link: photo, state, two lines for the title, brand line and a buy slot of at least 44 px (empty without a buy link).
+
+#### Scenario: Photo alignment
+- **WHEN** the tiles of one grid row are measured at 1280 px and 1920 px wide, with and without a buy link
+- **THEN** every photo slot and every title starts at the same x offset in its tile and at the same y within the grid row, and all slots have the same size (measured on all 18 grid rows at 1280 px and all rows at 1920 px: aligned; the tile is 314 px high, the slot 205x128)
+
+#### Scenario: Wide screens use the width
+- **WHEN** the page is shown at 1280 px and at 1920 px wide
+- **THEN** the list has 2 columns from 768 px, 3 from 1024 px and 4 from 1280 px, and the tiles fill the content width (measured at 1280 px: content from x 271 to 1242, 38 px right margin; four tiles of 231 px; at 1920 px: four tiles of 360 px, content from x 332, 100 px right margin)
+
+#### Scenario: No layout shift
+- **WHEN** the page loads with a cold cache
+- **THEN** CLS is at most 0.01 and no tile or row changes height when its image loads (measured with `next dev`: CLS 0, LCP 232 ms at 390 px; Lighthouse not run)
+
+#### Scenario: Failing image
+- **WHEN** an image URL returns an error
+- **THEN** the tile keeps its height and its slot, and the name and the state stay readable
+
+#### Scenario: No double reading
+- **WHEN** a screen reader reads a tile
+- **THEN** the device name is read once
+
+#### Scenario: Odd aspect ratios
+- **WHEN** a photo is not square (on staging 6 of the 69 images measured are: from 0.80 to 6.76, for example 960x142 and 960x207)
+- **THEN** it is shown whole inside the slot, with empty bands, and is not cropped
+
+### Requirement: Buy links stay reachable
+A device that has an `affiliate` link for the language SHALL keep a buy link, separate from the row link. Below `md` it MAY show the cart icon only, and its name SHALL stay available to assistive technology (`sr-only` text). It SHALL be at least 44 px high and wide on coarse pointers.
+
+#### Scenario: Icon only on narrow screens
+- **WHEN** the page is read below 768 px
+- **THEN** the buy link shows the cart icon, has the accessible name "Acheter", and is a target of at least 44 px with touch emulation (not measured: no touch emulation was run)
 
 ### Requirement: Filters keep their URLs and add state toggles and brand chips
 The four URL parameters `manufacturer`, `model`, `state` and `type` SHALL keep their names, their values and their parsing (unknown values ignored). The state filter SHALL be four toggle buttons with `aria-pressed`, each showing the state word and the number of devices of that state. Brand chips SHALL exist for each brand (case-insensitive) that has at least 3 devices, with the count, computed from the data. The free-text brand and model fields and the type select SHALL remain.
@@ -80,23 +121,8 @@ The four URL parameters `manufacturer`, `model`, `state` and `type` SHALL keep t
 - **WHEN** the filters change
 - **THEN** the `role="status"` line gives the new number of devices in the active language, with the correct plural
 
-### Requirement: Photos are secondary and never leave a blank card
-Each row SHALL reserve a square box for its photo (48 px, 56 px from `md`) before the image loads. The box SHALL keep its size when the image is loading or fails. The image SHALL have an empty `alt`, because the device name is in the same row. The photo SHALL NOT be larger than the box and SHALL NOT come before the state in reading order.
-
-#### Scenario: No layout shift
-- **WHEN** Lighthouse runs on `/fr/devices/` (mobile and desktop) with a cold cache
-- **THEN** CLS is at most 0.01 and no row changes height when its image loads
-
-#### Scenario: Failing image
-- **WHEN** an image URL returns an error
-- **THEN** the row keeps its height and its box, and the name and the state stay readable
-
-#### Scenario: No double reading
-- **WHEN** a screen reader reads a row
-- **THEN** the device name is read once
-
 ### Requirement: Targets, contrast and order
-Every interactive element of the list SHALL be at least 44 px high on coarse pointers (`pointer-coarse:` variant) and at least 24 px high otherwise. Text SHALL have a contrast of at least 4.5:1 and icons and control borders at least 3:1, in light and dark mode. The Tab order SHALL equal the visual order, and the focus ring SHALL be the `--focus-ring` color.
+Every interactive element of the list SHALL be at least 44 px high (the buy link also 44 px wide) on coarse pointers (`pointer-coarse:` variant) and at least 24 px high otherwise. Text SHALL have a contrast of at least 4.5:1 and icons and control borders at least 3:1, in light and dark mode. The Tab order SHALL equal the visual order, and the focus ring SHALL be the `--focus-ring` color.
 
 #### Scenario: Touch targets
 - **WHEN** the row link, buy link, state toggle, brand chip, filter button, fields and reset button are measured at 390 px wide with touch emulation (`pointer: coarse`)

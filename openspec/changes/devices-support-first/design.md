@@ -131,24 +131,32 @@ Run on staging before step 1 (the "before" values) and after each step:
 6. URL compatibility: `?state=partially&type=trv`, `?manufacturer=moes`, `?model=trv`, and an unknown value still give a valid page.
 7. fr, en and de at both sizes: the longest label ("Communautaire", "Unterstützt") does not wrap the toggles into 3 lines.
 
+### D6. One markup, rows on mobile and tiles from md (owner feedback on #266)
+
+Critique of the previous rows at 1280 px (written review, nothing rendered by Impeccable): the photo was a 56 px box at the far right of a row 970 px wide, so it moved with the width of the text and the buy link, and most of the row was empty; one column left the middle of the page empty. Decision: below 768 px keep a compact row (photo left, 72 px, text right, buy icon at the right edge); from 768 px a grid of tiles (2, 3 then 4 columns) with the photo on top in a fixed 205x128 slot, `object-contain`, then state, title (two lines reserved), brand and a buy slot of 44 px present in every tile. One markup works because CSS flex switches direction at `md`; no second DOM, no duplicate links. Rejected: a table (photos need width), photos hidden on mobile (the owner wants recognition), two markups (duplicate links, double tab stops).
+
+Cost: a tile is 314 px high, so the first screen at 1280x800 shows one row of 4 tiles (measured), not the 5 rows promised for the thin rows. Below 768 px a row is at least 97 px, so 3 rows fit at 390x844 (measured) and the page is 8,418 px.
+
 ## Open Questions
 
 Each has a default; the work does not wait for an answer, except where noted.
 
-- **Q1. List or table?** Default A, a list of link rows (D1). Gates step 3. Alternatives: B (table), C (cards kept).
+- **Q1. List or table?** Default A, a list of link rows (D1). Gates step 3. Alternatives: B (table), C (cards kept). Revised 2026-12-24 (owner feedback on #266, decided by the worker as delegated): rows below 768 px, image-first tiles in a grid from 768 px, one markup. See D6.
 - **Q2. Group by state with headings, or one flat list with a state column?** Default: grouped (D2); the first thing a visitor reads is "Supporté 13". Gates step 3. Flat list: the state word on every row is then the only state cue.
 - **Q3. Do the state toggles replace the state select?** Default: yes (D4). Gates step 4. Alternative: keep the select and add the counts to the group headings only.
 - **Q4. Brand chips: which brands?** Default: brands with 3 devices or more, computed (6 today). Gates step 4. Alternatives: no chips (text field only), or all 36.
 - **Q5. Moes and MOES.** Default: treat as one brand in code, no data change. Alternative: normalize the spelling in `devicesdb/devices.json` (then `npm run sort-devices` runs and the sort result goes in its own commit, per `.kiro/steering/data-sort.md`). Gates step 4.
 - **Q6. Where does the "list is not exhaustive" notice go?** Default: below the list, with its button. Gates step 3 and the mobile first-screen target. Alternative: a one-line text above the list with a link "Add a device".
-- **Q7. Photo size and mobile.** Default: 48 px (56 px from `md`), shown on mobile. Alternatives: 96 px, or hide photos below `md`. Gates step 3.
+- **Q7. Photo size and mobile.** Revised 2026-12-24: 72 px below `md`, from `md` a 128 px high slot as wide as the tile. Original default: 48 px (56 px from `md`), shown on mobile. Alternatives: 96 px, or hide photos below `md`. Gates step 3.
 - **Q8. State wording and the count of states.** Default: no change of wording (fr "Communautaire", the issue quotes "Communauté"), four states. Shared with #241 question 3. Gates step 2.
-- **Q9. The buy links (29 devices).** Default: keep them in the row, as a 44 px target. Alternative: move them to the detail page only. This changes affiliate visibility; the owner decides. Gates step 3.
+- **Q9. The buy links (29 devices).** Revised 2026-12-24: kept; icon only below `md` (name kept for screen readers), icon and word in the tile footer from `md`. Default: keep them in the row, as a 44 px target. Alternative: move them to the detail page only. This changes affiliate visibility; the owner decides. Gates step 3.
 - **Q10. Sort control?** Default: none (YAGNI); order is state, then name. Alternative: a "sort by brand" toggle later.
 - **Q11. Mobile filter disclosure.** Default: state toggles visible, the rest behind a "Filters" button. Alternative: everything visible (about 216 px). Gates step 4 and the first-screen target.
 - **Q12. Row repeats the state word under a state heading.** Default: keep (the row stays meaningful when a filter hides the other groups and when read alone). Alternative: icon only inside a group. Gates step 3.
 
 ## Risks
+
+- Update 2026-12-24: the arithmetic below was for thin rows. Measured on this branch (`next dev`, Kiro headless browser): 390x844 shows 3 rows (first row at y 454, rows 97 to 145 px), page 8,418 px; 1280x800 shows 4 tiles (first at y 441, 314 px high), page 7,082 px; 1920x1080 shows 4 tiles of 360 px, page 7,018 px. Not measured: en and de, dark mode, touch emulation, production build, Lighthouse.
 
 - Remote photos can disappear (42 of 68 are on 5 third-party hosts); the reserved box keeps the row stable, but the photo is lost. Not addressed here.
 - The first-screen counts for the new layout are computed, not measured; step 3 measures them. Mobile (390x844): the list starts near y 450 (149 px of shell, 2 x 2 toggles, the filter button, the count line and the first heading), and (844 - 450) / 64 = 6.2, so about 6 rows if a row were 64 px. That 64 px is too low for the mobile layout: the row stacks the state badge (about 28 px), a 4 px gap, the name (24), the brand line (20) and 16 px of padding, about 92 px (estimate, not rendered), which gives (844 - 450) / 92 = 4.3, so about 4 rows. The mobile target is 4 rows (owner decision, 2026-12-24); putting the state beside the name (a row of about 64 px) would give about 6 and was not chosen. Not measured. Desktop (1280x800), where rows are 56 px: the shell ends at y 205 (where the notice starts today). Above the first row: filter row 58, state toggles 44, brand chips 44, 3 gaps of 8 = 24, count line 24, `h2` 32, description 24, gap 8. Sum: 205 + 58 + 44 + 44 + 24 + 24 + 32 + 24 + 8 = 463. (800 - 463) / 56 = 6.0, but 6 rows end at 463 + 336 = 799, a 1 px margin on estimated heights, so the target is 5 rows (57 px margin). 8 rows would need the first row at y 352 or less, that is 147 px above it for 146 px of controls alone: not reachable with this layout. Alternative not taken: all controls in one row (about 58 px), which would give about 8 rows; it does not fit 4 fields, 4 toggles and 6 chips in 1280 px (unverified), so it is not the default.

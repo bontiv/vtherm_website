@@ -21,8 +21,8 @@ git grep -nE 'text-slate-400 dark:text-slate-500' -- 'app/[lng]/debugger/compone
 
 ## 1. Owner answers
 
-- [ ] 1.1 Owner answers Q1 to Q9 of `design.md`, or accepts the defaults. Update the three specs if an answer differs.
-- [ ] 1.2 Re-read the state of `palette-logic` task 1 and tasks 6.2 and 7.4, `home-reduce-panels` and `devices-support-first`, and any open pull request that edits the files named below (`gh api repos/bontiv/vtherm_website/pulls?state=open`); merge `latest` into the branch (no rebase); re-run the counters. Verify: the order of `design.md` ("Order of work") still holds. #254 is merged and #253 is closed: neither blocks a step.
+- [x] 1.1 Owner answers Q1 to Q9 of `design.md`, or accepts the defaults. Update the three specs if an answer differs. (Owner accepted the defaults of Q1 to Q9 on #235, 2026-12-24; no answer differs, so the three specs are unchanged.)
+- [x] 1.2 Re-read the state of `palette-logic` task 1 and tasks 6.2 and 7.4, `home-reduce-panels` and `devices-support-first`, and any open pull request that edits the files named below (`gh api repos/bontiv/vtherm_website/pulls?state=open`); merge `latest` into the branch (no rebase); re-run the counters. Verify: the order of `design.md` ("Order of work") still holds. #254 is merged and #253 is closed: neither blocks a step. (Checked at `71ce2f4`: H is 100, X is 34, S is 0, L is 0 for the named classes. Open pull requests #266, #267, #269 and #270 touch none of the code steps already merged; #267 (`palette-logic`) edits `table.tsx`, `modal.tsx`, `BackToTop.tsx`, `Input.tsx`, `SearchBar.tsx` and `pagefind.css`, which only matters for steps 6 and 7. The order of `design.md` still holds.)
 
 ## 2. Guard and counters (no visible change)
 

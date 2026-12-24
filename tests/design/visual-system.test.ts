@@ -162,6 +162,30 @@ const CALLOUT_PANEL = new RegExp([
     String.raw`bg-amber-50\b|bg-blue-50 dark:bg-sky-950|border-blue-200 bg-blue-50|border-orange-300 bg-orange-50|bg-sky-100 dark:bg-vtherm-tertiary`,
 ].join('|'), 'g');
 
+// A tinted `bg-info-bg` or `bg-warning-bg` that also has a border or padding or a rounded box is a panel, whatever the
+// order of the classes, and even inside a template literal with a ternary. The line before and after are read too,
+// because a template literal spans lines. Badges (`text-xs` or `rounded-full` on the same line), hover states and
+// the entries of TINT_ALLOW_LIST are not panels.
+// shortcut: a window of three lines, not a parser; a badge written next to a panel on one line is not caught.
+const TINT = /(?<![\w:-])bg-(?:info|warning)-bg\b/;
+const PANEL_TRAIT = /(?<![\w:-])(?:border(?:-(?!transparent\b)[\w/.-]+)?|p[xy]?-\d[\w.]*|rounded-(?:md|lg|xl|2xl))(?![\w-])/;
+const TINT_ALLOW_LIST: { file: string; snippet: string; reason: string }[] = [
+    { file: 'app/[lng]/debugger/components/ConfigPanel.tsx', snippet: "'-mx-3 px-3 rounded-md border-transparent bg-warning-bg'", reason: 'row highlight of a changed value, not a callout' },
+    { file: 'app/[lng]/debugger/components/ConfigPanel.tsx', snippet: "'bg-info-bg text-info'", reason: 'source badge, its text-xs is two lines above' },
+    { file: 'app/[lng]/debugger/components/LogViewer.tsx', snippet: "isPicked ? 'bg-info-bg'", reason: 'selected log row' },
+    { file: 'app/[lng]/debugger/components/DropZone.tsx', snippet: "'border-link bg-info-bg'", reason: 'drag-over state of the drop zone' },
+];
+
+export function tintedPanels(source: string, file = ''): number[] {
+    const lines = source.split('\n');
+    return lines.flatMap((line, i) => {
+        if (!TINT.test(line) || /text-xs|rounded-full/.test(line)) return [];
+        if (TINT_ALLOW_LIST.some((a) => a.file === file && line.includes(a.snippet))) return [];
+        const window = lines.slice(Math.max(0, i - 1), i + 2).join(' ');
+        return PANEL_TRAIT.test(window.replace(/hover:\S+/g, '')) ? [i + 1] : [];
+    });
+}
+
 describe('visual system guard: callouts', () => {
     it('has no hand-written callout panel outside Callout.tsx', () => {
         const hits = files.filter((f) => f !== CALLOUT_FILE).flatMap((f) => {
@@ -169,6 +193,29 @@ describe('visual system guard: callouts', () => {
             return [...source.matchAll(CALLOUT_PANEL)].map((m) => `${f}:${lineOf(source, m.index ?? 0)}`);
         });
         expect(hits).toEqual([]);
+    });
+
+    it('has no tinted panel written by hand, in any class order or template literal', () => {
+        const hits = files.filter((f) => f !== CALLOUT_FILE).flatMap((f) => tintedPanels(read(f), f).map((n) => `${f}:${n}`));
+        expect(hits).toEqual([]);
+    });
+
+    it.each([
+        ['rounded box', '<div className="rounded-md bg-warning-bg p-2">x</div>'],
+        ['border without rounding', '<div className="bg-warning-bg text-warning border">x</div>'],
+        ['padding only', '<div className="bg-info-bg px-4 py-3">x</div>'],
+        ['template literal with a ternary', '<div className={`mt-2 ${open ? "block" : "hidden"} bg-info-bg border-info/30`}>x</div>'],
+        ['template literal over two lines', '<div className={`flex\n  ${ok ? "a" : "b"} bg-warning-bg\n  rounded-md`}>x</div>'],
+    ])('flags a hand-written panel: %s', (_name, source) => {
+        expect(tintedPanels(source)).not.toEqual([]);
+    });
+
+    it.each([
+        ['badge', '<span className="px-2 py-0.5 rounded-md text-xs bg-info-bg text-info">x</span>'],
+        ['hover state', '<a className="px-2 rounded-full hover:bg-info-bg">x</a>'],
+        ['colour on a plain element', '<span className="bg-warning-bg text-warning">x</span>'],
+    ])('does not flag %s', (_name, source) => {
+        expect(tintedPanels(source)).toEqual([]);
     });
 
     it('keeps the panel colors in Callout.tsx, with tone and size props and no color prop', () => {

@@ -7,6 +7,7 @@
     --pagefind-ui-background: var(--color-surface);
     --pagefind-ui-border: var(--color-border);
     --pagefind-ui-tag: var(--color-border);
+    --pagefind-ui-font: --theme(--font-sans);
     max-width: 500px;
     @apply has-focus:fixed has-focus:left-16 has-focus:right-2 md:has-focus:relative md:has-focus:left-auto md:has-focus:right-auto;
     ;

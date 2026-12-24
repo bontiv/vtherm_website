@@ -72,7 +72,7 @@ export const NotFoundContent: React.FC = () => {
                     </div>
                 </section>
 
-                <section className="space-y-6 rounded-2xl p-6 md:p-10 bg-blue-50 dark:bg-sky-950/60 border border-blue-200 dark:border-vtherm-tertiary/60">
+                <section className="space-y-6 rounded-2xl p-6 md:p-10 bg-info-bg border border-info/30">
                     <h2 className="text-center">{t.explore}</h2>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                         {LINKS.map(link => <a

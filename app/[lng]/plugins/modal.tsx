@@ -84,7 +84,7 @@ const GithubLogo: React.FC<HTMLProps<SVGSVGElement>> = (props) => <svg {...props
 
 const FundingBadge: React.FC<{ funding: FundingInfo }> = ({ funding }) => {
     return (
-        <div className="flex border align-middle items-center gap-2 px-2 py-1 rounded-2xl border-fuchsia-400 bg-fuchsia-100 text-red-500">
+        <div className="flex border align-middle items-center gap-2 px-2 py-1 rounded-2xl border-danger bg-danger-bg text-danger">
             <HeartIcon className="h-6 w-6" />
             {funding.github && (
                 <a href={typeof funding.github === 'string' ? funding.github : funding.github[0]} target="_blank" rel="noreferrer noopener">
@@ -189,7 +189,7 @@ const PluginModal: React.FC<PluginModalProps> = ({ plugin, onClose }) => {
                 >
                     <div className="fixed w-screen items-center justify-center p-4">
                         <DialogPanel
-                            className="container mx-auto max-h-lvh flex flex-col rounded-xl bg-white dark:bg-gray-800 border border-slate-300 dark:border-slate-600 shadow-2xl overflow-hidden"
+                            className="container mx-auto max-h-lvh flex flex-col rounded-xl bg-surface border border-slate-300 dark:border-slate-600 shadow-2xl overflow-hidden"
                             style={{ '--card-color': typeStyle.color } as React.CSSProperties & { '--card-color': string }}
                         >
                             {/* Header — accent bar matching card type color */}
@@ -247,7 +247,7 @@ const PluginModal: React.FC<PluginModalProps> = ({ plugin, onClose }) => {
                                         href={"https://github.com/" + plugin.slug}
                                         target="_blank"
                                         rel="noreferrer noopener"
-                                        className="text-blue-500 hover:underline shrink-0"
+                                        className="text-link hover:underline shrink-0"
                                     >
                                         <GithubLogo className="h-8" alt="Github Repository" />
                                     </a>
@@ -257,7 +257,7 @@ const PluginModal: React.FC<PluginModalProps> = ({ plugin, onClose }) => {
                                         href={"https://github.com/" + plugin.slug}
                                         target="_blank"
                                         rel="noreferrer noopener"
-                                        className="text-blue-500 hover:underline"
+                                        className="text-link hover:underline"
                                     >
                                         <Image
                                             width={80} height={20}

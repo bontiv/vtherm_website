@@ -130,7 +130,7 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
             </section>
 
             {/* Heating types */}
-            <section className="space-y-6 rounded-2xl p-6 md:p-10 bg-blue-50 dark:bg-sky-950/60 border border-blue-200 dark:border-vtherm-tertiary/60">
+            <section className="space-y-6 rounded-2xl p-6 md:p-10 bg-info-bg border border-info/30">
                 <div className="text-center space-y-2">
                     <h2 className="py-0">{t('heating.title')}</h2>
                     <p className="text-lg text-[#52525b] dark:text-[#a1a1aa]">{t('heating.desc')}</p>

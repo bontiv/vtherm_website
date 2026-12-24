@@ -12,7 +12,7 @@ export async function DashboardSection({ lng }: { lng: string }) {
         action: i === 0 ? <HacsInstallBadge className="inline-block" owner="bontiv" repository="vtherm_dashboard" /> : undefined,
     }));
 
-    return <section id="dashboard" className="space-y-6 rounded-2xl p-6 md:p-8 bg-blue-50 dark:bg-sky-950/60 border border-blue-200 dark:border-vtherm-tertiary/60">
+    return <section id="dashboard" className="space-y-6 rounded-2xl p-6 md:p-8 bg-info-bg border border-info/30">
         <h2 className="py-0">{t('title')}</h2>
         <p className="text-lg leading-relaxed">{t('desc')}</p>
         <ol className="space-y-4 list-decimal pl-6">

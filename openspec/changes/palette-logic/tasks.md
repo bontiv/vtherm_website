@@ -54,7 +54,7 @@ git grep -nEi "800000|vtherm-primary" -- app components lib | wc -l
 
 - [ ] 5.1 Replace `amber-*` (39 uses outside the debugger; 45 with it), `red-*` (10; 19 with the debugger), `green-*` (5; 12 with the debugger) and the info blue panels (`bg-blue-50 dark:bg-sky-950/60`, 7 uses; the amber panel `bg-amber-50 dark:bg-amber-950/40`, 8 uses; the 9 of #212's design counts differently) in callouts, badges and alerts by status tokens: `HacsDownloadAlert`, `NotFoundContent`, versus `StrengthList` and tables, quick-start callouts, device state badges. Use #212's `Callout` when it exists; otherwise add the token classes in place.
 - [ ] 5.2 Device support states (`supported`, `community`, `partially`, `unsupported`) map to status tokens as decided with #216 (question 3). Each state keeps its text label.
-- [ ] 5.3 Plugin modal README background uses the `surface` token (addresses #239 if not already fixed).
+- [x] 5.3 Plugin modal README background uses the `surface` token (addresses #239 if not already fixed).
 - [ ] 5.4 Verify: every status badge shows text or an icon (grayscale screenshot check); status pairs in the test; counter N decreases by the number of uses moved.
 - Depends on: task 1; #212 `Callout`; #216 and the owner's answer to question 3 (question 10 is answered in step 1).
 

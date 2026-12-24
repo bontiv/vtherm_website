@@ -87,7 +87,7 @@ export default async function PelletStoveQuickStartPage({ params }: { params: Pr
                 intro={t('intro')}
             />
 
-            <aside className="flex gap-4 p-5 rounded-xl border border-vtherm-tertiary/40 bg-blue-50 dark:bg-sky-950/60">
+            <aside className="flex gap-4 p-5 rounded-xl border border-info/30 bg-info-bg">
                 <InformationCircleIcon className="w-7 h-7 shrink-0 text-vtherm-tertiary" aria-hidden="true" />
                 <div>
                     <h2 className="py-0 mb-1 heading-sm">{qs_t('vtherm_type')}</h2>
@@ -110,8 +110,8 @@ export default async function PelletStoveQuickStartPage({ params }: { params: Pr
                 <p className="text-lg leading-relaxed">{t('tutorial.example')}</p>
                 <TutorialSteps steps={steps} />
                 <MandatoryNote lng={lng} />
-                <div className="flex gap-4 p-5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800">
-                    <LightBulbIcon className="w-7 h-7 shrink-0 text-amber-500" aria-hidden="true" />
+                <div className="flex gap-4 p-5 rounded-xl bg-warning-bg border border-warning/30">
+                    <LightBulbIcon className="w-7 h-7 shrink-0 text-warning" aria-hidden="true" />
                     <p className="leading-relaxed">{t('tutorial.tip')}</p>
                 </div>
             </section>

@@ -82,5 +82,17 @@
   {"name": "Primary button hover", "mode": "dark", "kind": "text", "fg": "ink", "bg": "heat-400", "mustFail": false},
   {"name": "Primary button pressed", "mode": "dark", "kind": "text", "fg": "ink", "bg": "heat-600", "mustFail": false},
   {"name": "Card hover border on surface", "mode": "dark", "kind": "nontext", "fg": "heat-500", "bg": "surface", "mustFail": false},
-  {"name": "Muted text on surface card", "mode": "light", "kind": "text", "fg": "foreground-muted", "bg": "surface", "mustFail": false}
+  {"name": "Muted text on surface card", "mode": "light", "kind": "text", "fg": "foreground-muted", "bg": "surface", "mustFail": false},
+  {"name": "Status icon success on page", "mode": "light", "kind": "nontext", "fg": "success", "bg": "background", "mustFail": false},
+  {"name": "Status icon warning on page", "mode": "light", "kind": "nontext", "fg": "warning", "bg": "background", "mustFail": false},
+  {"name": "Status icon danger on page", "mode": "light", "kind": "nontext", "fg": "danger", "bg": "background", "mustFail": false},
+  {"name": "Foreground on warning callout", "mode": "light", "kind": "text", "fg": "foreground", "bg": "warning-bg", "mustFail": false},
+  {"name": "Foreground on info callout", "mode": "light", "kind": "text", "fg": "foreground", "bg": "info-bg", "mustFail": false},
+  {"name": "Link on info callout", "mode": "light", "kind": "text", "fg": "link", "bg": "info-bg", "mustFail": false},
+  {"name": "Status icon success on page", "mode": "dark", "kind": "nontext", "fg": "success", "bg": "background", "mustFail": false},
+  {"name": "Status icon warning on page", "mode": "dark", "kind": "nontext", "fg": "warning", "bg": "background", "mustFail": false},
+  {"name": "Status icon danger on page", "mode": "dark", "kind": "nontext", "fg": "danger", "bg": "background", "mustFail": false},
+  {"name": "Foreground on warning callout", "mode": "dark", "kind": "text", "fg": "foreground", "bg": "warning-bg", "mustFail": false},
+  {"name": "Foreground on info callout", "mode": "dark", "kind": "text", "fg": "foreground", "bg": "info-bg", "mustFail": false},
+  {"name": "Link on info callout", "mode": "dark", "kind": "text", "fg": "link", "bg": "info-bg", "mustFail": false}
 ]

@@ -12,8 +12,8 @@ export const HacsDownloadAlert: React.FC<{ className?: string }> = ({ className 
     const { t } = useT('common');
 
     return (
-        <div role="alert" className={`flex gap-4 p-5 rounded-xl text-left bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 ${className ?? ''}`}>
-            <ExclamationTriangleIcon className="w-7 h-7 shrink-0 text-amber-500" aria-hidden="true" />
+        <div role="alert" className={`flex gap-4 p-5 rounded-xl text-left bg-warning-bg border border-warning/30 ${className ?? ''}`}>
+            <ExclamationTriangleIcon className="w-7 h-7 shrink-0 text-warning" aria-hidden="true" />
             <div className="space-y-2">
                 <p className="m-0 font-semibold">{t('hacs_alert.title')}</p>
                 <p className="m-0 leading-relaxed">

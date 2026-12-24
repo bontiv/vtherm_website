@@ -31,13 +31,13 @@ export const Input: React.FC<InputProps> = ({
           focus:border-[#00D9FF] 
           focus:shadow-[0_0_0_3px_rgba(0,217,255,0.1)]
           hover:border-[#a1a1aa]
-          ${error ? 'border-red-500 focus:border-red-500' : ''}
+          ${error ? 'border-danger focus:border-danger' : ''}
           ${className}
         `}
                 {...props}
             />
             {error && (
-                <p className="mt-1 text-sm text-red-500">{error}</p>
+                <p className="mt-1 text-sm text-danger">{error}</p>
             )}
         </div>
     );

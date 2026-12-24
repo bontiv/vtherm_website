@@ -7,11 +7,6 @@
     "why-explain": "Versatile Thermostat was designed to overcome the limitations of standard thermostats in Home Assistant. Our goal is to provide you with intelligent and efficient climate regulation that adapts to your specific needs.",
     "config-guide": "Configuration guide",
     "main-features": "Main features",
-    "cta": {
-        "title": "Ready to improve your heating system?",
-        "desc": "Join thousands of users who have already optimized their comfort and energy consumption",
-        "quickstart": "Quick start"
-    },
     "cards": {
         "tpi": {
             "title": "Self-learning TPI regulation",

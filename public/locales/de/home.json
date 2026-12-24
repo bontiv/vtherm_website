@@ -6,11 +6,6 @@
     "why": "Warum Versatile Thermostat verwenden?",
     "why-explain": "Versatile Thermostat wurde entwickelt, um die Einschränkungen von Standard-Thermostaten in Home Assistant zu überwinden. Das Ziel ist es, eine intelligente und effiziente Klimaregelung zu bieten, die sich an persönliche spezifische Bedürfnisse anpasst.",
     "config-guide": "Konfigurationshandbuch",
-    "cta": {
-        "title": "Bereit, Ihr Heizsystem zu verbessern?",
-        "desc": "Schließen Sie sich Tausenden von Nutzern an, die bereits ihren Komfort und Energieverbrauch optimiert haben",
-        "quickstart": "Schnellstart"
-    },
     "cards": {
         "tpi": {
             "title": "Selbstlernende TPI-Regelung",

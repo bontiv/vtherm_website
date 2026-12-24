@@ -18,8 +18,8 @@ Each task is one reviewable PR-sized step, in order. Do not start a group before
 
 ## 4. Remove the closing call to action (after Open Questions 3 and 10; needs task 3)
 
-- [ ] 4.1 Remove the `CtaSection` block and its import from `app/[lng]/page.tsx`. Keep the component and its other uses. If the owner chose a plain closing line (Open Question 3), render it without a box. Verify: `git grep -n CtaSection -- app` still lists the four tutorials and the three comparison pages and no longer the home page; `/docs/installation/` is still linked from the home page.
-- [ ] 4.2 Remove `cta.*` from the three `home.json` once nothing reads it (`git grep -n "cta\." -- app components` for the `home` namespace). Verify: the key-parity test and the `t()` key test of task 1.2 pass (`npm run lint` cannot find a missing key: a missing key renders as the key text), and the built `/en/`, `/fr/` and `/de/` pages hold no raw key text such as `cta.title`.
+- [x] 4.1 Remove the `CtaSection` block and its import from `app/[lng]/page.tsx`. Keep the component and its other uses. If the owner chose a plain closing line (Open Question 3), render it without a box. Verify: `git grep -n CtaSection -- app` still lists the four tutorials and the three comparison pages and no longer the home page; `/docs/installation/` is still linked from the home page.
+- [x] 4.2 Remove `cta.*` from the three `home.json` once nothing reads it (`git grep -n "cta\." -- app components` for the `home` namespace). Verify: the key-parity test and the `t()` key test of task 1.2 pass (`npm run lint` cannot find a missing key: a missing key renders as the key text), and the built `/en/`, `/fr/` and `/de/` pages hold no raw key text such as `cta.title`.
 
 ## 5. Dashboard section without a box (after Open Question 5; coordinate with #213)
 

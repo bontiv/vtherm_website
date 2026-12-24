@@ -1,6 +1,4 @@
-import { Button } from "@/components/ui/Button";
 import { BackToTop } from "@/components/ui/BackToTop";
-import { CtaSection } from "@/components/ui/CtaSection";
 import {
     AdjustmentsHorizontalIcon,
     ArrowRightIcon,
@@ -262,14 +260,6 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
                     </div>
                 </details>}
             </section>}
-
-            <CtaSection title={t('cta.title')} description={t('cta.desc')}>
-                <Button href="/quick-start/" variant="primary" size="lg">
-                    <span>{t('cta.quickstart')}</span>
-                    <ArrowRightIcon className="w-5 h-5 ml-2" />
-                </Button>
-                <Button href="/docs/installation/" variant="secondary" size="lg">{t('install-guide')}</Button>
-            </CtaSection>
 
             {/* Back to Top */}
             <div className="flex justify-center pt-8">

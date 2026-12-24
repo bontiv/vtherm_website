@@ -56,7 +56,7 @@ describe('proof figures', () => {
     });
 
     it('returns undefined for a non-OK HTTP answer from the analytics file', async () => {
-        mockSources(() => new Response('', { status: 503 }), () => stars(1));
+        mockSources(() => new Response(JSON.stringify({ versatile_thermostat: { total: 4844 } }), { status: 503 }), () => stars(1));
         expect(await getHaInstances()).toBeUndefined();
     });
 

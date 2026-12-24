@@ -1,6 +1,6 @@
 # Tasks
 
-Each task is one reviewable PR-sized step, in order. Do not start task group 2 or later before the owner answers the Open Questions in `design.md` that the group names. Every PR touching a `*.tsx` file also runs the Impeccable review of `.kiro/steering/design-review.md` and reports it in the PR body. Every PR links the issue with `Refs #213` until the last one, which uses `Fixes #213`.
+Each task is one reviewable PR-sized step, in order. Do not start task group 2 or later before the owner answers the Open Questions in `design.md` that the group names. Every PR touching a `*.tsx` file also runs the Impeccable review of `.kiro/steering/design-review.md` and reports it in the PR body. Every PR links the issue with `Refs #213` until the last one, which carries the closing keyword for the issue.
 
 ## 1. Baseline (needs no decision)
 
@@ -27,7 +27,7 @@ Each task is one reviewable PR-sized step, in order. Do not start task group 2 o
 
 ## 5. Final check (budgets: Open Question 8)
 
-- [ ] 5.1 Run Lighthouse (mobile and desktop) and the task 1.1 script on the staging build of the last PR, in `en`, `fr` and `de`. Verify against the spec: LCP at most 2.5 s (and at most 10% above the task 1.2 baseline on mobile), CLS at most 0.05, the first-viewport scenarios at both sizes (title inside, proof line on one line and top edge of the cards above y=800 at 1280x800, image after the heating-type section on mobile), the dark-mode scenario, no text cut in `de` at 390x844, one `h1`. Also check in the staging HTML that the hero image has no `rel=preload` link that delays the mobile LCP. Put before and after numbers in the PR body, with `Fixes #213`.
+- [ ] 5.1 Run Lighthouse (mobile and desktop) and the task 1.1 script on the staging build of the last PR, in `en`, `fr` and `de`. Verify against the spec: LCP at most 2.5 s (and at most 10% above the task 1.2 baseline on mobile), CLS at most 0.05, the first-viewport scenarios at both sizes (title inside, proof line on one line and top edge of the cards above y=800 at 1280x800, image after the heating-type section on mobile), the dark-mode scenario, no text cut in `de` at 390x844, one `h1`. Also check in the staging HTML that the hero image has no `rel=preload` link that delays the mobile LCP. Put before and after numbers in the PR body, with the closing keyword for the issue.
 - [ ] 5.2 Run Impeccable `critique`, `audit` and `detect` on the touched `*.tsx` files, fix every P0 and P1, and list what is left in the PR body. Verify: the "Impeccable review" section of the PR body is complete.
 
 ## Workflow follow-up

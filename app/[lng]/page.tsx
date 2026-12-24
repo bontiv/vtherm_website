@@ -7,6 +7,7 @@ import {
     Squares2X2Icon,
 } from "@heroicons/react/24/outline";
 import { HacsInstallBadge } from "@/components/HacsInstallBadge";
+import { HeroProofLine } from "@/components/HeroProofLine";
 import { LinkLocale } from "@/components/LinkLocale";
 import { getAlternatesMetadata, getT } from "../i18n";
 import Image from "next/image";
@@ -21,9 +22,6 @@ import { getPressReferences, PressReference } from "@/lib/press";
 import { PressReferenceCard } from "@/components/PressReferenceCard";
 import { languages } from "../i18n/settings";
 import "flag-icons/css/flag-icons.min.css";
-
-/// Last stable release pattern
-const stable_release = "9.3.*";
 
 type Icon = React.ComponentType<React.SVGProps<SVGSVGElement>>;
 
@@ -91,8 +89,6 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
 
     return (
         <div className="space-y-16">
-            {/* Hero badges are loaded from shields.io: open the connection early (hoisted to <head>, no crossOrigin for plain <img>) */}
-            <link rel="preconnect" href="https://img.shields.io" />
             <Semantic id={`home-${lng}`} data={{
                 "@context": "https://schema.org",
                 "@type": "WebPage",
@@ -103,46 +99,52 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
                 url: `${process.env.NEXT_PUBLIC_SITE_URL}/${lng}/`,
                 breadcrumb: breadcrumb(lng, common_t('menu.home'), []),
             }} />
-            {/* Hero Section */}
-            <section className="pt-8 pb-12 text-center">
-                <div className="max-w-4xl mx-auto space-y-6">
-                    <h1 className="mb-0">
-                        Versatile Thermostat
-                    </h1>
-                    <div className="flex justify-center items-center gap-x-3 gap-y-2 flex-wrap">
-                        <a href="https://github.com/jmcollin78/versatile_thermostat">
-                            <Image height={20} width={90} alt="GitHub Repo stars" src="https://img.shields.io/github/stars/jmcollin78/versatile_thermostat" />
-                        </a>
-                        <Image height={20} width={162} alt="Home Assistant install count" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fanalytics.home-assistant.io%2Fcustom_integrations.json&query=%24.versatile_thermostat.total&style=plastic&logo=homeassistantcommunitystore&label=Current%20instances&cacheSeconds=3600" />
-                        {/*<Image height={20} width={145} alt="GitHub Downloads (all assets, latest release)" src="https://img.shields.io/github/downloads/jmcollin78/versatile_thermostat/latest/total?style=plastic" />*/}
-                        <Image height={20} width={108} alt="GitHub Downloads (all assets, all releases)" src="https://img.shields.io/github/downloads/jmcollin78/versatile_thermostat/total?style=plastic&cacheSeconds=3600" />
-                        <Image height={20} width={95} alt="GitHub Release" src="https://img.shields.io/github/v/release/jmcollin78/versatile_thermostat?style=plastic&cacheSeconds=3600" />
-                        <Image height={20} width={139} alt="GitHub Stable Release" src={`https://img.shields.io/github/v/release/jmcollin78/versatile_thermostat?filter=${stable_release}&style=plastic&label=release%40stable&color=green&cacheSeconds=3600`} />
-
+            {/* Hero and heating types in one grid. Desktop: text and product image side by side, heating types below.
+                Mobile: one column in DOM order (text, heating types, image), so the image never pushes the heating title down. */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                {/* Hero Section: no bottom padding, the grid gap (32 px) is the only space above the heating section */}
+                <section className="pt-8 pb-0 text-center lg:text-left lg:self-center lg:col-start-1 lg:row-start-1">
+                    <div className="max-w-4xl mx-auto lg:mx-0 space-y-6">
+                        <h1 className="mb-0">
+                            Versatile Thermostat
+                        </h1>
+                        <HeroProofLine lng={lng} />
+                        <p className="text-xl md:text-2xl text-[#52525b] dark:text-[#a1a1aa] leading-relaxed py-5">
+                            {t('subtitle')}
+                        </p>
+                        <HacsInstallBadge className="inline-block mx-auto lg:mx-0" />
                     </div>
-                    <p className="text-xl md:text-2xl text-[#52525b] dark:text-[#a1a1aa] leading-relaxed py-5">
-                        {t('subtitle')}
-                    </p>
-                    <HacsInstallBadge className="inline-block mx-auto" />
-                </div>
-            </section>
+                </section>
 
-            {/* Heating types */}
-            <section className="space-y-6 rounded-2xl p-6 md:p-10 bg-blue-50 dark:bg-sky-950/60 border border-blue-200 dark:border-vtherm-tertiary/60">
-                <div className="text-center space-y-2">
-                    <h2 className="py-0">{t('heating.title')}</h2>
-                    <p className="text-lg text-[#52525b] dark:text-[#a1a1aa]">{t('heating.desc')}</p>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                    {QUICKSTART_PAGES.map(page => <HeatingTypeCard
-                        key={page.slug}
-                        href={`/quick-start/${page.slug}/`}
-                        icon={<HeatingIcon type={page.slug} className="w-12 h-12" />}
-                        title={t(`heating.${page.key}.title`)}
-                        description={t(`heating.${page.key}.desc`)}
-                    />)}
-                </div>
-            </section>
+                {/* Heating types */}
+                <section className="space-y-6 rounded-2xl p-6 md:p-10 bg-blue-50 dark:bg-sky-950/60 border border-blue-200 dark:border-vtherm-tertiary/60 lg:col-span-2 lg:row-start-2">
+                    <div className="text-center space-y-2">
+                        <h2 className="py-0">{t('heating.title')}</h2>
+                        <p className="text-lg text-[#52525b] dark:text-[#a1a1aa]">{t('heating.desc')}</p>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        {QUICKSTART_PAGES.map(page => <HeatingTypeCard
+                            key={page.slug}
+                            href={`/quick-start/${page.slug}/`}
+                            icon={<HeatingIcon type={page.slug} className="w-12 h-12" />}
+                            title={t(`heating.${page.key}.title`)}
+                            description={t(`heating.${page.key}.desc`)}
+                        />)}
+                    </div>
+                </section>
+
+                {/* Hero image: a 372x136 crop of the Thermostats card of the real capture, drawn at most 372 px wide (1:1, so the 11 px source text stays about 11 px). Eager and high priority, no preload. */}
+                <Image
+                    src={`/img/vtherm-hero-${lng}.png`}
+                    width={372}
+                    height={136}
+                    sizes="372px"
+                    loading="eager"
+                    fetchPriority="high"
+                    alt={t('hero.alt')}
+                    className="w-full max-w-[372px] h-auto mx-auto rounded-xl border border-vtherm-secondary/40 shadow-lg lg:col-start-2 lg:row-start-1 lg:self-center"
+                />
+            </div>
 
             {/* VTherm Dashboard */}
             <section className="grid grid-cols-1 lg:grid-cols-2 items-center gap-8 rounded-2xl p-6 md:p-10 bg-vtherm-quaternary/30 dark:bg-vtherm-tertiary/30 border border-vtherm-secondary/40">

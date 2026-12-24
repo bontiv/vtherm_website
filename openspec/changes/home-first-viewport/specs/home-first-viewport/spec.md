@@ -80,8 +80,8 @@ Every figure in the proof line SHALL be read at build time from its source (acti
 
 #### Scenario: Link of the instances figure
 - **WHEN** the instances figure is shown
-- **THEN** it links to the page chosen in Open Question 3, or is plain text if the owner chooses no link
-- **AND** until that page sits inside the site shell (task 5 of the change `unify-visual-system`, PR #238), the figure is not linked to `/stats/`
+- **THEN** it is plain text
+- **AND** the figure is not linked to `/stats/`, a non-localized maintenance page for the maintainer, not for users (owner decision, 2026-12-24)
 
 #### Scenario: One source fails
 - **WHEN** the site is built and the GitHub API does not answer

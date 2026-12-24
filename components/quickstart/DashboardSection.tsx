@@ -13,7 +13,7 @@ export async function DashboardSection({ lng }: { lng: string }) {
     }));
 
     return <section id="dashboard" className="space-y-6 rounded-2xl p-6 md:p-8 bg-blue-50 dark:bg-sky-950/60 border border-blue-200 dark:border-vtherm-tertiary/60">
-        <h2 className="text-3xl font-normal py-0">{t('title')}</h2>
+        <h2 className="py-0">{t('title')}</h2>
         <p className="text-lg leading-relaxed">{t('desc')}</p>
         <ol className="space-y-4 list-decimal pl-6">
             {steps.map((step, i) => <li key={i} className="leading-relaxed">

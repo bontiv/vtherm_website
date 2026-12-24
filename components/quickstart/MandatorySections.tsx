@@ -11,20 +11,20 @@ export async function MandatorySections({ lng }: { lng: string }) {
     const { t } = await getT('quickstart', { lng, keyPrefix: 'common.mandatory' });
 
     return <section id="mandatory-sections" className="space-y-6 rounded-2xl p-6 md:p-8 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800">
-        <h2 className="text-3xl font-normal py-0">{t('title')}</h2>
+        <h2 className="py-0">{t('title')}</h2>
         <p className="text-lg leading-relaxed">{t('desc')}</p>
         <p className="leading-relaxed">{t('symptom')}</p>
-        <h3 className="py-0 text-xl font-medium">{t('always_title')}</h3>
+        <h3 className="py-0">{t('always_title')}</h3>
         <ul className="space-y-2 list-disc pl-6">
             {ALWAYS.map(i => <li key={i} className="leading-relaxed">{t(`always.${i}`)}</li>)}
         </ul>
-        <h3 className="py-0 text-xl font-medium">{t('sometimes_title')}</h3>
+        <h3 className="py-0">{t('sometimes_title')}</h3>
         <ul className="space-y-2 list-disc pl-6">
             {SOMETIMES.map(i => <li key={i} className="leading-relaxed">{t(`sometimes.${i}`)}</li>)}
         </ul>
-        <h3 className="py-0 text-xl font-medium">{t('not_required_title')}</h3>
+        <h3 className="py-0">{t('not_required_title')}</h3>
         <p className="leading-relaxed">{t('not_required')}</p>
-        <h3 className="py-0 text-xl font-medium">{t('central_title')}</h3>
+        <h3 className="py-0">{t('central_title')}</h3>
         <p className="leading-relaxed">{t('central')}</p>
     </section>;
 }

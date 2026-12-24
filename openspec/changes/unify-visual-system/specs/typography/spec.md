@@ -8,7 +8,7 @@ The site SHALL define the size, weight, color and line height of `h1`, `h2`, `h3
 - **THEN** h1 is `text-4xl md:text-5xl`, h2 `text-2xl md:text-3xl`, h3 `text-xl` and `heading-sm` `text-base`, all `font-semibold`, color `foreground`; other answers replace these values in `globals.css` only
 
 #### Scenario: Same h1 on every page
-- **WHEN** the h1 of `/` (the language redirect page), `/fr/quick-start/`, `/fr/versus/`, `/fr/plugins/`, `/fr/debugger/`, `/fr/stats/` and the 404 page is read with `getComputedStyle` at a 1280 px viewport
+- **WHEN** the h1 of `/` (the language redirect page), `/fr/quick-start/`, `/fr/versus/`, `/fr/plugins/`, `/fr/debugger/` and the 404 page is read with `getComputedStyle` at a 1280 px viewport
 - **THEN** `font-size`, `font-weight`, `color` and `line-height` are identical on all of them, in light mode and in dark mode
 
 #### Scenario: Home h1

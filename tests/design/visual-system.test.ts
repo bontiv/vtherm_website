@@ -13,40 +13,9 @@ const SCANNED_DIRS = ['app', 'components'];
 // Same pattern as the heading check of the verification plan in design.md.
 const HEADING_OVERRIDE = /<h[1-4]\b[^>]*?(?<![\w-])(?:[a-z-]+:)*(?:text-(?:xs|sm|base|lg|xl|\dxl|white|black|transparent|\[[^\]]+\]|[a-z]+-[a-z0-9/]+)|font-(?:thin|light|normal|medium|semibold|bold|black)|leading-[\w.\[\]-]+)(?![\w-])/g;
 
-// Files that still carry a heading override (74 matches in 30 files on `latest`).
-// Each later task removes its files from this list; the list is empty at the end of task 2.4.
-const ALLOW_LIST: string[] = [
-    'app/(nolang)/page.tsx',
-    'app/[lng]/debugger/components/ConfigPanel.tsx',
-    'app/[lng]/debugger/components/DropZone.tsx',
-    'app/[lng]/debugger/components/FeatureTimeline.tsx',
-    'app/[lng]/debugger/components/LogGraph.tsx',
-    'app/[lng]/debugger/components/LogViewer.tsx',
-    'app/[lng]/debugger/components/PercentGraph.tsx',
-    'app/[lng]/debugger/debugger.tsx',
-    'app/[lng]/devices/Construction.tsx',
-    'app/[lng]/devices/ListDevices.tsx',
-    'app/[lng]/page.tsx',
-    'app/[lng]/plugins/card.tsx',
-    'app/[lng]/plugins/modal.tsx',
-    'app/[lng]/plugins/table.tsx',
-    'app/[lng]/quick-start/heat-pump/page.tsx',
-    'app/[lng]/quick-start/pellet-stove/page.tsx',
-    'app/[lng]/quick-start/pilot-wire/page.tsx',
-    'app/[lng]/quick-start/trv/page.tsx',
-    'app/[lng]/versus/better-thermostat/page.tsx',
-    'app/[lng]/versus/generic-thermostat/page.tsx',
-    'app/[lng]/versus/page.tsx',
-    'app/[lng]/versus/smart-autotune-thermostat/page.tsx',
-    'components/NotFoundContent.tsx',
-    'components/quickstart/DashboardSection.tsx',
-    'components/quickstart/MandatorySections.tsx',
-    'components/quickstart/RelatedLinks.tsx',
-    'components/quickstart/TutorialSteps.tsx',
-    'components/ui/CtaSection.tsx',
-    'components/ui/PageHeader.tsx',
-    'components/versus/StrengthList.tsx',
-];
+// Step 2 of the change emptied the allow-list: no heading carries an override any more.
+// Add a file here only with a reason, and only for a heading that cannot take the global style.
+const ALLOW_LIST: string[] = [];
 
 function listTsx(dir: string): string[] {
     return readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap((entry) => {
@@ -73,6 +42,21 @@ describe('visual system guard: headings', () => {
     it('keeps only files with an override in the allow-list', () => {
         const stale = ALLOW_LIST.filter((f) => !withOverride.has(f));
         expect(stale).toEqual([]);
+    });
+
+    it('defines h1, h2, h3 and heading-sm once in globals.css, with no h4', () => {
+        const css = readFileSync(path.join(ROOT, 'app/globals.css'), 'utf8');
+        for (const rule of ['h1', 'h2', 'h3', '\\.heading-sm']) {
+            expect(css.match(new RegExp(`^\\s*${rule}\\s*\\{`, 'gm')) ?? [], rule).toHaveLength(1);
+        }
+        expect(css).not.toMatch(/^\s*h4\s*\{/m);
+    });
+
+    it('uses heading-sm only on headings, not on other elements', () => {
+        const misuse = files.flatMap((f) =>
+            [...readFileSync(path.join(ROOT, f), 'utf8').matchAll(/<(?!h[1-3]\b)[A-Za-z][\w.]*\b[^>]*\bheading-sm\b/g)].map(() => f),
+        );
+        expect(misuse).toEqual([]);
     });
 });
 

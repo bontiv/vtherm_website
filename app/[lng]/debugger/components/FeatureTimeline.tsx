@@ -112,7 +112,7 @@ const FeatureTimeline: React.FC<TimelineProps> = ({ parser, thermostat, range, d
 
     return (
         <div className="flex flex-col gap-1.5">
-            <h2 className="m-0 mb-1 p-0 text-base font-semibold text-slate-900 dark:text-white">{t('graph.title_feature')}</h2>
+            <h2 className="m-0 mb-1 p-0 heading-sm">{t('graph.title_feature')}</h2>
             {rows.map(row => {
                 const visible = row.segments.filter(s => s.end > range.start && s.start < range.end);
                 return (

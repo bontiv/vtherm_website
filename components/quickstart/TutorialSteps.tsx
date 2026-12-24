@@ -16,7 +16,7 @@ export const TutorialSteps: React.FC<{ steps: TutorialStep[] }> = ({ steps }) =>
             </span>
             <div>
                 {/* leading-9 matches the number badge height so the title is centered on it */}
-                <h3 className="py-0 text-lg leading-9 font-medium text-vtherm-primary dark:text-vtherm-light">{step.title}</h3>
+                <h3 className="py-0 heading-sm">{step.title}</h3>
                 <p className="leading-relaxed whitespace-pre-line dark:text-vtherm-light/80">{step.text}</p>
                 {step.action && <div className="mt-3">{step.action}</div>}
             </div>

@@ -63,7 +63,7 @@ export default async function VersusIndexPage({ params }: { params: Promise<{ ln
                     href={`${PATH}${page.slug}/`}
                     className="group flex flex-col gap-3 p-6 rounded-xl bg-vtherm-quaternary/70 dark:bg-vtherm-tertiary/50 border border-transparent hover:border-vtherm-secondary/60 hover:shadow-lg transition-all duration-300"
                 >
-                    <h2 className="text-xl font-medium text-vtherm-primary dark:text-vtherm-light">{t(`${page.key}.title`)}</h2>
+                    <h2>{t(`${page.key}.title`)}</h2>
                     <p className="leading-relaxed dark:text-vtherm-light/70">{t(`${page.key}.meta.description`)}</p>
                     <span className="mt-auto inline-flex items-center gap-2 text-vtherm-primary dark:text-vtherm-light">
                         {t('common.read')}

@@ -129,7 +129,7 @@ const Debugger: React.FC = () => {
     return (
         <div className="flex flex-col gap-6 w-full max-w-7xl mx-auto px-4 sm:px-6 py-6">
             <div className="flex flex-col gap-1">
-                <h1 className="m-0 p-0 text-3xl font-bold text-slate-900 dark:text-white">{t('title')}</h1>
+                <h1 className="m-0 p-0">{t('title')}</h1>
                 <p className="m-0 text-slate-600 dark:text-slate-300">{t('subtitle')}</p>
             </div>
 

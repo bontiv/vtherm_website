@@ -195,7 +195,7 @@ const PluginTable: React.FC<{ plugins: VTPlugin[] }> = ({ plugins }) => {
             <div className="max-w-[1400px] mx-auto sm:px-6 py-12">
                 {/* Header */}
                 <div className="mb-10">
-                    <h1 className='p-0 mb-4 text-orange-500'>
+                    <h1 className="p-0 mb-4">
                         {t('title')}
                     </h1>
                     <p className="m-0 max-w-3xl dark:text-slate-300 text-slate-800">

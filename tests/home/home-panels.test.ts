@@ -28,7 +28,15 @@ describe('home feature rows', () => {
 
     it('has three rows of two documentation links, plus the comparison link', () => {
         expect(rows).toHaveLength(3);
-        for (const row of rows) expect(row[2].match(/href: '\/docs\//g), row[1]).toHaveLength(2);
+        const hrefs = rows.flatMap(row => [...row[2].matchAll(/href: '([^']*)'/g)].map(m => m[1]));
+        expect(hrefs.sort()).toEqual([
+            '/docs/algorithms/',
+            '/docs/feature-central-boiler/',
+            '/docs/feature-heating-failure-detection/',
+            '/docs/feature-power/',
+            '/docs/feature-presence/',
+            '/docs/feature-window/',
+        ]);
         expect(page).toContain('href="/versus/"');
         expect(page).not.toMatch(/FeatureCard|FEATURES\b/);
     });

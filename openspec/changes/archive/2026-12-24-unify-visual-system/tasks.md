@@ -49,4 +49,4 @@ Task 7.1 (translate `/stats/`) is dropped: the page stays French only.
 ## 8. Close-out
 
 - [x] 8.1 Re-run the verification plan of design.md on `latest`, compare with the "before" set, and attach the result to the last PR. Close #212 with that PR (its body carries the closing keyword for #212); earlier PRs use `Refs #212`.
-- [ ] 8.2 Archive this change with `openspec archive` once the code tasks are merged (`openspec/` exists on `latest` since #243).
+- [x] 8.2 Archive this change with `openspec archive` once the code tasks are merged (`openspec/` exists on `latest` since #243).

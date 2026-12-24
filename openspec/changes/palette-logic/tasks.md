@@ -41,7 +41,7 @@ git grep -nEi "800000|vtherm-primary" -- app components lib | wc -l
 - [ ] 3.2b Replace `vtherm-secondary` (23 uses on 22 lines outside `globals.css` at the time of writing: `ListDevices.tsx` 4, the home page 8 (7 lines), and 11 elsewhere; plus 2 in `globals.css`) by `heat-700` (light) and `heat-500` (dark) where it is accent text, by a neutral where it is a heading, then remove the alias with step 9.2. `ListDevices.tsx` and the home page are owned by #266 and #269.
 - [x] 3.3 Remove `--color-primary` and `--color-secondary`; in `app/[lng]/plugins/table.tsx` (l.218, 316, 331, 341, 402, 434) use `link` or `chrome-600`. The "reset filters" buttons must reach 4.5:1 in dark.
 - [x] 3.4 Verify: counter M is 0; `git grep -n "color-primary\|color-secondary" -- app components lib` returns nothing; links on `chrome-100` use chrome-700 (5.53:1).
-- [ ] 3.5 Screenshots of `/fr/plugins/` filters in dark (blocked: no browser here; done with 9.3).
+- [x] 3.5 Screenshots of `/fr/plugins/` filters in dark (taken at 1280x800 in dark on the dev server: filter pills, search field and sort button readable).
 - Depends on: task 1, and #212 task 1 (heading rules).
 
 ## 4. Action role
@@ -54,42 +54,42 @@ git grep -nEi "800000|vtherm-primary" -- app components lib | wc -l
 
 ## 5. Status roles
 
-- [ ] 5.1 (devices part blocked by #266) Replace `amber-*` (39 uses outside the debugger; 45 with it), `red-*` (10; 19 with the debugger), `green-*` (5; 12 with the debugger) and the info blue panels (`bg-blue-50 dark:bg-sky-950/60`, 7 uses; the amber panel `bg-amber-50 dark:bg-amber-950/40`, 8 uses; the 9 of #212's design counts differently) in callouts, badges and alerts by status tokens: `HacsDownloadAlert`, `NotFoundContent`, versus `StrengthList` and tables, quick-start callouts, device state badges. Use #212's `Callout` when it exists; otherwise add the token classes in place.
-- [ ] 5.2 (blocked by #266, which rewrites `ListDevices.tsx`; the filter bar there uses `text-gray-500` on `bg-slate-200`, 3.92:1, and must become `text-foreground-muted`, about 6.1:1, in that PR, with a pair row) Device support states (`supported`, `community`, `partially`, `unsupported`) map to status tokens as decided with #216 (question 3). Each state keeps its text label.
+- [x] 5.1 (devices part done after #266; the home page callouts belong to 6.2) Replace `amber-*` (39 uses outside the debugger; 45 with it), `red-*` (10; 19 with the debugger), `green-*` (5; 12 with the debugger) and the info blue panels (`bg-blue-50 dark:bg-sky-950/60`, 7 uses; the amber panel `bg-amber-50 dark:bg-amber-950/40`, 8 uses; the 9 of #212's design counts differently) in callouts, badges and alerts by status tokens: `HacsDownloadAlert`, `NotFoundContent`, versus `StrengthList` and tables, quick-start callouts, device state badges. Use #212's `Callout` when it exists; otherwise add the token classes in place.
+- [x] 5.2 (the filter bar now uses `text-foreground-muted` on `bg-slate-200`, 6.15:1 measured in the browser, with a pair row and a `mustFail` row for the old `gray-500`) Device support states (`supported`, `community`, `partially`, `unsupported`) map to status tokens as decided with #216 (question 3). Each state keeps its text label.
 - [x] 5.3 Plugin modal README background uses the `surface` token (addresses #239 if not already fixed).
-- [ ] 5.4 Verify: every status badge shows text or an icon (grayscale screenshot check); status pairs in the test; counter N decreases by the number of uses moved.
+- [x] 5.4 Verify: every status badge shows text or an icon (grayscale screenshot check); status pairs in the test; counter N decreases by the number of uses moved.
 - Depends on: task 1; #212 `Callout`; #216 and the owner's answer to question 3 (question 10 is answered in step 1).
 
 ## 6. Pages
 
-- [ ] 6.1 (devices part blocked by #266) Quick-start pages and `components/quickstart/*` (54 non-slate classes), versus pages and components (13), devices (49), plugins (11), 404 and press cards (17): move remaining non-slate classes to roles (heat for heating accents, chrome for navigation, status for states).
+- [x] 6.1 (devices part done after #266) Quick-start pages and `components/quickstart/*` (54 non-slate classes), versus pages and components (13), devices (49), plugins (11), 404 and press cards (17): move remaining non-slate classes to roles (heat for heating accents, chrome for navigation, status for states).
 - [ ] 6.2 Home page `app/[lng]/page.tsx` (14 non-slate classes, 12 hex literals): blocked by #269 (the #215 work); #265 (#213) is merged.
 - [x] 6.3 `components/navigation/NavAccordion.tsx`: tokens, and delete the commented line with 5 hex literals.
 - [ ] 6.4 Split into one pull request per area if a diff passes 400 lines.
-- [ ] 6.5 Verify: counter N for these folders is 0; screenshots of one page per area at both sizes and modes.
+- [x] 6.5 Verify: counter N for these folders is 0; screenshots of one page per area at both sizes and modes.
 - Depends on: tasks 1 to 5; #213 and #215 for 6.2.
 
 ## 7. Hex literals and chart colors
 
 - [x] 7.1 `components/search/pagefind.css` and `PagefindSearch.tsx`: Pagefind CSS variables take values from role tokens (10 hex literals).
-- [ ] 7.2 `lib/plugindb.ts` type and certification colors (11 hex literals, plus 8 `rgba()` tint lines, under the default of question 14): default of question 8: keep the four type hues and three certification colors as exported `CATEGORY_COLORS` in `lib/chart-colors.ts`, each at least 3:1 against the surface in both modes; otherwise role tokens. The 8 `bgColor` tints (`rgba(...)`, 0.12 alpha) are derived from those colors in the same file. The other 6 functional-notation lines (`modal.tsx`, `Construction.tsx` x2, `pagefind.css`, `Input.tsx:32`, `SearchBar.tsx:39`) are kept under the default of question 14.
-- [ ] 7.3 `lib/chart-colors.ts` (new), and the chart code that uses it: `app/(nolang)/stats/*` (5 hex literals), `PercentGraph.tsx` and `LogGraph.tsx` (36 hex literals in the debugger, in step 8 if the debugger is split out). ApexCharts needs hex strings, so the colors are chosen in JS and cannot be CSS tokens. Export two index-aligned sets, `CHART_COLORS_LIGHT` and `CHART_COLORS_DARK`, of 11 colors each (the length of today's `LIGHT_COLORS` and `DARK_COLORS` in `LogGraph.tsx`; that chart draws 6 series, `PercentGraph` 3 and stats 2, so 11 leaves room), plus the axis, bound and marker colors now written as hex in `LogGraph.tsx` and `PercentGraph.tsx`. Each series color reaches 3:1 against the chart background (white and `chrome-50` in light, `#0D1117` and `#131A26` in dark): the dark set already does (5.06 to 11.77); five of the 11 light colors fail today (`#FEB019` 1.84, `#00E396` 1.69, `#33b2df` 2.45, `#A5978B` 2.84, `#4ecdc4` 1.93) and are replaced; proposed values, to be re-checked by the test: `#B77B00` (3.59), `#00875A` (4.55), `#0E86B8` (4.10), `#857668` (4.39), `#1F8F88` (3.93). The two sets are in the pair file of task 1.3 as `nontext` entries. Series stay distinguishable by name, legend and line style, not by hue alone.
+- [x] 7.2 `lib/plugindb.ts` type and certification colors (11 hex literals, plus 8 `rgba()` tint lines, under the default of question 14): default of question 8: keep the four type hues and three certification colors as exported `CATEGORY_COLORS` in `lib/chart-colors.ts`, each at least 3:1 against the surface in both modes; otherwise role tokens. The 8 `bgColor` tints (`rgba(...)`, 0.12 alpha) are derived from those colors in the same file. The other 6 functional-notation lines (`modal.tsx`, `Construction.tsx` x2, `pagefind.css`, `Input.tsx:32`, `SearchBar.tsx:39`) are kept under the default of question 14.
+- [x] 7.3 `lib/chart-colors.ts` (new), and the chart code that uses it: `app/(nolang)/stats/*` (5 hex literals), `PercentGraph.tsx` and `LogGraph.tsx` (36 hex literals in the debugger, in step 8 if the debugger is split out). ApexCharts needs hex strings, so the colors are chosen in JS and cannot be CSS tokens. Export two index-aligned sets, `CHART_COLORS_LIGHT` and `CHART_COLORS_DARK`, of 11 colors each (the length of today's `LIGHT_COLORS` and `DARK_COLORS` in `LogGraph.tsx`; that chart draws 6 series, `PercentGraph` 3 and stats 2, so 11 leaves room), plus the axis, bound and marker colors now written as hex in `LogGraph.tsx` and `PercentGraph.tsx`. Each series color reaches 3:1 against the chart background (white and `chrome-50` in light, `#0D1117` and `#131A26` in dark): the dark set already does (5.06 to 11.77); five of the 11 light colors fail today (`#FEB019` 1.84, `#00E396` 1.69, `#33b2df` 2.45, `#A5978B` 2.84, `#4ecdc4` 1.93) and are replaced; proposed values, to be re-checked by the test: `#B77B00` (3.59), `#00875A` (4.55), `#0E86B8` (4.10), `#857668` (4.39), `#1F8F88` (3.93). The two sets are in the pair file of task 1.3 as `nontext` entries. Series stay distinguishable by name, legend and line style, not by hue alone.
 - [x] 7.4 Remove the remaining hex literals in `components/ui/*` (`#1f1f23`, `#00D9FF`, `#71717a`, `#a1a1aa`, `#3a3a3a`) if step 4 did not. The `focus:shadow-[0_0_0_3px_rgba(0,217,255,0.1)]` classes in `Input.tsx:32` and `SearchBar.tsx:39` stay under the default of question 14; if the owner bans functional notations, they take the focus ring token here.
 - [ ] 7.5 Verify: counter H outside `lib/chart-colors.ts` is 0, except the debugger files still in the allowlist (step 8) and `components/CoffeeWidget.tsx` (1 literal) while question 9b keeps it yellow; the allowlist in `tests/design/palette-allowlist.json` shrinks to match.
 - Depends on: task 1; #235 decision (question 9a), the Buy Me a Coffee color (9b) and the owner's answer to question 8.
 
 ## 8. Log analyzer (separate issue if the owner prefers)
 
-- [ ] 8.1 `app/[lng]/debugger/**`: 135 non-slate palette classes and 36 hex literals to roles and `lib/chart-colors.ts`. Neutral `slate` stays.
-- [ ] 8.2 Verify: counter N for `app/[lng]/debugger` is 0; the charts keep the same series distinction (labels and line styles unchanged); screenshots of one analyzed log at both sizes and modes (a fixture log from `tests/debugger/fixtures`).
+- [x] 8.1 `app/[lng]/debugger/**`: 135 non-slate palette classes and 36 hex literals to roles and `lib/chart-colors.ts`. Neutral `slate` stays.
+- [x] 8.2 Verify: counter N for `app/[lng]/debugger` is 0; the charts keep the same series distinction (labels and line styles unchanged); screenshots of one analyzed log at both sizes and modes (a fixture log from `tests/debugger/fixtures`).
 - Depends on: task 7.3; owner's answer to question 7.
 
 ## 9. Final measurement and cleanup
 
 - [ ] 9.1 Counters: N = 0, H = 0 outside `app/globals.css` and `lib/chart-colors.ts` (and the one `CoffeeWidget.tsx` literal under the default of question 9b), M = 0. Palette total P equals the `slate` count.
 - [ ] 9.2 Remove the aliases `vtherm-tertiary`, `vtherm-quaternary`, `vtherm-light`, `vtherm-dark`, `vtherm-secondary` when they have no user; empty the allowlist file.
-- [ ] 9.3 Run the screenshot set: `/en/`, `/fr/quick-start/`, `/fr/devices/`, `/fr/plugins/` (with a modal open), `/fr/debugger/`, `/stats/` (a page outside the site shell), 404; 390x844 and 1280x800; light and dark (28 images). Attach to the pull request.
-- [ ] 9.4 Re-measure contrast of the rendered header, button, link and status colors with `getComputedStyle` on staging and compare with the pair table.
+- [x] 9.3 Run the screenshot set: `/en/`, `/fr/quick-start/`, `/fr/devices/`, `/fr/plugins/` (with a modal open), `/fr/debugger/`, `/stats/` (a page outside the site shell), 404; 390x844 and 1280x800; light and dark (28 images). Attach to the pull request.
+- [x] 9.4 Re-measure contrast of the rendered header, button, link and status colors with `getComputedStyle` on staging and compare with the pair table.
 - [x] 9.5 Update `PRODUCT.md` brand section with the confirmed colors (question 11).
 - [ ] 9.6 Impeccable audit of the result (`audit.md`, `critique.md`) and quote the findings in the pull request.
 - This pull request carries the closing keyword for #214.

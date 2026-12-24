@@ -14,29 +14,6 @@
         }
     },
     {
-        "img": "https://www.zigbee2mqtt.io/images/devices/BTH-RA.png",
-        "manufacturer": "Bosch",
-        "model": "BTH-RA",
-        "slug": "bosch-bth-ra",
-        "state": "supported",
-        "title": "Bosch Radiator Thermostat II [+M]",
-        "type": "trv",
-        "affiliate": {
-            "fr": "https://www.domadoo.fr/fr/compatible-amazon-echo/7687-bosch-smart-home-tete-thermostatique-connectee-ii-compatible-matter-et-zigbee-bht-rad-4062321894702.html?domid=97",
-            "en": "https://www.domadoo.fr/en/compatible-amazon-echo/7687-bosch-smart-home-tete-thermostatique-connectee-ii-compatible-matter-et-zigbee-bht-rad-4062321894702.html?domid=97",
-            "de": "https://www.domadoo.fr/de/compatible-amazon-echo/7687-bosch-smart-home-tete-thermostatique-connectee-ii-compatible-matter-et-zigbee-bht-rad-4062321894702.html?domid=97"
-        }
-    },
-    {
-        "img": "https://www.zigbee2mqtt.io/images/devices/SPZB0001.png",
-        "manufacturer": "Eurotronic",
-        "model": "SPZB0001",
-        "slug": "eurotronic-comet",
-        "state": "supported",
-        "title": "Eurotronic Spirit Zigbee",
-        "type": "trv"
-    },
-    {
         "img": "https://images.squarespace-cdn.com/content/v1/57d112cb9f7456d72f62cd0f/1937c67e-c931-40b9-a66c-ae0fea0a4d43/heatzy-pilote-co%CC%82te%CC%81.jpg",
         "manufacturer": "heatzy",
         "model": "pilote",
@@ -191,6 +168,20 @@
         }
     },
     {
+        "img": "https://www.zigbee2mqtt.io/images/devices/BTH-RA.png",
+        "manufacturer": "Bosch",
+        "model": "BTH-RA",
+        "slug": "bosch-bth-ra",
+        "state": "community",
+        "title": "Bosch Radiator Thermostat II [+M]",
+        "type": "trv",
+        "affiliate": {
+            "fr": "https://www.domadoo.fr/fr/compatible-amazon-echo/7687-bosch-smart-home-tete-thermostatique-connectee-ii-compatible-matter-et-zigbee-bht-rad-4062321894702.html?domid=97",
+            "en": "https://www.domadoo.fr/en/compatible-amazon-echo/7687-bosch-smart-home-tete-thermostatique-connectee-ii-compatible-matter-et-zigbee-bht-rad-4062321894702.html?domid=97",
+            "de": "https://www.domadoo.fr/de/compatible-amazon-echo/7687-bosch-smart-home-tete-thermostatique-connectee-ii-compatible-matter-et-zigbee-bht-rad-4062321894702.html?domid=97"
+        }
+    },
+    {
         "img": "https://www.zigbee2mqtt.io/images/devices/SIN-4-FP-21.png",
         "manufacturer": "Equation",
         "model": "SIN-4-FP-21_EQU",
@@ -214,6 +205,15 @@
         "slug": "eurotronic-comet",
         "state": "community",
         "title": "Eurotronic Comet",
+        "type": "trv"
+    },
+    {
+        "img": "https://www.zigbee2mqtt.io/images/devices/SPZB0001.png",
+        "manufacturer": "Eurotronic",
+        "model": "SPZB0001",
+        "slug": "eurotronic-comet",
+        "state": "community",
+        "title": "Eurotronic Spirit Zigbee",
         "type": "trv"
     },
     {

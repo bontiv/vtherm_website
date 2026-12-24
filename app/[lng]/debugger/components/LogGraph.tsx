@@ -89,7 +89,7 @@ const LogGraph: React.FC<LogGraphProps> = ({ parser, thermostat, domain, zoom, o
                 y: value,
                 borderColor: boundColor,
                 strokeDashArray: 4,
-                label: { text: `${key} ${value} °C`, borderWidth: 0, style: { background: 'transparent', color: boundColor } },
+                label: { text: `${key} ${value} °C`, borderWidth: 0, style: { fontSize: '12px', background: 'transparent', color: boundColor } },
             });
         }
     }
@@ -102,7 +102,7 @@ const LogGraph: React.FC<LogGraphProps> = ({ parser, thermostat, domain, zoom, o
             fillColor: boundColor,
             opacity: 0.12,
             borderColor: 'transparent',
-            label: { text: t('graph.no_data', { time: fmt(noDataEnd) }), orientation: 'horizontal', position: 'top', textAnchor: 'start', offsetX: -6, offsetY: 4, borderWidth: 0, style: { background: 'transparent', color: boundColor } },
+            label: { text: t('graph.no_data', { time: fmt(noDataEnd) }), orientation: 'horizontal', position: 'top', textAnchor: 'start', offsetX: -6, offsetY: 4, borderWidth: 0, style: { fontSize: '12px', background: 'transparent', color: boundColor } },
         });
     }
     if (marker) {
@@ -110,7 +110,7 @@ const LogGraph: React.FC<LogGraphProps> = ({ parser, thermostat, domain, zoom, o
             x: marker.ts,
             borderColor: markerColor,
             strokeDashArray: 0,
-            label: { text: t('graph.line', { line: marker.lineNo }), orientation: 'horizontal', borderColor: markerColor, style: { background: markerColor, color: axis.onMarker } },
+            label: { text: t('graph.line', { line: marker.lineNo }), orientation: 'horizontal', borderColor: markerColor, style: { fontSize: '12px', background: markerColor, color: axis.onMarker } },
         });
     }
 
@@ -157,7 +157,7 @@ const LogGraph: React.FC<LogGraphProps> = ({ parser, thermostat, domain, zoom, o
         yaxis: {
             min: roomScale ? roomRange.min : undefined,
             max: roomScale ? roomRange.max : undefined,
-            labels: { formatter: (val: number) => val ? val.toFixed(1) : '' },
+            labels: { style: { fontSize: '12px' }, formatter: (val: number) => val ? val.toFixed(1) : '' },
         },
         stroke: { curve: 'stepline', width: [2, 2, 1, 1, 1.5, 1.5] },
         colors: [...colors],

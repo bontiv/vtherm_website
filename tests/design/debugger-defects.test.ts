@@ -15,3 +15,19 @@ describe('debugger: disabled feature label (#275, defect 1)', () => {
         expect(line).not.toMatch(/whitespace-nowrap|overflow-hidden|\btruncate\b/);
     });
 });
+
+describe('debugger: chart text size (#275, defect 2)', () => {
+    // SVG text takes its size from the chart options, not from class names, so counter S never sees it.
+    const sizes = (f: string) => [...read(f).matchAll(/fontSize:\s*'(\d+(?:\.\d+)?)px'/g)].map((m) => Number(m[1]));
+    it('sets every chart text size at 12 px or more', () => {
+        for (const f of ['LogGraph.tsx', 'PercentGraph.tsx']) {
+            const found = sizes(`${D}${f}`);
+            expect(found.length, f).toBeGreaterThan(0);
+            expect(Math.min(...found), f).toBeGreaterThanOrEqual(12);
+        }
+    });
+    it('sets the size on the three annotation labels and the y axis of LogGraph, and on the y axis of PercentGraph', () => {
+        expect(sizes(`${D}LogGraph.tsx`).length).toBeGreaterThanOrEqual(4);
+        expect(sizes(`${D}PercentGraph.tsx`).length).toBeGreaterThanOrEqual(1);
+    });
+});

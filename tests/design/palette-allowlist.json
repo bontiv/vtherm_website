@@ -12,8 +12,6 @@
     "app/[lng]/debugger/components/ThermostatSummary.tsx": 14,
     "app/[lng]/debugger/components/Toolbar.tsx": 12,
     "app/[lng]/debugger/debugger.tsx": 6,
-    "app/[lng]/devices/ListDevices.tsx": 9,
-    "app/[lng]/devices/state-color.css": 12,
     "app/[lng]/page.tsx": 11,
     "app/[lng]/plugins/modal.tsx": 1,
     "app/globals.css": 8,

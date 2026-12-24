@@ -1,7 +1,7 @@
 import { getAlternatesMetadata, getT } from '@/app/i18n';
 import { ShoppingCartIcon } from '@heroicons/react/16/solid';
 import type { DeviceDefinition } from '@/lib/devicedb';
-import { deviceConfigSections, deviceName, deviceStateLabel, getDeviceDefinition, getDeviceEntries, getDeviceSlugs, readDeviceReadme, readSlugFile } from '@/lib/devicecontent';
+import { deviceConfigSections, deviceName, getDeviceDefinition, getDeviceEntries, getDeviceSlugs, readDeviceReadme, readSlugFile } from '@/lib/devicecontent';
 import React from 'react';
 import Markdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -10,6 +10,7 @@ import { Metadata } from 'next';
 import { opengraph_defaults } from '@/lib/opengraph';
 import rehypeExternalLinks from 'rehype-external-links'
 import Semantic from '@/components/Semantic';
+import { SupportState } from '@/components/devices/SupportState';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { breadcrumb } from '@/lib/semantic';
 import { pageTitle } from '@/lib/metadata';
@@ -103,7 +104,7 @@ const DevicePage: React.FC<{ params: Promise<{ slug: string, lng: string }> }> =
                     const stateDevices = deviceEntries.filter(device => device.state === state);
 
                     return <div key={state} className={`alert-box ${state} flex flex-col items-start gap-1 rounded border border-solid px-4 py-3`}>
-                        <span className={`badge ${state} shrink-0 rounded px-3 py-1 font-semibold`}>{deviceStateLabel(state, t, config.quirk)}</span>
+                        <SupportState state={state} t={t} quirk={config.quirk} />
                         <p className='m-0'>{t('status.descriptions.' + state)}</p>
                         <p className='m-0 text-sm italic'>
                             <strong className='font-bold not-italic'>{t('status.devices')} </strong>

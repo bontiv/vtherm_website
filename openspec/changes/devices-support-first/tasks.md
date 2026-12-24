@@ -1,13 +1,21 @@
 # Tasks
 
-Implementation follows after the owner answers the open questions of `design.md` (each has a default). Each step is one pull request. The last implementation PR closes the issue by its own body; the earlier ones only refer to it. Every PR that edits a `.tsx` file runs the Impeccable review of `.kiro/steering/design-review.md`. A PR that edits `devicesdb/devices.json` runs `npm run sort-devices` first.
+Implementation follows after the owner answers the open questions of `design.md` (each has a default). The change is one pull request (owner rule): one branch, one commit per group. The PR body links the issue with `Fixes #216`, or `Refs #216` while the PR is a draft that must not close it. Every PR that edits a `.tsx` file runs the Impeccable review of `.kiro/steering/design-review.md`. A PR that edits `devicesdb/devices.json` runs `npm run sort-devices` first.
 
 ## 0. Before any code
 
 - [x] 0.1 Merge #229 (touch targets) or agree to rebase on it; it edits `ListDevices.tsx`. Done: #229 is merged (commit `719c8d7`) and this branch is on `latest`.
 - [x] 0.2 Record the "before" values on staging in the first implementation PR: devices fully visible in the first screen at 390x844 and 1280x800 (today 0 cards at 390x844 and 0 at the 657 px tall desktop viewport), page height (23,731 px mobile, 8,649 px desktop at 657 px tall), Lighthouse CLS, LCP and total weight for `/fr/devices/` (no baseline exists), image weight of the 68 photos.
   - Measured offline on `latest` (`b49d529`): 68 devices (13 supported, 20 community, 31 partially, 4 unsupported); 36 brands; 29 devices with a buy link; 26 photos are local files (2,280,505 bytes in total), 42 are remote URLs.
-  - Not measured (needs Chrome or a build, not run here): devices fully visible in the first screen at 390x844 and 1280x800, page height, Lighthouse CLS, LCP and total weight of `/fr/devices/`, weight of the 42 remote photos. The values in the task text above come from the design and were not re-measured. They stay to be recorded in the first PR that has a build.
+  - Measured 2026-12-24 with the Kiro headless browser on `https://staging.versatile-thermostat.org/fr/devices/` (baseline of `latest` on staging, not of this change; one load, cache state unknown, `js` with PerformanceObserver `buffered: true`):
+
+    | Viewport | Cards fully visible | First card top / height | Page height | CLS | LCP |
+    | --- | --- | --- | --- | --- | --- |
+    | 390x844 | 0 of 68 | 683 / 333 px | 23,169 px | 0 | 524 ms (a `p`) |
+    | 1280x800 | 3 of 68 | 345 / 357 px | 8,409 px | 0 | 408 ms (an `img`) |
+
+    The 390 px load transferred 76,681 bytes counted by the page (`transferSize`; the lazy images and the cross-origin hosts report 0, so this is not the page weight). Lighthouse is not available: no Lighthouse score and no total weight are recorded.
+  - Not measured (needs Chrome or a build, not run here): Lighthouse score and total weight of `/fr/devices/`, weight of the 42 remote photos (now local: 2,493,649 bytes for 40 files, see 4c). (Cards in the first screen, page height, CLS and LCP of `latest` are in the staging table of the PR body.) The values in the task text above come from the design and were not re-measured. They stay to be recorded in the first PR that has a build.
 - [x] 0.3 Owner answers Q1 to Q12 (defaults in `design.md`). Q1, Q2, Q6, Q7, Q9 and Q12 gate step 3. Q3, Q4, Q5 and Q11 gate step 4. Q8 gates step 2. Done: the owner put the `ready` label on #216 and chose the defaults of Q1 to Q12.
 
 ## 1. Tests first (no UI)
@@ -20,26 +28,38 @@ Implementation follows after the owner answers the open questions of `design.md`
 
 ## 2. State component
 
-- [ ] 2.1 Add `components/devices/SupportState.tsx` (icon from Heroicons, word from `states.<state>`, color from `state-color.css` classes or, after #241, status tokens). Props: `state`, optional `quirk` label for the detail page (it uses `deviceStateLabel`).
-- [ ] 2.2 Use it in `app/[lng]/devices/[slug]/page.tsx` (lines 102 to 107) with no visual change other than the icon.
+- [x] 2.1 Add `components/devices/SupportState.tsx` (icon from Heroicons, word from `states.<state>`, color from `state-color.css` classes or, after #241, status tokens). Props: `state`, optional `quirk` label for the detail page (it uses `deviceStateLabel`).
+- [x] 2.2 Use it in `app/[lng]/devices/[slug]/page.tsx` (lines 102 to 107) with no visual change other than the icon.
 - Check: contrast of the four states measured in light and dark mode (4.5:1 text, 3:1 icon); grayscale screenshot shows four distinct states.
 
 ## 3. List, groups, photo box
 
-- [ ] 3.1 Rewrite the render part of `ListDevices.tsx`, and remove the existing `<h2 className="sr-only">{t('all-devices')}</h2>` (line 146) so the outline has only the four state `h2`: `section` per state with `h2`, count and description; `ul` of rows; row link with state, name, brand, type; separate buy link when `affiliate` exists for the language; photo box with `alt=""`; empty state and `role="status"` count. Keep `parseFilters`, `serializeFilters`, `updateFilters` and the 300 ms debounce unchanged.
-- [ ] 3.2 Move the notice below the list (Q6). Use `Button` with `href` and `Callout` if #238's tasks 3 and 4 have landed; otherwise keep the markup and leave the migration to them.
-- [ ] 3.3 Add the new keys in `en`, `fr` and `de`.
-- Check: first screen shows at least 5 rows at 390x844 and 5 at 1280x800; page height at 390 px at most 8,000 px; Lighthouse CLS at most 0.01; `?state=`, `?type=`, `?manufacturer=`, `?model=` links still work; the heading outline is `h1` then `h2`; targets at least 44 px with touch emulation (`pointer: coarse`) at 390 px.
+- [x] 3.1 Rewrite the render part of `ListDevices.tsx`, and remove the existing `<h2 className="sr-only">{t('all-devices')}</h2>` (line 146) so the outline has only the four state `h2`: `section` per state with `h2`, count and description; `ul` of rows; row link with state, name, brand, type; separate buy link when `affiliate` exists for the language; photo box with `alt=""`; empty state and `role="status"` count. Keep `parseFilters`, `serializeFilters`, `updateFilters` and the 300 ms debounce unchanged.
+- [x] 3.2 Move the notice below the list (Q6). Use `Button` with `href` and `Callout` if #238's tasks 3 and 4 have landed; otherwise keep the markup and leave the migration to them. Done: `Button` is used; `components/ui/Callout.tsx` does not exist on `latest`, so the notice keeps its markup.
+- [x] 3.3 Add the new keys in `en`, `fr` and `de`.
+- Check (superseded by 4b: measured 3 rows at 390x844 and 4 tiles at 1280x800; page height 8,418 px at 390 px with a 15 px classic scrollbar, cap 9,000 px): Lighthouse CLS at most 0.01; `?state=`, `?type=`, `?manufacturer=`, `?model=` links still work; the heading outline is `h1` then `h2`; targets at least 44 px with touch emulation (`pointer: coarse`) at 390 px.
 
 ## 4. Filters
 
-- [ ] 4.1 Four state toggles with counts replace the state select (Q3). Same `?state=` parameter.
-- [ ] 4.2 Brand chips from the helper of 1.4 (Q4, Q5); the chip sets `manufacturer`.
-- [ ] 4.3 Mobile disclosure for the secondary filters (Q11), with the count of active filters.
+- [x] 4.1 Four state toggles with counts replace the state select (Q3). Same `?state=` parameter.
+- [x] 4.2 Brand chips from the helper of 1.4 (Q4, Q5); the chip sets `manufacturer`.
+- [x] 4.3 Mobile disclosure for the secondary filters (Q11), with the count of active filters.
 - Check: Tab and Space walk; `aria-pressed` follows the URL; fr, en and de labels at 390 px stay on at most 2 lines; the first-screen counts of step 3 still hold.
+
+## 4b. Layout after owner feedback on #266 (2026-12-24)
+
+- [x] 4b.1 Critique of the list at wide and narrow widths: Impeccable `critique` and `audit` were run with a real browser (the `browser` tool on `next dev` at localhost:3100, headless Chromium, single context) at head `c518b91`: design health 28/40 (estimate); critique 0 P0, 0 P1, 3 P2, 3 P3; audit 0, 0, 4, 3. Decision in `design.md` D6; the findings fixed by this step and those left are listed in the PR body section "Impeccable review". Verify: that section.
+- [x] 4b.2 Implement one markup: rows below `md`, a 2, 3, 4, 5 column grid of tiles from `md`; 4:3 photo box, `object-contain`, `alt=""`, `width`, `height`, `sizes`; subgrid rows (photo, title, brand and type, buy); state icon mark on the photo from `md`, word `sr-only` after the name. Verify: `tests/devices/list-markup.test.ts` guards each rule; each guard was mutated and failed, then restored.
+- [x] 4b.3 Measure with `next dev` on port 3100 and the Kiro browser: photo and title offsets of all grid rows at 1280 and 1920 px (aligned), tiles visible at 1280x800 (4; 5 at 1920x1080), rows at 390x844 (3), page height (8,418 px at 390 with a 15 px classic scrollbar, 8,638 px under touch emulation; 6,495 at 1280; 6,842 at 1390; 6,187 at 1920), tile 231x307 and photo 205x153 at 1280, tile 285x324 and photo 259x194 at 1920, mobile rows 97 to 141 px, no misaligned grid row at 1280 and 1920 (checked by script). CLS 0 and LCP 232 ms were measured on the first version (not re-measured). Verify: numbers in the spec scenarios.
+- [x] 4b.4 Touch emulation at 390 px (tile links, buy links, buttons at least 44 px, the icon buy link 44x44) and dark mode (contrast of the state mark from rendered colours, with a `slate-900` backing from md) measured. Not measured, and left to 5.1 (after the merge, on staging): Lighthouse of the page, a production build, a visual pass in en and de, CLS and LCP after the rework.
+
+## 4c. Remote photos copied locally (owner decision 2026-12-24)
+
+- [x] 4c.1 Copy the 42 remote photos (40 distinct URLs, 5 hosts) unchanged to `public/img/devices/`, point their `img` field at them, run `npm run sort-devices`, and keep the original URL and host in `devicesdb/image-sources.json`. Check: `tests/devices/device-images.test.ts` (no `http` `img`, every file exists, every copy has a source; fails when one remote URL is put back).
+- [x] 4c.2 In the browser at 390x844, all 68 list images load (`naturalWidth` above 0) and no request goes to the five photo hosts.
 
 ## 5. Close-out
 
-- [ ] 5.1 Re-run the verification plan of `design.md` on `latest` and compare with the "before" set of 0.2; attach to the last PR. That PR closes the issue by its own body; earlier PRs only refer to it.
-- [ ] 5.2 Tell #238 and #241 that `ListDevices.tsx` and the state colors are done, so that they drop the `ListDevices.tsx` rows from their lists.
-- [ ] 5.3 Archive this change with `openspec archive` once the code tasks are merged.
+- [ ] 5.1 Re-run the verification plan of `design.md` on `latest` and compare with the "before" set of 0.2; attach to this PR. Open: the "before" values are in 0.2; the "after" values of the first screen and the page height are measured with `next dev` (4b.3), the Lighthouse values and the checks of steps 3 and 4 that need a build or touch emulation are not.
+- [ ] 5.2 Tell #238 and #241 that `ListDevices.tsx` and the state colors are done, so that they drop the `ListDevices.tsx` rows from their lists. Open: only a note in the body of this pull request was written, nobody was told on #238 (merged) or #241 (open; its palette work continues in #267). Tell #267 when it continues.
+- [ ] 5.3 Archive this change with `openspec archive` once the code tasks are merged. Open: the code is not merged yet.

@@ -10,7 +10,7 @@ Each task is one reviewable PR-sized step, in order. Do not start a group before
 
 ## 2. Quick-start index (after Open Question 7)
 
-- [ ] 2.1 In `app/[lng]/quick-start/page.tsx`, replace `<DashboardSection>` by one link line to `/plugins/#bontiv/vtherm_dashboard` using `quickstart.common.dashboard.more`. Put `id="dashboard"` on that line (the index loses the one of `DashboardSection`). Keep `DashboardSection` and the four tutorials unchanged. Verify: the script shows one Dashboard link and no `dashboard.desc` text on the index, the tutorials still render the block, the index is at most 5,200 px at 390x844 and 2,500 px at 1280x800, the tiles are in the first viewport, `npm run lint` and `npm test` pass.
+- [x] 2.1 In `app/[lng]/quick-start/page.tsx`, replace `<DashboardSection>` by one link line to `/plugins/#bontiv/vtherm_dashboard` using `quickstart.common.dashboard.more`. Put `id="dashboard"` on that line (the index loses the one of `DashboardSection`). Keep `DashboardSection` and the four tutorials unchanged. Verify: the script shows one Dashboard link and no `dashboard.desc` text on the index, the tutorials still render the block, the index is at most 5,200 px at 390x844 and 2,500 px at 1280x800, the tiles are in the first viewport, `npm run lint` and `npm test` pass.
 
 ## 3. Why and installation in one column (after Open Question 4)
 

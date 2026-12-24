@@ -50,7 +50,7 @@ Implementation follows after the owner answers the open questions of `design.md`
 
 - [x] 4b.1 Critique of the list at wide and narrow widths, written from the source and from measures (Impeccable `critique` and `audit` need Chrome and could not render); decision in `design.md` D6. Verify: PR body section "Layout decision".
 - [x] 4b.2 Implement one markup: rows below `md`, a 2, 3, 4 column grid of tiles from `md`; fixed photo slot, `object-contain`, `alt=""`, `width`, `height`, `sizes`; title slot of two lines; buy slot in every tile. Verify: `tests/devices/list-markup.test.ts` guards each rule; each guard was mutated and failed, then restored.
-- [x] 4b.3 Measure with `next dev` on port 3100 and the Kiro browser: photo and title offsets of all grid rows at 1280 and 1920 px (aligned), tiles visible at 1280x800 (4), rows at 390x844 (3), page height (8,418 px at 390; 7,082 at 1280), CLS 0 and LCP 232 ms (dev server). Verify: numbers in the spec scenarios.
+- [x] 4b.3 Measure with `next dev` on port 3100 and the Kiro browser: photo and title offsets of all grid rows at 1280 and 1920 px (aligned), tiles visible at 1280x800 (4), rows at 390x844 (3), page height (8,418 px at 390; 7,402 at 1280), CLS 0 and LCP 232 ms (dev server). Verify: numbers in the spec scenarios.
 - [ ] 4b.4 Not measured: Lighthouse, production build, en and de, dark mode, touch emulation (44 px targets), tiles with a failing remote image. Check: needs a build and Chrome with emulation.
 
 ## 5. Close-out

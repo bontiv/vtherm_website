@@ -47,11 +47,11 @@ With no filter, the first state heading and at least 3 device rows at 390x844, a
 
 #### Scenario: Desktop first screen
 - **WHEN** the same count is made at 1280x800
-- **THEN** at least 4 tiles (the first grid row) are fully inside the first 800 px (measured: 4, tiles 314 px high starting at y 441, so the row ends at 755; en and de not measured)
+- **THEN** at least 4 tiles (the first grid row) are fully inside the first 800 px (measured: 4, tiles 334 px high starting at y 441, so the row ends at 775; en and de not measured)
 
 #### Scenario: Page length
 - **WHEN** the page height is measured at 390 px wide with no filter
-- **THEN** it is at most 9,000 px (today on `latest` 23,169 px; this branch measured 8,418 px with `next dev`; at 1280 px wide 7,082 px and at 1920 px 7,018 px)
+- **THEN** it is at most 9,000 px (today on `latest` 23,169 px; this branch measured 8,418 px with `next dev`; at 1280 px wide 7,402 px and at 1920 px 7,018 px)
 
 ### Requirement: Photos are featured, aligned and never leave a blank card
 Each device SHALL show its photo in a slot of fixed size set before the image loads: 72 px square below `md`, and from `md` the full tile width by 128 px. The image SHALL fit inside the slot without cropping (`object-contain`, white background) and SHALL have an empty `alt`, `width`, `height` and `sizes`. The slot SHALL keep its size while the image loads or fails.
@@ -65,11 +65,11 @@ From `md` every tile SHALL reserve the same slots whether or not the device has 
 
 #### Scenario: Photo alignment
 - **WHEN** the tiles of one grid row are measured at 1280 px and 1920 px wide, with and without a buy link
-- **THEN** every photo slot and every title starts at the same x offset in its tile and at the same y within the grid row, and all slots have the same size (measured on all 18 grid rows at 1280 px and all rows at 1920 px: aligned; the tile is 314 px high, the slot 205x128)
+- **THEN** every photo slot and every title starts at the same x offset in its tile and at the same y within the grid row, and all slots have the same size (measured on all 18 grid rows at 1280 px and all rows at 1920 px: aligned; the tile is 334 px high, the brand and type line reserving two lines, the slot 205x128)
 
 #### Scenario: Wide screens use the width
 - **WHEN** the page is shown at 1280 px and at 1920 px wide
-- **THEN** the list has 2 columns from 768 px, 3 from 1024 px and 4 from 1280 px, and the tiles fill the content width (measured at 1280 px: content from x 271 to 1242, 38 px right margin; four tiles of 231 px; at 1920 px: four tiles of 360 px, content from x 332, 100 px right margin)
+- **THEN** the list has 2 columns from 768 px, 3 from 1024 px and 4 from 1280 px, and the tiles fill the content width (measured at 1280 px: content from x 271 to 1242, 39 px right margin; four tiles of 231 px; at 1920 px: four tiles of 360 px, content from x 332, 100 px right margin)
 
 #### Scenario: No layout shift
 - **WHEN** the page loads with a cold cache
@@ -84,7 +84,7 @@ From `md` every tile SHALL reserve the same slots whether or not the device has 
 - **THEN** the device name is read once
 
 #### Scenario: Odd aspect ratios
-- **WHEN** a photo is not square (on staging 6 of the 69 images measured are: from 0.80 to 6.76, for example 960x142 and 960x207)
+- **WHEN** a photo is not square (on staging 6 of the 68 device photos measured are: from 0.80 to 6.76, for example 960x142 and 960x207)
 - **THEN** it is shown whole inside the slot, with empty bands, and is not cropped
 
 ### Requirement: Buy links stay reachable

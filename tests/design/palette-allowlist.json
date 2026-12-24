@@ -27,7 +27,7 @@
     "app/[lng]/versus/better-thermostat/page.tsx": 2,
     "app/[lng]/versus/generic-thermostat/page.tsx": 2,
     "app/[lng]/versus/smart-autotune-thermostat/page.tsx": 2,
-    "app/globals.css": 10,
+    "app/globals.css": 8,
     "components/HacsDownloadAlert.tsx": 5,
     "components/HeatingTypeCard.tsx": 1,
     "components/NotFoundContent.tsx": 6,

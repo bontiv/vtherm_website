@@ -65,7 +65,7 @@ export default async function VersusIndexPage({ params }: { params: Promise<{ ln
                 >
                     <h2 className="heading-sm">{t(`${page.key}.title`)}</h2>
                     <p className="leading-relaxed dark:text-vtherm-light/70">{t(`${page.key}.meta.description`)}</p>
-                    <span className="mt-auto inline-flex items-center gap-2 text-vtherm-primary dark:text-vtherm-light">
+                    <span className="mt-auto inline-flex items-center gap-2 text-foreground">
                         {t('common.read')}
                         <ArrowRightIcon className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </span>

@@ -6,15 +6,12 @@
   --color-background: var(--color-white);
   --color-foreground: var(--color-slate-800);
 
-  --color-vtherm-primary: #800000;
-  /* Assombri en clair pour un contraste AA (≥ 4.5:1 sur blanc et blue-50) ; #E67249 conservé en sombre */
-  --color-vtherm-secondary: #B9471E;
+  /* Alias kept until its last use is migrated (step 9): heat-700 in light, heat-500 in dark. */
+  --color-vtherm-secondary: var(--color-heat-700);
   --color-vtherm-tertiary: #306BE5;
   --color-vtherm-quaternary: #3EB0F2;
   --color-vtherm-light: #E7EFF9;
   --color-vtherm-dark: #121214;
-  --color-primary: var(--color-vtherm-tertiary);
-  --color-secondary: var(--color-vtherm-secondary);
 
   /* Semantic tokens of the visual system (#212). Unused until the later steps
      migrate headings, callouts and buttons; each value is what the site uses today. */
@@ -77,18 +74,16 @@
   --sidebar-width: 247px;
 
   @variant dark {
-    --color-vtherm-secondary: #E67249;
-    --color-primary: var(--color-vtherm-primary);
-    --color-secondary: var(--color-sky-500);
+    --color-vtherm-secondary: var(--color-heat-500);
     --color-background: #0d1117;
     --color-foreground: #f0f6fc;
     --color-callout-info-bg: color-mix(in oklab, var(--color-sky-950) 60%, transparent);
     --color-callout-info-border: color-mix(in oklab, var(--color-vtherm-tertiary) 60%, transparent);
     --color-callout-warning-bg: color-mix(in oklab, var(--color-amber-950) 40%, transparent);
     --color-callout-warning-border: var(--color-amber-800);
-    --color-button-secondary-border: var(--color-vtherm-primary);
-    --color-button-secondary-text: var(--color-vtherm-secondary);
-    --color-button-secondary-hover: color-mix(in oklab, var(--color-vtherm-primary) 20%, transparent);
+    --color-button-secondary-border: var(--color-chrome-400);
+    --color-button-secondary-text: var(--color-chrome-400);
+    --color-button-secondary-hover: color-mix(in oklab, var(--color-chrome-400) 20%, transparent);
 
     /* Dark values of the palette tokens. */
     --color-surface: #131A26;
@@ -228,7 +223,7 @@ nav.vtherm-navigation {
   }
 
   .main-content a {
-    @apply underline text-vtherm-tertiary dark:text-vtherm-quaternary hover:text-vtherm-primary transition duration-300;
+    @apply underline text-link hover:text-foreground hover:decoration-2 transition duration-300;
   }
 }
 

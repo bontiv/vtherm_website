@@ -116,7 +116,7 @@ const ListDevices: React.FC<{ devices: DeviceSpec[] }> = ({ devices }) => {
     const { t } = useT('devices')
 
     return <div>
-        <div className="bg-slate-200 dark:bg-vtherm-primary px-2 py-2 rounded text-gray-500 dark:text-vtherm-light pointer-coarse:[&_input]:min-h-11 pointer-coarse:[&_select]:min-h-11">
+        <div className="bg-slate-200 dark:bg-surface px-2 py-2 rounded text-gray-500 dark:text-vtherm-light pointer-coarse:[&_input]:min-h-11 pointer-coarse:[&_select]:min-h-11">
             <form className="flex gap-2 flex-wrap" onSubmit={(evt) => evt.preventDefault()}>
                 <input name="manufacturer" value={text.manufacturer} onChange={(evt) => setText({ ...text, manufacturer: evt.target.value })} type="text" aria-label={t('manufacturer')} className="bg-slate-50 dark:bg-vtherm-secondary/60 flex-1 px-2 py-1 placeholder:text-slate-500 dark:placeholder:text-slate-300" placeholder={t('manufacturer')} />
                 <input name="model" value={text.model} onChange={(evt) => setText({ ...text, model: evt.target.value })} type="text" aria-label={t('model')} className="bg-slate-50 dark:bg-vtherm-secondary/60 flex-1 px-2 py-1 placeholder:text-slate-500 dark:placeholder:text-slate-300" placeholder={t('model')} />

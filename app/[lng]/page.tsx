@@ -220,7 +220,7 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
                     >
                         <tool.icon className="w-8 h-8 shrink-0 text-vtherm-secondary group-hover:scale-110 transition-transform" aria-hidden="true" />
                         <span className="space-y-1">
-                            <span className="flex items-center gap-2 text-lg font-medium text-vtherm-primary dark:text-vtherm-light">
+                            <span className="flex items-center gap-2 text-lg font-medium text-foreground">
                                 {t(`tools.${tool.key}.title`)}
                                 <ArrowRightIcon className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                             </span>

@@ -61,5 +61,20 @@
   {"name": "Sidebar border against the sidebar", "mode": "dark", "kind": "nontext", "fg": "chrome-600", "bg": "sidebar", "mustFail": false},
   {"name": "(rejected) ink focus ring on the dark page", "mode": "dark", "kind": "nontext", "fg": "ink", "bg": "background", "mustFail": true},
   {"name": "(rejected) ink focus ring on the dark header or footer", "mode": "dark", "kind": "nontext", "fg": "ink", "bg": "header", "mustFail": true},
-  {"name": "(today) maroon on page", "mode": "dark", "kind": "text", "fg": "#800000", "bg": "background", "mustFail": true}
+  {"name": "(today) maroon on page", "mode": "dark", "kind": "text", "fg": "#800000", "bg": "background", "mustFail": true},
+  {"name": "Heading on page", "mode": "light", "kind": "text", "fg": "foreground", "bg": "background", "mustFail": false},
+  {"name": "Heading on surface", "mode": "dark", "kind": "text", "fg": "foreground", "bg": "surface", "mustFail": false},
+  {"name": "Link hover (foreground)", "mode": "light", "kind": "text", "fg": "foreground", "bg": "background", "mustFail": false},
+  {"name": "Link hover (foreground)", "mode": "dark", "kind": "text", "fg": "foreground", "bg": "background", "mustFail": false},
+  {"name": "Link on page tint", "mode": "light", "kind": "text", "fg": "link", "bg": "chrome-50", "mustFail": false},
+  {"name": "Step badge (white on heat-700)", "mode": "light", "kind": "text", "fg": "#FFFFFF", "bg": "heat-700", "mustFail": false},
+  {"name": "Step badge (ink on heat-500)", "mode": "dark", "kind": "text", "fg": "ink", "bg": "heat-500", "mustFail": false},
+  {"name": "(rejected) white on heat-500 step badge", "mode": "dark", "kind": "text", "fg": "#FFFFFF", "bg": "heat-500", "mustFail": true},
+  {"name": "Language listbox border against the surface", "mode": "dark", "kind": "nontext", "fg": "chrome-600", "bg": "surface", "mustFail": false},
+  {"name": "Language button border against the surface", "mode": "dark", "kind": "nontext", "fg": "chrome-400", "bg": "surface", "mustFail": false},
+  {"name": "Language button border against the header", "mode": "dark", "kind": "nontext", "fg": "chrome-400", "bg": "header", "mustFail": false},
+  {"name": "Language button border against the surface", "mode": "light", "kind": "nontext", "fg": "chrome-800", "bg": "surface", "mustFail": false},
+  {"name": "Language option focus", "mode": "dark", "kind": "text", "fg": "foreground", "bg": "chrome-800", "mustFail": false},
+  {"name": "Language option focus", "mode": "light", "kind": "text", "fg": "link", "bg": "chrome-100", "mustFail": false},
+  {"name": "Secondary button border and label", "mode": "dark", "kind": "text", "fg": "chrome-400", "bg": "background", "mustFail": false}
 ]

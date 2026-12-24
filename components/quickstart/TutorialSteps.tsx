@@ -11,7 +11,7 @@ export interface TutorialStep {
 export const TutorialSteps: React.FC<{ steps: TutorialStep[] }> = ({ steps }) => (
     <ol className="space-y-6">
         {steps.map((step, i) => <li key={i} className="flex gap-4">
-            <span className="flex items-center justify-center w-9 h-9 shrink-0 rounded-full bg-vtherm-secondary text-white font-medium" aria-hidden="true">
+            <span className="flex items-center justify-center w-9 h-9 shrink-0 rounded-full bg-vtherm-secondary text-white dark:text-ink font-medium" aria-hidden="true">
                 {i + 1}
             </span>
             <div>

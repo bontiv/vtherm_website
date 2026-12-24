@@ -39,7 +39,7 @@ export function PressReferenceCard({ reference, typeLabel, lng }: PressReference
                 </span>
             </span>
             <span className="flex flex-col gap-1 min-w-0">
-                <span lang={reference.lang} className="font-medium leading-snug text-vtherm-primary dark:text-vtherm-light group-hover:text-cyan-700 dark:group-hover:text-cyan-400 transition-colors">
+                <span lang={reference.lang} className="font-medium leading-snug text-foreground group-hover:text-cyan-700 dark:group-hover:text-cyan-400 transition-colors">
                     {reference.title}
                     <ArrowTopRightOnSquareIcon className="inline w-4 h-4 ml-1 align-text-top opacity-60" aria-hidden="true" />
                 </span>

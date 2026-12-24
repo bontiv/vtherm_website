@@ -36,10 +36,10 @@ git grep -nEi "800000|vtherm-primary" -- app components lib | wc -l
 
 ## 3. Text roles, headings, links, removal of maroon
 
-- [ ] 3.1 `app/globals.css`: heading and link rules read tokens (h1 to h3 `foreground`, links `link`, hover underline). Coordinate with #212's typography task, which owns sizes and weights; this task only moves colors.
-- [ ] 3.2 Replace the 18 `vtherm-primary` uses outside `app/globals.css` (23 with `globals.css`; counter M counts 22 lines for `800000|vtherm-primary`) and remove the token. Replace `vtherm-secondary` by `heat-700` (light) and `heat-500` (dark) where it is accent text, by a neutral where it is a heading.
-- [ ] 3.3 Remove `--color-primary` and `--color-secondary`; in `app/[lng]/plugins/table.tsx` (l.218, 316, 331, 341, 402, 434) use `link` or `chrome-600`. The "reset filters" buttons must reach 4.5:1 in dark.
-- [ ] 3.4 Verify: counter M is 0; `git grep -n "color-primary\|color-secondary" -- app components lib` returns nothing; links on `chrome-100` use chrome-700 (5.53:1); screenshots of `/fr/plugins/` filters in dark.
+- [x] 3.1 `app/globals.css`: heading and link rules read tokens (h1 to h3 `foreground`, links `link`, hover underline). Coordinate with #212's typography task, which owns sizes and weights; this task only moves colors.
+- [x] 3.2 Replace the 18 `vtherm-primary` uses outside `app/globals.css` (23 with `globals.css`; counter M counts 22 lines for `800000|vtherm-primary`) and remove the token. Replace `vtherm-secondary` by `heat-700` (light) and `heat-500` (dark) where it is accent text, by a neutral where it is a heading.
+- [x] 3.3 Remove `--color-primary` and `--color-secondary`; in `app/[lng]/plugins/table.tsx` (l.218, 316, 331, 341, 402, 434) use `link` or `chrome-600`. The "reset filters" buttons must reach 4.5:1 in dark.
+- [x] 3.4 Verify: counter M is 0; `git grep -n "color-primary\|color-secondary" -- app components lib` returns nothing; links on `chrome-100` use chrome-700 (5.53:1); screenshots of `/fr/plugins/` filters in dark.
 - Depends on: task 1, and #212 task 1 (heading rules).
 
 ## 4. Action role

@@ -81,9 +81,9 @@ export const NotFoundContent: React.FC = () => {
                             className="group flex flex-col items-center text-center gap-3 p-6 rounded-xl bg-white dark:bg-vtherm-dark/60 border border-blue-200 dark:border-vtherm-tertiary/60 hover:border-vtherm-secondary/60 hover:shadow-lg transition-all duration-300"
                         >
                             <link.icon className="w-10 h-10 text-vtherm-secondary group-hover:scale-110 transition-transform" />
-                            <span className="text-lg font-medium text-vtherm-primary dark:text-vtherm-light">{t.links[link.key]}</span>
+                            <span className="text-lg font-medium text-foreground">{t.links[link.key]}</span>
                             <span className="text-sm leading-relaxed dark:text-vtherm-light/70">{t.links[`${link.key}-desc`]}</span>
-                            <ArrowRightIcon className="w-5 h-5 mt-auto text-vtherm-primary dark:text-vtherm-light group-hover:translate-x-1 transition-transform" />
+                            <ArrowRightIcon className="w-5 h-5 mt-auto text-foreground group-hover:translate-x-1 transition-transform" />
                         </a>)}
                     </div>
                 </section>
@@ -96,7 +96,7 @@ export const NotFoundContent: React.FC = () => {
                         lang={l}
                         aria-pressed={l === lng}
                         className={`px-3 py-1.5 rounded-md border text-sm transition-colors ${l === lng
-                            ? 'border-vtherm-tertiary bg-white dark:bg-vtherm-primary/60 dark:border-vtherm-secondary'
+                            ? 'border-vtherm-tertiary bg-white dark:bg-surface dark:border-vtherm-secondary'
                             : 'border-transparent opacity-60 hover:opacity-100'}`}
                     >
                         <span className={`fi fi-${FLAGS[l]}`} aria-hidden="true"></span>

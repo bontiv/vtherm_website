@@ -7,35 +7,30 @@
     "why-explain": "Versatile Thermostat was designed to overcome the limitations of standard thermostats in Home Assistant. Our goal is to provide you with intelligent and efficient climate regulation that adapts to your specific needs.",
     "config-guide": "Configuration guide",
     "main-features": "Main features",
-    "cta": {
-        "title": "Ready to improve your heating system?",
-        "desc": "Join thousands of users who have already optimized their comfort and energy consumption",
-        "quickstart": "Quick start"
-    },
-    "cards": {
-        "tpi": {
-            "title": "Self-learning TPI regulation",
-            "desc": "The TPI algorithm doses heating at each cycle based on the gap to the setpoint and the outdoor temperature. Auto-TPI learns each room's coefficients, and valves can be driven directly by opening."
+    "rows": {
+        "regulation": {
+            "title": "Regulation",
+            "desc": "The TPI algorithm doses heating at each cycle based on the gap to the setpoint and the outdoor temperature. Auto-TPI learns each room's coefficients, and valves can be driven directly by opening. If the sensor stops responding, safety mode prevents overheating or letting the room freeze. An alert flags heating that does not heat.",
+            "links": {
+                "tpi": "Self-learning TPI regulation",
+                "safety": "Safety and failure detection"
+            }
         },
-        "window": {
-            "title": "Open windows, even without a sensor",
-            "desc": "Heating stops when a window opens, detected by a sensor or by a sudden temperature drop, and resumes when it closes."
+        "comfort": {
+            "title": "Comfort",
+            "desc": "Heating stops when a window opens, detected by a sensor or by a sudden temperature drop, and resumes when it closes. Switches to away mode when the house is empty and back to comfort as soon as motion is detected: no automation to write.",
+            "links": {
+                "window": "Open windows, even without a sensor",
+                "presence": "Automatic presence and motion"
+            }
         },
-        "presence": {
-            "title": "Automatic presence and motion",
-            "desc": "Switches to away mode when the house is empty and back to comfort as soon as motion is detected: no automation to write."
-        },
-        "power": {
-            "title": "Power shedding",
-            "desc": "Electric radiators are switched off by priority so you never exceed your contracted power."
-        },
-        "central": {
-            "title": "Central boiler and central mode",
-            "desc": "The boiler starts as soon as a room calls for heat and stops when none does. A single selector switches every thermostat to eco, frost protection or off."
-        },
-        "safety": {
-            "title": "Safety and failure detection",
-            "desc": "If the sensor stops responding, safety mode prevents overheating or letting the room freeze. An alert flags heating that does not heat."
+        "energy": {
+            "title": "Energy and boiler",
+            "desc": "Electric radiators are switched off by priority so you never exceed your contracted power. The boiler starts as soon as a room calls for heat and stops when none does. A single selector switches every thermostat to eco, frost protection or off.",
+            "links": {
+                "power": "Power shedding",
+                "central": "Central boiler and central mode"
+            }
         }
     },
     "heating": {
@@ -60,7 +55,6 @@
     },
     "main-features-desc": "What sets Versatile Thermostat apart from other Home Assistant thermostats.",
     "versus-link": "See the comparisons",
-    "learn-more": "Learn more",
     "tools": {
         "title": "Community tools",
         "desc": "To diagnose and extend your regulation.",

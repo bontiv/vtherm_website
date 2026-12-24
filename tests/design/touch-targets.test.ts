@@ -34,7 +34,7 @@ const POINTER_COARSE_FILES: [string, number][] = [
     ['components/layout/Sidebar.tsx', 2],
     ['components/layout/Footer.tsx', 2],
     ['components/layout/LanguageLinks.tsx', 1],
-    ['app/[lng]/page.tsx', 4],
+    ['app/[lng]/page.tsx', 7],
     ['app/[lng]/quick-start/trv/page.tsx', 1],
     ['app/[lng]/versus/better-thermostat/page.tsx', 1],
     ['app/[lng]/versus/generic-thermostat/page.tsx', 1],

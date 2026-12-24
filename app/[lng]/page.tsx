@@ -124,6 +124,7 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                         {QUICKSTART_PAGES.map(page => <HeatingTypeCard
+                            flat
                             key={page.slug}
                             href={`/quick-start/${page.slug}/`}
                             icon={<HeatingIcon type={page.slug} className="w-12 h-12" />}
@@ -147,7 +148,7 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
             </div>
 
             {/* VTherm Dashboard */}
-            <section className="grid grid-cols-1 lg:grid-cols-2 items-center gap-8 rounded-2xl p-6 md:p-10 bg-vtherm-quaternary/30 dark:bg-vtherm-tertiary/30 border border-vtherm-secondary/40">
+            <section className="grid grid-cols-1 lg:grid-cols-2 items-center gap-8">
                 <div className="space-y-4 text-center lg:text-left">
                     <Squares2X2Icon className="w-14 h-14 mx-auto lg:mx-0 text-vtherm-secondary" aria-hidden="true" />
                     <h2 className="py-0">{t('dashboard.title')}</h2>

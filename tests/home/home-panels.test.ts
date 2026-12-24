@@ -78,3 +78,26 @@ describe('home tools and press rows', () => {
         expect(press).toContain('alt=""');
     });
 });
+
+// Guard for #215 groups 5 and 8: below the hero, the heating panel is the only tinted panel.
+describe('home single panel', () => {
+    const below = page.slice(page.indexOf('{/* Heating types */}'));
+    const dashboard = page.slice(page.indexOf('{/* VTherm Dashboard */}'), page.indexOf('{/* Features Grid */}'));
+
+    it('holds at most one rounded-2xl element with a bg- tint below the Heating types comment', () => {
+        const panels = below.split('\n').filter(line => /rounded-2xl/.test(line) && /\bbg-/.test(line));
+        expect(panels.length).toBeLessThanOrEqual(1);
+    });
+
+    it('renders the Dashboard section without tint, border or padding box, with its localized image', () => {
+        const open = dashboard.slice(dashboard.indexOf('<section'), dashboard.indexOf('>', dashboard.indexOf('<section')));
+        expect(open).not.toMatch(/\b(bg-|border|rounded-|p-\d|md:p-)/);
+        expect(dashboard).toContain('alt={t(\'dashboard.alt\')}');
+    });
+
+    it('uses the flat heating tile on the home page only', () => {
+        expect(page).toMatch(/<HeatingTypeCard\s+flat\b/);
+        const quick = readFileSync(path.join(ROOT, 'app/[lng]/quick-start/page.tsx'), 'utf8');
+        expect(quick).not.toMatch(/HeatingTypeCard\s+flat/);
+    });
+});

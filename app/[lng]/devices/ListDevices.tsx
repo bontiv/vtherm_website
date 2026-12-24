@@ -34,25 +34,29 @@ const DeviceRow: React.FC<{ device: DeviceSpec }> = ({ device }) => {
     const affiliateUrl = typeof lng === 'string' ? device.affiliate?.[lng as keyof AffiliateLinks] : undefined
     const state = device.state as DeviceState
 
-    // One main link named "state, name, brand, type". The photo is decorative (alt=""): the name is in the same row.
-    // The buy link is a separate target because an `a` cannot contain an `a`.
-    return <li className="flex items-center gap-2 border-b border-border">
-        <LinkLocale href={`/devices/${device.slug}/`} className="grow min-w-0 flex items-center gap-3 py-2 pointer-coarse:min-h-11 hover:bg-chrome-50 dark:hover:bg-chrome-900">
-            <span className="grow min-w-0 flex flex-col gap-1 md:flex-row md:items-center md:gap-4">
-                <span className="md:w-44 md:shrink-0 flex"><SupportState state={state} t={t} /></span>
-                <span className="min-w-0">
-                    <span className="block font-semibold text-foreground">{device.title ? device.title : `${device.manufacturer} - ${device.model}`}</span>
-                    <span className="block text-sm text-foreground-muted">{device.manufacturer} &middot; {t('types.' + device.type)}</span>
-                </span>
+    // One markup, two layouts. Below md: a compact row (photo left, text right, buy link at the right edge).
+    // From md: an image-first tile in a grid. The photo slot has a fixed size, the title reserves two lines and the
+    // footer slot exists in every tile (empty without a buy link), so photos, titles and footers share grid lines.
+    // The photo is decorative (alt=""): the name is in the same link. The buy link is a separate target because an
+    // `a` cannot contain an `a`.
+    return <li className="flex items-center border-b border-border md:flex-col md:items-stretch md:rounded-lg md:border md:overflow-hidden">
+        <LinkLocale href={`/devices/${device.slug}/`} className="grow min-w-0 w-full flex items-center gap-3 px-2 py-1.5 pointer-coarse:min-h-11 md:flex-col md:items-stretch md:gap-2 md:p-3 hover:bg-chrome-50 dark:hover:bg-chrome-900">
+            <span className="h-18 w-18 md:h-32 md:w-full shrink-0 rounded bg-white border border-border">
+                <Image className="h-full w-full object-contain p-1" src={device.img} alt="" width={256} height={256} sizes="(min-width: 768px) 256px, 72px" />
             </span>
-            <span className="h-12 w-12 md:h-14 md:w-14 shrink-0 rounded bg-white border border-border">
-                <Image className="h-full w-full object-contain" src={device.img} alt="" width={48} height={48} sizes="(min-width: 768px) 56px, 48px" />
+            <span className="grow min-w-0 flex flex-col gap-1 md:grow-0">
+                <span className="flex"><SupportState state={state} t={t} /></span>
+                {/* shortcut: a name longer than two lines is cut in the tile (the detail page has it whole), upgrade if a device needs more. */}
+                <span className="block font-semibold text-foreground md:min-h-12 md:line-clamp-2">{device.title ? device.title : `${device.manufacturer} - ${device.model}`}</span>
+                <span className="block text-sm text-foreground-muted">{device.manufacturer} &middot; {t('types.' + device.type)}</span>
             </span>
         </LinkLocale>
-        {affiliateUrl && <a href={affiliateUrl} target="_blank" rel="noopener noreferrer" className="shrink-0 flex items-center justify-center gap-1.5 px-2 py-2 min-h-6 pointer-coarse:min-h-11 text-sm font-semibold text-link hover:underline">
-            <ShoppingCartIcon className="w-5 h-5" aria-hidden="true" />
-            {t('buy')}
-        </a>}
+        <div data-slot="buy" className="shrink-0 md:min-h-11 md:px-3 md:pb-2">
+            {affiliateUrl && <a href={affiliateUrl} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-1.5 px-2 py-2 min-h-6 min-w-6 pointer-coarse:min-h-11 pointer-coarse:min-w-11 text-sm font-semibold text-link hover:underline">
+                <ShoppingCartIcon className="w-5 h-5" aria-hidden="true" />
+                <span className="sr-only md:not-sr-only">{t('buy')}</span>
+            </a>}
+        </div>
     </li>
 }
 
@@ -174,8 +178,8 @@ const ListDevices: React.FC<{ devices: DeviceSpec[] }> = ({ devices }) => {
         </div>}
         {groupByState(shown).filter(group => group.devices.length > 0).map(group => <section key={group.state} aria-labelledby={`state-${group.state}`} className="mt-4">
             <h2 id={`state-${group.state}`}>{deviceStateLabel(group.state, t)} <span className="font-normal text-foreground-muted">&middot; {t('list.group_count', { count: group.devices.length })}</span></h2>
-            <p className="text-foreground-muted pb-2">{t('status.descriptions.' + group.state)}</p>
-            <ul className="border-t border-border">
+            <p className="text-foreground-muted pb-2 line-clamp-2 md:line-clamp-none">{t('status.descriptions.' + group.state)}</p>
+            <ul className="border-t border-border md:border-t-0 md:grid md:grid-cols-2 md:gap-4 lg:grid-cols-3 xl:grid-cols-4">
                 {group.devices.map(x => <DeviceRow key={`${x.slug}-${x.model}`} device={x} />)}
             </ul>
         </section>)}

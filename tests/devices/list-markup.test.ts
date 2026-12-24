@@ -25,12 +25,30 @@ describe('ListDevices.tsx markup', () => {
         expect(SRC.match(/list\.empty/g)).toHaveLength(1);
     });
 
-    it('gives the photo a sizes attribute for the 48 and 56 px boxes', () => {
-        expect(SRC).toContain('sizes="(min-width: 768px) 56px, 48px"');
+    it('gives the photo a sizes attribute for the 72 px row box and the 256 px tile slot', () => {
+        expect(SRC).toContain('sizes="(min-width: 768px) 256px, 72px"');
     });
 
-    it('marks the row photo as decorative with a reserved box', () => {
-        expect(SRC).toMatch(/<Image[^>]*alt=""[^>]*width=\{48\}[^>]*height=\{48\}/);
+    it('marks the photo as decorative, contained, with width and height set', () => {
+        expect(SRC).toMatch(/<Image[^>]*object-contain[^>]*alt=""[^>]*width=\{256\}[^>]*height=\{256\}/);
+    });
+
+    it('gives the photo slot a fixed size per breakpoint (same box in every row and tile)', () => {
+        expect(SRC).toContain('h-18 w-18 md:h-32 md:w-full shrink-0');
+    });
+
+    it('renders the buy slot in every device, outside the `affiliateUrl &&` test', () => {
+        expect(SRC).toMatch(/<div data-slot="buy" className="[^"]*md:min-h-11[^"]*">\s*\{affiliateUrl && <a /);
+    });
+
+    it('keeps the buy link reachable by name and as a 44 px touch target', () => {
+        expect(SRC).toContain('<span className="sr-only md:not-sr-only">{t(\'buy\')}</span>');
+        expect(SRC).toMatch(/<a href=\{affiliateUrl\}[^>]*pointer-coarse:min-h-11 pointer-coarse:min-w-11/);
+    });
+
+    it('lays the list out as a grid from md (2, 3 then 4 columns) and reserves two title lines', () => {
+        expect(SRC).toContain('md:grid md:grid-cols-2 md:gap-4 lg:grid-cols-3 xl:grid-cols-4');
+        expect(SRC).toContain('md:min-h-12 md:line-clamp-2');
     });
 
     it('announces the count in a status region', () => {

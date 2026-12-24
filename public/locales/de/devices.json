@@ -27,7 +27,8 @@
     },
     "states_quirk": {
         "supported": "Unterstützt über einen Quirk",
-        "partially": "Teilweise über einen Quirk"
+        "partially": "Teilweise über einen Quirk",
+        "community": "Community über einen Quirk"
     },
     "status": {
         "title": "Kompatibilitätsstatus",

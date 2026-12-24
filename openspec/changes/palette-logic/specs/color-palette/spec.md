@@ -35,7 +35,7 @@ The chrome blue and the heat orange SHALL be taken from the logo `public/logo.we
 - **THEN** each heat token has a hue within 12 degrees of 27 degrees (the logo orange mid stop `#FF7C14`)
 
 ### Requirement: Every role pair meets WCAG contrast in both modes
-Every pair in `tests/design/palette-pairs.json` SHALL reach at least 4.5:1 for text and 3:1 for icons, borders of controls and focus rings, in light mode and in dark mode. White text SHALL NOT be placed on the heat orange fill (`#FF7C14`, 2.58:1); the action fill SHALL carry the ink color `#121214` (7.26:1).
+Every pair in `tests/design/palette-pairs.json` SHALL reach at least 4.5:1 for text and 3:1 for icons, borders of controls and focus rings, in light mode and in dark mode. White text SHALL NOT be placed on the heat orange fill (`#FF7C14`, 2.58:1); the action fill is brand blue `#306BE5` (chrome-600) and SHALL carry white text (4.82:1; owner decision on Q5, 2026-12-25).
 
 #### Scenario: Token contrast test
 - **WHEN** the test `tests/design/palette.test.ts` reads the token values from `app/globals.css` and computes the WCAG contrast ratio of each pair in `tests/design/palette-pairs.json`
@@ -57,12 +57,12 @@ Every pair in `tests/design/palette-pairs.json` SHALL reach at least 4.5:1 for t
 - **THEN** its color is chrome-700 `#2757C7` (5.53:1), not `#306BE5` (4.15:1)
 
 ### Requirement: Action color and link color are different roles
-Links, focus rings and selection SHALL use the chrome blue, and orange SHALL NOT be used for links. By default, unless the owner answers Q5 otherwise, the primary button uses the action role (heat orange fill with ink text) and a blue primary button fill is not used. If the owner chooses another primary button color in Q5, this requirement is updated before step 4 starts.
+Links, focus rings and selection SHALL use the chrome blue, and orange SHALL NOT be used for links. The primary button uses the action role. The owner answered Q5 on 2026-12-25: the action role is the brand blue fill (chrome-600) with white text, like the other blue buttons of the site; it is not orange.
 
 #### Scenario: Primary button
 - **WHEN** a primary button is rendered in light or dark mode
 - **THEN** its computed background is the action token and its text is the on-action token
-- **AND** the contrast between them is at least 7:1
+- **AND** the contrast between them is at least 4.5:1
 
 #### Scenario: Link
 - **WHEN** a link in page content is rendered in light mode

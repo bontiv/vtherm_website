@@ -130,9 +130,13 @@ describe('state values are bound to the code', () => {
         expect(css).toMatch(/@variant dark \{\s*--pagefind-ui-border:\s*var\(--color-chrome-400\)/);
     });
 
-    it('primary button hover and pressed fills are heat-400 and heat-600', () => {
+    it('primary button is brand blue with white text; hover and pressed fills are chrome-700 and chrome-800', () => {
+        expect(lightVars['action']).toBe('var(--color-chrome-600)');
+        expect(lightVars['on-action']).toBe('var(--color-white)');
+        expect(darkVars['action']).toBeUndefined();
         const btn = read('components/ui/Button.tsx');
-        expect(btn).toContain('hover:bg-heat-400 active:bg-heat-600');
+        expect(btn).toContain('hover:bg-chrome-700 active:bg-chrome-800');
+        expect(btn).not.toMatch(/heat-/);
         expect(btn).not.toContain('brightness');
     });
 });

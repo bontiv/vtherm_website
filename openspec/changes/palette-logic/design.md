@@ -180,9 +180,10 @@ Names `chrome-*` and `heat-*` are proposed so they do not collide with the Tailw
 | (today) link `#306BE5` on tint | `#306BE5` | `#E7EFF9` | 4.15 | fails |
 | Orange text | `#AD4C0B` (heat-700) | `#FFFFFF` | 5.50 | 4.5 |
 | Orange text on tint | `#AD4C0B` | `#E7EFF9` | 4.75 | 4.5 |
-| Primary button | `#121214` (ink) | `#FF7C14` (heat-500) | 7.26 | 4.5 |
-| Primary button hover | `#121214` | `#FF9918` (heat-400) | 8.75 | 4.5 |
-| Primary button pressed | `#121214` | `#FD5314` (heat-600) | 5.72 | 4.5 |
+| Primary button (owner Q5, 2026-12-25) | `#FFFFFF` | `#306BE5` (chrome-600) | 4.82 | 4.5 |
+| Primary button hover | `#FFFFFF` | `#2757C7` (chrome-700) | 6.41 | 4.5 |
+| Primary button pressed | `#FFFFFF` | `#17305C` (chrome-800) | 13.01 | 4.5 |
+| (replaced) ink on orange button | `#121214` | `#FF7C14` (heat-500) | 7.26 | 4.5 |
 | (rejected) white text on orange | `#FFFFFF` | `#FF7C14` | 2.58 | fails |
 | Header | `#121214` | `#3EB0F2` (chrome-400) | 7.75 | 4.5 |
 | Sidebar text | `#E2E8F0` | `#0F1E3D` (chrome-900) | 13.38 | 4.5 |
@@ -218,7 +219,7 @@ Page background `#0D1117` and text `#F0F6FC` are kept (already in `app/globals.c
 | Link on surface | `#3EB0F2` | `#131A26` | 7.23 | 4.5 |
 | Orange text | `#FF7C14` (heat-500) | `#0D1117` | 7.34 | 4.5 |
 | Orange text on surface | `#FF7C14` | `#131A26` | 6.77 | 4.5 |
-| Primary button | `#121214` | `#FF7C14` | 7.26 | 4.5 (same as light) |
+| Primary button | `#FFFFFF` | `#306BE5` | 4.82 | 4.5 (same as light; fill 3.93:1 on the page, 3.62:1 on `surface`) |
 | Header, recommended option B | `#F0F6FC` | `#17305C` (chrome-800) | 11.96 | 4.5 |
 | Header link or icon, option B | `#3EB0F2` | `#17305C` | 5.39 | 3 |
 | Header border, option B | `#3EB0F2` | `#0D1117` | 7.84 | 3 |
@@ -256,7 +257,7 @@ The status values equal Tailwind green, amber, red and blue shades (800 on 50 in
 |---|---|---|---|---|
 | Neutral | page, text, panels, borders | white, slate-800, chrome-50, chrome-200 | `#0D1117`, `#F0F6FC`, `#131A26` | `background`, `foreground`, `foreground-muted`, `surface`, `border` (existing names kept where they exist) |
 | Chrome (cool blue) | header, footer, sidebar, links, focus, selection | chrome-400, chrome-900, chrome-700 (links) | chrome-800 (header), chrome-900 (sidebar), chrome-400 (links) | `chrome-*`, `link`, `header`, `on-header`, `sidebar` |
-| Action (warm orange) | the primary button, its hover | heat-500 + ink | same | `action`, `on-action` |
+| Action (brand blue, owner Q5 2026-12-25) | the primary button, its hover | chrome-600 + white | same | `action`, `on-action` |
 | Heat (warm orange) | heating-related accents: heating-type icons, temperature or heat badges, one accent line per page | heat-700 text, heat-500 fill | heat-500 | `heat-*` |
 | Status | success, warning, danger, info (state badges, callouts) | text and tint pairs above | pairs above | `success`, `success-bg`, ... (8 tokens) |
 | Chart series | graph lines and bars (debugger, stats) | `CHART_COLORS_LIGHT`: 11 colors, each at least 3:1 on white | `CHART_COLORS_DARK`: 11 colors, each at least 3:1 on `#0D1117` | one file, `lib/chart-colors.ts` (ApexCharts needs hex, so these are not CSS tokens) |
@@ -377,7 +378,7 @@ Merged and relevant: #234 (`--focus-ring`, selection, `foreground`), #236 (place
 |---|---|---|
 | heading color = `--color-foreground` (exists since #234) | `foreground` | same name |
 | callout `info` / `warning`: background, border, text, icon (`--color-callout-{info,warning}-{bg,border,text,icon}`, 8 tokens) | `info-bg`, `info`, `warning-bg`, `warning` (4 tokens, 2 of the 8 status tokens) | border and icon take the text token; if #238 needs a distinct border, add `info-border` and `warning-border` here |
-| button `primary` (fill, label) | `action`, `on-action` (hover `heat-400`, pressed `heat-600`) | |
+| button `primary` (fill, label) | `action`, `on-action` (hover `chrome-700`, pressed `chrome-800`) | |
 | button `secondary` (outline, label) | `link` (`chrome-700` light, `chrome-400` dark) for label and border | no `secondary` token here |
 | gradient stop tokens (only if O3 keeps a gradient) | none | flat colors, the default of #238 O3 |
 | existing `--color-primary`, `--color-secondary` | removed in step 3 | #238 adds no reader of them |
@@ -399,7 +400,7 @@ Merge order: (1) #229 (the only open code PR; #234 and #236 are merged); (2) agr
 
 ## Risks / Trade-offs
 
-- [Dark text on orange buttons looks unusual] Most orange buttons use white text. → Dark text is required by the ratio (7.26:1 against 2.58:1 for white). Show a screenshot to the owner in step 4 before the other buttons move. Alternative: darker orange `#C2410C`-like fill with white text, less like the logo.
+- [Resolved 2026-12-25: the owner chose the blue fill with white text] [Dark text on orange buttons looks unusual] Most orange buttons use white text. → Dark text is required by the ratio (7.26:1 against 2.58:1 for white). Show a screenshot to the owner in step 4 before the other buttons move. Alternative: darker orange `#C2410C`-like fill with white text, less like the logo.
 - [Warning amber and action orange are close in hue] Amber `#92400E`/`#FFFBEB` and heat `#FF7C14` can look alike in a callout next to a button. → Warnings always carry an icon and the word; orange is never used as a status color; check in screenshots. Open question 3 asks whether the warning color stays.
 - [Header B and sidebar are both deep blue] `#17305C` and `#0F1E3D` differ little. → They are separated by the sidebar's border and by position; check at 1280 px dark. If it looks heavy, use `#163563` or option A/C.
 - [Visible change on almost every page] Colors are the most visible layer. → 9 small PRs, one area each, screenshots before and after at two sizes and two modes, each step revertible alone.
@@ -438,7 +439,7 @@ Questions each step needs: step 1 Q1, Q10, Q11; step 2 Q2, Q4, Q12; step 3 Q6; s
 2. **Dark header.** A (same sky blue as light), B (deep blue `#17305C`) or C (neutral dark `#131A26`)? Default: B. The 1 px `chrome-400` border exists for B and C only.
 3. **Do status colors stay, and which?** Proposed: success, warning, danger, info (four), each with an icon or word. Alternatives: drop warning amber and use orange (heat) for it; or reduce to info and danger only. Do the device support states (`supported`, `community`, `partially`, `unsupported`) use them (with #216)? Default: four status colors; the four device states use them, each with its text label.
 4. **Sidebar.** Navy chrome-900 in both modes, or keep the charcoal in light mode? Default: navy in both modes.
-5. **Primary button color.** Orange fill with dark text ("warm orange for actions", as the issue says), blue fill with white text, or keep the blue-to-orange gradient? Same question as O3 of #212. Default: orange fill with dark text.
+5. **Primary button color.** Orange fill with dark text ("warm orange for actions", as the issue says), blue fill with white text, or keep the blue-to-orange gradient? Same question as O3 of #212. Default: orange fill with dark text. **Answer (owner, 2026-12-25): blue fill (chrome-600) with white text**, after seeing the orange button rendered (R6 review).
 6. **Headings.** Neutral `foreground` for all headings, or a brand accent for h1 only? O2 of #212. Default: neutral.
 7. **Debugger scope.** Include the log analyzer (476 palette classes, 36 hex) as step 8 of this change, or leave it to a separate issue, keeping the guard allowlist for `app/[lng]/debugger/**` until then? Default: include it as step 8, the last pull request.
 8. **Plugin type and certification colors** (`lib/plugindb.ts`, 4 type colors, 3 certification colors). Keep four categorical hues (the violet `#9F7EEA` appears nowhere else), or reduce them to brand colors plus neutrals with an icon per type? Default: keep the categorical hues, exported from `lib/chart-colors.ts` as `CATEGORY_COLORS`, each at least 3:1 in both modes (the violet may need a darker value).

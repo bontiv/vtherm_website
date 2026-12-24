@@ -1,5 +1,6 @@
 import { languages } from '@/app/i18n/settings'
 import { getT } from '@/app/i18n'
+import { brandFont } from '@/app/fonts'
 import { Sidebar } from "@/components/layout/Sidebar";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -45,7 +46,7 @@ export default async function Layout({ children, params }: { children: React.Rea
     const docFiles = await getOrderedDocFiles(lng);
     const { i18n } = await getT('common', { lng })
 
-    return <html className="" lang={i18n.resolvedLanguage} data-scroll-behavior="smooth">
+    return <html className={brandFont.variable} lang={i18n.resolvedLanguage} data-scroll-behavior="smooth">
         <body className="antialiased">
             <Semantic id={`layout`} />
             {/* Layout principal: Sidebar fixe + Contenu principal */}

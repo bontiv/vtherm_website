@@ -54,8 +54,18 @@ describe('home feature rows', () => {
     });
 
     it('gives every row link a 44 px touch target', () => {
-        const section = page.slice(page.indexOf('FEATURE_ROWS.map'), page.indexOf('href="/versus/"'));
+        const section = page.slice(page.indexOf('FEATURE_ROWS.map'), page.indexOf('{/* Press references */}'));
         expect(section).toContain('pointer-coarse:min-h-11');
+        const tagOf = (href: string) => {
+            const from = page.indexOf(`href="${href}"`);
+            const cls = page.indexOf('className=', from);
+            return page.slice(cls, page.indexOf('>', cls));
+        };
+        for (const tag of [tagOf('/plugins/#bontiv/vtherm_dashboard'), tagOf('/versus/')]) {
+            expect(tag).toContain('pointer-coarse:min-h-11');
+            expect(tag).toContain('text-(--color-link)');
+            expect(tag).not.toContain('text-cyan-700');
+        }
     });
 });
 

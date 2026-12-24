@@ -40,7 +40,7 @@ export function PluginCard({ plugin }: PluginCardProps) {
                 </div>
 
                 <div className="flex-1 min-w-0">
-                    <h3 className="m-0 p-0 line-clamp-2 text-base font-semibold text-slate-900 dark:text-white">
+                    <h3 className="m-0 p-0 line-clamp-2 heading-sm">
                         {name}
                     </h3>
                     <p className="m-0 p-0 truncate text-sm text-slate-500 dark:text-slate-400">

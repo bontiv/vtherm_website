@@ -196,20 +196,23 @@ nav.vtherm-navigation {
 }
 
 @layer components {
+  /* Type scale of the visual system (#212, step 2). Headings carry no size, weight or color
+     utility in the pages; `heading-sm` is the one role for card, panel and note titles. */
   h1 {
-    @apply text-4xl text-vtherm-primary font-medium py-4;
-
-    @variant dark {
-      @apply text-vtherm-secondary;
-    }
+    @apply text-4xl md:text-5xl text-heading font-semibold py-4;
   }
 
   h2 {
-    @apply text-3xl text-vtherm-secondary font-semibold py-4;
+    @apply text-2xl md:text-3xl text-heading font-semibold py-4;
   }
 
   h3 {
-    @apply text-2xl text-vtherm-tertiary py-4 dark:text-vtherm-quaternary;
+    @apply text-xl text-heading font-semibold py-4;
+  }
+
+  /* heading-sm sets the size only: an h3 keeps its `py-4` unless the element adds `py-0` or `p-0`. */
+  .heading-sm {
+    @apply text-base;
   }
 
   .main-content p {

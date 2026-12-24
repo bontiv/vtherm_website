@@ -65,12 +65,12 @@ const DropZone: React.FC<{ onFile: (file: File) => void }> = ({ onFile }) => {
             <div className="grid gap-4 grid-cols-[repeat(auto-fit,minmax(280px,1fr))]">
                 <div className="flex flex-col gap-2 p-5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
                     <span className="self-start px-2 py-0.5 rounded-md text-xs font-semibold bg-blue-50 text-blue-800 dark:bg-blue-950 dark:text-blue-200">{t('empty.guide.recommended')}</span>
-                    <h3 className="m-0 p-0 text-base font-semibold text-slate-900 dark:text-white">{t('empty.guide.export_title')}</h3>
+                    <h3 className="m-0 p-0 heading-sm">{t('empty.guide.export_title')}</h3>
                     <p className="m-0 text-sm text-slate-600 dark:text-slate-300">{t('empty.guide.export_text')}</p>
                 </div>
                 <div className="flex flex-col gap-2 p-5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
                     <span className="self-start px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">{t('empty.guide.alternative')}</span>
-                    <h3 className="m-0 p-0 text-base font-semibold text-slate-900 dark:text-white">{t('empty.guide.ha_title')}</h3>
+                    <h3 className="m-0 p-0 heading-sm">{t('empty.guide.ha_title')}</h3>
                     <p className="m-0 text-sm text-slate-600 dark:text-slate-300">{t('empty.guide.ha_text')}</p>
                     <div className="relative">
                         <pre className="m-0 p-3 pr-10 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 overflow-x-auto">{LOGGER_YAML}</pre>
@@ -87,7 +87,7 @@ const DropZone: React.FC<{ onFile: (file: File) => void }> = ({ onFile }) => {
                 </div>
                 <div className="flex flex-col gap-2 p-5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
                     <span className="self-start px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">{t('empty.guide.next')}</span>
-                    <h3 className="m-0 p-0 text-base font-semibold text-slate-900 dark:text-white">{t('empty.guide.share_title')}</h3>
+                    <h3 className="m-0 p-0 heading-sm">{t('empty.guide.share_title')}</h3>
                     <p className="m-0 text-sm text-slate-600 dark:text-slate-300">{t('empty.guide.share_text')}</p>
                 </div>
             </div>

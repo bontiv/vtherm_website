@@ -96,7 +96,7 @@ const PercentGraph: React.FC<PercentGraphProps> = ({ parser, thermostat, domain,
     return (
         <div className="flex flex-col gap-1">
             <div className="flex flex-wrap items-baseline gap-x-3">
-                <h2 className="m-0 p-0 text-base font-semibold text-slate-900 dark:text-white">
+                <h2 className="m-0 p-0 heading-sm">
                     {valve ? t('graph.title_valve') : t('graph.title_power')}
                 </h2>
                 <span className="text-sm text-slate-500 dark:text-slate-400">{t('graph.percent_hint')}</span>

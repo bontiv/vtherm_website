@@ -61,7 +61,7 @@ export const NotFoundContent: React.FC = () => {
                     <p className="text-8xl md:text-9xl font-light leading-none bg-linear-to-r from-vtherm-tertiary to-vtherm-secondary bg-clip-text text-transparent select-none" aria-hidden="true">
                         404
                     </p>
-                    <h1 className="text-3xl md:text-4xl font-light text-vtherm-dark dark:text-vtherm-light">{t.title}</h1>
+                    <h1>{t.title}</h1>
                     <p className="text-lg md:text-xl leading-relaxed text-[#52525b] dark:text-[#a1a1aa] max-w-2xl mx-auto">{t.desc}</p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-2">
                         <Button href={`/${lng}/`} localized={false} size="lg">{t.home}</Button>
@@ -73,7 +73,7 @@ export const NotFoundContent: React.FC = () => {
                 </section>
 
                 <section className="space-y-6 rounded-2xl p-6 md:p-10 bg-blue-50 dark:bg-sky-950/60 border border-blue-200 dark:border-vtherm-tertiary/60">
-                    <h2 className="text-center text-2xl font-normal">{t.explore}</h2>
+                    <h2 className="text-center">{t.explore}</h2>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                         {LINKS.map(link => <a
                             key={link.key}

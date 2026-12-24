@@ -252,7 +252,7 @@ const LogViewer: React.FC<LogViewerProps> = ({ parser, thermostat, zoom, selecte
     return (
         <div className="flex flex-col rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 overflow-hidden">
             <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2.5 px-4 py-3 border-b border-slate-200 dark:border-slate-700">
-                <h2 className="m-0 p-0 mr-1 text-base font-semibold text-slate-900 dark:text-white">{t('logs.title')}</h2>
+                <h2 className="m-0 p-0 mr-1 heading-sm">{t('logs.title')}</h2>
                 <div className={`flex items-center flex-[1_1_220px] max-w-sm rounded-lg border bg-white dark:bg-slate-800 ${matcher.error ? 'border-red-500' : 'border-slate-300 dark:border-slate-600'}`}>
                     <MagnifyingGlassIcon className="size-4 ml-2.5 shrink-0 text-slate-400" aria-hidden="true" />
                     <input

@@ -92,7 +92,7 @@ Each row SHALL reserve a square box for its photo (48 px, 56 px from `md`) befor
 - **THEN** the device name is read once
 
 ### Requirement: Targets, contrast and order
-Every interactive element of the list (row link, buy link, state toggle, brand chip, filter button, fields, reset button) SHALL be at least 44 px high below `md` and at least 24 px high from `md` up. Text SHALL have a contrast of at least 4.5:1 and icons and control borders at least 3:1, in light and dark mode. The Tab order SHALL equal the visual order. The row link and the buy link SHALL be separate elements (no link inside a link). The focus ring SHALL be the `--focus-ring` color.
+Every interactive element of the list (row link, buy link, state toggle, brand chip, filter button, fields, reset button) SHALL be at least 44 px high on coarse pointers (`pointer-coarse:` variant) and at least 24 px high otherwise. Text SHALL have a contrast of at least 4.5:1 and icons and control borders at least 3:1, in light and dark mode. The Tab order SHALL equal the visual order. The row link and the buy link SHALL be separate elements (no link inside a link). The focus ring SHALL be the `--focus-ring` color.
 
 #### Scenario: Touch targets
 - **WHEN** the elements listed above are measured at 390 px wide

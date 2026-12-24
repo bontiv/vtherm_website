@@ -215,14 +215,14 @@ const PluginTable: React.FC<{ plugins: VTPlugin[] }> = ({ plugins }) => {
                             onChange={e => setQuery(e.target.value)}
                             placeholder={t('search_placeholder')}
                             aria-label={t('search_label')}
-                            className="w-full pl-9 pr-11 md:pr-9 py-2 min-h-11 md:min-h-0 rounded-lg text-sm border border-slate-300 bg-white dark:bg-slate-800 dark:border-slate-600 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 hover:border-slate-400 dark:hover:border-slate-500 focus:outline-none focus:ring-2 focus:ring-(--color-primary) [&::-webkit-search-cancel-button]:hidden"
+                            className="w-full pl-9 pr-9 pointer-coarse:pr-11 py-2 pointer-coarse:min-h-11 rounded-lg text-sm border border-slate-300 bg-white dark:bg-slate-800 dark:border-slate-600 dark:text-white placeholder:text-slate-500 dark:placeholder:text-slate-400 hover:border-slate-400 dark:hover:border-slate-500 focus:outline-none focus:ring-2 focus:ring-(--color-primary) [&::-webkit-search-cancel-button]:hidden"
                         />
                         {query && (
                             <button
                                 type="button"
                                 onClick={() => setQuery('')}
                                 aria-label={t('search_clear')}
-                                className="absolute right-0 md:right-2 top-1/2 -translate-y-1/2 p-3.5 md:p-1 rounded text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
+                                className="absolute right-2 pointer-coarse:right-0 top-1/2 -translate-y-1/2 p-1 pointer-coarse:p-3.5 rounded text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
                             >
                                 <XMarkIcon className="size-4" />
                             </button>
@@ -313,7 +313,7 @@ const PluginTable: React.FC<{ plugins: VTPlugin[] }> = ({ plugins }) => {
                 <div className="flex items-center justify-between gap-4 mb-4 text-sm text-slate-600 dark:text-slate-400">
                     <span aria-live="polite">{t('results', { count: filteredPlugins.length })}</span>
                     {hasActiveFilters && (
-                        <button type="button" onClick={resetFilters} className="min-h-11 md:min-h-0 text-(--color-primary) hover:underline cursor-pointer">
+                        <button type="button" onClick={resetFilters} className="pointer-coarse:min-h-11 text-(--color-primary) hover:underline cursor-pointer">
                             {t('reset_filters')}
                         </button>
                     )}
@@ -366,7 +366,7 @@ function Chip({
             type="button"
             aria-pressed={active}
             onClick={onClick}
-            className={`inline-flex items-center gap-1.5 px-3 py-1 min-h-11 md:min-h-0 rounded-full text-sm border cursor-pointer transition-colors duration-150
+            className={`inline-flex items-center gap-1.5 px-3 py-1 pointer-coarse:min-h-11 rounded-full text-sm border cursor-pointer transition-colors duration-150
                 ${active
                     ? 'border-transparent bg-slate-900 text-white dark:bg-white dark:text-slate-900'
                     : 'border-slate-300 bg-white text-slate-700 hover:border-slate-400 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-slate-500'}`}
@@ -398,7 +398,7 @@ function FilterSelect<T extends string>({
         <div className="relative">
             <Listbox value={value} onChange={onChange}>
                 <ListboxButton
-                    className="flex items-center gap-2 px-3 py-2 min-h-11 md:min-h-0 rounded-lg text-sm font-medium cursor-pointer transition-colors duration-200 border border-slate-300 bg-white dark:bg-slate-800 dark:border-slate-600 dark:text-white hover:border-slate-400 dark:hover:border-slate-500 focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-(--color-primary) min-w-[9rem]"
+                    className="flex items-center gap-2 px-3 py-2 pointer-coarse:min-h-11 rounded-lg text-sm font-medium cursor-pointer transition-colors duration-200 border border-slate-300 bg-white dark:bg-slate-800 dark:border-slate-600 dark:text-white hover:border-slate-400 dark:hover:border-slate-500 focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-(--color-primary) min-w-[9rem]"
                 >
                     <span
                         className="flex-1 text-left truncate"

@@ -19,7 +19,7 @@ export const LanguageLinks: React.FC<{ lng: string, label: string }> = ({ lng, l
     const rest = pathname.startsWith(`/${lng}/`) ? pathname.slice(lng.length + 1) : '/';
 
     return (
-        <nav aria-label={label} className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 mx-auto [&_a]:flex [&_a]:items-center [&_a]:min-h-11 md:[&_a]:min-h-0">
+        <nav aria-label={label} className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 mx-auto [&_a]:flex [&_a]:items-center pointer-coarse:[&_a]:min-h-11">
             {Object.entries(LANGUAGE_NAMES).map(([code, name], index) => <React.Fragment key={code}>
                 {index > 0 && <span className="hidden sm:inline">•</span>}
                 {code === lng

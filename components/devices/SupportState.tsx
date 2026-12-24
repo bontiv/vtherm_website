@@ -20,13 +20,17 @@ export const STATE_ICONS: Record<DeviceEntry['state'], Icon> = {
  * The color comes from the `badge` and state classes of `state-color.css`; this is the only place that names them.
  * @param state support state of the device
  * @param t translation function of the `devices` namespace
+ * @param iconOnlyFromMd from md the word is `sr-only` and the badge shrinks to a round mark (for a list grouped by state)
  * @param quirk when set, supported and partial states read "via a quirk" (detail page)
  */
-export function SupportState({ state, t, quirk }: { state: DeviceEntry['state'], t: TFunction, quirk?: unknown }) {
+export function SupportState({ state, t, quirk, iconOnlyFromMd }: { state: DeviceEntry['state'], t: TFunction, quirk?: unknown, iconOnlyFromMd?: boolean }) {
     const Icon = STATE_ICONS[state];
 
-    return <span className={`badge ${state} inline-flex shrink-0 items-center gap-1.5 rounded px-3 py-1 font-semibold`}>
+    const size = iconOnlyFromMd ? 'gap-1.5 px-3 md:gap-0 md:rounded-full md:p-1' : 'gap-1.5 px-3';
+    const label = deviceStateLabel(state, t, quirk);
+
+    return <span className={`badge ${state} inline-flex shrink-0 items-center rounded py-1 font-semibold ${size}`}>
         <Icon className='h-4 w-4 shrink-0' aria-hidden='true' />
-        {deviceStateLabel(state, t, quirk)}
+        {iconOnlyFromMd ? <span className='md:sr-only'>{label}</span> : label}
     </span>;
 }

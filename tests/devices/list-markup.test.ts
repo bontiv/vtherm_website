@@ -25,20 +25,27 @@ describe('ListDevices.tsx markup', () => {
         expect(SRC.match(/list\.empty/g)).toHaveLength(1);
     });
 
-    it('gives the photo a sizes attribute for the 72 px row box and the 256 px tile slot', () => {
-        expect(SRC).toContain('sizes="(min-width: 768px) 256px, 72px"');
+    it('gives the photo a sizes attribute for the 72 px row box and the tile slot', () => {
+        expect(SRC).toContain('sizes="(min-width: 768px) 336px, 72px"');
     });
 
     it('marks the photo as decorative, contained, with width and height set', () => {
-        expect(SRC).toMatch(/<Image[^>]*object-contain[^>]*alt=""[^>]*width=\{256\}[^>]*height=\{256\}/);
+        expect(SRC).toMatch(/<Image[^>]*object-contain[^>]*alt=""[^>]*width=\{336\}[^>]*height=\{252\}/);
     });
 
-    it('gives the photo slot a fixed size per breakpoint (same box in every row and tile)', () => {
-        expect(SRC).toContain('h-18 w-18 md:h-32 md:w-full shrink-0');
+    it('gives the photo slot a 72 px square below md and a 4:3 box from md (no fixed height)', () => {
+        expect(SRC).toContain('h-18 w-18 md:h-auto md:w-full md:aspect-[4/3] shrink-0');
+        expect(SRC).not.toContain('md:h-32');
+        expect(SRC).not.toMatch(/<Image[^>]*\bp-1\b/);
+    });
+
+    it('softens the photo box in dark mode without a new palette class', () => {
+        expect(SRC).toContain('bg-white dark:bg-slate-200');
+        expect(SRC).toContain('dark:mix-blend-multiply');
     });
 
     it('renders the buy slot in every device, outside the `affiliateUrl &&` test', () => {
-        expect(SRC).toMatch(/<div data-slot="buy" className="[^"]*md:min-h-11[^"]*">\s*\{affiliateUrl && <a /);
+        expect(SRC).toMatch(/<div data-slot="buy" className="[^"]*">\s*\{affiliateUrl && <a /);
     });
 
     it('keeps the buy link reachable by name and as a 44 px touch target', () => {
@@ -47,8 +54,8 @@ describe('ListDevices.tsx markup', () => {
     });
 
     it('lays the list out as a grid from md (2, 3 then 4 columns) and reserves two title lines', () => {
-        expect(SRC).toContain('md:grid md:grid-cols-2 md:gap-4 lg:grid-cols-3 xl:grid-cols-4');
-        expect(SRC).toContain('md:min-h-12 md:line-clamp-2');
+        expect(SRC).toContain('md:grid md:grid-cols-2 md:gap-x-4 md:gap-y-4 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5');
+        expect(SRC).toContain('font-semibold text-foreground md:line-clamp-2');
     });
 
     it('keys the tiles with deviceKey (unique by construction), not slug-model', () => {
@@ -57,10 +64,37 @@ describe('ListDevices.tsx markup', () => {
     });
 
     it('switches the row to a tile from md (item, link, list) and reserves the brand line', () => {
-        expect(SRC).toMatch(/<li className="[^"]*md:flex-col md:items-stretch[^"]*"/);
-        expect(SRC).toMatch(/<LinkLocale [^>]*className="[^"]*md:flex-col md:items-stretch md:gap-2 md:p-3[^"]*"/);
+        expect(SRC).toMatch(/<li className="[^"]*md:grid md:row-span-4 md:grid-rows-subgrid[^"]*"/);
+        expect(SRC).toMatch(/<LinkLocale [^>]*className="[^"]*md:grid md:items-start md:row-span-3 md:grid-rows-subgrid[^"]*md:p-3[^"]*"/);
         expect(SRC).toMatch(/<ul className="[^"]*md:grid /);
-        expect(SRC).toContain('md:min-h-10 md:line-clamp-2');
+        expect(SRC).toContain('text-sm text-foreground-muted md:line-clamp-2');
+    });
+
+    it('lets the tile rows share height through subgrid, with no fixed minimum for the title, type or buy slot', () => {
+        expect(SRC).not.toMatch(/md:min-h-(10|11|12)/);
+        expect(SRC).toContain('md:contents');
+    });
+
+    it('does not clip the focus ring of the tile link (no overflow-hidden on the item)', () => {
+        expect(SRC).not.toContain('overflow-hidden');
+    });
+
+    it('shows the state as a mark from md and keeps its word, after the name, for assistive technology', () => {
+        expect(SRC).toContain('<SupportState state={state} t={t} iconOnlyFromMd />');
+        const link = SRC.slice(SRC.indexOf('<LinkLocale href'), SRC.indexOf('</LinkLocale>'));
+        expect(link.indexOf('{deviceName}')).toBeLessThan(link.indexOf('<SupportState'));
+        const state = readFileSync(path.resolve(__dirname, '../../components/devices/SupportState.tsx'), 'utf8');
+        expect(state).toContain("<span className='md:sr-only'>{label}</span>");
+        expect(state).toContain("aria-hidden='true'");
+    });
+
+    it('keeps the two-line clamp of the state description from leaking a third line (margin, not padding)', () => {
+        expect(SRC).toContain('mb-2 text-foreground-muted line-clamp-2 md:line-clamp-none');
+        expect(SRC).not.toMatch(/pb-2 line-clamp-2/);
+    });
+
+    it('keeps the brand chips neutral (no state or accent hue)', () => {
+        expect(SRC).toContain("'border-border! text-foreground!");
     });
 
     it('names the buy link by the device (sr-only name next to the label)', () => {

@@ -35,25 +35,27 @@ const DeviceRow: React.FC<{ device: DeviceSpec }> = ({ device }) => {
     const state = device.state as DeviceState
     const deviceName = device.title ? device.title : `${device.manufacturer} - ${device.model}`
 
-    // One markup, two layouts. Below md: a compact row (photo left, text right, buy link at the right edge).
-    // From md: an image-first tile in a grid. The photo slot has a fixed size, the title reserves two lines and the
-    // footer slot exists in every tile (empty without a buy link), so photos, titles and footers share grid lines.
+    // One markup, two layouts. Below md: a compact row (photo left, state badge and text right, buy link at the right edge).
+    // From md: an image-first tile in a grid. The `li` and the link are subgrids over four shared rows (photo, title,
+    // brand and type, buy), so photos, titles and buy links line up across a grid row, and a row that no tile fills
+    // (no buy link, one-line titles) has no height. The state is an icon on the photo from md (the group heading
+    // says the word); its word stays in the link for assistive technology, after the name.
     // The photo is decorative (alt=""): the name is in the same link. The buy link is a separate target because an
     // `a` cannot contain an `a`.
-    return <li className="flex items-center border-b border-border md:flex-col md:items-stretch md:rounded-lg md:border md:overflow-hidden">
-        <LinkLocale href={`/devices/${device.slug}/`} className="grow min-w-0 w-full flex items-center gap-3 px-2 py-1.5 pointer-coarse:min-h-11 md:flex-col md:items-stretch md:gap-2 md:p-3 hover:bg-chrome-50 dark:hover:bg-chrome-900">
-            <span className="h-18 w-18 md:h-32 md:w-full shrink-0 rounded bg-white border border-border">
-                <Image className="h-full w-full object-contain p-1" src={device.img} alt="" width={256} height={256} sizes="(min-width: 768px) 256px, 72px" />
+    return <li className="flex items-center border-b border-border md:grid md:row-span-4 md:grid-rows-subgrid md:gap-y-0 md:items-stretch md:rounded-lg md:border">
+        <LinkLocale href={`/devices/${device.slug}/`} className="grow min-w-0 w-full flex items-center gap-3 px-2 py-1.5 pointer-coarse:min-h-11 md:relative md:grid md:items-start md:row-span-3 md:grid-rows-subgrid md:gap-y-2 md:rounded-lg md:p-3 hover:bg-chrome-50 dark:hover:bg-chrome-900">
+            <span className="h-18 w-18 md:h-auto md:w-full md:aspect-[4/3] shrink-0 rounded bg-white dark:bg-slate-200 border border-border">
+                <Image className="h-full w-full object-contain dark:mix-blend-multiply" src={device.img} alt="" width={336} height={252} sizes="(min-width: 768px) 336px, 72px" />
             </span>
-            <span className="grow min-w-0 flex flex-col gap-1 md:grow-0">
-                <span className="flex"><SupportState state={state} t={t} /></span>
+            <span className="grow min-w-0 flex flex-col gap-1 md:contents">
                 {/* shortcut: a name longer than two lines is cut in the tile (the detail page has it whole), upgrade if a device needs more. */}
-                <span className="block font-semibold text-foreground md:min-h-12 md:line-clamp-2">{deviceName}</span>
-                <span className="block text-sm text-foreground-muted md:min-h-10 md:line-clamp-2">{device.manufacturer} &middot; {t('types.' + device.type)}</span>
+                <span className="block font-semibold text-foreground md:line-clamp-2">{deviceName}</span>
+                <span className="block text-sm text-foreground-muted md:line-clamp-2">{device.manufacturer} &middot; {t('types.' + device.type)}</span>
+                <span className="order-first flex md:absolute md:top-5 md:left-5"><SupportState state={state} t={t} iconOnlyFromMd /></span>
             </span>
         </LinkLocale>
-        <div data-slot="buy" className="shrink-0 md:min-h-11 md:px-3 md:pb-2">
-            {affiliateUrl && <a href={affiliateUrl} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-1.5 px-2 py-2 min-h-6 min-w-6 pointer-coarse:min-h-11 pointer-coarse:min-w-11 text-sm font-semibold text-link hover:underline">
+        <div data-slot="buy" className="shrink-0">
+            {affiliateUrl && <a href={affiliateUrl} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-1.5 px-2 py-2 min-h-6 min-w-6 pointer-coarse:min-h-11 pointer-coarse:min-w-11 md:mx-3 md:mb-2 text-sm font-semibold text-link hover:underline">
                 <ShoppingCartIcon className="w-5 h-5" aria-hidden="true" />
                 <span className="sr-only md:not-sr-only">{t('buy')}</span>
                 <span className="sr-only">{deviceName}</span>
@@ -155,7 +157,7 @@ const ListDevices: React.FC<{ devices: DeviceSpec[] }> = ({ devices }) => {
                 <div role="group" aria-label={t('filters.brands')} className="flex flex-wrap gap-2">
                     {chips.map(({ brand, count }) => {
                         const pressed = user_filter.manufacturer.toLowerCase() === brand.toLowerCase();
-                        return <Button key={brand} size="sm" variant={pressed ? 'primary' : 'secondary'} aria-pressed={pressed} onClick={() => updateFilters({ manufacturer: pressed ? '' : brand })}>
+                        return <Button key={brand} size="sm" variant={pressed ? 'primary' : 'secondary'} className={pressed ? '' : 'border-border! text-foreground! hover:bg-chrome-100! dark:hover:bg-chrome-900!'} aria-pressed={pressed} onClick={() => updateFilters({ manufacturer: pressed ? '' : brand })}>
                             {brand}&nbsp;{count}
                         </Button>;
                     })}
@@ -180,8 +182,8 @@ const ListDevices: React.FC<{ devices: DeviceSpec[] }> = ({ devices }) => {
         </div>}
         {groupByState(shown).filter(group => group.devices.length > 0).map(group => <section key={group.state} aria-labelledby={`state-${group.state}`} className="mt-4">
             <h2 id={`state-${group.state}`}>{deviceStateLabel(group.state, t)} <span className="font-normal text-foreground-muted">&middot; {t('list.group_count', { count: group.devices.length })}</span></h2>
-            <p className="text-foreground-muted pb-2 line-clamp-2 md:line-clamp-none">{t('status.descriptions.' + group.state)}</p>
-            <ul className="border-t border-border md:border-t-0 md:grid md:grid-cols-2 md:gap-4 lg:grid-cols-3 xl:grid-cols-4">
+            <p className="mb-2 text-foreground-muted line-clamp-2 md:line-clamp-none">{t('status.descriptions.' + group.state)}</p>
+            <ul className="border-t border-border md:border-t-0 md:grid md:grid-cols-2 md:gap-x-4 md:gap-y-4 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
                 {group.devices.map(x => <DeviceRow key={deviceKey(x)} device={x} />)}
             </ul>
         </section>)}

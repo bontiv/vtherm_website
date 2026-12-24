@@ -183,6 +183,30 @@ export async function getRepoStars(slug: string): Promise<number | undefined> {
     }
 }
 
+/** Home Assistant analytics file listing the opt-in installations of every custom integration (about 780 KB) */
+const HA_ANALYTICS_URL = 'https://analytics.home-assistant.io/custom_integrations.json';
+
+/**
+ * Returns the number of Versatile Thermostat instances that report to Home Assistant analytics
+ * (key `versatile_thermostat.total`), or undefined if it cannot be read: never 0 and never throws.
+ * Only opted-in installations are counted, so it is not the number of installations.
+ * Called at build time, so the value is a snapshot refreshed on each deployment.
+ */
+export async function getHaInstances(): Promise<number | undefined> {
+    try {
+        const response = await cachedFetch(HA_ANALYTICS_URL, { signal: AbortSignal.timeout(10000) });
+        if (!response?.ok) {
+            return undefined;
+        }
+        const analytics = await response.json() as Record<string, { total?: number } | undefined>;
+        const total = analytics?.versatile_thermostat?.total;
+        return typeof total === 'number' && Number.isFinite(total) && total > 0 ? total : undefined;
+    } catch (error) {
+        console.warn('Error fetching Home Assistant analytics:', error);
+        return undefined;
+    }
+}
+
 /**
  * Returns the total download count of the assets of the latest stable release of a GitHub repository ("owner/repo"), or 0 if it cannot be fetched.
  */

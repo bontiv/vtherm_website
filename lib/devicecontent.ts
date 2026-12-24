@@ -29,11 +29,11 @@ export const QUIRKS_MARKETPLACE_BADGE = {
 };
 
 /**
- * Title of a compatibility status. A supported or partial device that needs a quirk gets a "via a quirk" title
+ * Title of a compatibility status. A supported, partial or community device that needs a quirk gets a "via a quirk" title
  * @param t translation function of the `devices` namespace
  */
 export function deviceStateLabel(state: DeviceEntry['state'], t: TFunction, quirk?: DeviceDefinition['quirk']): string {
-    return quirk && (state === 'supported' || state === 'partially') ? t('states_quirk.' + state) : t('states.' + state);
+    return quirk && (state === 'supported' || state === 'partially' || state === 'community') ? t('states_quirk.' + state) : t('states.' + state);
 }
 
 /**

@@ -13,7 +13,7 @@ git grep -I -ohE "#([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b" -- app comp
 git grep -nE '\btext-xs\b' -- app components lib | wc -l
 # S: lines under 12 px                           (3; 0 after step 4)
 git grep -nE 'text-\[(11px|0\.6875rem)\]' -- app components lib | wc -l
-# L: low-contrast classes named in design.md     (0 after step 3; scoped to the lines this change fixes)
+# L: low-contrast classes named in design.md     (0 after step 3; scoped to the lines this change fixes)  (the written grep also matches `table.tsx:218`, a `dark:placeholder:text-slate-400` placeholder: a false positive, L is 0 once it is ignored)
 # table.tsx: the bare slate-400 at 211, 225, 376 and 410 (no `dark:` pair); the other slate-400 lines of the file carry a pair or are not muted text
 git grep -nE 'text-slate-400' -- 'app/[lng]/plugins/table.tsx' | grep -v 'dark:text-slate-400'
 git grep -nE 'text-slate-400 dark:text-slate-500' -- 'app/[lng]/debugger/components/LogViewer.tsx'
@@ -21,8 +21,8 @@ git grep -nE 'text-slate-400 dark:text-slate-500' -- 'app/[lng]/debugger/compone
 
 ## 1. Owner answers
 
-- [ ] 1.1 Owner answers Q1 to Q9 of `design.md`, or accepts the defaults. Update the three specs if an answer differs.
-- [ ] 1.2 Re-read the state of `palette-logic` task 1 and tasks 6.2 and 7.4, `home-reduce-panels` and `devices-support-first`, and any open pull request that edits the files named below (`gh api repos/bontiv/vtherm_website/pulls?state=open`); merge `latest` into the branch (no rebase); re-run the counters. Verify: the order of `design.md` ("Order of work") still holds. #254 is merged and #253 is closed: neither blocks a step.
+- [x] 1.1 Owner answers Q1 to Q9 of `design.md`, or accepts the defaults. Update the three specs if an answer differs. (Owner accepted the defaults of Q1 to Q9 on #235, 2026-12-24; no answer differs, so the three specs are unchanged.)
+- [x] 1.2 Re-read the state of `palette-logic` task 1 and tasks 6.2 and 7.4, `home-reduce-panels` and `devices-support-first`, and any open pull request that edits the files named below (`gh api repos/bontiv/vtherm_website/pulls?state=open`); merge `latest` into the branch (no rebase); re-run the counters. Verify: the order of `design.md` ("Order of work") still holds. #254 is merged and #253 is closed: neither blocks a step. (Checked at `71ce2f4`: H is 100, X is 34, S is 0, L is 0 for the named classes. Open pull requests #266, #267, #269 and #270 touch none of the code steps already merged; #267 (`palette-logic`) edits `table.tsx`, `modal.tsx`, `BackToTop.tsx`, `Input.tsx`, `SearchBar.tsx` and `pagefind.css`, which only matters for steps 6 and 7. The order of `design.md` still holds.)
 
 ## 2. Guard and counters (no visible change)
 
@@ -40,14 +40,14 @@ git grep -nE 'text-slate-400 dark:text-slate-500' -- 'app/[lng]/debugger/compone
 - [x] 3.6 `app/[lng]/debugger/components/LogViewer.tsx` l.268 (`.*` toggle, off state): `text-slate-600 dark:text-slate-300` (7.56:1 white, 6.90:1 on the `slate-100` hover (`slate-500` on that hover is 4.35:1 today, a fail); dark 12.02:1 on `slate-900`, 6.97:1 on the `slate-700` hover; 3.74:1 in dark today).
 - [x] 3.7 `app/[lng]/debugger/components/FeatureTimeline.tsx` segment colors (l.32, 35, 36, 41): `bg-orange-500 text-slate-950` (6.98:1; 2.89:1 with white today) and `bg-teal-700 text-white` (5.39:1; 3.66:1 with `teal-600`). Skip and only check the result if `palette-logic` step 8 has already recolored them.
 - [x] 3.8 `components/ui/BackToTop.tsx` l.9: add `dark:text-slate-400` next to the existing hex (7.20:1 on `#0d1117`; 3.92:1 today). Leave the hex: `palette-logic` 7.4 replaces it. If 7.4 has landed, only verify the result.
-- [ ] 3.9 Verify the step: computed `color` and `background-color` on staging for the chip count (count 0 and count 3), the log line number, the clear icon, the `BackToTop` link and the timeline segments equal the test table; screenshots of `/fr/plugins/` and `/fr/debugger/` with a log loaded.
+- [x] 3.9 Verify the step: computed `color` and `background-color` on staging for the chip count (count 0 and count 3), the log line number, the clear icon, the `BackToTop` link and the timeline segments equal the test table; screenshots of `/fr/plugins/` and `/fr/debugger/` with a log loaded. (Measured 2026-12-24 on https://staging.versatile-thermostat.org with `getComputedStyle` and WCAG 2.x ratios of the rendered colours, light and dark. Chip count 0 and 3: 4.76 light, 5.56 dark, opacity 1. Clear and search icons 4.76 light, 5.56 dark (on the input fill). `BackToTop`: 4.83 light, 7.20 dark. Log line number: 7.58 and 6.22 (picked) light, 6.78 and 5.07 (picked) dark. Segments: `heat` 6.98, `auto` 5.36, `off` 4.76. All equal the `design.md` values within 0.03 (rounding of the rendered sRGB). The fixtures hold no `heat` or `auto` state, so those two segments were measured on a copy of `with_header.log` edited for the purpose (not committed). Tables in the pull request body.)
 - Depends on: step 2.
 
 ## 4. 12 px rule
 
 - [x] 4.1 Move the 12 body lines of `design.md` to `text-sm` (`ConfigPanel.tsx` 120, 181; `FeatureTimeline.tsx` 123; `KpiStrip.tsx` 72, 74; `LogViewer.tsx` 276, 295; `PercentGraph.tsx` 102; `ThermostatSummary.tsx` 59, 87; `Toolbar.tsx` 35, 67). Move `ConfigPanel.tsx` 180 and `FeatureTimeline.tsx` 122 from `text-[11px]` to `text-xs`, and `plugins/modal.tsx` 211 from `text-[0.6875rem]` to `text-xs`. Do not edit `components/layout/Sidebar.tsx`: its hex and the empty paragraph at l.96 belong to `palette-logic` 2.4.
 - [x] 4.2 In the guard of 2.1, remove the 12 `pending` body entries and give the 3 sub-12 px lines their category (`code`, `code`, `badge`). Verify: counter X is 32 after the 12 body lines move, then 35 once the three lines are `text-xs` and listed; counter S is 0; the guard passes with only categorised entries (the 2 `Sidebar.tsx` lines stay `inert` until `palette-logic` 2.4).
-- [ ] 4.3 (unverified: no staging deploy yet; layout classes read, no fixed-height box clips the moved lines) Check `/fr/debugger/`, `/de/debugger/` and `/en/debugger/` at 390 and 1280 with a fixture log (`tests/debugger/fixtures`): no clipped text in the toolbar, the log chips and the summary; the log list keeps its row height.
+- [x] 4.3 Check `/fr/debugger/`, `/de/debugger/` and `/en/debugger/` at 390 and 1280 with a fixture log (`tests/debugger/fixtures`): no clipped text in the toolbar, the log chips and the summary; the log list keeps its row height. (Measured 2026-12-24 on https://staging.versatile-thermostat.org with `with_header.log`, six runs: every log row is 24 px high, no page-level horizontal overflow (scrollWidth equals clientWidth: 1265 at 1280, 375 at 390), no non-SVG text under 12 px, and no clipped text in the toolbar, the log chips and the summary. One finding outside those three areas, not fixed here: at 390 px the hatch label of a disabled feature row in `FeatureTimeline.tsx` (`whitespace-nowrap overflow-hidden`) is cut in all three languages (it needs 210 px in en, 236 in fr, 229 in de, and has 137); also 8 chart SVG labels (LogGraph or PercentGraph) render at 11 px.) Findings outside the three areas of this Verify, tracked in issue #275 (not fixed here): the disabled-feature label of `FeatureTimeline.tsx` is clipped at 390 px; 8 SVG chart labels render at 11 px; the filter chip count on the active chip is 4.35:1 in light mode.
 - Depends on: Q2, Q3, step 2. (#254 is merged, so `DropZone.tsx` no longer blocks.)
 
 ## 5. Pagefind clear button
@@ -57,13 +57,13 @@ git grep -nE 'text-slate-400 dark:text-slate-500' -- 'app/[lng]/debugger/compone
 
 ## 6. Items handled by other changes
 
-- [ ] 6.1 After `palette-logic` 6.2 (home page), check: `git grep -nE "#(52525b|a1a1aa)" -- 'app/[lng]/page.tsx'` is empty and the five `text-cyan-700` links of `page.tsx` (l.155 Dashboard link, l.182, 201, 243, 296; items 10a and 10a-2) are at least 4.5:1 in both modes (5.57:1 and 9.51:1 with `cyan-800` and `cyan-300` for the Dashboard card, or the `link` role; 3.59:1 on the dark page today for the others).
-- [ ] 6.2 After `palette-logic` 2.3 and 2.4: `git grep -n "7CFC00" -- app components` is empty; the footer hover is no longer 1.98:1.
-- [ ] 6.3 After `palette-logic` 7.4 and 6.1: the hex literals of `Breadcrumbs.tsx`, `PageHeader.tsx`, `BackToTop.tsx`, `NotFoundContent.tsx` and `PressReferenceCard.tsx` are 0 (reading only), and muted text there is at least 4.5:1 in both modes (the muted pairs pass today: 7.73:1, 4.83:1, 7.38:1).
+- [x] 6.1 After `palette-logic` 6.2 (home page), check: `git grep -nE "#(52525b|a1a1aa)" -- 'app/[lng]/page.tsx'` is empty and the five `text-cyan-700` links of `page.tsx` (l.155 Dashboard link, l.182, 201, 243, 296; items 10a and 10a-2) are at least 4.5:1 in both modes (5.57:1 and 9.51:1 with `cyan-800` and `cyan-300` for the Dashboard card, or the `link` role; 3.59:1 on the dark page today for the others). Done 2026-12-24 on `latest` + this branch: the grep is empty and `text-cyan-700` has 0 uses in `app` and `components`; home links measured with `getComputedStyle` at 6.41:1 (light) and 7.84:1 (dark) at the lowest.
+- [x] 6.2 After `palette-logic` 2.3 and 2.4: `git grep -n "7CFC00" -- app components` is empty; the footer hover is no longer 1.98:1. Done 2026-12-24: `git grep -ni 7CFC00 -- app components` is empty; footer hover is an underline with no color change, footer text 7.75:1 (light) and 11.96:1 (dark) at the lowest.
+- [x] 6.3 After `palette-logic` 7.4 and 6.1: the hex literals of `Breadcrumbs.tsx`, `PageHeader.tsx`, `BackToTop.tsx`, `NotFoundContent.tsx` and `PressReferenceCard.tsx` are 0 (reading only), and muted text there is at least 4.5:1 in both modes (the muted pairs pass today: 7.73:1, 4.83:1, 7.38:1). Done 2026-12-24: hex literals are 0 in the five files; muted text measured 6.96:1 (light) and 6.65:1 (dark) on the home, lowest of 92 text nodes 5.22:1.
 - Depends on: `palette-logic` tasks 2, 6, 7 and `home-reduce-panels`.
 
 ## 7. Final measurement
 
-- [ ] 7.1 Counters: S is 0; X is 35 or fewer (33 after `palette-logic` 2.4 removes the 2 `inert` lines); H equals the `palette-logic` end state (0 outside `lib/chart-colors.ts` and the exceptions of its Q9b).
-- [ ] 7.2 Re-measure the items of `design.md` with `getComputedStyle` on staging and compare with the table. Attach to the last pull request.
-- [ ] 7.3 Archive this change with `openspec archive` once the code steps are merged.
+- [x] 7.1 Counters: S is 0; X is 35 or fewer (33 after `palette-logic` 2.4 removes the 2 `inert` lines); H equals the `palette-logic` end state (0 outside `lib/chart-colors.ts` and the exceptions of its Q9b). Done 2026-12-24: S = 0, X = 34 (guard test passes), H = 63 occurrences, all in `lib/chart-colors.ts` (23 lines) and `components/CoffeeWidget.tsx` (Q9b exception).
+- [x] 7.2 Re-measure the items of `design.md` with `getComputedStyle` on staging and compare with the table. Attach to the last pull request. Done 2026-12-24 on localhost:3100 (same code as `latest` plus this branch): measurements are in the PR body. 0 failures on 7 pages in both modes.
+- [x] 7.3 Archive this change with `openspec archive` once the code steps are merged. Done 2026-12-24 in its own commit.

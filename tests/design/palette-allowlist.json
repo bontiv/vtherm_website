@@ -15,7 +15,7 @@
     "app/[lng]/devices/ListDevices.tsx": 11,
     "app/[lng]/devices/[slug]/markdown.css": 3,
     "app/[lng]/devices/state-color.css": 12,
-    "app/[lng]/page.tsx": 14,
+    "app/[lng]/page.tsx": 9,
     "app/[lng]/plugins/card.tsx": 1,
     "app/[lng]/plugins/modal.tsx": 9,
     "app/[lng]/plugins/table.tsx": 1,

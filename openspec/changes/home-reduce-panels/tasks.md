@@ -27,10 +27,10 @@ Each task is one reviewable PR-sized step, in order. Do not start a group before
 
 ## 6. Three feature rows (after Open Questions 2 and 10)
 
-- [ ] 6.1 Write the English text of the three rows (title, paragraph merged from the two descriptions, two link labels), reusing the existing sentences and adding no claim. Verify: the owner approves the text in the PR; a table in the PR body maps every baseline sentence to the row that carries it.
-- [ ] 6.2 Add the three rows to `en`, `fr` and `de` `home.json`. Verify: the key-parity test passes.
-- [ ] 6.3 In `app/[lng]/page.tsx`, replace `FEATURES` and `FeatureCard` by the three rows (no box, no icon chip, one `h3`, one paragraph, two links), keep the "See the comparisons" link, remove the unused icon imports. Verify: six docs links and `/versus/` present, three `h3`, the six docs links and the `/versus/` link with a 44 px target at 390x844 with touch emulation (`pointer: coarse`), the section is at most 65% of its baseline height (1,570 / 1,444 / 1,563 px in `fr` / `en` / `de`; Question 8).
-- [ ] 6.4 Remove `cards.*` and `learn-more` from the three `home.json` if the owner agreed (Open Question 10). Verify: the key-parity test and the `t()` key test of task 1.2 pass.
+- [x] 6.1 Write the English text of the three rows (title, paragraph merged from the two descriptions, two link labels), reusing the existing sentences and adding no claim. Verify: the owner approves the text in the PR; a table in the PR body maps every baseline sentence to the row that carries it.
+- [x] 6.2 Add the three rows to `en`, `fr` and `de` `home.json`. Verify: the key-parity test passes.
+- [x] 6.3 In `app/[lng]/page.tsx`, replace `FEATURES` and `FeatureCard` by the three rows (no box, no icon chip, one `h3`, one paragraph, two links), keep the "See the comparisons" link, remove the unused icon imports. Verify: six docs links and `/versus/` present, three `h3`, the six docs links and the `/versus/` link with a 44 px target at 390x844 with touch emulation (`pointer: coarse`), the section is at most 65% of its baseline height (1,570 / 1,444 / 1,563 px in `fr` / `en` / `de`; Question 8).
+- [x] 6.4 Remove `cards.*` and `learn-more` from the three `home.json` if the owner agreed (Open Question 10). Verify: the key-parity test and the `t()` key test of task 1.2 pass.
 
 ## 7. Tools and press as plain rows (after Open Question 6)
 

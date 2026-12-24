@@ -1,17 +1,11 @@
 import { BackToTop } from "@/components/ui/BackToTop";
 import {
-    AdjustmentsHorizontalIcon,
     ArrowRightIcon,
-    BoltIcon,
     ChevronDownIcon,
-    FireIcon,
     PresentationChartLineIcon,
     PuzzlePieceIcon,
-    ShieldCheckIcon,
     Squares2X2Icon,
-    UserGroupIcon,
 } from "@heroicons/react/24/outline";
-import { WindowIcon } from "@/components/icons/WindowIcon";
 import { HacsInstallBadge } from "@/components/HacsInstallBadge";
 import { LinkLocale } from "@/components/LinkLocale";
 import { getAlternatesMetadata, getT } from "../i18n";
@@ -33,14 +27,20 @@ const stable_release = "9.3.*";
 
 type Icon = React.ComponentType<React.SVGProps<SVGSVGElement>>;
 
-/** Feature cards (`home.cards.<key>`), each linked to its documentation page */
-const FEATURES: { key: string, icon: Icon, href: string }[] = [
-    { key: 'tpi', icon: AdjustmentsHorizontalIcon, href: '/docs/algorithms/' },
-    { key: 'window', icon: WindowIcon, href: '/docs/feature-window/' },
-    { key: 'presence', icon: UserGroupIcon, href: '/docs/feature-presence/' },
-    { key: 'power', icon: BoltIcon, href: '/docs/feature-power/' },
-    { key: 'central', icon: FireIcon, href: '/docs/feature-central-boiler/' },
-    { key: 'safety', icon: ShieldCheckIcon, href: '/docs/feature-heating-failure-detection/' },
+/** Feature rows (`home.rows.<key>`), each linking to two documentation pages (`home.rows.<key>.links.<link>`) */
+const FEATURE_ROWS: { key: string, links: { key: string, href: string }[] }[] = [
+    { key: 'regulation', links: [
+        { key: 'tpi', href: '/docs/algorithms/' },
+        { key: 'safety', href: '/docs/feature-heating-failure-detection/' },
+    ] },
+    { key: 'comfort', links: [
+        { key: 'window', href: '/docs/feature-window/' },
+        { key: 'presence', href: '/docs/feature-presence/' },
+    ] },
+    { key: 'energy', links: [
+        { key: 'power', href: '/docs/feature-power/' },
+        { key: 'central', href: '/docs/feature-central-boiler/' },
+    ] },
 ];
 
 /** Community tools (`home.tools.<key>`) */
@@ -164,15 +164,21 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
                     <h2 className="py-0">{t('main-features')}</h2>
                     <p className="text-lg text-[#52525b] dark:text-[#a1a1aa]">{t('main-features-desc')}</p>
                 </div>
-                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {FEATURES.map(feature => <FeatureCard
-                        key={feature.key}
-                        href={feature.href}
-                        icon={<feature.icon className="w-6 h-6" />}
-                        title={t(`cards.${feature.key}.title`)}
-                        description={t(`cards.${feature.key}.desc`)}
-                        more={t('learn-more')}
-                    />)}
+                <div className="space-y-8 max-w-3xl mx-auto">
+                    {FEATURE_ROWS.map(row => <div key={row.key} className="space-y-3">
+                        <h3 className="py-0">{t(`rows.${row.key}.title`)}</h3>
+                        <p className="leading-relaxed">{t(`rows.${row.key}.desc`)}</p>
+                        <p className="flex flex-wrap gap-x-6 gap-y-2">
+                            {row.links.map(link => <LinkLocale
+                                key={link.key}
+                                href={link.href}
+                                className="inline-flex items-center gap-2 pointer-coarse:min-h-11 text-(--color-link) hover:underline transition-colors"
+                            >
+                                {t(`rows.${row.key}.links.${link.key}`)}
+                                <ArrowRightIcon className="w-4 h-4" />
+                            </LinkLocale>)}
+                        </p>
+                    </div>)}
                 </div>
                 <div className="text-center">
                     <LinkLocale
@@ -266,32 +272,5 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
                 <BackToTop />
             </div>
         </div>
-    );
-}
-
-interface FeatureCardProps {
-    href: string;
-    icon: React.ReactNode;
-    title: string;
-    description: string;
-    /** Label of the "learn more" link */
-    more: string;
-}
-
-/** Feature tile linking to its documentation page */
-function FeatureCard({ href, icon, title, description, more }: FeatureCardProps) {
-    return (
-        <LinkLocale
-            href={href}
-            className="group flex flex-col gap-3 p-6 rounded-xl bg-white dark:bg-vtherm-dark/40 border border-zinc-200 dark:border-vtherm-tertiary/60 hover:border-vtherm-secondary/60 hover:shadow-lg transition-all duration-300"
-        >
-            <span className="inline-flex w-11 h-11 items-center justify-center rounded-lg bg-vtherm-secondary/10 text-vtherm-secondary">{icon}</span>
-            <h3 className="py-0">{title}</h3>
-            <p className="leading-relaxed dark:text-vtherm-light/70">{description}</p>
-            <span className="mt-auto inline-flex items-center gap-1 text-sm text-cyan-700 group-hover:text-cyan-500 transition-colors">
-                {more}
-                <ArrowRightIcon className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </span>
-        </LinkLocale>
     );
 }

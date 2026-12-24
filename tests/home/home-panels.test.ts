@@ -21,3 +21,32 @@ describe('home page closing block', () => {
         expect(json).not.toHaveProperty('cta');
     });
 });
+
+// Guard for #215 group 6: three feature rows, six documentation links, no card.
+describe('home feature rows', () => {
+    const rows = [...page.matchAll(/\{ key: '(\w+)', links: \[([^\]]*)\]/g)];
+
+    it('has three rows of two documentation links, plus the comparison link', () => {
+        expect(rows).toHaveLength(3);
+        for (const row of rows) expect(row[2].match(/href: '\/docs\//g), row[1]).toHaveLength(2);
+        expect(page).toContain('href="/versus/"');
+        expect(page).not.toMatch(/FeatureCard|FEATURES\b/);
+    });
+
+    it.each(['en', 'fr', 'de'])('has a title, a text and two link labels per row in %s', (lng) => {
+        const json = JSON.parse(readFileSync(path.join(ROOT, `public/locales/${lng}/home.json`), 'utf8'));
+        for (const row of rows) {
+            const node = json.rows?.[row[1]];
+            expect(node?.title, row[1]).toBeTruthy();
+            expect(node?.desc, row[1]).toBeTruthy();
+            for (const link of row[2].matchAll(/key: '(\w+)'/g)) expect(node?.links?.[link[1]], link[1]).toBeTruthy();
+        }
+        expect(json).not.toHaveProperty('cards');
+        expect(json).not.toHaveProperty('learn-more');
+    });
+
+    it('gives every row link a 44 px touch target', () => {
+        const section = page.slice(page.indexOf('FEATURE_ROWS.map'), page.indexOf('href="/versus/"'));
+        expect(section).toContain('pointer-coarse:min-h-11');
+    });
+});

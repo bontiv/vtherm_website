@@ -1,12 +1,4 @@
 {
-  "classes": {
-    "app/[lng]/page.tsx": 11,
-    "app/globals.css": 8,
-    "components/search/pagefind.css": 2
-  },
-  "hex": {
-    "app/[lng]/page.tsx": 12,
-    "components/CoffeeWidget.tsx": 1,
-    "lib/chart-colors.ts": 62
-  }
+  "classes": {},
+  "hex": {}
 }

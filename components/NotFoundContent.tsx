@@ -58,7 +58,7 @@ export const NotFoundContent: React.FC = () => {
                     <a href={`/${lng}/`} className="inline-block">
                         <Image loading="eager" src={logo} alt="Versatile Thermostat" width={160} height={160} className="mx-auto w-32 h-auto" />
                     </a>
-                    <p className="text-8xl md:text-9xl font-light leading-none bg-linear-to-r from-vtherm-tertiary to-vtherm-secondary bg-clip-text text-transparent select-none" aria-hidden="true">
+                    <p className="text-8xl md:text-9xl font-light leading-none bg-linear-to-r from-chrome-600 to-heat-700 dark:from-chrome-400 dark:to-heat-500 bg-clip-text text-transparent select-none" aria-hidden="true">
                         404
                     </p>
                     <h1>{t.title}</h1>
@@ -80,9 +80,9 @@ export const NotFoundContent: React.FC = () => {
                             href={`/${lng}${link.href}`}
                             className="group flex flex-col items-center text-center gap-3 p-6 rounded-xl bg-surface border border-border hover:border-heat-700 dark:hover:border-heat-500 hover:shadow-lg transition-all duration-300"
                         >
-                            <link.icon className="w-10 h-10 text-vtherm-secondary group-hover:scale-110 transition-transform" />
+                            <link.icon className="w-10 h-10 text-heat-700 dark:text-heat-500 group-hover:scale-110 transition-transform" />
                             <span className="text-lg font-medium text-foreground">{t.links[link.key]}</span>
-                            <span className="text-sm leading-relaxed dark:text-vtherm-light/70">{t.links[`${link.key}-desc`]}</span>
+                            <span className="text-sm leading-relaxed text-foreground-muted">{t.links[`${link.key}-desc`]}</span>
                             <ArrowRightIcon className="w-5 h-5 mt-auto text-foreground group-hover:translate-x-1 transition-transform" />
                         </a>)}
                     </div>
@@ -96,7 +96,7 @@ export const NotFoundContent: React.FC = () => {
                         lang={l}
                         aria-pressed={l === lng}
                         className={`px-3 py-1.5 rounded-md border text-sm transition-colors ${l === lng
-                            ? 'border-vtherm-tertiary bg-white dark:bg-surface dark:border-vtherm-secondary'
+                            ? 'border-chrome-600 bg-surface dark:border-heat-500'
                             : 'border-transparent opacity-60 hover:opacity-100'}`}
                     >
                         <span className={`fi fi-${FLAGS[l]}`} aria-hidden="true"></span>

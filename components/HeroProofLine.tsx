@@ -13,7 +13,7 @@ export async function HeroProofLine({ lng }: { lng: string }) {
     }
     const { t } = await getT('home', { lng });
     return (
-        <p className="text-sm text-vtherm-dark dark:text-vtherm-light">
+        <p className="text-sm text-foreground">
             {figures.instances && <span>{t('hero.proof.instances', { count: figures.instances })}</span>}
             {figures.instances && figures.stars && <span aria-hidden="true"> · </span>}
             {figures.stars && (

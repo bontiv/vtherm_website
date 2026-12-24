@@ -109,5 +109,19 @@
   {"name": "Body text on CTA block", "mode": "light", "kind": "text", "fg": "foreground", "bg": "chrome-100", "mustFail": false},
   {"name": "Muted text on 404 page tint", "mode": "light", "kind": "text", "fg": "foreground-muted", "bg": "chrome-50", "mustFail": false},
   {"name": "Muted text on devices filter bar (slate-200)", "mode": "light", "kind": "text", "fg": "foreground-muted", "bg": "#E2E8F0", "mustFail": false},
-  {"name": "(today) gray-500 on devices filter bar (slate-200)", "mode": "light", "kind": "text", "fg": "#6B7280", "bg": "#E2E8F0", "mustFail": true}
+  {"name": "(today) gray-500 on devices filter bar (slate-200)", "mode": "light", "kind": "text", "fg": "#6B7280", "bg": "#E2E8F0", "mustFail": true},
+  {"name": "Table head text", "mode": "light", "kind": "text", "fg": "foreground", "bg": "chrome-100", "mustFail": false},
+  {"name": "Table head text", "mode": "dark", "kind": "text", "fg": "foreground", "bg": "chrome-800", "mustFail": false},
+  {"name": "Muted text on tint card", "mode": "light", "kind": "text", "fg": "foreground-muted", "bg": "chrome-100", "mustFail": false},
+  {"name": "Muted text on tint card (dark surface)", "mode": "dark", "kind": "text", "fg": "foreground-muted", "bg": "surface", "mustFail": false},
+  {"name": "Active nav link on sidebar", "mode": "dark", "kind": "text", "fg": "chrome-400", "bg": "sidebar", "mustFail": false},
+  {"name": "Active nav link on sidebar", "mode": "light", "kind": "text", "fg": "chrome-400", "bg": "sidebar", "mustFail": false},
+  {"name": "404 gradient start", "mode": "light", "kind": "nontext", "fg": "chrome-600", "bg": "background", "mustFail": false},
+  {"name": "404 gradient end", "mode": "light", "kind": "nontext", "fg": "heat-700", "bg": "background", "mustFail": false},
+  {"name": "404 gradient start", "mode": "dark", "kind": "nontext", "fg": "chrome-400", "bg": "background", "mustFail": false},
+  {"name": "404 gradient end", "mode": "dark", "kind": "nontext", "fg": "heat-500", "bg": "background", "mustFail": false},
+  {"name": "Info icon on info panel", "mode": "light", "kind": "nontext", "fg": "info", "bg": "info-bg", "mustFail": false},
+  {"name": "Info icon on info panel", "mode": "dark", "kind": "nontext", "fg": "info", "bg": "info-bg", "mustFail": false},
+  {"name": "Language chip border on surface", "mode": "light", "kind": "nontext", "fg": "chrome-600", "bg": "surface", "mustFail": false},
+  {"name": "Language chip border on surface", "mode": "dark", "kind": "nontext", "fg": "heat-500", "bg": "surface", "mustFail": false}
 ]

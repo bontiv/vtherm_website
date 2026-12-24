@@ -33,7 +33,7 @@ const SupportCell: React.FC<{ support: Support, label: string }> = ({ support, l
 export const ComparisonTable: React.FC<ComparisonTableProps> = ({ rows, featureLabel, competitorLabel, supportLabels }) => (
     <div className="overflow-x-auto rounded-xl border border-border">
         <table className="w-full min-w-[480px] text-left">
-            <thead className="bg-vtherm-quaternary/40 dark:bg-vtherm-tertiary/40">
+            <thead className="bg-chrome-100 dark:bg-chrome-800">
                 <tr>
                     <th scope="col" className="px-4 py-3 font-medium">{featureLabel}</th>
                     <th scope="col" className="px-4 py-3 font-medium text-center">Versatile Thermostat</th>

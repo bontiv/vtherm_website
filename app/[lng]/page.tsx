@@ -109,7 +109,7 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
                             Versatile Thermostat
                         </h1>
                         <HeroProofLine lng={lng} />
-                        <p className="text-xl md:text-2xl text-[#52525b] dark:text-[#a1a1aa] leading-relaxed py-5">
+                        <p className="text-xl md:text-2xl text-foreground-muted leading-relaxed py-5">
                             {t('subtitle')}
                         </p>
                         <HacsInstallBadge className="flex w-fit mx-auto lg:inline-block lg:mx-0" />
@@ -120,7 +120,7 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
                 <section className="space-y-6 rounded-2xl p-6 md:p-10 bg-info-bg border border-info/30 lg:col-span-2 lg:row-start-2">
                     <div className="text-center space-y-2">
                         <h2 className="py-0">{t('heating.title')}</h2>
-                        <p className="text-lg text-[#52525b] dark:text-[#a1a1aa]">{t('heating.desc')}</p>
+                        <p className="text-lg text-foreground-muted">{t('heating.desc')}</p>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                         {QUICKSTART_PAGES.map(page => <HeatingTypeCard
@@ -143,29 +143,29 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
                     loading="eager"
                     fetchPriority="high"
                     alt={t('hero.alt')}
-                    className="w-full h-auto mx-auto rounded-xl border border-vtherm-secondary/40 shadow-lg lg:col-start-2 lg:row-start-1 lg:self-center"
+                    className="w-full h-auto mx-auto rounded-xl border border-border shadow-lg lg:col-start-2 lg:row-start-1 lg:self-center"
                 />
             </div>
 
             {/* VTherm Dashboard */}
             <section className="grid grid-cols-1 lg:grid-cols-2 items-center gap-8">
                 <div className="space-y-4 text-center lg:text-left">
-                    <Squares2X2Icon className="w-14 h-14 mx-auto lg:mx-0 text-vtherm-secondary" aria-hidden="true" />
+                    <Squares2X2Icon className="w-14 h-14 mx-auto lg:mx-0 text-heat-700 dark:text-heat-500" aria-hidden="true" />
                     <h2 className="py-0">{t('dashboard.title')}</h2>
-                    <p className="text-lg leading-relaxed text-[#52525b] dark:text-[#a1a1aa]">{t('dashboard.desc')}</p>
+                    <p className="text-lg leading-relaxed text-foreground-muted">{t('dashboard.desc')}</p>
                     <LinkLocale href="/plugins/#bontiv/vtherm_dashboard" className="inline-flex items-center gap-2 text-lg pointer-coarse:min-h-11 text-(--color-link) hover:underline transition-colors">
                         {t('dashboard.cta')}
                         <ArrowRightIcon className="w-4 h-4" />
                     </LinkLocale>
                 </div>
-                <Image src={`/img/vtherm-dashboard-${lng}.png`} width={1440} height={900} alt={t('dashboard.alt')} className="w-full h-auto rounded-xl border border-vtherm-secondary/40 shadow-lg" />
+                <Image src={`/img/vtherm-dashboard-${lng}.png`} width={1440} height={900} alt={t('dashboard.alt')} className="w-full h-auto rounded-xl border border-border shadow-lg" />
             </section>
 
             {/* Features Grid */}
             <section className="space-y-8">
                 <div className="text-center space-y-2">
                     <h2 className="py-0">{t('main-features')}</h2>
-                    <p className="text-lg text-[#52525b] dark:text-[#a1a1aa]">{t('main-features-desc')}</p>
+                    <p className="text-lg text-foreground-muted">{t('main-features-desc')}</p>
                 </div>
                 <div className="space-y-8 max-w-3xl mx-auto">
                     {FEATURE_ROWS.map(row => <div key={row.key} className="space-y-3">
@@ -222,7 +222,7 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
             <section className="space-y-6">
                 <div className="text-center space-y-2">
                     <h2 className="py-0">{t('tools.title')}</h2>
-                    <p className="text-lg text-[#52525b] dark:text-[#a1a1aa]">{t('tools.desc')}</p>
+                    <p className="text-lg text-foreground-muted">{t('tools.desc')}</p>
                 </div>
                 <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
                     {TOOLS.map(tool => <LinkLocale
@@ -230,13 +230,13 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
                         href={tool.href}
                         className="group flex gap-4 py-2 pointer-coarse:min-h-11"
                     >
-                        <tool.icon className="w-8 h-8 shrink-0 text-vtherm-secondary group-hover:scale-110 transition-transform" aria-hidden="true" />
+                        <tool.icon className="w-8 h-8 shrink-0 text-heat-700 dark:text-heat-500 group-hover:scale-110 transition-transform" aria-hidden="true" />
                         <span className="space-y-1">
                             <span className="flex items-center gap-2 text-lg font-medium text-foreground group-hover:underline">
                                 {t(`tools.${tool.key}.title`)}
                                 <ArrowRightIcon className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                             </span>
-                            <span className="block leading-relaxed dark:text-vtherm-light/70">{t(`tools.${tool.key}.desc`)}</span>
+                            <span className="block leading-relaxed text-foreground-muted">{t(`tools.${tool.key}.desc`)}</span>
                         </span>
                     </LinkLocale>)}
                 </div>
@@ -246,7 +246,7 @@ export default async function Home({ params }: { params: Promise<{ lng: string }
             {process.env.FEATURE_PRESS_REFERENCES === 'true' && <section className="space-y-6">
                 <div className="text-center space-y-2">
                     <h2 className="py-0">{t('press.title')}</h2>
-                    <p className="text-lg text-[#52525b] dark:text-[#a1a1aa]">{t('press.desc')}</p>
+                    <p className="text-lg text-foreground-muted">{t('press.desc')}</p>
                 </div>
                 {press.length > 0 && <div className="grid md:grid-cols-2 gap-4 max-w-5xl mx-auto">
                     {press.map(pressCard)}

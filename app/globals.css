@@ -6,13 +6,6 @@
   --color-background: var(--color-white);
   --color-foreground: var(--color-slate-800);
 
-  /* Alias kept until its last use is migrated (step 9): heat-700 in light, heat-500 in dark. */
-  --color-vtherm-secondary: var(--color-heat-700);
-  --color-vtherm-tertiary: #306BE5;
-  --color-vtherm-quaternary: #3EB0F2;
-  --color-vtherm-light: #E7EFF9;
-  --color-vtherm-dark: #121214;
-
   /* Semantic tokens of the visual system (#212). Unused until the later steps
      migrate headings, callouts and buttons; each value is what the site uses today. */
   --color-heading: var(--color-foreground);
@@ -20,7 +13,7 @@
   --color-callout-info-bg: var(--color-blue-50);
   --color-callout-info-border: var(--color-blue-200);
   --color-callout-info-text: var(--color-foreground);
-  --color-callout-info-icon: var(--color-vtherm-tertiary);
+  --color-callout-info-icon: var(--color-chrome-600);
   --color-callout-warning-bg: var(--color-amber-50);
   --color-callout-warning-border: var(--color-amber-200);
   --color-callout-warning-text: var(--color-foreground);
@@ -80,11 +73,10 @@
   --sidebar-width: 247px;
 
   @variant dark {
-    --color-vtherm-secondary: var(--color-heat-500);
     --color-background: #0d1117;
     --color-foreground: #f0f6fc;
     --color-callout-info-bg: color-mix(in oklab, var(--color-sky-950) 60%, transparent);
-    --color-callout-info-border: color-mix(in oklab, var(--color-vtherm-tertiary) 60%, transparent);
+    --color-callout-info-border: color-mix(in oklab, var(--color-chrome-600) 60%, transparent);
     --color-callout-warning-bg: color-mix(in oklab, var(--color-amber-950) 40%, transparent);
     --color-callout-warning-border: var(--color-amber-800);
     --color-button-secondary-border: var(--color-chrome-400);
@@ -125,13 +117,13 @@ nav.vtherm-navigation {
 /* Styles pour les focus accessibles */
 /* In @layer base so Tailwind utilities (e.g. focus:outline-none) still win.
    --focus-ring is the ring color. Surfaces where the default is under 3:1
-   (WCAG 1.4.11) set their own value with a utility class, e.g. [--focus-ring:var(--color-vtherm-dark)]. */
+   (WCAG 1.4.11) set their own value with a utility class, e.g. [--focus-ring:var(--color-ink)]. */
 @layer base {
   :root {
-    --focus-ring: var(--color-vtherm-tertiary);
+    --focus-ring: var(--color-chrome-600);
 
     @variant dark {
-      --focus-ring: var(--color-vtherm-quaternary);
+      --focus-ring: var(--color-chrome-400);
     }
   }
 
@@ -144,7 +136,7 @@ nav.vtherm-navigation {
 /* Styles pour les sélections de texte */
 ::selection {
   /* White on #306BE5: 4.8:1. #121214 on #3EB0F2: 7.8:1 (AA needs 4.5:1) */
-  @apply bg-vtherm-tertiary text-white dark:bg-vtherm-quaternary dark:text-vtherm-dark;
+  @apply bg-chrome-600 text-white dark:bg-chrome-400 dark:text-ink;
 }
 
 /* Animation pour les accordéons */

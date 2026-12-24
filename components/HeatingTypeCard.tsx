@@ -19,7 +19,7 @@ export const HeatingTypeCard: React.FC<HeatingTypeCardProps> = ({ href, icon, ti
             ? 'hover:bg-chrome-100 dark:hover:bg-chrome-800/40'
             : 'bg-surface border border-border hover:border-heat-700 dark:hover:border-heat-500 hover:shadow-lg'}`}
     >
-        <span className="text-vtherm-secondary group-hover:scale-110 transition-transform">{icon}</span>
+        <span className="text-heat-700 dark:text-heat-500 group-hover:scale-110 transition-transform">{icon}</span>
         <span className="text-lg font-medium text-foreground">{title}</span>
         <span className="text-sm leading-relaxed text-foreground-muted">{description}</span>
         <ArrowRightIcon className="w-5 h-5 mt-auto text-foreground group-hover:translate-x-1 transition-transform" />

@@ -48,7 +48,7 @@ export const NavItem: React.FC<NavItemProps> = ({
   `;
 
     const activeStyles = isActive
-        ? 'bg-chrome-100/10 text-vtherm-quaternary font-medium'
+        ? 'bg-chrome-100/10 text-chrome-400 font-medium'
         : ' hover:text-chrome-200 hover:bg-chrome-100/5';
 
     const content = (

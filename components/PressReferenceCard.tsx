@@ -35,7 +35,7 @@ export function PressReferenceCard({ reference, typeLabel, lng }: PressReference
             <span className="relative shrink-0 w-12 h-12">
                 <Image src={reference.logo} alt="" width={48} height={48} className="w-12 h-12 rounded-lg object-cover bg-white border border-border" />
                 <span className="absolute -bottom-1.5 -right-1.5 inline-flex w-6 h-6 items-center justify-center rounded-full bg-surface border border-border">
-                    <TypeIcon className="w-4 h-4 text-vtherm-secondary" aria-hidden="true" />
+                    <TypeIcon className="w-4 h-4 text-heat-700 dark:text-heat-500" aria-hidden="true" />
                 </span>
             </span>
             <span className="flex flex-col gap-1 min-w-0">

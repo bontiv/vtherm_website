@@ -61,10 +61,10 @@ export default async function VersusIndexPage({ params }: { params: Promise<{ ln
                 {VERSUS_PAGES.map(page => <LinkLocale
                     key={page.slug}
                     href={`${PATH}${page.slug}/`}
-                    className="group flex flex-col gap-3 p-6 rounded-xl bg-vtherm-quaternary/70 dark:bg-vtherm-tertiary/50 border border-transparent hover:border-vtherm-secondary/60 hover:shadow-lg transition-all duration-300"
+                    className="group flex flex-col gap-3 p-6 rounded-xl bg-surface border border-border hover:border-heat-700 dark:hover:border-heat-500 hover:shadow-lg transition-all duration-300"
                 >
                     <h2 className="heading-sm">{t(`${page.key}.title`)}</h2>
-                    <p className="leading-relaxed dark:text-vtherm-light/70">{t(`${page.key}.meta.description`)}</p>
+                    <p className="leading-relaxed text-foreground-muted">{t(`${page.key}.meta.description`)}</p>
                     <span className="mt-auto inline-flex items-center gap-2 text-foreground">
                         {t('common.read')}
                         <ArrowRightIcon className="w-4 h-4 group-hover:translate-x-1 transition-transform" />

@@ -86,7 +86,7 @@ export default async function PilotWireQuickStartPage({ params }: { params: Prom
             />
 
             <aside className="flex gap-4 p-5 rounded-xl border border-info/30 bg-info-bg">
-                <InformationCircleIcon className="w-7 h-7 shrink-0 text-vtherm-tertiary" aria-hidden="true" />
+                <InformationCircleIcon className="w-7 h-7 shrink-0 text-info" aria-hidden="true" />
                 <div>
                     <h2 className="py-0 mb-1 heading-sm">{qs_t('vtherm_type')}</h2>
                     <p className="leading-relaxed">{t('vtherm_type')}</p>

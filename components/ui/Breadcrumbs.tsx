@@ -13,7 +13,7 @@ export const Breadcrumbs: React.FC<{ lng: string, items: Crumb[] }> = async ({ l
     const { t } = await getT('common', { lng });
     const crumbs = [{ name: t('menu.home'), path: '/' }, ...items];
 
-    return <nav aria-label={t('breadcrumb')} className="mb-6 text-sm text-[#71717a] dark:text-[#a1a1aa]" data-pagefind-ignore>
+    return <nav aria-label={t('breadcrumb')} className="mb-6 text-sm text-foreground-muted" data-pagefind-ignore>
         <ol className="flex flex-wrap items-center gap-1">
             {crumbs.map((crumb, i) => {
                 const last = i === crumbs.length - 1;

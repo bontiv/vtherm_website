@@ -14,6 +14,6 @@ export const PageHeader: React.FC<PageHeaderProps> = ({ eyebrow, icon, title, in
         {icon && <div className="flex justify-center text-vtherm-secondary">{icon}</div>}
         {eyebrow && <p className="text-sm uppercase tracking-widest text-vtherm-secondary">{eyebrow}</p>}
         <h1>{title}</h1>
-        <p className="text-lg md:text-xl leading-relaxed text-[#71717a] dark:text-[#a1a1aa]">{intro}</p>
+        <p className="text-lg md:text-xl leading-relaxed text-foreground-muted">{intro}</p>
     </header>
 );

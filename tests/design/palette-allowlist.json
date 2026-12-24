@@ -27,12 +27,7 @@
     "app/[lng]/debugger/components/PercentGraph.tsx": 8,
     "app/[lng]/page.tsx": 12,
     "components/CoffeeWidget.tsx": 1,
-    "components/NotFoundContent.tsx": 2,
-    "components/PressReferenceCard.tsx": 2,
-    "components/search/pagefind.css": 10,
-    "components/ui/Breadcrumbs.tsx": 2,
     "components/ui/Input.tsx": 7,
-    "components/ui/PageHeader.tsx": 2,
     "components/ui/SearchBar.tsx": 3,
     "lib/plugindb.ts": 11
   }

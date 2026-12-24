@@ -43,7 +43,7 @@ export function PressReferenceCard({ reference, typeLabel, lng }: PressReference
                     {reference.title}
                     <ArrowTopRightOnSquareIcon className="inline w-4 h-4 ml-1 align-text-top opacity-60" aria-hidden="true" />
                 </span>
-                <span className="text-sm text-[#52525b] dark:text-[#a1a1aa]">
+                <span className="text-sm text-foreground-muted">
                     {reference.source} · {typeLabel} · <time dateTime={reference.date}>{date}</time>
                 </span>
             </span>

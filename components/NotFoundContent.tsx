@@ -62,7 +62,7 @@ export const NotFoundContent: React.FC = () => {
                         404
                     </p>
                     <h1>{t.title}</h1>
-                    <p className="text-lg md:text-xl leading-relaxed text-[#52525b] dark:text-[#a1a1aa] max-w-2xl mx-auto">{t.desc}</p>
+                    <p className="text-lg md:text-xl leading-relaxed text-foreground-muted max-w-2xl mx-auto">{t.desc}</p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-2">
                         <Button href={`/${lng}/`} localized={false} size="lg">{t.home}</Button>
                         <Button href={`/${lng}/docs/presentation/`} localized={false} variant="secondary" size="lg">

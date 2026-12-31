@@ -237,6 +237,18 @@ const fetchUser = async (id: string): Promise => { ... }
 - Do not use `getServerSideProps` or `getStaticProps` — use `fetch` with Next.js cache options inside Server Components instead.
 
 
+### Checking a design change in the browser
+
+`impeccable detect` on `.tsx` files only matches text patterns. It never sees contrast, tiny text, line length or layout. `npm run design:detect` runs it on rendered pages in a real Chromium (set `CHROME_PATH` if none is found) and prints a table of findings.
+
+```sh
+GITHUB_TOKEN=$(gh auth token) npm run dev -- -p 3100        # the script does not start a server
+npm run design:detect -- --base http://localhost:3100 --baseline https://staging.versatile-thermostat.org
+npm run design:detect -- --base https://staging.versatile-thermostat.org --json
+```
+
+Each finding is `new` or `already on baseline` (same rule and same text on the baseline). The pages are in `scripts/impeccable-pages.json`: add the pages your PR touches. Options: `--pages <file>`, `--viewports 390x844,1280x800`. Not covered: the debugger notes (they need a loaded log), dark mode, and a 404 page (detect refuses pages that answer HTTP 404). Hover and focus findings can change between runs.
+
 ### Component Guidelines
 
 - One component per file.

@@ -257,5 +257,14 @@
         "slug": "alexlenk/vtherm_inhibition",
         "ha_domain": "vtherm_inhibition",
         "author": "alexlenk"
+    },
+    {
+        "name": "Zone Boiler Demand",
+        "description": "<p>Versatile Thermostat's central boiler starts on one house-wide threshold: the number of active devices or their total power. Zone Boiler Demand decides zone by zone instead, and VTherm still sends every command to the boiler.</p>\n<ul>\n<li><strong>Two ways of calling, chosen for each zone</strong>: by temperature (how far the zone is below its setpoint) or by power (the watts it asks for).</li>\n<li><strong>Heat only with an open valve</strong>: it does not call the boiler while VTherm reports every valve shut.</li>\n<li><strong>Says why</strong>: the heat call gives its reason and names the zones that count, and each zone has its own sensor.</li>\n<li><strong>VTherm's thresholds stay the fallback</strong>: they decide whenever the plugin has no fresh answer.</li>\n</ul>\n<p>Works with any boiler that VTherm's central boiler can switch.</p>",
+        "certification": "community",
+        "type": "integration",
+        "family": "feature",
+        "slug": "Shadow-230/vtherm-zone-boiler-demand",
+        "author": "Shadow-230"
     }
 ]
